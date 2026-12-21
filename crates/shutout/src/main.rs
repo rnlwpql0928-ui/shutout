@@ -118,3 +118,26 @@ fn data_facts() -> Vec<Fact> {
     let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/facts.json");
     facts_from(&path).expect("data/facts.json")
 }
+
+/// A test fixture folder of its own. The process id keeps two copies of this
+/// repository tested at the same time apart, and a counter inside the process
+/// keeps two fixtures of one test run apart, so no two fixtures ever share a
+/// folder. Anything left in a folder of that name by an older run is emptied.
+#[cfg(test)]
+fn fixture_dir(prefix: &str, name: &str) -> PathBuf {
+    use std::sync::atomic::{AtomicU64, Ordering};
+    static COUNT: AtomicU64 = AtomicU64::new(0);
+    let count = COUNT.fetch_add(1, Ordering::Relaxed);
+    let root = std::env::temp_dir().join(format!("{prefix}-{name}-{}-{count}", std::process::id()));
+    let _ = std::fs::remove_dir_all(&root);
+    root
+}
+
+/// Remove a fixture folder at the end of its test. A test that failed keeps
+/// its folder so the failure can be looked at.
+#[cfg(test)]
+fn remove_fixture(root: &Path) {
+    if !std::thread::panicking() {
+        let _ = std::fs::remove_dir_all(root);
+    }
+}

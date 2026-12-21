@@ -757,7 +757,9 @@ mod tests {
 
     impl Drop for Fixture {
         fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.root);
+            // A folder of this fixture alone is removed when the test passed
+            // and kept when it failed, so the failure can be looked at.
+            crate::remove_fixture(&self.root);
         }
     }
 
@@ -803,8 +805,7 @@ mod tests {
     }
 
     fn fixture(name: &str, a: Value, b: Value) -> Fixture {
-        let root = std::env::temp_dir().join(format!("shutout-settle-{name}"));
-        let _ = std::fs::remove_dir_all(&root);
+        let root = crate::fixture_dir("shutout-settle", name);
         write(&root, "data/facts.json", &facts_json());
         write(&root, "data/people.json", &people_json(40));
         write(
@@ -1166,6 +1167,43 @@ mod tests {
             assert_eq!(seeded_swap(NCT, nn), seeded_swap(NCT, nn));
         }
         assert!(once.contains("READING 1") && once.contains("READING 2"));
+    }
+
+    /// Two fixtures made at the same time, of one name, stand in two folders:
+    /// neither writes into the other's files.
+    #[test]
+    fn two_fixtures_of_one_name_do_not_collide() {
+        let first = fixture(
+            "same-name",
+            json!([bmi_rule("bmi >= 30")]),
+            json!([bmi_rule(UNKNOWN_BMI)]),
+        );
+        let second = fixture(
+            "same-name",
+            json!([bmi_rule("bmi >= 30")]),
+            json!([bmi_rule(UNKNOWN_BMI)]),
+        );
+        assert_ne!(first.root, second.root, "two fixtures shared one folder");
+        prepare(&first.root);
+        prepare(&second.root);
+        // A prompt each, in its own folder, and both stand.
+        for root in [&first.root, &second.root] {
+            assert!(root
+                .join(format!("data/settle/{NCT}/01.prompt.txt"))
+                .exists());
+        }
+        // Writing one fixture's plan leaves the other's alone.
+        answer(&first.root, "01", r#"{"open": "not settled"}"#);
+        apply_at(&first.root, NCT).expect("apply");
+        assert!(!second
+            .root
+            .join(format!("data/settle/{NCT}/01.answer.json"))
+            .exists());
+        assert!(second
+            .root
+            .join(format!("data/settle/{NCT}/plan.json"))
+            .exists());
+        assert_eq!(rules(&first.root)[0]["settled_by"], "open");
     }
 
     #[test]

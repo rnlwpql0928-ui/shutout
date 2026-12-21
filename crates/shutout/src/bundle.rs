@@ -15,6 +15,12 @@ use crate::{facts_from, read_json, write_json};
 /// and `data/trials.json` says nothing more.
 const UNREAD: &str = "no readable protocol text";
 
+/// The two sides a rule may have, as `SPEC.md` gives them.
+const SIDES: [&str; 2] = ["admit", "refuse"];
+
+/// The three ways a rule may be settled, as `SPEC.md` gives them.
+const SETTLED_BY: [&str; 3] = ["both", "third", "open"];
+
 #[derive(Deserialize)]
 struct Drugs {
     uses: Vec<Value>,
@@ -52,14 +58,27 @@ fn note_of(metadata: Option<&Value>) -> Option<String> {
 /// One listed trial with settled rules. A trial whose rules cannot be read is
 /// not an error: `Err` carries the reason the trial goes into the bundle as
 /// `unread`, so one bad trial never stops the whole bundle.
+///
+/// `targets` are the target facts of the drug use that lists the trial: a name
+/// that stands in no fact of `data/facts.json` makes the trial unread here,
+/// rather than letting the engine reject the whole bundle later.
 fn read_trial(
     rules_dir: &Path,
     nct: &str,
     metadata: Option<&Value>,
     facts: &[Fact],
+    targets: &[String],
 ) -> std::result::Result<Value, String> {
     if !valid_nct(nct) {
         return Err("not a valid trial ID".into());
+    }
+    // The engine turns down a whole bundle over one target fact name it does
+    // not know, so the name is checked here and only the trial is lost.
+    if let Some(name) = targets
+        .iter()
+        .find(|name| !facts.iter().any(|fact| &fact.name == *name))
+    {
+        return Err(format!("unknown target fact '{name}'"));
     }
     let path = rules_dir.join(format!("{nct}.json"));
     match path.try_exists() {
@@ -115,6 +134,16 @@ fn read_trial(
         }
         if rule["side"].as_str().is_none() || rule["settled_by"].as_str().is_none() {
             return Err(format!("{id}: no side or settled_by"));
+        }
+        let side = rule["side"].as_str().unwrap_or_default();
+        if !SIDES.contains(&side) {
+            return Err(format!("{id}: side '{side}' is not admit or refuse"));
+        }
+        let settled = rule["settled_by"].as_str().unwrap_or_default();
+        if !SETTLED_BY.contains(&settled) {
+            return Err(format!(
+                "{id}: settled_by '{settled}' is not both, third or open"
+            ));
         }
         let expr = rule["expr"]
             .as_str()
@@ -226,34 +255,69 @@ fn people(weight: f64) -> String {
 
 /// `shutout bundle`: write `web/public/bundle.json` and print the table.
 pub fn run() -> Result<()> {
-    let table = bundle_at(Path::new("."))?;
-    print!("{table}");
+    print!("{}", bundle_at(Path::new("."))?);
     Ok(())
 }
 
-/// Build the bundle under `root` and give back the table of its numbers.
+/// Build the bundle under `root` and give back the table of its numbers. A
+/// warning goes to standard error and never stops the run.
 pub fn bundle_at(root: &Path) -> Result<String> {
+    let (table, warnings) = bundle_with_warnings(root)?;
+    for warning in &warnings {
+        eprintln!("warning: {warning}");
+    }
+    Ok(table)
+}
+
+/// Build the bundle under `root`: the table of its numbers, and the warnings
+/// of the drug uses that `data/drugs.json` got wrong without breaking the run.
+pub fn bundle_with_warnings(root: &Path) -> Result<(String, Vec<String>)> {
     let Drugs { mut uses } = read_json::<Drugs>(&root.join("data/drugs.json"))?;
     let facts: Value = read_json::<Value>(&root.join("data/facts.json"))?;
     let fact_list = facts_from(&root.join("data/facts.json"))?;
+    // `data/trials.json` names every trial: without it no trial could be
+    // named, so a missing file stops the run like any other whole input.
     let metadata_path = root.join("data/trials.json");
-    let metadata: BTreeMap<String, Value> = if metadata_path.try_exists()? {
-        read_json::<BTreeMap<String, Value>>(&metadata_path)?
-    } else {
-        BTreeMap::new()
-    };
+    let metadata: BTreeMap<String, Value> = read_json::<BTreeMap<String, Value>>(&metadata_path)
+        .with_context(|| format!("{} is a whole input of the bundle", metadata_path.display()))?;
+    let mut warnings = Vec::new();
+    let mut target_lists = Vec::<Vec<String>>::with_capacity(uses.len());
+    for definition in &mut uses {
+        let id = definition["id"]
+            .as_str()
+            .context("missing use id")?
+            .to_owned();
+        // Every target fact name the use gives, known or not: a name that
+        // stands in no fact makes the trials the use lists unread.
+        let given = target_facts_of(definition);
+        keep_one_of_each_trial(definition, &id, &mut warnings)?;
+        // The engine turns down a whole bundle over one target fact name it
+        // does not know, and the trials of such a use are unread by now, so the
+        // name is left out of the bundle written and the run goes on.
+        let known = given
+            .iter()
+            .filter(|name| fact_list.iter().any(|fact| fact.name == **name))
+            .cloned()
+            .collect::<Vec<_>>();
+        definition["target_facts"] = Value::Array(
+            known
+                .iter()
+                .map(|name| Value::String(name.clone()))
+                .collect(),
+        );
+        target_lists.push(given);
+    }
     let rules_dir = root.join("data/rules");
     let mut trials = BTreeMap::<String, Value>::new();
     let mut readable = BTreeSet::<String>::new();
-    for definition in &uses {
-        let (id, ncts) = rows(definition)?;
-        let mut listed = BTreeSet::new();
+    for (definition, targets) in uses.iter().zip(&target_lists) {
+        let (_, ncts) = rows(definition)?;
         for nct in ncts {
-            ensure_once(&mut listed, &id, &nct)?;
             if trials.contains_key(&nct) {
                 continue;
             }
-            let record = match read_trial(&rules_dir, &nct, metadata.get(&nct), &fact_list) {
+            let record = match read_trial(&rules_dir, &nct, metadata.get(&nct), &fact_list, targets)
+            {
                 Ok(record) => {
                     readable.insert(nct.clone());
                     record
@@ -278,11 +342,9 @@ pub fn bundle_at(root: &Path) -> Result<String> {
     for definition in &mut uses {
         let (id, ncts) = rows(definition)?;
         let mut counts = BTreeMap::new();
-        let mut listed = BTreeSet::new();
         let mut read = 0usize;
         let mut trial_rows = Vec::new();
         for nct in &ncts {
-            ensure_once(&mut listed, &id, nct)?;
             let record = trials.get(nct).context("trial disappeared from bundle")?;
             let name = name_of(record, nct);
             if !readable.contains(nct) {
@@ -352,19 +414,50 @@ pub fn bundle_at(root: &Path) -> Result<String> {
     fs::copy(&people_path, root.join("web/public/people.json"))
         .context("copying survey columns into web/public")?;
     write_json(&root.join("web/public/bundle.json"), &bundle)?;
-    Ok(table(&table_rows))
+    Ok((table(&table_rows), warnings))
 }
 
-/// A trial listed twice by one drug use is a broken `data/drugs.json`.
-fn ensure_once(listed: &mut BTreeSet<String>, id: &str, nct: &str) -> Result<()> {
-    if !listed.insert(nct.to_owned()) {
-        bail!("{id}: duplicate trial '{nct}'");
+/// The target fact names a drug use gives, as they stand, known or not.
+fn target_facts_of(definition: &Value) -> Vec<String> {
+    definition["target_facts"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .filter_map(Value::as_str)
+        .map(str::to_owned)
+        .collect()
+}
+
+/// A trial listed twice by one drug use is a slip in `data/drugs.json`: one
+/// copy is kept, the slip is put in a warning, and the run goes on.
+fn keep_one_of_each_trial(
+    definition: &mut Value,
+    id: &str,
+    warnings: &mut Vec<String>,
+) -> Result<()> {
+    let ncts = definition["trials"]
+        .as_array()
+        .with_context(|| format!("{id}: missing trials"))?;
+    let mut kept = Vec::with_capacity(ncts.len());
+    let mut seen = BTreeSet::new();
+    for nct in ncts {
+        let nct = nct
+            .as_str()
+            .with_context(|| format!("{id}: expected trial ID"))?;
+        if seen.insert(nct.to_owned()) {
+            kept.push(Value::String(nct.to_owned()));
+        } else {
+            warnings.push(format!("{id}: lists trial '{nct}' twice: kept one"));
+        }
     }
+    definition["trials"] = Value::Array(kept);
     Ok(())
 }
 
 /// The table of the numbers, plain text: one line per drug use, then one line
-/// per listed trial under it. Shares are percentages with one decimal.
+/// per listed trial under it. Shares are percentages with one decimal. The
+/// first column is text and stays left-aligned; every number lines up on the
+/// right.
 fn table(rows: &[UseRow]) -> String {
     const HEAD: [&str; 8] = [
         "use",
@@ -376,6 +469,9 @@ fn table(rows: &[UseRow]) -> String {
         "shut_any",
         "shut_everywhere_who",
     ];
+    /// True where the column holds a number: people, weighted people, shares,
+    /// read/listed. Only the use id is text.
+    const RIGHT: [bool; 8] = [false, true, true, true, true, true, true, true];
     let cells = rows
         .iter()
         .map(|row| {
@@ -402,20 +498,25 @@ fn table(rows: &[UseRow]) -> String {
                 .unwrap_or(0)
         })
         .collect::<Vec<_>>();
-    let print = |out: &mut String, values: &[String]| {
+    let print = |out: &mut String, values: &[String], right: &[bool]| {
         let line = values
             .iter()
             .enumerate()
-            .map(|(column, value)| format!("{value:<width$}", width = widths[column]))
+            .map(|(column, value)| match right[column] {
+                true => format!("{value:>width$}", width = widths[column]),
+                false => format!("{value:<width$}", width = widths[column]),
+            })
             .collect::<Vec<_>>()
             .join("  ");
         out.push_str(line.trim_end());
         out.push('\n');
     };
+    let left = [false; HEAD.len()];
     let mut out = String::new();
-    print(&mut out, &HEAD.map(str::to_owned));
+    // The headings are text: they stay left-aligned, as they were.
+    print(&mut out, &HEAD.map(str::to_owned), &left);
     for (row, cell) in rows.iter().zip(&cells) {
-        print(&mut out, cell);
+        print(&mut out, cell, &RIGHT);
         for trial in &row.trials {
             match trial {
                 TrialRow::Read {
@@ -458,7 +559,7 @@ mod tests {
 
     use serde_json::{json, Value};
 
-    use super::{bundle_at, pct, people};
+    use super::{bundle_at, bundle_with_warnings, pct, people};
 
     /// A small workspace: 40 survey people, one drug use, whatever trials the
     /// test names. There is no protocol text and no reading: the rules files
@@ -469,7 +570,9 @@ mod tests {
 
     impl Drop for Fixture {
         fn drop(&mut self) {
-            let _ = std::fs::remove_dir_all(&self.root);
+            // A folder of this fixture alone is removed when the test passed
+            // and kept when it failed, so the failure can be looked at.
+            crate::remove_fixture(&self.root);
         }
     }
 
@@ -488,8 +591,7 @@ mod tests {
 
     /// Every survey person is 30 to 69, so `age < 40` shuts exactly 10 of 40.
     fn fixture(name: &str, uses: Value, trials: &[(&str, Option<Value>)]) -> Fixture {
-        let root = std::env::temp_dir().join(format!("shutout-bundle-{name}"));
-        let _ = std::fs::remove_dir_all(&root);
+        let root = crate::fixture_dir("shutout-bundle", name);
         write(
             &root,
             "data/facts.json",
@@ -786,7 +888,8 @@ mod tests {
             concat!(
                 "use       people  weighted people  of survey  read/listed  shut_who  shut_any  shut_everywhere_who
 ",
-                "test-use  40      40               100.0%     1/2          25.0%     25.0%     25.0%
+                // The use id stays on the left; every number is on the right.
+                "test-use      40               40     100.0%          1/2     25.0%     25.0%                25.0%
 ",
                 "  TEST-1  NCT00000001  doors 1 who / 0 stage / 0 fog  shut_who 25.0%  shut_any 25.0%
 ",
@@ -804,6 +907,207 @@ mod tests {
 ",
             )
         );
+    }
+
+    /// Every number ends where its column ends: the people, weighted people,
+    /// share and read/listed columns line up on the right, and the use id stays
+    /// on the left. The headings are the widest cells of this fixture, so each
+    /// heading ends where its column ends.
+    #[test]
+    fn the_numbers_of_the_table_line_up_on_the_right() {
+        let fixture = fixture(
+            "align",
+            json!([
+                {"id": "a", "for_expr": "true", "target_facts": [], "trials": [NCT_READ],
+                 "for_quotes": []},
+                {"id": "a-much-longer-use-id", "for_expr": "age < 45", "target_facts": [],
+                 "trials": [NCT_READ], "for_quotes": []},
+            ]),
+            &[(NCT_READ, Some(shut_ten()))],
+        );
+        let table = bundle_at(&fixture.root).expect("bundle");
+        /// Where each word of a line starts and ends, in characters.
+        fn words(line: &str) -> Vec<(usize, usize)> {
+            let mut found = Vec::new();
+            let mut start: Option<usize> = None;
+            for (index, ch) in line.chars().enumerate() {
+                match (ch.is_whitespace(), start) {
+                    (true, Some(from)) => {
+                        found.push((from, index));
+                        start = None;
+                    }
+                    (false, None) => start = Some(index),
+                    _ => {}
+                }
+            }
+            if let Some(from) = start {
+                found.push((from, line.chars().count()));
+            }
+            found
+        }
+        let mut lines = table.lines();
+        let head = words(lines.next().expect("head"));
+        // "weighted people" and "of survey" are two words each, so the end of
+        // the last word of each heading is the end of its column.
+        let head_ends = [0, 1, 3, 5, 6, 7, 8, 9].map(|word| head[word].1);
+        let rows = lines
+            .filter(|line| !line.starts_with(' ') && !line.starts_with("shut_"))
+            .take(2)
+            .collect::<Vec<_>>();
+        assert_eq!(rows.len(), 2, "{table}");
+        for row in &rows {
+            let words = words(row);
+            assert_eq!(words.len(), 8, "{row}");
+            // The use id is the only text column, and it starts on the left.
+            assert_eq!(words[0].0, 0, "{row}");
+            for column in 1..8 {
+                assert_eq!(
+                    words[column].1, head_ends[column],
+                    "column {column} of '{row}' does not end with its heading"
+                );
+            }
+        }
+        // The longer id fills its column, the shorter one holds it open on the
+        // left, and the numbers still end in the same places.
+        assert!(rows[1].starts_with("a-much-longer-use-id  "), "{table}");
+        assert!(rows[0].starts_with("a  "), "{table}");
+        assert!(rows[0].ends_with("25.0%"), "{table}");
+        // A share under 30 people prints n/a and still lines up on the right.
+        assert!(rows[1].ends_with("n/a"), "{table}");
+    }
+
+    /// A trial whose rules file names a side other than admit or refuse is
+    /// unread, with the reason, and the run goes on.
+    #[test]
+    fn a_rule_with_another_side_makes_its_trial_unread() {
+        let bad = json!([{"id": "NCT00000001-01", "side": "maybe", "expr": "age < 40",
+                          "label": "Who knows", "topic": "age", "quotes": [],
+                          "settled_by": "both"}]);
+        let fixture = fixture(
+            "bad-side",
+            use_of("test-use", &[NCT_READ, NCT_UNREAD]),
+            &[(NCT_READ, Some(bad)), (NCT_UNREAD, Some(shut_ten()))],
+        );
+        bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        assert_eq!(bundle["trials"][NCT_READ]["status"], "unread");
+        assert_eq!(
+            bundle["trials"][NCT_READ]["reason"],
+            "NCT00000001-01: side 'maybe' is not admit or refuse"
+        );
+        assert_eq!(bundle["trials"][NCT_UNREAD]["status"], "read");
+        assert_eq!(bundle["uses"][0]["counts"]["trials_read"], 1);
+    }
+
+    /// A trial whose rules file names another way of being settled is unread.
+    #[test]
+    fn a_rule_with_another_settled_by_makes_its_trial_unread() {
+        let bad = json!([{"id": "NCT00000001-01", "side": "refuse", "expr": "age < 40",
+                          "label": "Too young", "topic": "age", "quotes": [],
+                          "settled_by": "guess"}]);
+        let fixture = fixture(
+            "bad-settled-by",
+            use_of("test-use", &[NCT_READ, NCT_UNREAD]),
+            &[(NCT_READ, Some(bad)), (NCT_UNREAD, Some(shut_ten()))],
+        );
+        bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        assert_eq!(bundle["trials"][NCT_READ]["status"], "unread");
+        assert_eq!(
+            bundle["trials"][NCT_READ]["reason"],
+            "NCT00000001-01: settled_by 'guess' is not both, third or open"
+        );
+        assert_eq!(bundle["trials"][NCT_UNREAD]["status"], "read");
+    }
+
+    /// A target fact name that stands in no fact makes the trial unread with
+    /// the reason; the bundle is still written and the other uses go on.
+    #[test]
+    fn an_unknown_target_fact_makes_its_trial_unread() {
+        let fixture = fixture(
+            "bad-target",
+            json!([{"id": "test-use", "for_expr": "true", "target_facts": ["cholesterol"],
+                    "trials": [NCT_READ, NCT_UNREAD], "for_quotes": []}]),
+            &[(NCT_READ, Some(shut_ten())), (NCT_UNREAD, None)],
+        );
+        let table = bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        assert_eq!(bundle["trials"][NCT_READ]["status"], "unread");
+        assert_eq!(
+            bundle["trials"][NCT_READ]["reason"],
+            "unknown target fact 'cholesterol'"
+        );
+        assert_eq!(bundle["uses"][0]["counts"]["trials_read"], 0);
+        assert!(table.contains("unread: unknown target fact 'cholesterol'"));
+        // The name the engine does not know is left out of the bundle written,
+        // so the bundle can still be loaded by the engine.
+        assert_eq!(bundle["uses"][0]["target_facts"], json!([]));
+    }
+
+    /// A missing `data/trials.json` is a whole input: the run stops and says
+    /// which file it wanted.
+    #[test]
+    fn a_missing_trials_file_stops_the_bundle() {
+        let fixture = fixture(
+            "no-trials",
+            use_of("test-use", &[NCT_UNREAD]),
+            &[(NCT_UNREAD, None)],
+        );
+        std::fs::remove_file(fixture.root.join("data/trials.json")).expect("remove");
+        let error = bundle_at(&fixture.root).expect_err("must stop").to_string();
+        assert!(error.contains("trials.json"), "{error}");
+    }
+
+    /// A use that lists one trial twice loses the second copy with a warning,
+    /// and the trial is counted once.
+    #[test]
+    fn a_trial_listed_twice_warns_and_is_counted_once() {
+        let fixture = fixture(
+            "duplicate",
+            use_of("test-use", &[NCT_READ, NCT_READ]),
+            &[(NCT_READ, Some(shut_ten()))],
+        );
+        let (table, warnings) = bundle_with_warnings(&fixture.root).expect("bundle");
+        assert_eq!(warnings.len(), 1, "{warnings:?}");
+        assert!(warnings[0].contains("test-use"), "{warnings:?}");
+        assert!(warnings[0].contains(NCT_READ), "{warnings:?}");
+        assert!(warnings[0].contains("twice"), "{warnings:?}");
+        let bundle = bundle(&fixture.root);
+        let counts = &bundle["uses"][0]["counts"];
+        assert_eq!(counts["trials_listed"], 1);
+        assert_eq!(counts["trials_read"], 1);
+        assert_eq!(bundle["uses"][0]["trials"].as_array().unwrap().len(), 1);
+        // The one surviving trial is in the table once, and it is read.
+        assert_eq!(table.matches(NCT_READ).count(), 1, "{table}");
+        assert!(table.contains("1/1"), "{table}");
+    }
+
+    /// Two fixtures of the same name made at the same time stand in two
+    /// folders: each keeps its own files and neither is lost.
+    #[test]
+    fn two_fixtures_of_one_name_do_not_collide() {
+        let first = fixture(
+            "same-name",
+            use_of("first-use", &[NCT_READ]),
+            &[(NCT_READ, Some(shut_ten()))],
+        );
+        let second = fixture(
+            "same-name",
+            use_of("second-use", &[NCT_READ]),
+            &[(NCT_READ, Some(shut_ten()))],
+        );
+        assert_ne!(first.root, second.root, "two fixtures shared one folder");
+        assert!(first.root.join("data/drugs.json").exists());
+        assert!(second.root.join("data/drugs.json").exists());
+        // Each folder holds only its own use, so neither wrote over the other.
+        let first_text = std::fs::read_to_string(first.root.join("data/drugs.json")).unwrap();
+        let second_text = std::fs::read_to_string(second.root.join("data/drugs.json")).unwrap();
+        assert!(first_text.contains("first-use") && !first_text.contains("second-use"));
+        assert!(second_text.contains("second-use") && !second_text.contains("first-use"));
+        bundle_at(&first.root).expect("bundled at once");
+        bundle_at(&second.root).expect("bundled at once");
+        assert_eq!(bundle(&first.root)["uses"][0]["id"], "first-use");
+        assert_eq!(bundle(&second.root)["uses"][0]["id"], "second-use");
     }
 
     #[test]
