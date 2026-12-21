@@ -1,0 +1,20 @@
+{
+  "why": "The words name NYHA class IV congestive heart failure as an exclusion, so general heart failure alone must not trigger refusal.",
+  "rule": {
+    "item": "E 18",
+    "side": "refuse",
+    "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association class IV?\")",
+    "label": "Class IV congestive heart failure",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "including congestive HF New",
+        "page": 48
+      },
+      {
+        "text": "York Heart Association IV",
+        "page": 48
+      }
+    ]
+  }
+}

@@ -1,0 +1,1046 @@
+[
+  {
+    "id": "NCT02706873-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "age >= 18",
+    "label": "At least 18 years old",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "Adult male or female, at least 18 years old.",
+        "page": 44
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-02",
+    "item": "2",
+    "side": "admit",
+    "expr": "ask(\"Have you had symptoms consistent with RA for 6 weeks or more?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for RA?\")",
+    "label": "RA symptoms and criteria",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Duration of symptoms consistent with RA for ≥ 6 weeks who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
+        "page": 44
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-03",
+    "item": "3",
+    "side": "admit",
+    "expr": "not ask(\"Have you ever taken MTX?\") or (ask(\"Are you on MTX with no more than 3 weekly doses?\") and promise(\"complete a 4-week MTX washout before the first dose of study drug\"))",
+    "label": "Little or no prior MTX",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Naïve to MTX or, if already on MTX, have received no more than 3 weekly MTX doses with requirement to complete a 4-week MTX washout before the first dose of study drug.",
+        "page": 44
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-04",
+    "item": "4",
+    "side": "refuse",
+    "expr": "ask(\"Have you previously taken a csDMARD other than MTX and not completed, before the first study drug dose, either the specified washout (at least 4 weeks for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, or mycophenolate) or at least five times that drug's mean terminal elimination half-life?\")",
+    "label": "Incomplete non-MTX csDMARD washout",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below or should be at least five times the mean terminal elimination half-life of a drug:",
+        "page": 44
+      },
+      {
+        "text": "≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-05",
+    "item": "4",
+    "side": "refuse",
+    "expr": "(takes(\"leflunomide\") or ask(\"Have you previously taken leflunomide?\")) and not (ask(\"Was your last leflunomide dose at least 8 weeks before the first dose of study drug?\") or ask(\"Had you stopped leflunomide for at least five times its mean terminal elimination half-life before the first dose of study drug?\") or ask(\"Did you adhere to a leflunomide elimination procedure: 11 days with colestyramine, 30 days washout with activated charcoal, or as per local label?\"))",
+    "label": "Inadequate leflunomide washout or elimination",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below or should be at least five times the mean terminal elimination half-life of a drug:",
+        "page": 44
+      },
+      {
+        "text": "≥ 8 weeks prior to first dose of study drug for leflunomide if no elimination procedures was followed, or adhere to an elimination procedure (i.e., 11 days with colestyramine, or 30 days washout with activated charcoal or as per local label).",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-06",
+    "item": "5b",
+    "side": "admit",
+    "expr": "ask(\"Is your high-sensitivity C-reactive protein (hsCRP) at least 5 mg/L at screening?\")",
+    "label": "High blood inflammation marker",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Subject meets both of the following disease activity criteria:",
+        "page": 45
+      },
+      {
+        "text": "hsCRP ≥ 5 mg/L (central lab, ULN 2.87 mg/L) at Screening Visit.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-07",
+    "item": "5a",
+    "side": "admit",
+    "expr": "ask(\"Do you have 6 or more swollen joints?\") and ask(\"Do you have 6 or more tender joints?\")",
+    "label": "Enough swollen and tender joints",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "≥ 6 swollen joints (based on 66 joint counts) and ≥ 6 tender joints (based on 68 joint counts) at Screening and Baseline Visits",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-08",
+    "item": "6",
+    "side": "admit",
+    "expr": "ask(\"Do you have at least 1 bone erosion on x-ray?\") or (ask(\"Are you positive for rheumatoid factor (RF)?\") and ask(\"Are you positive for anti-CCP antibodies?\"))",
+    "label": "Bone erosion or RA antibodies",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "≥ 1 bone erosion on x-ray (by local reading) OR in the absence of documented bone erosion, both positive rheumatoid factor (RF) and positive anti-cyclic citrullinated peptide (anti-CCP) autoantibodies are required at Screening.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-09",
+    "item": "7",
+    "side": "refuse",
+    "expr": "(on_steroid_pills and (ask(\"Is your oral corticosteroid dose above the equivalent of 10 mg/day of prednisone?\") or not ask(\"Has your oral corticosteroid dose been stable for at least 1 week before the first dose for a stable medical condition?\"))) or ((takes(\"acetaminophen\") or ask(\"Do you take NSAIDs or inhaled corticosteroids?\")) and not ask(\"Have your NSAIDs, acetaminophen, or inhaled corticosteroids been at a stable dose for at least 1 week before the first dose for a stable medical condition?\"))",
+    "label": "High steroid or unstable pain drug",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-10",
+    "item": "8",
+    "side": "admit",
+    "expr": "ask(\"Have you never taken high-potency opiates, or have you stopped them all at least 1 week before the first dose of study drug?\")",
+    "label": "High-potency opiate washout",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Subjects must have discontinued all high-potency opiates prior at least 1 week to the first dose of study drug",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-11",
+    "item": "9",
+    "side": "refuse",
+    "expr": "pregnant",
+    "label": "Positive pregnancy test",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Women of childbearing potential (refer to Section 5.3.1.1), must not have a positive pregnancy test at the Screening or Baseline Visits.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-12",
+    "item": "10",
+    "side": "admit",
+    "expr": "male or past_menopause or ask(\"Are you permanently surgically sterile?\") or promise(\"practice at least one protocol-specified method of birth control from Study Day 1 through at least 180 days after the last dose of study drug\")",
+    "label": "Female birth control or past menopause",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "If female, subject must be postmenopausal, OR permanently surgically sterile, OR for women of childbearing potential practicing at least one protocol-specified method of birth control (refer to Section 5.2.4), that is effective from Study Day 1 through at least 180 days after the last dose of study drug.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-13",
+    "item": "11",
+    "side": "admit",
+    "expr": "not male or not ask(\"Are you sexually active with a female partner of childbearing potential?\") or promise(\"practice protocol-specified contraception from Study Day 1 through 180 days after the last dose of study drug\")",
+    "label": "Male birth control agreement",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Male subjects who are sexually active with female partner(s) of childbearing potential must agree from Study Day 1 through 180 days after the last dose of study drug to practice the protocol-specified contraception (refer to Section 5.2.4).",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-14",
+    "item": "12",
+    "side": "admit",
+    "expr": "promise(\"voluntarily sign and date an approved informed consent before any screening or study procedures\")",
+    "label": "Sign informed consent",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Subjects must voluntarily sign and date an informed consent, approved by an Independent Ethics Committee (IEC)/Institutional Review Board (IRB), prior to the initiation of any screening or study-specific procedures.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-15",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Are you intolerant to MTX?\")",
+    "label": "Cannot tolerate MTX",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Intolerant to MTX.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-16",
+    "item": "E2",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever taken a JAK inhibitor such as tofacitinib, baricitinib or filgotinib?\")",
+    "label": "Prior JAK inhibitor exposure",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-17",
+    "item": "3",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever taken any biologic disease-modifying antirheumatic drug (bDMARD)?\")",
+    "label": "Ever took a biologic arthritis drug",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Prior exposure to any bDMARD(s).",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-18",
+    "item": "4",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had any arthritis that started before age 17?\")",
+    "label": "Arthritis started before age 17",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "History of any arthritis with onset prior to age 17 years",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-19",
+    "item": "E4b",
+    "side": "refuse",
+    "expr": "ask(\"Do you have an inflammatory joint disease other than RA?\") and not ask(\"Is it secondary Sjogren's syndrome?\")",
+    "label": "Other inflammatory joint disease",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "current diagnosis of inflammatory joint disease other than RA",
+        "page": 46
+      },
+      {
+        "text": "Current diagnosis of secondary Sjogren's Syndrome is permitted.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-20",
+    "item": "5",
+    "side": "refuse",
+    "expr": "ask(\"Have you received injected or intravenous corticosteroids in the 8 weeks before the first dose of study drug?\")",
+    "label": "Recent injected or IV steroids",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Has been treated with intra-articular, intramuscular, intravenous, trigger point or tender point, intra-bursa, or intra-tendon sheath corticosteroids in the preceding 8 weeks prior to the first dose of study drug.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-21",
+    "item": "6",
+    "side": "refuse",
+    "expr": "ask(\"Have you been treated with an investigational drug within 30 days or five half-lives before the first dose of study drug?\") or ask(\"Are you currently enrolled in another clinical study?\")",
+    "label": "Recent trial drug or other study",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Has been treated with any investigational drug within 30 days or five half-lives of the drug (whichever is longer) prior to the first dose of study drug or is currently enrolled in another clinical study.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-22",
+    "item": "7",
+    "side": "refuse",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug?\"))",
+    "label": "Pregnant, breastfeeding, or planning pregnancy",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-23",
+    "item": "E7b",
+    "side": "refuse",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug\"))",
+    "label": "Pregnancy breastfeeding or planned pregnancy",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-24",
+    "item": "E7c",
+    "side": "refuse",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug?\"))",
+    "label": "Pregnancy, breastfeeding, or planned pregnancy",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-25",
+    "item": "8",
+    "side": "refuse",
+    "expr": "male and ask(\"Are you considering fathering a child or donating sperm during the study or for about 180 days after the last dose of study drug?\")",
+    "label": "Man planning pregnancy or sperm donation",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Male subject who is considering fathering a child or donating sperm during the study or for approximately 180 days after the last dose of study drug.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-26",
+    "item": "E9a",
+    "side": "refuse",
+    "expr": "(hepatitis_b_now or hepatitis_c_now or ask(\"Do you have another active or recurrent viral infection?\")) and judge(\"based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study\")",
+    "label": "Unsuitable active or recurrent viral infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV)",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-27",
+    "item": "E9c",
+    "side": "refuse",
+    "expr": "judge(\"Does an active or recurrent viral infection, based on the Investigator's clinical assessment, make the person an unsuitable candidate?\")",
+    "label": "Viral infection unsuitable",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-28",
+    "item": "9",
+    "side": "refuse",
+    "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with detectable HBV DNA by PCR?\")",
+    "label": "Active hepatitis B infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "hepatitis B virus (HBV)",
+        "page": 47
+      },
+      {
+        "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-29",
+    "item": "9",
+    "side": "refuse",
+    "expr": "hepatitis_c_now",
+    "label": "Active hepatitis C infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "hepatitis C virus (HCV)",
+        "page": 47
+      },
+      {
+        "text": "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab).",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "The excerpts name HCV and define detectable HCV RNA in antibody-positive subjects, but state no admission or exclusion rule."
+  },
+  {
+    "id": "NCT02706873-30",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Have you had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
+    "label": "Recurrent or widespread shingles",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "recurrent or disseminated (even a single episode) herpes zoster,",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-31",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had disseminated herpes simplex infection?\")",
+    "label": "Disseminated herpes simplex infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "disseminated (even a single episode) herpes simplex,",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-32",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known history of HIV?\")",
+    "label": "History of HIV",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "known history of human immunodeficiency virus (HIV).",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-33",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Do you have active tuberculosis or meet tuberculosis exclusionary test criteria?\")",
+    "label": "Active or exclusionary tuberculosis",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Subject has active TB or meets TB exclusionary parameters (refer to Section 5.3.1.1 for specific requirements for TB testing).",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-34",
+    "item": "11",
+    "side": "refuse",
+    "expr": "ask(\"Do you use a systemic strong CYP3A inhibitor or strong CYP3A inducer?\")",
+    "label": "Takes strong CYP3A medicines",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Systemic use of known strong cytochrome P450 3A (CYP3A) inhibitors or strong CYP3A inducers from Screening through the end of the study (refer to Table 1 for examples of commonly used strong CYP3A inhibitors and inducers).",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-35",
+    "item": "12",
+    "side": "refuse",
+    "expr": "ask(\"Have you received a live vaccine within 4 weeks before the first dose of study drug?\") or ask(\"Do you expect to need a live vaccine during the study or within 4 weeks after the last dose?\")",
+    "label": "Recent or planned live vaccine",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Receipt of any live vaccine within 4 weeks prior to the first dose of study drug, or expected need of live vaccination during study participation including at least 4 weeks after the last dose of study drug.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-36",
+    "item": "E13",
+    "side": "refuse",
+    "expr": "cancer_ever and not ask(\"Was every cancer you had either successfully treated non-melanoma skin cancer or localized carcinoma in situ of the cervix?\")",
+    "label": "History of cancer",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "History of any malignancy except for successfully treated NMSC or localized carcinoma in situ of the cervix.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-37",
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Have you had drug or alcohol abuse within the last 6 months?\") and judge(\"clinically significant drug or alcohol abuse\")",
+    "label": "Recent drug or alcohol abuse",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "History of clinically significant (per Investigator's judgment) drug or alcohol abuse within the last 6 months.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-38",
+    "item": "15",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had a gastrointestinal perforation other than from appendicitis or penetrating injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"significantly increased risk for GI perforation\")",
+    "label": "Gut perforation or diverticulitis",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis, or significantly increased risk for GI perforation per investigator judgment.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-39",
+    "item": "E15a",
+    "side": "refuse",
+    "expr": "ask(\"Have you had a gastrointestinal perforation (other than from appendicitis or penetrating injury)?\")",
+    "label": "Gut perforation",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury)",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-40",
+    "item": "E15c",
+    "side": "refuse",
+    "expr": "judge(\"Does the Investigator judge the person to have significantly increased risk for GI perforation?\")",
+    "label": "High gut perforation risk",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "significantly increased risk for GI perforation per investigator judgment.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-41",
+    "item": "16",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a condition that could interfere with drug absorption, such as short bowel syndrome?\")",
+    "label": "Condition affecting drug absorption",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "Conditions that could interfere with drug absorption including but not limited to short bowel syndrome.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-42",
+    "item": "17",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever received an organ transplant?\")",
+    "label": "Previous organ transplant",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Subject has been a previous recipient of an organ transplant.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-43",
+    "item": "18",
+    "side": "refuse",
+    "expr": "judge(\"history of clinically significant medical conditions or any other reason that would interfere with participation or make the subject unsuitable to receive study drug\")",
+    "label": "Unsuitable in investigator's opinion",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "History of clinically significant medical conditions or any other reason that in the opinion of the Investigator would interfere with the subject's participation in this study or would make the subject an unsuitable candidate to receive study drug.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-44",
+    "item": "19",
+    "side": "refuse",
+    "expr": "ask(\"Have you had an active infection requiring injected or IV anti-infectives within 30 days before the first dose of study drug?\") or ask(\"Have you had an active infection requiring oral anti-infectives within 14 days before the first dose of study drug?\")",
+    "label": "Recent treated active infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Active infection(s) requiring treatment with parenteral anti-infectives within 30 days, or oral anti-infectives within 14 days prior the first dose of study drug.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-45",
+    "item": "20",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had an allergic reaction or significant sensitivity to the study drugs, their ingredients, or other products in the same class?\")",
+    "label": "Allergic to study drug class",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "History of an allergic reaction or significant sensitivity to constituents of the study drug(s) (and their excipients) and/or other products in the same class.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-46",
+    "item": "21",
+    "side": "refuse",
+    "expr": "ast_x_upper_limit > 2",
+    "label": "High liver enzyme AST",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Serum aspartate transaminase (AST) > 2 × ULN",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-47",
+    "item": "21",
+    "side": "refuse",
+    "expr": "alt_x_upper_limit > 2",
+    "label": "High liver enzyme ALT",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Serum alanine transaminase (ALT) > 2 × ULN",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-48",
+    "item": "21",
+    "side": "refuse",
+    "expr": "egfr < 40",
+    "label": "Kidneys too weak",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-49",
+    "item": "21",
+    "side": "refuse",
+    "expr": "ask(\"Is your total white blood cell count below 2,500/µL?\")",
+    "label": "Low white blood cell count",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Total white blood cell count (WBC) < 2,500/µL",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: 2.5 is absent from the quotes"
+  },
+  {
+    "id": "NCT02706873-50",
+    "item": "21",
+    "side": "refuse",
+    "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+    "label": "Low neutrophil count",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Absolute neutrophil count (ANC) < 1,500/µL",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: 1.5 is absent from the quotes"
+  },
+  {
+    "id": "NCT02706873-51",
+    "item": "21",
+    "side": "refuse",
+    "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
+    "label": "Low platelet count",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Platelet count < 100,000/µL",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: 100 is absent from the quotes"
+  },
+  {
+    "id": "NCT02706873-52",
+    "item": "21",
+    "side": "refuse",
+    "expr": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+    "label": "Low lymphocyte count",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Absolute lymphocyte count < 800/µL",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-53",
+    "item": "21",
+    "side": "refuse",
+    "expr": "hemoglobin < 10",
+    "label": "Low hemoglobin",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+        "page": 48
+      },
+      {
+        "text": "Hemoglobin < 10 g/dL",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-54",
+    "item": "22",
+    "side": "refuse",
+    "expr": "heart_failure and ask(\"Is your congestive heart failure moderate to severe (NYHA class III or IV)?\")",
+    "label": "Moderate or severe heart failure",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "History of any of the following cardiovascular conditions:",
+        "page": 49
+      },
+      {
+        "text": "Moderate to severe congestive heart failure (New York Heart Association class III or IV),",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-55",
+    "item": "22",
+    "side": "refuse",
+    "expr": "stroke_ever and ask(\"Was your stroke within the past 6 months?\")",
+    "label": "Stroke in past 6 months",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "History of any of the following cardiovascular conditions:",
+        "page": 49
+      },
+      {
+        "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-56",
+    "item": "22",
+    "side": "refuse",
+    "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")) or (stroke_ever and ask(\"Was your stroke within the past 6 months?\")) or ask(\"Have you had coronary stenting within the past 6 months?\")",
+    "label": "Recent stroke, heart attack, or stenting",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "History of any of the following cardiovascular conditions:",
+        "page": 49
+      },
+      {
+        "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-57",
+    "item": "22",
+    "side": "refuse",
+    "expr": "ask(\"Have you had coronary stenting within the past 6 months?\")",
+    "label": "Coronary stent in past 6 months",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "History of any of the following cardiovascular conditions:",
+        "page": 49
+      },
+      {
+        "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02706873-58",
+    "item": "22",
+    "side": "refuse",
+    "expr": "systolic_bp > 160 or diastolic_bp > 100",
+    "label": "Uncontrolled high blood pressure",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "History of any of the following cardiovascular conditions:",
+        "page": 49
+      },
+      {
+        "text": "Uncontrolled hypertension as defined by a persistent, confirmed systolic blood pressure (BP) > 160 mmHg or diastolic BP > 100 mmHg.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-59",
+    "item": "22",
+    "side": "refuse",
+    "expr": "judge(\"any other cardiovascular condition that would put the subject at risk by participating in the protocol\")",
+    "label": "Heart risk in investigator's opinion",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "History of any of the following cardiovascular conditions:",
+        "page": 49
+      },
+      {
+        "text": "Any other condition which, in the opinion of the Investigator, would put the subject at risk by participating in the protocol.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02706873-60",
+    "item": "23",
+    "side": "refuse",
+    "expr": "ask(\"Does your ECG show a QTcF interval above 500 msec?\") or judge(\"clinically relevant or significant ECG abnormalities\")",
+    "label": "Abnormal ECG or long QTc",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Clinically relevant or significant ECG abnormalities, including ECG with QT interval corrected for heart rate (QTc) using Fridericia's correction formula (QTcF) > 500 msec.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  }
+]

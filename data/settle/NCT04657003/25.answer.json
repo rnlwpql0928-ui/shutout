@@ -1,0 +1,64 @@
+{
+  "why": "Reading 1 is closer because it captures current named drugs and both exceptions, but this version fixes its invalid multi-drug takes call and covers all current or recent treatment.",
+  "rule": {
+    "item": "37",
+    "side": "refuse",
+    "expr": "takes(\"imipramine\") or takes(\"amitriptyline\") or takes(\"mirtazapine\") or takes(\"paroxetine\") or takes(\"phenelzine\") or takes(\"chlorpromazine\") or takes(\"thioridazine\") or takes(\"clozapine\") or takes(\"olanzapine\") or takes(\"valproic acid\") or takes(\"lithium\") or ask(\"Not counting SSRIs other than paroxetine or antihyperglycemic medications for managing T2DM, are you currently being treated, or were you treated within 3 months prior to randomization, with any medication that may cause significant weight gain, including tricyclic antidepressants, atypical antipsychotics, mood stabilizers, or valproic acid derivatives?\")",
+    "label": "Weight gain medication use",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have a current or history of (within 3 months prior to randomization) treatment with medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers",
+        "page": 39
+      },
+      {
+        "text": "imipramine",
+        "page": 39
+      },
+      {
+        "text": "amitriptyline",
+        "page": 39
+      },
+      {
+        "text": "mirtazapine",
+        "page": 39
+      },
+      {
+        "text": "paroxetine",
+        "page": 39
+      },
+      {
+        "text": "phenelzine",
+        "page": 39
+      },
+      {
+        "text": "chlorpromazine",
+        "page": 39
+      },
+      {
+        "text": "thioridazine",
+        "page": 39
+      },
+      {
+        "text": "clozapine",
+        "page": 39
+      },
+      {
+        "text": "olanzapine",
+        "page": 39
+      },
+      {
+        "text": "valproic acid (and its derivatives), or",
+        "page": 39
+      },
+      {
+        "text": "lithium",
+        "page": 39
+      },
+      {
+        "text": "Note: Selective serotonin reuptake inhibitors (SSRIs) other than paroxetine are permitted. Antihyperglycemic medications (for example, sulfonylureas, thiazolidinediones) for the management of T2DM are permitted.",
+        "page": 39
+      }
+    ]
+  }
+}

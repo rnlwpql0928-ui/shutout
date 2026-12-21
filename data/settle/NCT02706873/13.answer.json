@@ -1,0 +1,20 @@
+{
+  "why": "The HBV rule excludes HBsAg-positive people or HBcAb-positive people with PCR-detected HBV DNA, and Reading 1 preserves both alternatives.",
+  "rule": {
+    "item": "9",
+    "side": "refuse",
+    "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with detectable HBV DNA by PCR?\")",
+    "label": "Active hepatitis B infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "hepatitis B virus (HBV)",
+        "page": 47
+      },
+      {
+        "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
+        "page": 47
+      }
+    ]
+  }
+}

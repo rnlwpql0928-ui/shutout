@@ -1,0 +1,1 @@
+{"why":"The words restrict this exclusion to females, so READING 2 would wrongly send home males who express such an intention.","rule":{"item":"30","side":"refuse","expr":"not male and ask(\"Do you intend to become pregnant?\")","label":"Plans to become pregnant","topic":"pregnancy","quotes":[{"text":"Female who is","page":26},{"text":"intends to become pregnant","page":26}]}}

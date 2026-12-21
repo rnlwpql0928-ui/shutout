@@ -1,0 +1,1 @@
+{"why":"Current enrollment in another clinical study is an exclusion, so READING 1 correctly uses a yes/no ask on the refuse side.","rule":{"item":"5b","side":"refuse","expr":"ask(\"Are you currently enrolled in another clinical study?\")","label":"In another clinical study","topic":"paperwork","quotes":[{"text":"is currently enrolled in another clinical study.","page":46}]}}

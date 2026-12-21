@@ -1,0 +1,16 @@
+{
+  "why": "The exclusion \"Is pregnant\" sends pregnant people home, and the fact pregnant captures it exactly.",
+  "rule": {
+    "item": "13",
+    "side": "refuse",
+    "expr": "pregnant",
+    "label": "Pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Is pregnant",
+        "page": 47
+      }
+    ]
+  }
+}

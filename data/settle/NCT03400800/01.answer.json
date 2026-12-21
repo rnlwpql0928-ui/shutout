@@ -1,0 +1,16 @@
+{
+  "why": "The words require both a fasting measurement and a triglyceride value below 400 mg/dL, while Reading 1 omits the fasting condition.",
+  "rule": {
+    "item": "4.2.4",
+    "side": "admit",
+    "expr": "triglycerides < 400 and ask(\"Was your triglyceride level measured while fasting?\")",
+    "label": "Fasting triglycerides under 400",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Fasting triglyceride <4.52 mmol/L (<400 mg/dL) at screening.",
+        "page": 29
+      }
+    ]
+  }
+}

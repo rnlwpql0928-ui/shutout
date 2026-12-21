@@ -1,0 +1,20 @@
+{
+  "why": "The words require both the investigator’s assessment and agreement to the complete monitoring schedule, including designated times throughout the trial.",
+  "rule": {
+    "item": "7b",
+    "side": "admit",
+    "expr": "judge(\"In the investigator's opinion, is the person well-motivated and capable of performing finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial?\") and promise(\"Perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial\")",
+    "label": "Willing and able to monitor glucose",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "in the investigator’s opinion, are well-motivated, capable, and willing to:",
+        "page": 28
+      },
+      {
+        "text": "perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial",
+        "page": 28
+      }
+    ]
+  }
+}

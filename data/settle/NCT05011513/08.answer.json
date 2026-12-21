@@ -1,0 +1,20 @@
+{
+  "why": "Reading 1 mishandles the scaled neutrophils units, while Reading 2 omits the required six-month window for a known laboratory abnormality.",
+  "rule": {
+    "item": "19",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known clinical laboratory test result within the past 6 months of the screening visit showing an absolute neutrophil count below 1000/mm3?\")",
+    "label": "Recent low absolute neutrophil count",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+        "page": 39
+      },
+      {
+        "text": "Absolute neutrophil count <1000/mm3.",
+        "page": 39
+      }
+    ]
+  }
+}

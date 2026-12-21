@@ -1,0 +1,1 @@
+{"why":"Reading 2 correctly captures the missed renal-allograft exclusion using an ask because transplantation is not among the available facts.","rule":{"item":"9","side":"refuse","expr":"ask(\"Do you have a renal allograft in place?\")","label":"Kidney transplant in place","topic":"kidney","quotes":[{"text":"Renal allograft in place","page":33}]}}

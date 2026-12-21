@@ -1,0 +1,806 @@
+[
+  {
+    "id": "NCT03611582-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "promise(\"Sign informed consent before any trial-related activities\")",
+    "label": "Sign informed consent",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Informed consent obtained before any trial-related activities.",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-02",
+    "item": "2",
+    "side": "admit",
+    "expr": "age >= 18",
+    "label": "At least 18 years old",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "Male or female, age ≥ 18 years at the time of signing informed consent",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-03",
+    "item": "3",
+    "side": "admit",
+    "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or ask(\"Do you have another blood lipid disorder (dyslipidaemia)?\") or ask(\"Do you have obstructive sleep apnoea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other heart or blood vessel disease?\")))",
+    "label": "High BMI or overweight with illness",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "BMI ≥ 30 kg/m2 or ≥ 27 kg/m2 with the presence of at least one of the following weight-related comorbidities (treated or untreated): hypertension, dyslipidaemia, obstructive sleep apnoea or cardiovascular disease",
+        "page": 25
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-04",
+    "item": "4",
+    "side": "admit",
+    "expr": "ask(\"Have you had at least one unsuccessful dietary effort to lose body weight?\")",
+    "label": "Tried dieting before without success",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "History of at least one self-reported unsuccessful dietary effort to lose body weight",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-05",
+    "item": "1",
+    "side": "refuse",
+    "expr": "a1c >= 6.5",
+    "label": "Blood sugar test too high",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "HbA1c ≥ 48 mmol/mol (6.5%) as measured by the central laboratory at screening",
+        "page": 25
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-06",
+    "item": "6.2-2a",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had type 1 diabetes?\")",
+    "label": "History of type 1 diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "History of type 1",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-07",
+    "item": "6.2-2b",
+    "side": "refuse",
+    "expr": "diabetes and ask(\"Has a doctor told you that you have type 2 diabetes mellitus?\")",
+    "label": "Type 2 diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "type 2 diabetes mellitus",
+        "page": 25
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-08",
+    "item": "3",
+    "side": "refuse",
+    "expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")",
+    "label": "Recent glucose-lowering treatment",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Treatment with glucose-lowering agent(s) within 90 days before screening",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-09",
+    "item": "4",
+    "side": "refuse",
+    "expr": "ask(\"Has your body weight changed by more than 5 kg (11 lbs) within the past 90 days?\")",
+    "label": "Weight changed over 5 kg recently",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "A self-reported change in body weight > 5 kg (11 lbs) within 90 days before screening irrespective of medical records",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-10",
+    "item": "5",
+    "side": "refuse",
+    "expr": "ask(\"Have you been treated with any medication for obesity within the past 90 days?\")",
+    "label": "Took weight-loss medicine recently",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Treatment with any medication for the indication of obesity within the past 90 days before screening",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-11",
+    "item": "6.2-6",
+    "side": "refuse",
+    "expr": "ask(\"Have you had, or is it planned that you have, obesity treatment with surgery or a weight-loss device?\") and not (ask(\"Was it liposuction or abdominoplasty performed more than 1 year before screening?\") or ask(\"Was it lap banding, with the band removed more than 1 year before screening?\") or ask(\"Was it an intragastric balloon, removed more than 1 year before screening?\") or ask(\"Was it a duodenal-jejunal bypass sleeve, removed more than 1 year before screening?\"))",
+    "label": "Obesity surgery or device",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Previous or planned (during the trial period) obesity treatment with surgery or a weight loss device.",
+        "page": 25
+      },
+      {
+        "text": "(1) liposuction and/or abdominoplasty, if performed > 1 year before screening",
+        "page": 25
+      },
+      {
+        "text": "(2) lap banding, if the band has been removed > 1 year before screening",
+        "page": 25
+      },
+      {
+        "text": "(3) intragastric balloon, if the balloon has been removed > 1 year before screening or (4) duodenal-jejunal bypass sleeve, if the sleeve has been removed > 1 year before screening",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-12",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Is your TSH above 6.0 mIU/L or below 0.4 mIU/L?\")",
+    "label": "Uncontrolled thyroid hormone level",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Uncontrolled thyroid disease, defined as TSH > 6.0 mIU/L or < 0.4 mIU/L as measured by the central laboratory at screening",
+        "page": 25
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-13",
+    "item": "8",
+    "side": "refuse",
+    "expr": "ask(\"Have you had major depressive disorder within the past 2 years?\")",
+    "label": "Major depression in past 2 years",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "History of major depressive disorder within 2 years before screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-14",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Have you been diagnosed with another severe psychiatric disorder such as schizophrenia or bipolar disorder?\")",
+    "label": "Severe psychiatric disorder",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Diagnosis of other severe psychiatric disorder (e.g., schizophrenia, bipolar disorder)",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-15",
+    "item": "10",
+    "side": "refuse",
+    "expr": "depression_score >= 15",
+    "label": "High depression questionnaire score",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "A Patient Health Questionnaire-9 (PHQ-9) score of  ≥ 15 at screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-16",
+    "item": "11",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever attempted suicide in your lifetime?\")",
+    "label": "Ever attempted suicide",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "A lifetime history of a suicidal attempt",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-17",
+    "item": "12",
+    "side": "refuse",
+    "expr": "ask(\"Have you had any suicidal behaviour within the past 30 days?\")",
+    "label": "Suicidal behaviour in past 30 days",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Suicidal behaviour within 30 days before screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-18",
+    "item": "13",
+    "side": "refuse",
+    "expr": "ask(\"Have you had suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) within the past 30 days?\")",
+    "label": "Recent serious suicidal thoughts",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) within the past 30 days before screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-19",
+    "item": "14",
+    "side": "refuse",
+    "expr": "judge(\"The investigator judges the person is unable to adhere to a low-calorie diet\")",
+    "label": "Cannot follow low-calorie diet",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Subject is unable to adhere to low-calorie diet as judged by the investigator",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-20",
+    "item": "15",
+    "side": "refuse",
+    "expr": "judge(\"The investigator judges that physical activity is unsafe for the person\")",
+    "label": "Physical activity judged unsafe",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Physical activity is considered to be unsafe as judged by the investigator",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-21",
+    "item": "16",
+    "side": "refuse",
+    "expr": "ask(\"Have you had acute pancreatitis within the past 180 days?\")",
+    "label": "Acute pancreatitis in past 180 days",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "Presence of acute pancreatitis within the past 180 days prior to the day of screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-22",
+    "item": "17",
+    "side": "refuse",
+    "expr": "ask(\"Do you have or have you ever had chronic pancreatitis?\")",
+    "label": "History of chronic pancreatitis",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "History or presence of chronic pancreatitis",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-23",
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Is your blood calcitonin level 100 ng/L or higher?\")",
+    "label": "Calcitonin level too high",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Calcitonin ≥ 100 ng/L as measured by the central laboratory at screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-24",
+    "item": "19",
+    "side": "refuse",
+    "expr": "ask(\"Do you or a first-degree relative have a history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma?\")",
+    "label": "Family or personal rare thyroid cancer",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-25",
+    "item": "6.2-19b",
+    "side": "refuse",
+    "expr": "ask(\"Have you or a first-degree relative (parent, sibling, or child) ever been diagnosed with medullary thyroid carcinoma?\")",
+    "label": "Personal or family medullary thyroid cancer",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Personal or first degree relative(s) history of",
+        "page": 26
+      },
+      {
+        "text": "medullary thyroid carcinoma",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-26",
+    "item": "20",
+    "side": "refuse",
+    "expr": "egfr < 15",
+    "label": "Severe kidney failure",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "End stage renal disease defined as estimated Glomerular Filtration Rate (eGFR) value of < 15 mL/min/1.73 m2 as defined by KDIGO 20124 by the central laboratory at screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-27",
+    "item": "6.2-21",
+    "side": "refuse",
+    "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer, or its treatment, in the last 5 years?\") and not ask(\"Was the cancer a carcinoma in-situ?\")",
+    "label": "Cancer in last 5 years",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "History of malignant neoplasms within the past 5 years prior to screening.",
+        "page": 26
+      },
+      {
+        "text": "Basal and squamous cell skin cancer and any carcinoma in-situ are allowed",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-28",
+    "item": "22",
+    "side": "refuse",
+    "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 60 days?\")",
+    "label": "Heart attack in past 60 days",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "myocardial infarction,",
+        "page": 26
+      },
+      {
+        "text": "within the past 60 days prior to screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-29",
+    "item": "22",
+    "side": "refuse",
+    "expr": "stroke_ever and ask(\"Was your stroke within the past 60 days?\")",
+    "label": "Stroke in past 60 days",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "stroke,",
+        "page": 26
+      },
+      {
+        "text": "within the past 60 days prior to screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-30",
+    "item": "6.2-22c",
+    "side": "refuse",
+    "expr": "ask(\"Were you in hospital for unstable angina in the last 60 days?\")",
+    "label": "Recent hospitalisation for unstable angina",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "hospitalisation for unstable angina",
+        "page": 26
+      },
+      {
+        "text": "within the past 60 days prior to screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-31",
+    "item": "22",
+    "side": "refuse",
+    "expr": "ask(\"Have you had a transient ischaemic attack within the past 60 days?\")",
+    "label": "Mini-stroke in past 60 days",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "transient ischaemic attack within the past 60 days prior to screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-32",
+    "item": "6.2-23",
+    "side": "refuse",
+    "expr": "ask(\"Are you presently classified as being in New York Heart Association (NYHA) Class IV?\")",
+    "label": "Present NYHA class IV",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-33",
+    "item": "24",
+    "side": "refuse",
+    "expr": "ask(\"Do you have surgery scheduled during the trial?\") and judge(\"The investigator judges the scheduled surgery is not a minor surgical procedure\")",
+    "label": "Major surgery planned during trial",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Surgery scheduled for the duration of the trial, except for minor surgical procedures, in the opinion of the investigator",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-34",
+    "item": "25",
+    "side": "refuse",
+    "expr": "ask(\"Do you have known or suspected alcohol abuse?\") or ask(\"Do you have known or suspected abuse of recreational drugs?\")",
+    "label": "Alcohol or recreational drug abuse",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "Known or suspected abuse of alcohol or recreational drugs",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-35",
+    "item": "26",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known or suspected hypersensitivity to the trial product(s) or related products?\")",
+    "label": "Allergic to trial drug",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Known or suspected hypersensitivity to trial product(s) or related products",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-36",
+    "item": "27",
+    "side": "refuse",
+    "expr": "ask(\"Have you previously signed informed consent to participate in this trial?\")",
+    "label": "Already took part in trial",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Previous participation in this trial. Participation is defined as signed informed consent",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-37",
+    "item": "28",
+    "side": "refuse",
+    "expr": "ask(\"Have you participated in another clinical trial within the past 90 days?\")",
+    "label": "In another clinical trial recently",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Participation in another clinical trial within 90 days before screening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-38",
+    "item": "29",
+    "side": "refuse",
+    "expr": "ask(\"Is anyone else from your household participating in any trial of this drug?\")",
+    "label": "Household member in same trial",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Other subject(s) from the same household participating in any [NAME] trial",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-39",
+    "item": "30",
+    "side": "refuse",
+    "expr": "pregnant",
+    "label": "Currently pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female who is pregnant,",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-40",
+    "item": "30",
+    "side": "refuse",
+    "expr": "breastfeeding",
+    "label": "Currently breastfeeding",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female who is",
+        "page": 26
+      },
+      {
+        "text": "breast-feeding",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-41",
+    "item": "30",
+    "side": "refuse",
+    "expr": "not male and ask(\"Do you intend to become pregnant?\")",
+    "label": "Plans to become pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female who is",
+        "page": 26
+      },
+      {
+        "text": "intends to become pregnant",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-42",
+    "item": "30",
+    "side": "refuse",
+    "expr": "not male and not past_menopause and not promise(\"Use highly effective contraceptive methods\")",
+    "label": "Not using reliable birth control",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female who is",
+        "page": 26
+      },
+      {
+        "text": "of child-bearing potential and not using highly effective contraceptive methods",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-43",
+    "item": "31",
+    "side": "refuse",
+    "expr": "judge(\"The investigator thinks another disorder, unwillingness, or inability might jeopardise the person's safety or compliance with the protocol\")",
+    "label": "Investigator doubts safety or compliance",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Any disorder, unwillingness or inability, not covered by any of the other exclusion criteria, which in the investigator’s opinion, might jeopardise the subject’s safety or compliance with the protocol",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-44",
+    "item": "1",
+    "side": "admit",
+    "expr": "promise(\"Keep a food diary with at least one entry per day between screening and randomisation, missing at most two days\")",
+    "label": "Keep a daily food diary",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Have kept a food diary with at least one entry per day between screening and randomisation.",
+        "page": 27
+      },
+      {
+        "text": "However, missed entries for a maximum of two days are allowed.",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-45",
+    "item": "2",
+    "side": "admit",
+    "expr": "depression_score < 15",
+    "label": "Depression score below 15",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "A Patient health questionnaire-9 (PHQ-9) score of < 15 at randomisation.",
+        "page": 27
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03611582-46",
+    "item": "3",
+    "side": "refuse",
+    "expr": "ask(\"Have you had any suicidal behaviour between screening and randomisation?\")",
+    "label": "Suicidal behaviour before randomisation",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "No suicidal behaviour in the period between screening and randomisation.",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03611582-47",
+    "item": "4",
+    "side": "refuse",
+    "expr": "ask(\"Have you had suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) between screening and randomisation?\")",
+    "label": "Serious suicidal thoughts before randomisation",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "No suicidal ideation corresponding to type 4 or 5 on the Columbia–Suicide Severity Rating",
+        "page": 27
+      },
+      {
+        "text": "Scale (C-SSRS) in the period between screening and randomisation.",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  }
+]

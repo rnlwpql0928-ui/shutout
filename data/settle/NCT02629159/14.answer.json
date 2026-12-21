@@ -1,0 +1,16 @@
+{
+  "why": "Any lifetime adalimumab exposure requires refusal, and adding current-use takes(\"adalimumab\") is redundant because the direct exposure question already covers it.",
+  "rule": {
+    "item": "2",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever been exposed to adalimumab?\")",
+    "label": "Any adalimumab exposure",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Subjects who have had any exposure to adalimumab",
+        "page": 45
+      }
+    ]
+  }
+}

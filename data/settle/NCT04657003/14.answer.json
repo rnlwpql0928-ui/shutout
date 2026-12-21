@@ -1,0 +1,16 @@
+{
+  "why": "The words state a real exclusion for obesity caused by another endocrine disorder, and READING 1 correctly uses a direct question to refuse such people.",
+  "rule": {
+    "item": "19a",
+    "side": "refuse",
+    "expr": "ask(\"Do you have obesity caused by another endocrine disorder, such as Cushing syndrome?\")",
+    "label": "Obesity from endocrine disease",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome)",
+        "page": 37
+      }
+    ]
+  }
+}

@@ -1,0 +1,895 @@
+[
+  {
+    "id": "NCT03492281-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "promise(\"provide written informed consent\")",
+    "label": "Sign written consent",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Willing and able to provide written informed consent.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-02",
+    "item": "2",
+    "side": "admit",
+    "expr": "vague(\"Age requirement is incomplete in the text ('8 years of age.')\")",
+    "label": "Meets age requirement",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "8 years of age.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-03",
+    "item": "3",
+    "side": "admit",
+    "expr": "ask(\"Has a doctor diagnosed you with overactive bladder?\") and ask(\"Have you had overactive bladder for at least 3 months?\")",
+    "label": "Overactive bladder 3 months",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has a history of OAB (as diagnosed by a physician) for at least 3 months prior to the Screening Visit.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-04",
+    "item": "4",
+    "side": "admit",
+    "expr": "promise(\"complete the required Patient Voiding Diaries at the Run-in and Baseline Visits\") and (vague(\"OAB Wet voiding diary micturition and UUI thresholds are incomplete in the text\") or (vague(\"OAB Dry voiding diary micturition and urgency thresholds are incomplete in the text\") and ask(\"Do you average less than 1.0 urge urinary incontinence episode per diary day?\"))) and (not ask(\"Do you have stress urinary incontinence?\") or ask(\"Are your total urge urinary incontinence episodes greater than your total stress urinary incontinence episodes on the voiding diary?\"))",
+    "label": "Meets bladder diary symptom rules",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Meets either the OAB Wet or OAB Dry criteria described below, based on the Patient Voiding Diary returned both at the Run-in Visit and Baseline Visit (all Complete Diary Days must be used in determining eligibility).",
+        "page": 45
+      },
+      {
+        "text": "A minimum of 5 Complete Diary Days",
+        "page": 45
+      },
+      {
+        "text": "4 Complete Diary Days are required for the diary returned at the Baseline Visit.",
+        "page": 45
+      },
+      {
+        "text": "0 micturitions per Diary Day; and",
+        "page": 45
+      },
+      {
+        "text": "An average of  1.0 UUI episodes per Diary Day; and",
+        "page": 45
+      },
+      {
+        "text": "If stress urinary incontinence is present, the total number of UUI episodes must be greater than the total number of stress urinary incontinence episodes from the previous visit diary.",
+        "page": 45
+      },
+      {
+        "text": "0 urgency episodes per Diary Day; and",
+        "page": 45
+      },
+      {
+        "text": "An average of < 1.0 UUI episodes per Diary Day; and",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-05",
+    "item": "5",
+    "side": "admit",
+    "expr": "male or past_menopause or ask(\"Are you permanently sterile following a bilateral salpingectomy?\") or promise(\"remain abstinent or use an acceptable highly effective method of birth control from the Screening Visit until completion of the Follow-up Visit\")",
+    "label": "Use birth control if able",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "For females of reproductive potential:  Agrees to remain abstinent or use (or have their male partner use) an acceptable method of birth control (as defined in Section  5.2.1) each time the patient has intercourse from the Screening Visit until completion of the Follow-up Visit.",
+        "page": 45
+      },
+      {
+        "text": "In this study, female patients must agree to use (or have their male partner use) a highly effective contraception, unless any of the following apply:",
+        "page": 48
+      },
+      {
+        "text": "has reached natural menopause, defined as at least 12 months of spontaneous amenorrhea without an alternative medical cause;",
+        "page": 48
+      },
+      {
+        "text": "is permanently sterile, following hysterectomy, bilateral salpingectomy, or bilateral oophorectomy.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-06",
+    "item": "6",
+    "side": "admit",
+    "expr": "male or past_menopause or ask(\"Are you permanently sterile following a bilateral salpingectomy?\") or promise(\"not donate ova (eggs) until at least 1 month after the last dose of Study Treatment\")",
+    "label": "Agree not to donate eggs",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "For females of reproductive potential:  Agrees not to donate ova (eggs) until at least 1 month after the last dose of Study Treatment.",
+        "page": 45
+      },
+      {
+        "text": "has reached natural menopause, defined as at least 12 months of spontaneous amenorrhea without an alternative medical cause;",
+        "page": 48
+      },
+      {
+        "text": "is permanently sterile, following hysterectomy, bilateral salpingectomy, or bilateral oophorectomy.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-07",
+    "item": "7",
+    "side": "admit",
+    "expr": "ask(\"Were you at least 80% compliant with self-administration of Study Treatment during the Run-in Period?\")",
+    "label": "80% run-in compliance",
+    "topic": "treatment_compliance",
+    "quotes": [
+      {
+        "text": "80% compliance with self-administration of Study Treatment during the Run-in Period.",
+        "page": 45
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-08",
+    "item": "8",
+    "side": "admit",
+    "expr": "ask(\"Are you ambulatory (able to walk)?\") and judge(\"in good general physical and mental health as determined by the Investigator\")",
+    "label": "Able to walk and healthy",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Is ambulatory and in good general physical and mental health as determined by the Investigator.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-09",
+    "item": "9",
+    "side": "admit",
+    "expr": "judge(\"able and willing to comply with the requirements of the protocol, in the opinion of the Investigator\") and promise(\"comply with protocol requirements, including completing electronic questionnaires, the Patient Voiding Diary, and measuring and recording urine volume in the Urine Volume Diary\")",
+    "label": "Able to follow study tasks",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "In the opinion of the Investigator, is able and willing to comply with the requirements of the protocol, including completing electronic versions of questionnaires, the Patient Voiding Diary, and the Urine Volume Diary (will require ability to collect, measure, and record voided volume by herself/himself using a graduated urine collection and",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-10",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Have you had a 24-hour urine volume greater than 3,000 mL in the past 6 months, or a Urine Volume Diary day measurement greater than 3,000 mL during the Run-in Period?\")",
+    "label": "Too much urine in 24 hours",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Patient has a history of 24-hour urine volume greater than 3,000 mL in the past 6 months, or a Urine Volume Diary day measurement greater than 3,000 mL during the Run-in Period.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-11",
+    "item": "2",
+    "side": "refuse",
+    "expr": "(ask(\"Do you have a lower urinary tract condition such as urinary stones, interstitial cystitis, prostate cancer, GI cancer, tuberculosis, urothelial tumor, prostatitis, or bladder outlet obstruction?\") and judge(\"lower urinary tract pathology could be responsible for urgency, frequency, or incontinence\")) or (male and ask(\"Do you have benign prostatic hypertrophy (BPH)?\") and (judge(\"BPH is clinically relevant or causes bladder outlet obstruction\") or not (ask(\"Have you been taking a medication for BPH for at least 1 year?\") and not ask(\"Have you changed the dose of any herbal medications, alpha antagonists, or other symptomatic BPH treatments within the past 3 months?\") and not ask(\"Have you changed the dose of any 5-alpha reductase inhibitors within the past 6 months?\"))))",
+    "label": "Urinary tract disease or unstable BPH",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has lower urinary tract pathology that could, in the opinion of the Investigator, be responsible for urgency, frequency, or incontinence; including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+        "page": 46
+      },
+      {
+        "text": "Male patients with mild to moderate BPH without evidence of bladder obstruction as determined by the Investigator may be included as long as they have been taking a medication for the treatment of BPH for at a least 1-year prior to Screening, with no change in dose of herbal medications, alpha antagonist medications or other symptomatic treatments or medications within 3 months prior to Screening, and no change in dose of 5 alpha reductase inhibitors within 6 months of Screening.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-12",
+    "item": "3",
+    "side": "refuse",
+    "expr": "ask(\"Have you had surgery to correct stress urinary incontinence within 6 months of Screening?\")",
+    "label": "Recent incontinence surgery",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "history of surgery to correct stress urinary incontinence",
+        "page": 46
+      },
+      {
+        "text": "within 6 months of Screening.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-13",
+    "item": "3",
+    "side": "refuse",
+    "expr": "ask(\"Have you had surgery to correct pelvic organ prolapse within 6 months of Screening?\")",
+    "label": "Recent prolapse surgery",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "pelvic organ prolapse",
+        "page": 46
+      },
+      {
+        "text": "within 6 months of Screening.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-14",
+    "item": "3",
+    "side": "refuse",
+    "expr": "ask(\"Have you had surgery to correct stress urinary incontinence, surgery for pelvic organ prolapse, or procedural treatments for BPH within the past 6 months?\")",
+    "label": "Recent bladder, prolapse, or BPH surgery",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has a history of surgery to correct stress urinary incontinence, pelvic organ prolapse, or procedural treatments for BPH within 6 months of Screening.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-15",
+    "item": "4",
+    "side": "refuse",
+    "expr": "ask(\"Do you currently have Stage 2 or greater pelvic organ prolapse (extending beyond the hymenal ring)?\")",
+    "label": "Stage 2 or worse pelvic prolapse",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has current history or evidence of Stage 2 or greater pelvic organ prolapse (prolapse extends beyond the hymenal ring).",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-16",
+    "item": "5",
+    "side": "refuse",
+    "expr": "ask(\"Are you currently using a pessary for the treatment of pelvic organ prolapse?\")",
+    "label": "Currently using a pessary",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Patient is currently using a pessary for the treatment of pelvic organ prolapse.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-17",
+    "item": "6",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known history of elevated post-void residual urine volume greater than 150 mL?\")",
+    "label": "High leftover urine in bladder",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has a known history of elevated post-void residual volume defined as greater than 150 mL.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-18",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Have you had bladder training or electrostimulation within 28 days before Screening?\") or ask(\"Do you plan bladder training or electrostimulation during the study?\")",
+    "label": "Bladder training or stimulation",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has undergone bladder training or electrostimulation within 28 days prior to Screening or plans to initiate either during the study.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-19",
+    "item": "8",
+    "side": "refuse",
+    "expr": "ask(\"Do you currently have an active urinary tract infection by symptoms or lab tests?\") or ask(\"Do you have recurrent urinary tract infections (more than 3 episodes per year)?\")",
+    "label": "Active or frequent urinary infections",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Has an active or recurrent (> 3 episodes per year) urinary tract infection by clinical symptoms or laboratory criteria",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-20",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Do you require an indwelling urinary catheter or intermittent catheterization?\")",
+    "label": "Needs a urinary catheter",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has a requirement for an indwelling catheter or intermittent catheterization.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-21",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Have you received an intradetrusor injection of botulinum toxin into the bladder within the past 9 months?\")",
+    "label": "Recent bladder botulinum toxin shot",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Has received an intradetrusor injection of botulinum toxin within 9 months prior to Screening.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-22",
+    "item": "11",
+    "side": "refuse",
+    "expr": "ask(\"Is your fasting blood glucose greater than 150 mg/dL (8.33 mmol/L)?\") or glucose_mg_dl > 200 or judge(\"hyperglycemia is uncontrolled in the opinion of the Investigator\")",
+    "label": "Uncontrolled high blood sugar",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Has uncontrolled hyperglycemia (defined as fasting blood glucose > 150 mg/dL or 8.33 mmol/L and/or non-fasting blood glucose > 200 mg/dL or 11.1 mmol/L) or, if in the opinion of the Investigator, is uncontrolled.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-23",
+    "item": "12",
+    "side": "refuse",
+    "expr": "ask(\"Do you have evidence of diabetes insipidus?\")",
+    "label": "Has diabetes insipidus",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has evidence of diabetes insipidus.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-24",
+    "item": "13",
+    "side": "refuse",
+    "expr": "pregnant or breastfeeding or ask(\"Are you planning to conceive within the projected duration of the study?\")",
+    "label": "Pregnant, breastfeeding, or planning pregnancy",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Is pregnant, breast-feeding, or is planning to conceive within the projected duration of the study.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-25",
+    "item": "13",
+    "side": "refuse",
+    "expr": "pregnant",
+    "label": "Pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Is pregnant",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-26",
+    "item": "13",
+    "side": "refuse",
+    "expr": "breastfeeding",
+    "label": "Breastfeeding",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "breast-feeding",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-27",
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Do you have cancer now or a history of any malignancy within 5 years before consent?\") and not ask(\"Was it adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer?\")",
+    "label": "Recent cancer",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to signing informed consent",
+        "page": 47
+      },
+      {
+        "text": "except for adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-28",
+    "item": "15b",
+    "side": "refuse",
+    "expr": "diastolic_bp >= 100 or vague(\"Systolic blood pressure limit is incomplete in the text ('Has 0 mmHg')\")",
+    "label": "Very high blood pressure",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "Has 0 mmHg and/or diastolic",
+        "page": 47
+      },
+      {
+        "text": "100 mmHg)",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-29",
+    "item": "15",
+    "side": "refuse",
+    "expr": "systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100",
+    "label": "Blood pressure or pulse too high",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
+        "page": 47
+      },
+      {
+        "text": "180 mmHg",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-30",
+    "item": "16",
+    "side": "refuse",
+    "expr": "systolic_bp >= 160 and systolic_bp < 180 and (not judge(\"Investigator and/or Medical Monitor deem it safe to proceed and patient able to complete the study per protocol\") or not (blood_pressure_drug_kinds >= 1 and ask(\"Have you been on stable hypertension medication for at least 90 days?\")))",
+    "label": "High blood pressure not cleared",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "160 mmHg but < 180 mmHg are excluded, unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol; these patients must be on stable hypertension medication for at least 90 days.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: 1 is absent from the quotes"
+  },
+  {
+    "id": "NCT03492281-31",
+    "item": "17",
+    "side": "refuse",
+    "expr": "ask(\"Do you have any signs or symptoms of uncontrolled hypertension, such as neurological symptoms or findings, hematuria, proteinuria, retinopathy, unstable angina, or acute heart failure?\")",
+    "label": "Symptoms of uncontrolled blood pressure",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "All patients with signs and symptoms of uncontrolled hypertension, regardless of blood pressure measurement, are excluded from the study.  These include, but are not limited to neurological symptoms or findings, hematuria, proteinuria, retinopathy, unstable angina, and acute heart failure.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-32",
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Do you have narrow-angle glaucoma (not primary open-angle glaucoma)?\")",
+    "label": "Has narrow-angle glaucoma",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has narrow angle glaucoma (primary open angle glaucoma is not excluded).",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-33",
+    "item": "19a",
+    "side": "refuse",
+    "expr": "(stroke_ever and (ask(\"Was your stroke within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your stroke for at least 3 months?\"))) or (ask(\"Have you had a transient ischemic attack (TIA) or neurovascular intervention such as carotid artery stenting?\") and (ask(\"Was your TIA or neurovascular intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
+    "label": "Recent stroke or brain artery procedure",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
+        "page": 47
+      },
+      {
+        "text": "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-34",
+    "item": "19b",
+    "side": "refuse",
+    "expr": "(heart_attack_ever and (ask(\"Was your heart attack within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your heart attack for at least 3 months?\"))) or (angina and ask(\"Have you had unstable angina?\") and (ask(\"Was your unstable angina within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your unstable angina for at least 3 months?\"))) or (ask(\"Have you had a coronary artery intervention such as coronary artery bypass grafting?\") and (ask(\"Was your coronary artery intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
+    "label": "Recent heart attack or heart procedure",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "unstable angina, myocardial infarction, coronary artery interventions (e.g., coronary artery bypass grafting",
+        "page": 47
+      },
+      {
+        "text": "within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-35",
+    "item": "20",
+    "side": "refuse",
+    "expr": "liver_disease_now or cirrhosis or hepatitis_b_now or hepatitis_c_now or ask(\"Have you ever had any other history of liver disease?\")",
+    "label": "History of liver disease",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Has a known history of liver disease.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03492281-36",
+    "item": "21",
+    "side": "refuse",
+    "expr": "ask(\"Have you had an injury, surgery, or neurodegenerative disease (such as multiple sclerosis or Parkinson's) that could affect the lower urinary tract or its nerve supply?\")",
+    "label": "Nerve or injury affecting bladder",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has a history of injury, surgery, or neurodegenerative diseases (e.g., multiple sclerosis, Parkinson’s) that could affect the lower urinary tract or its nerve supply.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-37",
+    "item": "22",
+    "side": "refuse",
+    "expr": "ask(\"Do you have blood in your urine (hematuria), including microscopic hematuria?\") and not ask(\"Has your hematuria been fully evaluated and documented as benign with an unremarkable upper urinary tract imaging study and cystoscopy?\")",
+    "label": "Unevaluated blood in urine",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Has hematuria, including microscopic hematuria",
+        "page": 47
+      },
+      {
+        "text": "Patients with known, fully evaluated, benign hematuria may participate.  Documentation must be obtained indicating an unremarkable upper urinary tract (kidneys and ureters) imaging study",
+        "page": 47
+      },
+      {
+        "text": "and cystoscopy.  Patients whose hematuria has not been previously evaluated may not be enrolled.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-38",
+    "item": "23",
+    "side": "refuse",
+    "expr": "judge(\"clinically significant ECG abnormality that exposes the patient to risk by participating in the study\")",
+    "label": "Risky heart tracing (ECG) result",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Has clinically significant electrocardiogram (ECG) abnormality that, in the opinion of the Investigator, exposes the patient to risk by participating in the study.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-39",
+    "item": "24",
+    "side": "refuse",
+    "expr": "alt_x_upper_limit > 2.0 or ast_x_upper_limit > 2.0 or bilirubin_x_upper_limit > 2.0 or (bilirubin_x_upper_limit > 1.5 and not ask(\"Is your elevated bilirubin secondary to Gilbert syndrome or a pattern consistent with Gilbert syndrome?\"))",
+    "label": "High liver lab test results",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Has alanine aminotransferase or aspartate aminotransferase > 2.0 times the upper limit of normal (ULN), or bilirubin (total bilirubin) > 1.5 x ULN (or > 2.0 x ULN if secondary to Gilbert syndrome or pattern consistent with Gilbert syndrome).",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-40",
+    "item": "25",
+    "side": "refuse",
+    "expr": "judge(\"clinically significant laboratory abnormality from the Screening Visit that remains unresolved after repeat testing, could confound study results, or indicates participation is not in the patient's best interest\")",
+    "label": "Clinically significant lab abnormality",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Has clinically significant laboratory abnormality (from the Screening Visit results) that remains unresolved after repeat testing (Refer to Algorithm for Laboratory Testing Appendix B) or that could confound the results of the study or indicate that it is not in the best interest of the patient to participate.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-41",
+    "item": "26",
+    "side": "refuse",
+    "expr": "egfr < 30",
+    "label": "Kidneys too weak (low eGFR)",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Has an estimated glomerular filtration rate (eGFR) < 30 mL/min/1.73 m2.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-42",
+    "item": "27",
+    "side": "refuse",
+    "expr": "ask(\"Do you take any prohibited medication from Section 7.9.3 without the required washout?\")",
+    "label": "Takes prohibited medicines",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Use of any prohibited medications as detailed in Section 7.9.3",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-43",
+    "item": "28",
+    "side": "refuse",
+    "expr": "ask(\"Did you change the dose of any Section 7.9.5 medicine within 4 weeks before Baseline, or do you plan to start or change one during the study?\")",
+    "label": "Stable medicines required",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Had changed the dose of any medications listed in Section 7.9.5 within 4 weeks prior to the Baseline Visit",
+        "page": 48
+      },
+      {
+        "text": "or plans to initiate or change the dosing of any of these medications during the study.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-44",
+    "item": "29",
+    "side": "refuse",
+    "expr": "ask(\"Do you have an allergy, intolerance, or history of a significant clinical or laboratory adverse experience with any component of the [NAME] formulation or tolterodine formulation?\")",
+    "label": "Allergy to study drug or tolterodine",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Has an allergy, intolerance, or a history of a significant clinical or laboratory adverse experience associated with any of the active or inactive components of the [NAME] formulation or tolterodine formulation.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-45",
+    "item": "30",
+    "side": "refuse",
+    "expr": "ask(\"Are you currently participating in, or have you participated in within the past 28 days, a study with an investigational compound or device?\")",
+    "label": "In another study recently",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Is currently participating or has participated in a study with an investigational compound or device within 28 days prior to signing informed consent.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-46",
+    "item": "31",
+    "side": "refuse",
+    "expr": "ask(\"Are you currently participating in, or have you ever participated in, a study with [NAME]?\")",
+    "label": "Already studied this drug",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Is currently participating in or has participated in a study with [NAME].",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-47",
+    "item": "32",
+    "side": "refuse",
+    "expr": "judge(\"history of significant drug or alcohol abuse or dependence within the past year, as assessed by the investigator\")",
+    "label": "Recent drug or alcohol abuse",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "Has a history of significant drug or alcohol abuse/dependence within a year prior to informed consent, as assessed by the investigator.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-48",
+    "item": "33",
+    "side": "refuse",
+    "expr": "ask(\"Do you anticipate having a varying sleep schedule during times when the voiding diaries are to be completed?\")",
+    "label": "Changing sleep schedule during diaries",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "Has a varying sleep schedule anticipated during times when the voiding diaries are to be completed.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-49",
+    "item": "34",
+    "side": "refuse",
+    "expr": "ask(\"Do you have any coronary or neurovascular interventions planned during the duration of the study?\")",
+    "label": "Planned heart or brain procedure",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Has coronary or neurovascular interventions planned during the duration of the study.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03492281-50",
+    "item": "35",
+    "side": "refuse",
+    "expr": "judge(\"any condition, therapy, lab abnormality, or other circumstance that might confound study results, interfere with ability to comply with study procedures, or make participation not in the patient's best interest\")",
+    "label": "Doctor judges unsafe or unsuitable",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Has a history or current evidence of any condition, therapy, lab abnormality, or other circumstance that might, in the opinion of the Investigator, confound the results of the study, interfere with the patient’s ability to comply with study procedures, or make participation in the study not in the patient’s best interest.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  }
+]

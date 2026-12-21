@@ -1,0 +1,16 @@
+{
+  "why": "The exclusion requires a direct question because the available facts do not establish systemic route, chronic duration, and the three-month window without risking over-exclusion.",
+  "rule": {
+    "item": "32",
+    "side": "refuse",
+    "expr": "ask(\"Are you receiving or have you received within 3 months prior to screening chronic (>2 weeks or 14 days) systemic glucocorticoid therapy, excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations?\")",
+    "label": "Recent chronic systemic glucocorticoid therapy",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations)",
+        "page": 36
+      }
+    ]
+  }
+}

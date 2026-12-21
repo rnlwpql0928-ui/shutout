@@ -1,0 +1,16 @@
+{
+  "why": "The words exclude hypertrophic obstructive cardiomyopathy, which no listed fact captures, so it must be asked directly.",
+  "rule": {
+    "item": "4",
+    "side": "refuse",
+    "expr": "ask(\"Do you have hypertrophic obstructive cardiomyopathy?\")",
+    "label": "Hypertrophic obstructive cardiomyopathy",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "hypertrophic obstructive cardiomyopathy",
+        "page": 35
+      }
+    ]
+  }
+}

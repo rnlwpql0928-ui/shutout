@@ -1,0 +1,16 @@
+{
+  "why": "The words exclude T1DM or T2DM and ketoacidosis or hyperosmolar state/coma, not merely probable type 2 diabetes.",
+  "rule": {
+    "item": "6b",
+    "side": "refuse",
+    "expr": "ask(\"type 1 or type 2 diabetes mellitus\") or ask(\"history of ketoacidosis\") or ask(\"history of hyperosmolar state/coma\")",
+    "label": "Diabetes or hyperglycemic emergency history",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have type 1 diabetes mellitus (T1DM) or T2DM, history of ketoacidosis, or hyperosmolar state/coma",
+        "page": 51
+      }
+    ]
+  }
+}

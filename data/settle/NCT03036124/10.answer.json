@@ -1,0 +1,16 @@
+{
+  "why": "Appendix B's categories are not defined in the supplied words, so Reading 1 could wrongly refuse people with diseases outside those categories.",
+  "rule": {
+    "item": "14",
+    "side": "refuse",
+    "expr": "vague(\"Known blood-borne disease in Appendix B category A or B\")",
+    "label": "Blood-borne disease",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Known blood-borne diseases such as specified in Appendix B (category A and B)",
+        "page": 34
+      }
+    ]
+  }
+}

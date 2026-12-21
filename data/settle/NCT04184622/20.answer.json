@@ -1,0 +1,20 @@
+{
+  "why": "Reading 2 is closer because the note also bars glucose-lowering medication, while the examples must not override the weight-loss-intent and 3-month qualifiers.",
+  "rule": {
+    "item": "34",
+    "side": "refuse",
+    "expr": "ask(\"Within the 3 months before randomization, have you taken any medication (prescribed or over-the-counter) or alternative remedy intended to promote weight loss?\") or on_any_diabetes_drug",
+    "label": "Weight-loss remedies and glucose-lowering medication",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies intended to promote weight loss. Examples include, but are not limited to",
+        "page": 54
+      },
+      {
+        "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome or diabetes prevention is not permitted.",
+        "page": 54
+      }
+    ]
+  }
+}

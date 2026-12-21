@@ -1,0 +1,1 @@
+{"why":"Diabetic macular edema is a named exclusion, requiring a condition-specific question rather than the broader diabetic-eye-disease fact.","rule":{"item":"10b","side":"refuse","expr":"ask(\"Have you ever had diabetic macular edema?\")","label":"Diabetic macular edema","topic":"other_illness","quotes":[{"text":"diabetic macular edema","page":36}]}}

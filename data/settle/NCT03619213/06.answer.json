@@ -1,0 +1,20 @@
+{
+  "why": "The words exclude unstable angina within 12 weeks before enrolment, and the broad angina fact needs an ask for instability and timing.",
+  "rule": {
+    "item": "5.2.6",
+    "side": "refuse",
+    "expr": "angina and ask(\"Have you had unstable angina within the 12 weeks prior to enrolment?\")",
+    "label": "Unstable angina within 12 weeks",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "unstable angina,",
+        "page": 32
+      },
+      {
+        "text": "within 12 weeks prior to enrolment.",
+        "page": 32
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "why": "The words exclude subjects unable to communicate or cooperate, and READING 2 correctly makes this an investigator-judged refusal.",
+  "rule": {
+    "item": "15a",
+    "side": "refuse",
+    "expr": "judge(\"unable to communicate or to cooperate with the investigator\")",
+    "label": "Unable to communicate or cooperate",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+        "page": 32
+      },
+      {
+        "text": "a. Subjects who are unable to communicate or to cooperate with the investigator.",
+        "page": 32
+      }
+    ]
+  }
+}

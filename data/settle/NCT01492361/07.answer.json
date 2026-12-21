@@ -1,0 +1,1 @@
+{"why":"The rule excludes either ALT or AST above 3 times ULN, so checking AST alone would wrongly admit people with high ALT.","rule":{"item":"3","side":"refuse","expr":"alt_x_upper_limit > 3 or ast_x_upper_limit > 3","label":"ALT or AST too high","topic":"liver","quotes":[{"text":"ALT or AST >3 x ULN","page":41}]}}

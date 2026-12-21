@@ -1,0 +1,16 @@
+{
+  "why": "Reading 1 found a real exclusion but omitted the independent history of ketoacidosis or hyperosmolar state/coma.",
+  "rule": {
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Do you have any type of diabetes other than type 2?\") or ask(\"Do you have a history of ketoacidosis or hyperosmolar state/coma?\")",
+    "label": "Other diabetes or prior metabolic crises",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
+        "page": 47
+      }
+    ]
+  }
+}

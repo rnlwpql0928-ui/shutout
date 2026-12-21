@@ -1,0 +1,20 @@
+{
+  "why": "The words establish a real exclusion for either blood donation or transfusion for any reason within 30 days before randomization.",
+  "rule": {
+    "item": "7.2.16",
+    "side": "refuse",
+    "expr": "ask(\"Have you donated blood or had a blood transfusion for any reason within the past 30 days?\")",
+    "label": "Recent blood donation or transfusion",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Blood donation, blood transfusion for any reason,",
+        "page": 36
+      },
+      {
+        "text": "within 30 days prior to randomization",
+        "page": 36
+      }
+    ]
+  }
+}

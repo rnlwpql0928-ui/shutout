@@ -1,0 +1,1 @@
+{"why":"READING 1 correctly excludes people currently enrolled in another clinical study using a direct yes/no question.","rule":{"item":"5","side":"refuse","expr":"ask(\"Are you currently enrolled in another clinical study?\")","label":"In another clinical study","topic":"paperwork","quotes":[{"text":"is currently enrolled in another clinical study.","page":41}]}}

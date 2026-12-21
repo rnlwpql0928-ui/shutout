@@ -1,0 +1,16 @@
+{
+  "why": "Reading 1 matches the refusal rule, while Reading 2 adds an unsupported male exception for intending pregnancy.",
+  "rule": {
+    "item": "7.2-21",
+    "side": "refuse",
+    "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant within 30 days after study completion or last dose of IMP?\")",
+    "label": "Pregnant, breastfeeding, or planning",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after study completion or last dose of IMP.",
+        "page": 42
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "why": "READING 1 is correct because the birth-control alternative requires childbearing potential, while READING 2 drops that condition and admits women outside all three alternatives.",
+  "rule": {
+    "item": "10",
+    "side": "admit",
+    "expr": "male or past_menopause or ask(\"Are you permanently surgically sterile?\") or (ask(\"Are you a woman of childbearing potential?\") and promise(\"use at least one protocol-specified method of birth control from Study Day 1 through at least 30 days after the last dose of study drug\"))",
+    "label": "Postmenopausal, sterile, or birth control",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control",
+        "page": 40
+      },
+      {
+        "text": "that is effective from Study Day 1 through at least 30 days after the last dose of study drug.",
+        "page": 40
+      }
+    ]
+  }
+}

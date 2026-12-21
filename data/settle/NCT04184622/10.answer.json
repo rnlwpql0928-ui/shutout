@@ -1,0 +1,20 @@
+{
+  "why": "The stable-dose note is an exception to the out-of-range TSH exclusion, not an independent reason for refusal.",
+  "rule": {
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Was your TSH outside 0.4 to 6.0 mIU/L at screening?\") and not (on_thyroid_hormone and ask(\"Has your thyroid hormone replacement dose been stable for at least 3 months?\"))",
+    "label": "Thyroid TSH out of range",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Have thyroid-stimulating hormone (TSH) outside of the range of 0.4 to 6.0 mIU/L at screening visit",
+        "page": 51
+      },
+      {
+        "text": "Note: Patients receiving treatment for hypothyroidism may be included, provided their thyroid hormone replacement dose has been stable for at least 3 months.",
+        "page": 51
+      }
+    ]
+  }
+}

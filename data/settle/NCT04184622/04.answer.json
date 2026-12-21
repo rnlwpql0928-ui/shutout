@@ -1,0 +1,40 @@
+{
+  "why": "past_menopause is neither equivalent to non-childbearing potential nor a valid gate for every exemption, so only sexually active women of child-bearing potential who decline contraception should be excluded.",
+  "rule": {
+    "item": "4b",
+    "side": "admit",
+    "expr": "male or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy or tubal ligation) or a congenital anomaly such as Mullerian agenesis?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, have your menses ceased for at least 1 year without an alternative medical cause, and is your follicle-stimulating hormone 40 mIU/mL or higher?\")) or (age >= 55 and ask(\"Are you not on hormone therapy and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\")) or not ask(\"Are you of child-bearing potential, meaning not surgically sterilized and between menarche and 1-year postmenopausal?\") or not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, with at least 1 form highly effective, for the duration of the trial and for 30 days thereafter\")",
+    "label": "Childbearing potential and contraception requirements",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female participants not of childbearing potential may participate and include those who are:",
+        "page": 50
+      },
+      {
+        "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy or tubal ligation), congenital anomaly such as Mullerian agenesis",
+        "page": 50
+      },
+      {
+        "text": "a woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone ≥40 mIU/mL",
+        "page": 50
+      },
+      {
+        "text": "a woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+        "page": 50
+      },
+      {
+        "text": "a woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
+        "page": 50
+      },
+      {
+        "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+        "page": 50
+      },
+      {
+        "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective, for the duration of the trial and for 30 days thereafter",
+        "page": 50
+      }
+    ]
+  }
+}

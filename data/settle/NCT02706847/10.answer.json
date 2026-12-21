@@ -1,0 +1,1 @@
+{"why":"Current enrollment in another clinical study is a real exclusion, and a yes answer correctly leads to refusal.","rule":{"item":"4","side":"refuse","expr":"ask(\"Are you currently enrolled in another clinical study?\")","label":"Currently in another clinical study","topic":"paperwork","quotes":[{"text":"currently enrolled in another clinical study.","page":41}]}}

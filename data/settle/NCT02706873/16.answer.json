@@ -1,0 +1,1 @@
+{"why":"Reading 2 correctly treats known HIV history as an exclusion and uses ask because HIV status is not a listed fact.","rule":{"item":"9","side":"refuse","expr":"ask(\"Do you have a known history of HIV?\")","label":"History of HIV","topic":"infection","quotes":[{"text":"known history of human immunodeficiency virus (HIV).","page":47}]}}

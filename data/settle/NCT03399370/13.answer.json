@@ -1,0 +1,16 @@
+{
+  "why": "Reading 2 correctly implements this investigator-opinion exclusion, which Reading 1 missed.",
+  "rule": {
+    "item": "15d",
+    "side": "refuse",
+    "expr": "judge(\"medical or surgical condition that would put the subject at increased risk from participating in the study\")",
+    "label": "Doctor thinks condition adds risk",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "d. Have any medical or surgical condition, which in the opinion of the investigator would put the subject at increased risk from participating in the study.",
+        "page": 32
+      }
+    ]
+  }
+}

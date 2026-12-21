@@ -1,0 +1,614 @@
+[
+  {
+    "id": "NCT02540993-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "promise(\"Sign written informed consent before any study-specific procedure\")",
+    "label": "Signs written informed consent",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Written informed consent signed before any study-specific procedure",
+        "page": 34
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-02",
+    "item": "2",
+    "side": "admit",
+    "expr": "age >= 18",
+    "label": "Age 18 or older",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "Men or women aged 18 years and older.",
+        "page": 34
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-03",
+    "item": "3",
+    "side": "admit",
+    "expr": "male or (ask(\"Have you had 12 months of natural (spontaneous) amenorrhea?\") and judge(\"Is the clinical profile appropriate (e.g. age appropriate)?\")) or ask(\"Have you had 6 months of spontaneous amenorrhea with serum FSH levels > 40 mIU/mL?\") or ask(\"Have you had surgical treatment such as bilateral tubal ligation, bilateral ovarectomy, or hysterectomy?\") or (ask(\"Was your pregnancy test negative at the Screening Visit?\") and promise(\"I agree to use at least 2 effective methods of birth control, including at least one physical barrier.\"))",
+    "label": "Childbearing potential and contraception",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Women of childbearing potential can only be included in the study if a pregnancy test is negative at the Screening Visit and if they agree to use adequate contraception.",
+        "page": 34
+      },
+      {
+        "text": "Adequate contraception is defined as any combination of at least 2 effective methods of birth control, of which at least one is a physical barrier",
+        "page": 34
+      },
+      {
+        "text": "Women are considered post-menopausal and not of child-bearing potential if they have had 12 months of natural (spontaneous) amenorrhea with an appropriate clinical profile (e.g. age appropriate) or 6 months of spontaneous amenorrhea with serum FSH levels > 40 mIU/mL",
+        "page": 34
+      },
+      {
+        "text": "or have had surgical treatment such as bilateral tubal ligation, bilateral ovarectomy, or hysterectomy.",
+        "page": 34
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-04",
+    "item": "4",
+    "side": "admit",
+    "expr": "diabetes and not likely_type1_diabetes",
+    "label": "Has type 2 diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Subjects with type 2 diabetes mellitus as defined by the American Diabetes Association (35)",
+        "page": 34
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-05",
+    "item": "5",
+    "side": "admit",
+    "expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr < 60 and diabetic_eye_disease) or (urine_albumin_ratio >= 300 and egfr >= 25 and egfr < 75)) and ask(\"Has your urine albumin ratio been at this level in 2 out of 3 first morning void samples?\")",
+    "label": "Diabetic kidney disease",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Subjects with a clinical diagnosis of DKD based on either of the following criteria at the Run-in and Screening Visit:",
+        "page": 34
+      },
+      {
+        "text": "Persistent high albuminuria defined as UACR of  30 mg/g ( 3.4 mg/mmol) but < 300 mg/g (< 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR  25 but < 60 mL/min/1.73 m2 (CKD-EPI) (36, 37) and presence of diabetic retinopathy in the medical history",
+        "page": 34
+      },
+      {
+        "text": "OR",
+        "page": 34
+      },
+      {
+        "text": "Persistent very high albuminuria defined as UACR of ≥ 300 mg/g (≥ 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR ≥ 25 but < 75 mL/min/1.73 m2 (CKD-EPI) (36, 37)",
+        "page": 34
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-06",
+    "item": "6",
+    "side": "admit",
+    "expr": "on_ace_or_arb and ask(\"Have you taken an ACE inhibitor or ARB for at least 4 weeks before the Run-in Visit?\") and ask(\"Are you taking only one ACE inhibitor or ARB at the maximum tolerated labeled dose, but not below the minimal labeled dose?\")",
+    "label": "ACE/ARB treatment",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "For at least 4 weeks prior to the Run-in Visit, subjects should be treated with",
+        "page": 35
+      },
+      {
+        "text": "either an ACEI or ARB, or both",
+        "page": 35
+      },
+      {
+        "text": "Starting with the Run-in Visit, subjects should be treated with only an ACEI or ARB",
+        "page": 35
+      },
+      {
+        "text": "maximum tolerated labeled dose (but not below the minimal labeled dose) of only an",
+        "page": 35
+      },
+      {
+        "text": "ACEI or an ARB (not both)",
+        "page": 35
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-07",
+    "item": "7",
+    "side": "admit",
+    "expr": "potassium <= 4.8",
+    "label": "Serum potassium 4.8 or lower",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Serum potassium ≤ 4.8 mmol/L at both the Run-in and the Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-08",
+    "item": "8",
+    "side": "admit",
+    "expr": "ask(\"Can you understand and follow study-related instructions?\")",
+    "label": "Can understand and follow instructions",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Ability to understand and follow study-related instructions.",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-09",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known non-diabetic kidney disease, including renal artery stenosis?\") and judge(\"Is the non-diabetic kidney disease significant or the renal artery stenosis clinically relevant?\")",
+    "label": "Significant non-diabetic kidney disease",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Known significant non-diabetic renal disease, including clinically relevant renal artery stenosis",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-10",
+    "item": "2",
+    "side": "refuse",
+    "expr": "urine_albumin_ratio > 5000",
+    "label": "Urine albumin too high",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "UACR > 5000 mg/g (> 565 mg/mmol)",
+        "page": 35
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-11",
+    "item": "3",
+    "side": "refuse",
+    "expr": "a1c > 12",
+    "label": "HbA1c too high",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "HbA1c > 12% (> 108 mmol/mol)",
+        "page": 35
+      },
+      {
+        "text": "at the Run-in Visit or Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-12",
+    "item": "3",
+    "side": "refuse",
+    "expr": "a1c > 12",
+    "label": "HbA1c over 12 percent",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "HbA1c > 12% (> 108 mmol/mol) at the Run-in Visit or Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-13",
+    "item": "4",
+    "side": "refuse",
+    "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+    "label": "Blood pressure too high",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) 170 mmHg or mean sitting diastolic blood pressure (DBP) 110 mmHg at the Run-in Visit or mean sitting SBP 160 mmHg or mean sitting DBP 100 mmHg at the Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-14",
+    "item": "5",
+    "side": "refuse",
+    "expr": "systolic_bp < 90",
+    "label": "Blood pressure too low",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "Mean SBP < 90 mmHg at the Run-in Visit or at the Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-15",
+    "item": "6",
+    "side": "refuse",
+    "expr": "heart_failure and ask(\"Do you have chronic heart failure with reduced ejection fraction (HFrEF) and persistent symptoms (New York Heart Association class II to IV)?\")",
+    "label": "Chronic heart failure with symptoms",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Subjects with a clinical diagnosis of chronic heart failure with reduced ejection fraction (HFrEF) and persistent symptoms (New York Heart Association class II - IV) at the Run-in Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-16",
+    "item": "7",
+    "side": "refuse",
+    "expr": "stroke_ever and ask(\"Have you had a stroke in the last 30 days?\")",
+    "label": "Stroke in last 30 days",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "Stroke,",
+        "page": 35
+      },
+      {
+        "text": "in the last 30 days prior to the Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-17",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Have you had a transient ischemic cerebral attack (mini-stroke) in the last 30 days?\")",
+    "label": "Mini-stroke in last 30 days",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "transient ischemic cerebral attack,",
+        "page": 35
+      },
+      {
+        "text": "in the last 30 days prior to the Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-18",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Did you have acute coronary syndrome in the last 30 days prior to the Screening Visit?\")",
+    "label": "Recent acute coronary syndrome",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "acute coronary syndrome,",
+        "page": 35
+      },
+      {
+        "text": "in the last 30 days prior to the Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-19",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Were you hospitalized for worsening heart failure in the last 30 days prior to the Screening Visit?\")",
+    "label": "Recent worsening heart failure hospitalization",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-20",
+    "item": "8",
+    "side": "refuse",
+    "expr": "ask(\"Have you had dialysis for acute renal failure within 12 weeks before the Run-in Visit?\")",
+    "label": "Dialysis for acute renal failure",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Dialysis for acute renal failure within 12 weeks prior to the Run-in Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-21",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a transplanted kidney in place?\") or ask(\"Do you have a kidney transplant scheduled within the next 12 months?\")",
+    "label": "Has or awaits kidney transplant",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Renal allograft in place or a scheduled kidney transplant within the next 12 months from the Run-in Visit",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-22",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known allergy or hypersensitivity to the study treatment or its ingredients?\")",
+    "label": "Allergic to the study drug",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Known hypersensitivity to the study treatment (active substance or excipients)",
+        "page": 35
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-23",
+    "item": "11",
+    "side": "refuse",
+    "expr": "ask(\"Do you have Addison's disease?\")",
+    "label": "Has Addison's disease",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Addison’s disease",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-24",
+    "item": "12",
+    "side": "refuse",
+    "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
+    "label": "Child-Pugh C liver insufficiency",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Hepatic insufficiency classified as Child-Pugh C (see Section 16.2).",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-25",
+    "item": "13",
+    "side": "refuse",
+    "expr": "(on_mineralocorticoid_blocker or takes(\"eplerenone\", \"spironolactone\") or ask(\"Do you take any renin inhibitor?\") or (on_diuretic and ask(\"Do you take a potassium-sparing diuretic?\"))) and ask(\"Are you unable to stop taking this medicine at least 4 weeks before the screening visit?\")",
+    "label": "Takes certain potassium-raising drugs",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Concomitant therapy with eplerenone, spironolactone, any renin inhibitor, or potassium-sparing diuretic which cannot be discontinued at least 4 weeks prior to the Screening Visit",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-26",
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Do you take both an ACE inhibitor (ACEI) and an ARB?\") and ask(\"Can this therapy not be discontinued for the purpose of the study?\")",
+    "label": "Both ACE inhibitor and ARB",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Concomitant therapy with both ACEI and ARBs which cannot be discontinued for the",
+        "page": 36
+      },
+      {
+        "text": "purpose of the study",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-27",
+    "item": "15",
+    "side": "refuse",
+    "expr": "ask(\"Do you take a potent CYP3A4 inhibitor or inducer that cannot be stopped at least 7 days before randomization?\")",
+    "label": "Takes strong CYP3A4 interacting drugs",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Concomitant therapy with potent cytochrome P450 isoenzyme 3A4 (CYP3A4) inhibitors or inducers (to be stopped at least 7 days before randomization) (see Section 16.1).",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-28",
+    "item": "16",
+    "side": "refuse",
+    "expr": "judge(\"Does the person have any other condition or therapy that makes them unsuitable for the study and prevents participation for the full planned study period (such as active malignancy or life expectancy under 12 months)?\")",
+    "label": "Condition preventing full study participation",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Any other condition or therapy, which would make the subject unsuitable for this study and will not allow participation for the full planned study period (e.g. active malignancy or other condition limiting life expectancy to less than 12 months)",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-29",
+    "item": "17",
+    "side": "refuse",
+    "expr": "pregnant",
+    "label": "Pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Pregnant",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-30",
+    "item": "17",
+    "side": "refuse",
+    "expr": "breastfeeding",
+    "label": "Breastfeeding",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "breast-feeding",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-31",
+    "item": "17",
+    "side": "refuse",
+    "expr": "ask(\"Do you intend to become pregnant during the study?\")",
+    "label": "Intends pregnancy during study",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "intention to become pregnant during the study",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02540993-32",
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Have you previously been assigned to treatment during this study or Study 17530?\")",
+    "label": "Already assigned treatment in this study",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Previous assignment to treatment during this study or Study 17530",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-33",
+    "item": "19",
+    "side": "refuse",
+    "expr": "ask(\"Have you participated in another clinical study with an investigational medicinal product within 30 days prior to randomization, or are you participating in one now?\") and not ask(\"Was that participation only in the Run-in and Screening period of Study 17530?\")",
+    "label": "Other clinical study",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Previous (within 30 days prior to randomization) or concomitant participation in another",
+        "page": 36
+      },
+      {
+        "text": "clinical study (i.e. Phase I-III clinical studies) with investigational medicinal product(s)",
+        "page": 36
+      },
+      {
+        "text": "except for participation in the Run-in and Screening period of Study 17530",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-34",
+    "item": "20",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a close affiliation with the study site, such as being a close relative of the investigator or an employee or student of the site?\")",
+    "label": "Close ties to study site",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Close affiliation with the investigational site; e.g. a close relative of the investigator, dependent person (e.g. employee or student of the investigational site).",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  }
+]

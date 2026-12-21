@@ -1,0 +1,1 @@
+{"why":"This excludes actual T1DM; the proposed proxy can both miss T1DM and exclude other insulin-treated diabetes, so the diagnosis must be asked.","rule":{"item":"7a","side":"refuse","expr":"ask(\"Do you have type 1 diabetes mellitus (T1DM)?\")","label":"Type 1 diabetes","topic":"diabetes","quotes":[{"text":"Have type 1 diabetes mellitus (T1DM)","page":36}]}}

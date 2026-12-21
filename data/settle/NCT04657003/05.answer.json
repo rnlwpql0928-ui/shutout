@@ -1,0 +1,16 @@
+{
+  "why": "The words require both capability to give signed consent and agreement to comply, so a promise alone is insufficient.",
+  "rule": {
+    "item": "6",
+    "side": "admit",
+    "expr": "ask(\"Are you capable of giving signed informed consent?\") and promise(\"Give signed informed consent and comply with the requirements and restrictions in the ICF and protocol\")",
+    "label": "Informed consent and compliance",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Capable of giving signed informed consent as described in Appendix 1 which includes compliance with the requirements and restrictions listed in the ICF and in this protocol",
+        "page": 35
+      }
+    ]
+  }
+}

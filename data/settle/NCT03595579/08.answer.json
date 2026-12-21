@@ -1,0 +1,20 @@
+{
+  "why": "Reading 1 preserves the counseling exception, while Reading 2 can let allowed counseling cancel a separate psychotherapy exclusion.",
+  "rule": {
+    "item": "16",
+    "side": "refuse",
+    "expr": "ask(\"Have you started or stopped psychotherapy for depression within 3 months of Visit 1, or do you plan to start, stop, or change it during the study (not counting weekly or less frequent counseling that is not aimed at treating depression)?\")",
+    "label": "Recent or planned talk therapy changes",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "16. Initiation or termination of psychotherapy for depression within 3 months of Visit 1, or plans to initiate, terminate, or change",
+        "page": 23
+      },
+      {
+        "text": "such therapy during the course of the study (Support meetings or counseling [e.g., marital counseling] are allowed provided they are no more frequent than weekly and do not have treatment of depression as their objective).",
+        "page": 23
+      }
+    ]
+  }
+}

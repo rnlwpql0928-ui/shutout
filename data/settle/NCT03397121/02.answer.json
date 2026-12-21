@@ -1,0 +1,1 @@
+{"why":"The words exclude anyone whose last known LVEF is below 25%, and LVEF is not a listed fact, so an ask is required.","rule":{"item":"3","side":"refuse","expr":"ask(\"Was your last known left ventricular ejection fraction below 25%?\")","label":"Very weak heart pumping","topic":"heart","quotes":[{"text":"last known left ventricular ejection fraction <25%.","page":30}]}}

@@ -1,0 +1,1 @@
+{"why":"This exclusion requires refusal when either acute or chronic hepatitis is present, and the listed hepatitis B/C facts do not cover the full condition.","rule":{"item":"27a","side":"refuse","expr":"ask(\"Do you have acute or chronic hepatitis?\")","label":"Acute or chronic hepatitis","topic":"liver","quotes":[{"text":"Have acute or chronic hepatitis","page":38}]}}

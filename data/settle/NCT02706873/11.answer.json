@@ -1,0 +1,16 @@
+{
+  "why": "HBV and HCV are examples within the broader infection rule, and the Investigator's unsuitability assessment is required for every case.",
+  "rule": {
+    "item": "E9a",
+    "side": "refuse",
+    "expr": "(hepatitis_b_now or hepatitis_c_now or ask(\"Do you have another active or recurrent viral infection?\")) and judge(\"based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study\")",
+    "label": "Unsuitable active or recurrent viral infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV)",
+        "page": 47
+      }
+    ]
+  }
+}

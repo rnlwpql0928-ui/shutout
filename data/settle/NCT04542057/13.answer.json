@@ -1,0 +1,20 @@
+{
+  "why": "The words provide a real exclusion for other active respiratory or pulmonary disease, which no listed fact captures, so an affirmative ask correctly refuses entry.",
+  "rule": {
+    "item": "8",
+    "side": "refuse",
+    "expr": "ask(\"Do you have any other active lung or respiratory disorder?\")",
+    "label": "Other active lung disease",
+    "topic": "lungs",
+    "quotes": [
+      {
+        "text": "Other respiratory disorders including, but not limited to,",
+        "page": 55
+      },
+      {
+        "text": "or other active pulmonary diseases.",
+        "page": 55
+      }
+    ]
+  }
+}

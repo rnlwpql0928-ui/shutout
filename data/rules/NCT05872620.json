@@ -1,0 +1,1174 @@
+[
+  {
+    "id": "NCT05872620-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "age >= 18 or ask(\"Are you at least the legal age of consent where the study is taking place?\")",
+    "label": "Adult age",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "Participants must be ≥18 years of age inclusive, or the legal age of consent in the jurisdiction in which the study is taking place at screening.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-02",
+    "item": "2",
+    "side": "admit",
+    "expr": "bmi >= 27.0",
+    "label": "BMI 27 or higher",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Have BMI ≥27.0 kg/m2 at Visit 1.",
+        "page": 46
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-03",
+    "item": "3",
+    "side": "admit",
+    "expr": "ask(\"Have you had at least 1 unsuccessful dietary effort to lose body weight?\")",
+    "label": "Tried dieting without success",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Have a history of at least 1 self-reported unsuccessful dietary effort to lose body weight.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-04",
+    "item": "4",
+    "side": "admit",
+    "expr": "diabetes and not likely_type1_diabetes and a1c >= 7 and a1c <= 10",
+    "label": "Type 2 diabetes, HbA1c 7-10%",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have a diagnosis of T2D according to the WHO classification or other locally applicable standards, with HbA1c ≥7% (≥53 mmol/mol) to ≤10% (86 mmol/mol) at Visit 1.",
+        "page": 46
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-05",
+    "item": "5",
+    "side": "admit",
+    "expr": "not on_insulin and not on_dpp4 and not on_glp1 and diabetes_pill_kinds <= 3 and ask(\"Have you been on stable type 2 diabetes treatment for at least 90 days consisting only of diet and exercise alone or up to 3 oral diabetes medicines?\")",
+    "label": "Stable diabetes treatment for 90 days",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Are on stable treatment for T2D for at least 90 days prior to Visit 1, consisting of:",
+        "page": 46
+      },
+      {
+        "text": "either diet/exercise alone, or",
+        "page": 46
+      },
+      {
+        "text": "up to 3 oral AHMs (excluding DPP-4i or GLP-1 RA).",
+        "page": 46
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-06",
+    "item": "6a",
+    "side": "refuse",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Are you intending to become pregnant or intending to breastfeed?\"))",
+    "label": "Pregnant, breastfeeding, or planning to",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-07",
+    "item": "6",
+    "side": "refuse",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"intending to be pregnant\") or ask(\"intending to breastfeed\"))",
+    "label": "Female pregnancy or breastfeeding exclusions",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-08",
+    "item": "6",
+    "side": "refuse",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or ask(\"Do you intend to breastfeed?\"))",
+    "label": "Female pregnancy and breastfeeding exclusions",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-09",
+    "item": "6",
+    "side": "refuse",
+    "expr": "not male and (pregnant or ask(\"Are you intending to be pregnant?\") or breastfeeding or ask(\"Are you intending to breastfeed?\"))",
+    "label": "Pregnancy and breastfeeding restrictions",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-10",
+    "item": "6b",
+    "side": "admit",
+    "expr": "male or past_menopause or promise(\"Use contraception consistent with protocol and local requirements\")",
+    "label": "Agrees to use birth control",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Contraceptive use by participants should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies. For the contraception requirements of this protocol for WOCBP, see Section 10.4.",
+        "page": 46
+      },
+      {
+        "text": "No male contraception is required except in compliance with specific local government study requirements.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "The WOCBP requirements are deferred to Section 10.4 and male contraception depends on unspecified local rules, so these excerpts cannot establish Reading 1's admission logic."
+  },
+  {
+    "id": "NCT05872620-11",
+    "item": "7",
+    "side": "admit",
+    "expr": "promise(\"Be available for the duration of the study and follow study procedures\")",
+    "label": "Willing to follow study rules",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Are reliable and willing to make themselves available for the duration of the study and are willing and able to follow study procedures for the duration of the study.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-12",
+    "item": "8",
+    "side": "admit",
+    "expr": "promise(\"Sign informed consent and follow the requirements and restrictions in the consent form and protocol\")",
+    "label": "Can sign informed consent",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Capable of giving signed informed consent as described in Section 10.1.3, which includes compliance with the requirements and restrictions listed in the ICF and in this protocol.",
+        "page": 46
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-13",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Do you have any type of diabetes other than type 2?\") or ask(\"Do you have a history of ketoacidosis or hyperosmolar state/coma?\")",
+    "label": "Other diabetes or prior metabolic crises",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-14",
+    "item": "9a",
+    "side": "refuse",
+    "expr": "ask(\"Do you have type 1 diabetes or any type of diabetes other than type 2 diabetes?\")",
+    "label": "Type 1 or other diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have T1D",
+        "page": 47
+      },
+      {
+        "text": "or any other types of diabetes except T2D.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-15",
+    "item": "9b",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had ketoacidosis, a hyperosmolar state, or hyperosmolar coma?\")",
+    "label": "Past ketoacidosis or hyperosmolar coma",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "history of ketoacidosis or hyperosmolar state/coma",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-16",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Have you had 1 or more episodes of severe low blood sugar or low blood sugar unawareness within the past 180 days?\")",
+    "label": "Recent severe low blood sugar",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have had 1 or more episode of severe hypoglycemia and/or 1 or more episode of hypoglycemia unawareness within the 180 days prior to Visit 1.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-17",
+    "item": "11",
+    "side": "refuse",
+    "expr": "ask(\"Are you receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
+    "label": "Eye treatment for diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema (for example, laser photocoagulation or intravitreal injections of anti-vascular endothelial growth factor inhibitors).",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-18",
+    "item": "12",
+    "side": "refuse",
+    "expr": "ask(\"Have you had at least 2 confirmed fasting self-monitored blood glucose values above 270 mg/dL on 2 separate days?\")",
+    "label": "Two high fasting blood sugars",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have at least 2 confirmed fasting SMBG values >270 mg/dL (15.0 mmol/L) (on 2 separate days) prior to randomization at Visit 3.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-19",
+    "item": "13",
+    "side": "refuse",
+    "expr": "ask(\"Has your body weight changed by more than 5 kg (11 pounds) within the past 90 days?\")",
+    "label": "Recent weight change over 5 kg",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Have a self-reported change in body weight >5 kg (11 pounds) within 90 days prior to Visit 1.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-20",
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Have you had or do you plan to have surgery or a procedure for obesity, other than liposuction, abdominoplasty, or cryolipolysis done more than 1 year ago?\")",
+    "label": "Past or planned obesity surgery",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Have a prior or planned surgical treatment or procedure for obesity.",
+        "page": 47
+      },
+      {
+        "text": "Note:  The following are allowed if performed >1 year before Visit 1:",
+        "page": 47
+      },
+      {
+        "text": "Liposuction",
+        "page": 47
+      },
+      {
+        "text": "Abdominoplasty",
+        "page": 47
+      },
+      {
+        "text": "Cryolipolysis.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-21",
+    "item": "15",
+    "side": "refuse",
+    "expr": "ask(\"Have you had or do you plan to have endoscopic or device-based therapy for obesity, other than a prior device removed more than 180 days ago?\")",
+    "label": "Obesity device or stomach procedure",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Have a prior or planned endoscopic (for example, mucosal ablation or gastric artery embolization) and/or device-based (for example, lap band, intragastric balloon, or duodenal-jejunal endoluminal liner) therapy for obesity.",
+        "page": 47
+      },
+      {
+        "text": "Note:  Prior device-based therapy is acceptable if device removal was more than 180 days prior to Visit 1.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-22",
+    "item": "16",
+    "side": "refuse",
+    "expr": "ask(\"Is your obesity caused by another hormone disorder such as Cushing syndrome, or a diagnosed genetic or syndromic form of obesity?\")",
+    "label": "Hormone or genetic obesity",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Have obesity induced by other endocrinologic disorders, for example, Cushing syndrome, or diagnosed monogenetic or syndromic forms of obesity, for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome.",
+        "page": 47
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-23",
+    "item": "17",
+    "side": "refuse",
+    "expr": "ask(\"Was your eGFR below 15 mL/min/1.73 m2 at Visit 1, calculated by the CKD-EPI cystatin-C equation and determined by the central laboratory?\") or ask(\"Is your eGFR at a level that contraindicates your concurrent oral antihyperglycemic medication according to its label in your country?\")",
+    "label": "eGFR exclusion",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology cystatin-C equation, as determined by central laboratory at Visit 1 or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-24",
+    "item": "18a",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known stomach emptying problem such as severe diabetic gastroparesis or gastric outlet obstruction?\") and judge(\"Is the gastric emptying abnormality clinically significant?\")",
+    "label": "Severe stomach emptying problem",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "Have a known clinically significant gastric emptying abnormality, for example, severe diabetic gastroparesis or gastric outlet obstruction),",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-25",
+    "item": "18b",
+    "side": "refuse",
+    "expr": "ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")",
+    "label": "Takes gut movement drugs long-term",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "or chronically take drugs that directly affect GI motility.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-26",
+    "item": "19",
+    "side": "refuse",
+    "expr": "(rheumatoid_arthritis or ask(\"Do you have another autoimmune disorder, such as lupus?\")) and ask(\"Is your autoimmune disorder currently active?\") and judge(\"In the investigator's opinion, is the autoimmune abnormality significant and likely to require concurrent systemic glucocorticoid treatment during the study?\")",
+    "label": "Active autoimmune disease needing steroids",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Have evidence of significant, active autoimmune abnormality, for example, lupus, rheumatoid arthritis, that, in the opinion of the investigator, is likely to require concurrent treatment with systemic glucocorticoids during the course of the study.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-27",
+    "item": "20a",
+    "side": "refuse",
+    "expr": "heart_attack_ever and ask(\"Did you have an acute heart attack within the past 90 days?\")",
+    "label": "Heart attack in past 90 days",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
+        "page": 48
+      },
+      {
+        "text": "Acute myocardial infarction",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-28",
+    "item": "20b",
+    "side": "refuse",
+    "expr": "stroke_ever and ask(\"Did you have a stroke within the past 90 days?\")",
+    "label": "Stroke in past 90 days",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
+        "page": 48
+      },
+      {
+        "text": "Cerebrovascular accident (stroke)",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-29",
+    "item": "20c",
+    "side": "refuse",
+    "expr": "ask(\"Have you had coronary artery revascularization within the past 90 days?\")",
+    "label": "Heart artery procedure in 90 days",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
+        "page": 48
+      },
+      {
+        "text": "Coronary Artery Revascularization",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-30",
+    "item": "20d",
+    "side": "refuse",
+    "expr": "ask(\"Have you had unstable angina within 90 days prior to Visit 1?\")",
+    "label": "Unstable angina within 90 days",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
+        "page": 48
+      },
+      {
+        "text": "Unstable angina, or",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-31",
+    "item": "20e",
+    "side": "refuse",
+    "expr": "heart_failure and ask(\"Were you hospitalized due to congestive heart failure within the past 90 days?\")",
+    "label": "Recent heart failure hospital stay",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
+        "page": 48
+      },
+      {
+        "text": "Hospitalization due to congestive heart failure.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-32",
+    "item": "21",
+    "side": "refuse",
+    "expr": "heart_failure and ask(\"Do you have New York Heart Association functional classification IV congestive heart failure?\")",
+    "label": "Severe Class IV heart failure",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Have New York Heart Association functional classification IV congestive heart failure.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-33",
+    "item": "22a",
+    "side": "refuse",
+    "expr": "ask(\"Do you have acute or chronic hepatitis, or a history of autoimmune hepatitis?\")",
+    "label": "Active, chronic, or autoimmune hepatitis",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Have acute or chronic hepatitis including a history of autoimmune hepatitis,",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-34",
+    "item": "22b",
+    "side": "refuse",
+    "expr": "ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+    "label": "Signs of other liver disease",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease,",
+        "page": 48
+      },
+      {
+        "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this trial if their ALT level is <3.0X the ULN for the reference range.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-35",
+    "item": "22c",
+    "side": "refuse",
+    "expr": "alt_x_upper_limit >= 3.0 or ast_x_upper_limit >= 3.0",
+    "label": "High ALT or AST liver enzyme",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "ALT or AST level ≥3.0X the ULN for the reference range",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-36",
+    "item": "22d",
+    "side": "refuse",
+    "expr": "alkaline_phosphatase_x_upper_limit >= 1.5",
+    "label": "High alkaline phosphatase level",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "ALP level ≥1.5X the ULN for the reference range",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-37",
+    "item": "22e",
+    "side": "refuse",
+    "expr": "bilirubin_x_upper_limit >= 1.5 and not ask(\"Do you have known Gilbert's syndrome?\")",
+    "label": "High bilirubin without Gilbert's syndrome",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "TBL level ≥1.5X the ULN for the reference range, except for cases of known Gilbert’s Syndrome",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-38",
+    "item": "22f",
+    "side": "refuse",
+    "expr": "hepatitis_b_now or ask(\"Have you tested positive for both hepatitis B core antibody (HBcAb) and hepatitis B virus DNA?\")",
+    "label": "Active hepatitis B infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Hepatitis B infection, defined as",
+        "page": 48
+      },
+      {
+        "text": "positive HBcAb and positive HBV DNA or",
+        "page": 48
+      },
+      {
+        "text": "positive hepatitis B surface antigen",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-39",
+    "item": "22g",
+    "side": "refuse",
+    "expr": "hepatitis_c_now and ask(\"Have you tested positive for hepatitis C antibody?\")",
+    "label": "Active hepatitis C infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Positive Hepatitis C antibody and positive HCV RNA.",
+        "page": 48
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-40",
+    "item": "23",
+    "side": "refuse",
+    "expr": "ask(\"Do you or a first-degree relative have a history of MTC or MEN2 syndrome?\")",
+    "label": "Personal or family MTC or MEN2",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-41",
+    "item": "24",
+    "side": "refuse",
+    "expr": "(egfr >= 60 and ask(\"Is your calcitonin level 20 ng/L or higher?\")) or (egfr < 60 and ask(\"Is your calcitonin level 35 ng/L or higher?\"))",
+    "label": "High calcitonin hormone level",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Have a calcitonin level determined by central laboratory at Visit 1 of",
+        "page": 49
+      },
+      {
+        "text": "≥20 ng/L, if eGFR ≥60 mL/min/1.73 m2, or",
+        "page": 49
+      },
+      {
+        "text": "≥35 ng/L, if eGFR <60 mL/min/1.73 m2.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-42",
+    "item": "25",
+    "side": "refuse",
+    "expr": "ask(\"Is your thyroid stimulating hormone level outside the normal reference range?\") and not (on_thyroid_hormone and ask(\"Do you have hypothyroidism that is clinically euthyroid and on stable thyroid replacement therapy for at least 60 days?\"))",
+    "label": "Abnormal thyroid hormone (TSH) level",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Have thyroid stimulating hormone levels outside the normal reference range for the central laboratory at Visit 1.",
+        "page": 49
+      },
+      {
+        "text": "Participants with hypothyroidism who are clinically euthyroid and on stable thyroid replacement therapy for at least 60 days prior to Visit 1 are acceptable exceptions to this criterion.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-43",
+    "item": "26",
+    "side": "refuse",
+    "expr": "cancer_other_than_skin_ever and (ask(\"Do you have an active or untreated cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ or Grade 1 prostate cancer?\") or (ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ or Grade 1 prostate cancer?\") and judge(\"Was that cancer a clinically significant malignancy?\")))",
+    "label": "Active or recent cancer",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy for less than 5 years.",
+        "page": 49
+      },
+      {
+        "text": "Exceptions: basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ or Grade 1 (for example, Gleason 6 or lower) prostate cancer.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-44",
+    "item": "27",
+    "side": "refuse",
+    "expr": "ask(\"Do you have any blood condition that may interfere with HbA1c measurement, such as hemolytic anemia or sickle cell disease?\")",
+    "label": "Blood disorder affecting HbA1c test",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Have any hematological condition that may interfere with HbA1c measurement (for example, hemolytic anemias, sickle cell disease).",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-45",
+    "item": "28a",
+    "side": "refuse",
+    "expr": "ask(\"Have you had active or unstable major depressive disorder, schizophrenia, bipolar disorder, or another serious mood or anxiety disorder within the last 2 years?\") and not judge(\"In the investigator's opinion, has the psychiatric condition been stable for the past 2 years and is it expected to remain stable throughout the study?\")",
+    "label": "Unstable serious mental health disorder",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Have a history of active or unstable major depressive disorder or other severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder, within the last 2 years",
+        "page": 49
+      },
+      {
+        "text": "Note: In the investigator’s opinion, individuals whose disease state is considered stable for the past 2 years and expected to remain stable throughout the course of the study may be considered for inclusion if they do not meet exclusion criterion #39 regarding weight gain-promoting concomitant medications.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-46",
+    "item": "28b",
+    "side": "refuse",
+    "expr": "judge(\"In the investigator's opinion, does the person have any significant mental health disorder that may put them at higher risk of study participation?\")",
+    "label": "Mental disorder risking study safety",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "In the investigator’s opinion, have any significant mental health disorder that may put the individual at higher risk of study participation.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-47",
+    "item": "29",
+    "side": "refuse",
+    "expr": "depression_score >= 15",
+    "label": "PHQ-9 depression score 15+",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Have a PHQ-9 score of 15 or more at Visit 1 or Visit 3.",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-48",
+    "item": "30",
+    "side": "refuse",
+    "expr": "judge(\"In the judgment of the investigator, is the person actively suicidal and therefore at significant risk for suicide?\")",
+    "label": "Actively suicidal per study doctor",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Are, in the judgment of the investigator, actively suicidal and therefore deemed to be at significant risk for suicide",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-49",
+    "item": "31a",
+    "side": "refuse",
+    "expr": "ask(\"Have you answered yes to Question 4 or Question 5 on the Suicidal Ideation portion of the C-SSRS for thoughts within the past month?\")",
+    "label": "Recent suicidal thoughts on C-SSRS",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Have answered “yes” to either Question 4 or Question 5 on the “Suicidal Ideation” portion of the C-SSRS and the ideation occurred within the past month prior to Visit 1 or Visit 3",
+        "page": 49
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-50",
+    "item": "31b",
+    "side": "refuse",
+    "expr": "ask(\"Have you answered yes to any suicide-related behavior on the Suicidal Behavior portion of the C-SSRS within the past month?\")",
+    "label": "Recent suicidal behavior on C-SSRS",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "0E4 0=BF4A43 PH4BQ C> 0=H >5 C74 BD82834-A4;0C43 1470E8>AB >= C74 PSuicidal B470E8>AQ",
+        "page": 50
+      },
+      {
+        "text": "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: quote 1 absent on page 50 and the next page"
+  },
+  {
+    "id": "NCT05872620-51",
+    "item": "32",
+    "side": "refuse",
+    "expr": "judge(\"In the investigator's opinion, does the person have any other condition, unwillingness, or inability that might jeopardize their safety or compliance with the protocol?\")",
+    "label": "Doctor sees safety or compliance risk",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
+        "page": 50
+      },
+      {
+        "text": "2A8C4A80  F7827 8= C74 8=E4BC860C>ARB >?8=8>=  <867C 94>?0A38I4 C74 ?0AC828?0=CRB B054CH  5>A",
+        "page": 50
+      },
+      {
+        "text": "example, hypersensitivity or contraindication) or compliance with the protocol (for example, recreational drug use or alcohol abuse).",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: quote 2 absent on page 50 and the next page"
+  },
+  {
+    "id": "NCT05872620-52",
+    "item": "33",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a planned surgery, other than a minor surgical procedure, to occur during the study?\")",
+    "label": "Planned major surgery during study",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "At the time of screening have a planned surgery (except for minor surgical procedures) to occur during the course of the study.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-53",
+    "item": "34",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had acute or chronic pancreatitis?\")",
+    "label": "Ever had pancreatitis",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "Had chronic or acute pancreatitis any time prior to Visit 1.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-54",
+    "item": "35",
+    "side": "refuse",
+    "expr": "ask(\"Have you had an organ transplant or are you awaiting an organ transplant, other than a corneal transplant?\")",
+    "label": "Had or awaiting organ transplant",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Have had a transplanted organ or awaiting an organ transplant.",
+        "page": 50
+      },
+      {
+        "text": "Exception: corneal transplants (keratoplasty).",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-55",
+    "item": "36a",
+    "side": "refuse",
+    "expr": "ask(\"Have you taken any prohibited glucose-lowering medications within the past 90 days?\")",
+    "label": "Recent prohibited diabetes medicines",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1,",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05872620-56",
+    "item": "36b",
+    "side": "refuse",
+    "expr": "(on_insulin or ask(\"Have you used insulin therapy within the past 90 days?\")) and not ask(\"Was your insulin use only for gestational diabetes or acute, temporary use such as for acute illness, hospitalization, or elective surgery?\")",
+    "label": "Insulin use in past 90 days",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes or acute, temporary use of",
+        "page": 50
+      },
+      {
+        "text": "8=BD;8=  K   30HB   5>A 4G0<?;4  5>A 02DC4 8;;=4BB  7>B?8C0;8I0C8>=  4;42C8E4 BDA64AH.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: quote 2 absent on page 50 and the next page"
+  },
+  {
+    "id": "NCT05872620-57",
+    "item": "37",
+    "side": "refuse",
+    "expr": "(on_steroid_pills and ask(\"Have you been taking systemic corticosteroid pills for more than 14 days?\")) or ask(\"Have you received chronic systemic glucocorticoid therapy for more than 14 days, excluding topical, eye, nasal, inhaled, or joint injections, within the past 90 days?\")",
+    "label": "Chronic systemic steroid use",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Are receiving chronic (>14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, inhaled preparations or intra-articular) or have received such therapy within 90 days prior to Visit 1, or between Visits 1 and 3.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-58",
+    "item": "38",
+    "side": "refuse",
+    "expr": "ask(\"Have you used any weight loss drugs or alternative remedies, including herbal or nutritional supplements, within the past 180 days?\")",
+    "label": "Recent weight loss drugs or remedies",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have used any weight loss drugs or alternative remedies, including herbal or nutritional supplements, within 180 days prior to Visit 1, or between Visit 1 and Visit 3 (See Section 10.8 for more details).",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-59",
+    "item": "39",
+    "side": "refuse",
+    "expr": "ask(\"Within the past 12 months, have you started or changed the dose of any medication that may cause significant weight gain, including tricyclic antidepressants, atypical antipsychotics, or mood stabilizers?\")",
+    "label": "Recent weight-gain drug change",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have initiated treatment with, or changed dose of, medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers (See Section 10.8 for more details), within 12 months prior to Visit 1.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-60",
+    "item": "40",
+    "side": "refuse",
+    "expr": "ask(\"Have you started implantable or injectable contraceptives, other than an intrauterine device, within the past 18 months?\")",
+    "label": "Recent implant or shot birth control",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have started implantable or injectable contraceptives within 18 months prior to Visit 1.",
+        "page": 50
+      },
+      {
+        "text": "Note: Intrauterine devices are acceptable.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-61",
+    "item": "42",
+    "side": "refuse",
+    "expr": "ask(\"Do you have known allergies or intolerance to GLP-1 receptor agonists?\")",
+    "label": "Allergy to GLP-1 drugs",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have known allergies or intolerance to GLP-1 RA.",
+        "page": 50
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-62",
+    "item": "43",
+    "side": "refuse",
+    "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study investigating LY3502970 after receiving at least 1 dose?\")",
+    "label": "Previously took this study drug",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Have previously completed or withdrawn from this study or any other study investigating LY3502970 after receiving at least 1 dose of study intervention.",
+        "page": 51
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-63",
+    "item": "44",
+    "side": "refuse",
+    "expr": "ask(\"Are you currently enrolled in another clinical study involving an investigational product?\") or (ask(\"Are you currently enrolled in any other type of medical research?\") and judge(\"Is that medical research judged not to be scientifically or medically compatible with this study?\"))",
+    "label": "Currently in another clinical study",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Are currently enrolled in any other clinical study involving an investigational product or any other type of medical research judged not to be scientifically or medically compatible with this study.",
+        "page": 51
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-64",
+    "item": "45",
+    "side": "refuse",
+    "expr": "ask(\"Have you participated in a clinical study and received active or placebo treatment within the past 90 days?\")",
+    "label": "In another study within 90 days",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Have participated in a clinical study and received treatment, whether active or placebo within 90 days prior to Visit 1.",
+        "page": 51
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-65",
+    "item": "46",
+    "side": "refuse",
+    "expr": "ask(\"Are you investigator site personnel directly affiliated with this study, or their spouse, legal partner, parent, child, or sibling?\")",
+    "label": "Study site staff or immediate family",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Are investigator site personnel directly affiliated with this study and/or their immediate family. Immediate family is defined as a spouse, legal partner, parent, child, or sibling, whether biological or legally adopted.",
+        "page": 51
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05872620-66",
+    "item": "47",
+    "side": "refuse",
+    "expr": "ask(\"Are you a Lilly employee or an employee of a third party involved in the study who requires exclusion of their employees?\")",
+    "label": "Sponsor or study partner employee",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Are Lilly employees or are employees of any third party involved in the study who require exclusion of their employees.",
+        "page": 51
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  }
+]

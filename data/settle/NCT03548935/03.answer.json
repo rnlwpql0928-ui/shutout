@@ -1,0 +1,16 @@
+{
+  "why": "Both readings identify real exclusions, and READING 1 correctly uses ask for a recent TIA because no listed fact covers it.",
+  "rule": {
+    "item": "22",
+    "side": "refuse",
+    "expr": "ask(\"Did you have a transient ischaemic attack (TIA) in the past 60 days?\")",
+    "label": "Mini-stroke in last 60 days",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+        "page": 27
+      }
+    ]
+  }
+}

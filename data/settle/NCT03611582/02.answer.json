@@ -1,0 +1,16 @@
+{
+  "why": "The exclusion concerns any history of type 1 diabetes, which must be asked directly because the available proxy can both misclassify other diabetes and miss such histories.",
+  "rule": {
+    "item": "6.2-2a",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had type 1 diabetes?\")",
+    "label": "History of type 1 diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "History of type 1",
+        "page": 25
+      }
+    ]
+  }
+}

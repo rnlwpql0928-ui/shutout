@@ -1,0 +1,24 @@
+{
+  "why": "The words require non-NAFLD signs and symptoms, not merely a liver diagnosis, and permit NAFLD only when ALT is <3.0x ULN.",
+  "rule": {
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Do you have signs and symptoms of any liver disease other than nonalcoholic fatty liver disease?\") or (ask(\"Do you have nonalcoholic fatty liver disease?\") and alt_x_upper_limit >= 3.0)",
+    "label": "Other liver disease and ALT",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+        "page": 74
+      },
+      {
+        "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this",
+        "page": 74
+      },
+      {
+        "text": "trial if their ALT level is <3.0x the ULN for the reference range.",
+        "page": 74
+      }
+    ]
+  }
+}

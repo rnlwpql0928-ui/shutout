@@ -1,0 +1,16 @@
+{
+  "why": "Reading 1 is too broad about diabetes type and coma, while Reading 2 omits type 2 diabetes and the ketoacidosis and hyperosmolar exclusions.",
+  "rule": {
+    "item": "6",
+    "side": "refuse",
+    "expr": "(diabetes and ask(\"Is your diabetes type 1 or type 2?\")) or ask(\"Have you ever had ketoacidosis, a hyperosmolar state, or hyperosmolar coma?\")",
+    "label": "Diabetes types or hyperglycemic crises",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Have type 1 diabetes mellitus (T1DM) or T2DM, history of ketoacidosis, or hyperosmolar state/coma",
+        "page": 51
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "why": "This is a real exclusion, and the ask term covers liver dysfunction and other liver disease not captured by the listed facts.",
+  "rule": {
+    "item": "6",
+    "side": "refuse",
+    "expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
+    "label": "Liver disease or poor liver function",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Liver disease or dysfunction, including:",
+        "page": 41
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "why": "Neither reading is complete: Reading 1 omits the gemfibrozil and PCSK9 requirements, while Reading 2 omits the fibrate exception, consistent daily timing, and statin documentation requirement.",
+  "rule": {
+    "item": "7",
+    "side": "admit",
+    "expr": "judge(\"Has the investigator determined, using medical judgment and available sources, that the patient is on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies?\") and ask(\"Have your lipid-modifying therapy doses and regimens been stable for at least 4 weeks before Screening Visit S1 (at least 6 weeks for fibrates) and taken at a consistent time each day?\") and not takes(\"gemfibrozil\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are your reasons for not using high-intensity statin dosing documented?\")) and (not ask(\"Are you currently using a PCSK9 inhibitor?\") or ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) and (not ask(\"Have you discontinued an investigational or commercial PCSK9 inhibitor?\") or ask(\"Was your last dose at least 4 months before Screening Visit S1?\"))",
+    "label": "Stable maximally tolerated lipid therapy",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates",
+        "page": 37
+      },
+      {
+        "text": "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented.",
+        "page": 37
+      },
+      {
+        "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy.",
+        "page": 37
+      },
+      {
+        "text": "gemfibrozil is not allowed",
+        "page": 37
+      },
+      {
+        "text": "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day.",
+        "page": 38
+      },
+      {
+        "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
+        "page": 38
+      },
+      {
+        "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
+        "page": 38
+      }
+    ]
+  }
+}

@@ -1,0 +1,870 @@
+[
+  {
+    "id": "NCT01492361-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "triglycerides >= 135 and triglycerides < 500",
+    "label": "Triglycerides 135 to under 500",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Fasting TG levels of ≥135 mg/dL and <500 mg/dL.",
+        "page": 39
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-02",
+    "item": "2",
+    "side": "admit",
+    "expr": "on_statin and ask(\"Have you been on the same daily dose of the same statin for at least 28 days?\") and (not takes(\"ezetimibe\") or ask(\"Have you been on the same daily dose of ezetimibe for at least 28 days?\")) and ldl > 40 and ldl <= 100",
+    "label": "Stable statin with target LDL cholesterol",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "On stable therapy with a statin (with or without ezetimibe),",
+        "page": 39
+      },
+      {
+        "text": "LDL-C >40 mg/dL and ≤100 mg/dL",
+        "page": 39
+      },
+      {
+        "text": "same daily dose of the same statin for at least 28 days before the lipid qualification measurements (TG and LDL-C)",
+        "page": 39
+      },
+      {
+        "text": "same daily dose of ezetimibe for at least 28 days before the lipid qualification measurements (TG and LDL-C).",
+        "page": 39
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-03",
+    "item": "3",
+    "side": "admit",
+    "expr": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
+    "label": "Heart disease or high-risk diabetes",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
+        "page": 39
+      },
+      {
+        "text": "Documented multivessel CAD (one or more >50% stenoses in two major epicardial coronary arteries – with or without antecedent revascularization)",
+        "page": 39
+      },
+      {
+        "text": "Documented prior MI",
+        "page": 39
+      },
+      {
+        "text": "Hospitalization for high-risk NSTE-ACS (with objective evidence of ischemia: ST-segment deviation or biomarker positivity)",
+        "page": 39
+      },
+      {
+        "text": "Documented prior ischemic stroke",
+        "page": 40
+      },
+      {
+        "text": "Symptomatic carotid artery disease with ≥50% carotid arterial stenosis",
+        "page": 40
+      },
+      {
+        "text": "Asymptomatic carotid artery disease with ≥70% carotid arterial stenosis per angiography or duplex ultrasound",
+        "page": 40
+      },
+      {
+        "text": "History of carotid revascularization (catheter-based or surgical)",
+        "page": 40
+      },
+      {
+        "text": "ABI <0.9 with symptoms of intermittent claudication",
+        "page": 40
+      },
+      {
+        "text": "History of aorto-iliac or peripheral arterial intervention (catheter-based or surgical)",
+        "page": 40
+      },
+      {
+        "text": "CV Risk Category 2: defined as patients with:",
+        "page": 40
+      },
+      {
+        "text": "Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication AND",
+        "page": 40
+      },
+      {
+        "text": "Men and women ≥50 years of age AND",
+        "page": 40
+      },
+      {
+        "text": "One of the following at Visit 1 (additional risk factor for CVD):",
+        "page": 40
+      },
+      {
+        "text": "Men ≥55 years of age or women ≥65 years of age;",
+        "page": 40
+      },
+      {
+        "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1;",
+        "page": 40
+      },
+      {
+        "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication;",
+        "page": 40
+      },
+      {
+        "text": "HDL-C ≤40 mg/dL for men or ≤50 mg/dL for women;",
+        "page": 40
+      },
+      {
+        "text": "Hs-CRP >3.0 mg/L;",
+        "page": 40
+      },
+      {
+        "text": "Renal dysfunction: CrCL >30 and <60 mL/min;",
+        "page": 40
+      },
+      {
+        "text": "Retinopathy, defined as any of the following: non-proliferative retinopathy, preproliferative retinopathy, proliferative retinopathy, maculopathy, advanced diabetic eye disease or a history of photocoagulation;",
+        "page": 40
+      },
+      {
+        "text": "Micro- or macroalbuminuria. Microalbuminuria is defined as either a positive micral or other strip test, an albumin creatinine ratio ≥2.5 mg/mmol or an albumin excretion rate on timed collection ≥20 mg/min all on at least two successive occasions; macroalbuminuria, defined as albustix or other dipstick evidence of gross proteinuria, an albumin:creatinine ratio ≥25 mg/mmol or an albumin excretion rate on timed collection ≥200 mg/min all on at least two successive occasions;",
+        "page": 40
+      },
+      {
+        "text": "ABI <0.9 without symptoms of intermittent claudication",
+        "page": 40
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "open",
+    "open_reason": "no answer was written for this item"
+  },
+  {
+    "id": "NCT01492361-04",
+    "item": "4a",
+    "side": "refuse",
+    "expr": "pregnant",
+    "label": "Currently pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Women may be enrolled if all 3 of the following criteria are met:",
+        "page": 41
+      },
+      {
+        "text": "They are not pregnant;",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-05",
+    "item": "4b",
+    "side": "refuse",
+    "expr": "breastfeeding",
+    "label": "Currently breastfeeding",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Women may be enrolled if all 3 of the following criteria are met:",
+        "page": 41
+      },
+      {
+        "text": "They are not breastfeeding;",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-06",
+    "item": "4c",
+    "side": "refuse",
+    "expr": "not male and ask(\"Do you plan on becoming pregnant during the study?\")",
+    "label": "Plans to get pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Women may be enrolled if all 3 of the following criteria are met:",
+        "page": 41
+      },
+      {
+        "text": "They do not plan on becoming pregnant during the study.",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-07",
+    "item": "5",
+    "side": "admit",
+    "expr": "male or ask(\"Before signing the informed consent form, had you had a hysterectomy, tubal ligation or bilateral oophorectomy?\") or ask(\"Has it been at least 1 year since your last menstrual period, or do you have a follicle-stimulating hormone level in a menopausal range?\") or ask(\"Was your urine pregnancy test negative before randomization?\")",
+    "label": "Pregnancy test if childbearing potential",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Women of child-bearing potential must have a negative urine pregnancy test before randomization.",
+        "page": 41
+      },
+      {
+        "text": "Women are not considered to be of childbearing potential if they meet one of the following criteria",
+        "page": 41
+      },
+      {
+        "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
+        "page": 41
+      },
+      {
+        "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-08",
+    "item": "6",
+    "side": "admit",
+    "expr": "male or ask(\"Have you had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form?\") or ask(\"Has it been at least 1 year since your last menstrual period, or is your FSH level in a menopausal range?\") or ask(\"Are your sexual partners surgically sterile or are you abstinent?\") or promise(\"Use an effective method of avoiding pregnancy from screening to the end of the study\")",
+    "label": "Agree to avoid pregnancy",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
+        "page": 41
+      },
+      {
+        "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
+        "page": 41
+      },
+      {
+        "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-09",
+    "item": "7",
+    "side": "admit",
+    "expr": "promise(\"Give written informed consent before screening\") and promise(\"Follow the study schedules\") and ask(\"Do you understand the study procedures?\")",
+    "label": "Understands and consents",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Understanding of the study procedures, willing to adhere to the study schedules",
+        "page": 41
+      },
+      {
+        "text": "agreement to participate in the study by giving written informed consent prior to screening",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-10",
+    "item": "8",
+    "side": "admit",
+    "expr": "promise(\"maintain current dietary regimen and normal activity routines throughout the study\")",
+    "label": "Keep current diet and activity",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Agree to maintain their current dietary regimen, and to not alter their normal activity routines maintain through the duration of the study.",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-11",
+    "item": "1",
+    "side": "refuse",
+    "expr": "heart_failure and ask(\"Do you have severe (class IV) heart failure?\")",
+    "label": "Severe class IV heart failure",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Severe (class IV) heart failure.",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-12",
+    "item": "2",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a life-threatening disease other than cardiovascular disease expected to result in death within the next 2 years?\")",
+    "label": "Life-threatening non-heart disease",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Any life-threatening disease expected to result in death within the next 2 years (other than CVD).",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-13",
+    "item": "3a",
+    "side": "refuse",
+    "expr": "cirrhosis",
+    "label": "Has liver cirrhosis",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Active severe liver disease (evaluated at Visit 1): cirrhosis,",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-14",
+    "item": "3b",
+    "side": "refuse",
+    "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have active hepatitis of another type?\")",
+    "label": "Has active hepatitis",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Active severe liver disease (evaluated at Visit 1):",
+        "page": 41
+      },
+      {
+        "text": "active hepatitis,",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-15",
+    "item": "3c",
+    "side": "refuse",
+    "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+    "label": "Liver enzymes above 3x normal",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Active severe liver disease (evaluated at Visit 1):",
+        "page": 41
+      },
+      {
+        "text": "ALT or AST >3 x ULN,",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-16",
+    "item": "3d",
+    "side": "refuse",
+    "expr": "bilirubin_x_upper_limit > 2 and ask(\"Do you have biliary obstruction?\")",
+    "label": "Biliary obstruction with high bilirubin",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Active severe liver disease (evaluated at Visit 1):",
+        "page": 41
+      },
+      {
+        "text": "biliary obstruction with hyperbilirubinemia (total bilirubin >2 x ULN).",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-17",
+    "item": "3",
+    "side": "refuse",
+    "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+    "label": "ALT or AST too high",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "ALT or AST >3 x ULN",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-18",
+    "item": "4",
+    "side": "refuse",
+    "expr": "a1c > 10.0",
+    "label": "Blood sugar A1c over 10 percent",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Hemoglobin A1c >10.0% at screening (Visit 1).",
+        "page": 41
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-19",
+    "item": "5",
+    "side": "refuse",
+    "expr": "systolic_bp >= 200 or diastolic_bp >= 100",
+    "label": "Very high blood pressure",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "Poorly controlled hypertension: blood pressure ≥200 systolic mmHg OR ≥100 mmHg diastolic (despite antihypertensive therapy).",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-20",
+    "item": "6",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a planned coronary intervention such as a stent or heart bypass?\") or ask(\"Do you have any planned non-cardiac major surgery?\")",
+    "label": "Planned intervention or surgery",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Planned coronary intervention (such as stent placement or heart bypass) or any non-cardiac major surgical procedure.",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-21",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Have you been diagnosed with familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
+    "label": "Rare inherited lipid disorder",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Known familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)].",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-22",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Do you have apolipoprotein C-II deficiency?\")",
+    "label": "Apolipoprotein C-II deficiency",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "apolipoprotein C-II deficiency",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-23",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Do you have familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
+    "label": "Familial dysbetalipoproteinemia",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "familial dysbetalipoproteinemia (Fredrickson Type III)",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-24",
+    "item": "8a",
+    "side": "refuse",
+    "expr": "ask(\"Have you participated in another clinical trial involving an investigational agent within the past 90 days?\")",
+    "label": "Recent investigational drug trial",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Participation in another clinical trial involving an investigational agent within 90 days prior to screening (Visit 1).",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-25",
+    "item": "8b",
+    "side": "admit",
+    "expr": "promise(\"not participate in any other investigational medication or medical device trial while participating in this study\")",
+    "label": "No other trials during study",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Patients cannot participate in any other investigational medication or medical device trial while participating in this study.",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-26",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Are you intolerant or allergic to statin therapy?\")",
+    "label": "Cannot tolerate statin medicines",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Intolerance or hypersensitivity to statin therapy.",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-27",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever had acute or chronic pancreatitis?\")",
+    "label": "Ever had pancreatitis",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "History of acute or chronic pancreatitis.",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-28",
+    "item": "11",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known allergy or hypersensitivity to fish oil products?\")",
+    "label": "Allergic to fish oil products",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Known hypersensitivity to fish oil products.",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-29",
+    "item": "12a",
+    "side": "refuse",
+    "expr": "(takes(\"niacin\") and ask(\"Is your niacin dose above 200 mg/day?\")) or ask(\"Have you used niacin over 200 mg/day or fibrates in the last 28 days, or do you plan to use them during the study?\")",
+    "label": "Recent or planned niacin or fibrates",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Patients are excluded if they used niacin >200 mg/day or fibrates during the last 28 days before Visit 1, during the screening period and/or plan to use during the treatment/follow-up period of the study;",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-30",
+    "item": "12b",
+    "side": "refuse",
+    "expr": "ask(\"Do you take or plan to take prescription omega-3 fatty acid medications (containing EPA and/or DHA) during the study, or are you unable to complete a 28-day washout if used in the last 28 days?\")",
+    "label": "Uses prescription omega-3 medicines",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Patients are excluded if they take any omega-3 fatty acid medications (prescription medicines containing EPA and/or DHA) during the screening period (after Visit 1) and/or plan to use during the treatment/follow-up period of the study.",
+        "page": 42
+      },
+      {
+        "text": "patients who are taking omega-3 fatty acid medications during the last 28 days before Visit 1 need to go through a washout period of at least 28 days after their last use",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-31",
+    "item": "12c",
+    "side": "refuse",
+    "expr": "ask(\"Do you use or plan to use dietary supplements containing omega-3 fatty acids (such as flaxseed, fish, krill, or algal oils) during the study, or are you unable to complete a 28-day washout if taking over 300 mg/day of EPA and DHA in the last 28 days?\")",
+    "label": "Uses omega-3 dietary supplements",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Patients are excluded if they use dietary supplements containing omega-3 fatty acids (e.g., flaxseed, fish, krill, or algal oils) during the screening period (after Visit 1) and/or plan to use during the treatment/follow-up period of the study.",
+        "page": 42
+      },
+      {
+        "text": "patients who are taking >300 mg/day omega-3 fatty acids (combined amount of EPA and DHA) within 28 days before Visit 1, need to go through a washout period of at least 28 days since their last use",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-32",
+    "item": "12d",
+    "side": "refuse",
+    "expr": "ask(\"Do you use or plan to use bile acid sequestrants during the study, or are you unable to complete a 7-day washout if used within the last 7 days?\")",
+    "label": "Uses bile acid sequestrant medicines",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Patients are excluded if they use bile acid sequestrants during the screening period (after Visit 1) and/or plan to use during the treatment/follow-up period of the study.",
+        "page": 42
+      },
+      {
+        "text": "patients who are taking bile acid sequestrants within 7 days before Visit 1, need to go through a washout period of at least 7 days since their last use",
+        "page": 42
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-33",
+    "item": "13a",
+    "side": "refuse",
+    "expr": "(takes(\"tamoxifen\") or on_thyroid_hormone or on_steroid_pills or blood_pressure_drug_kinds > 0 or ask(\"Do you take estrogens, progestins, injected systemic corticosteroids, or HIV-protease inhibitors?\")) and ask(\"Has your dose of any of these medications changed within the last 28 days?\")",
+    "label": "Unstable dose of certain medicines",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Treatment with tamoxifen, estrogens, progestins, thyroid hormone therapy, systemic corticosteroids (local, topical, inhalation, or nasal corticosteroids are allowed), HIV-protease inhibitors, and antihypertensive that have not been stable for ≥28 days prior",
+        "page": 42
+      },
+      {
+        "text": "to the qualifying lipid measurements (TG and LDL-C) during screening.",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: 0 is absent from the quotes"
+  },
+  {
+    "id": "NCT01492361-34",
+    "item": "13",
+    "side": "refuse",
+    "expr": "ask(\"Has your antihypertensive dose changed within 28 days before your lipid measurements?\")",
+    "label": "Unstable blood pressure medicine",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "antihypertensive that have not been stable for ≥28 days prior",
+        "page": 42
+      },
+      {
+        "text": "to the qualifying lipid measurements (TG and LDL-C) during screening",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the answer's rule is not in reading form"
+  },
+  {
+    "id": "NCT01492361-35",
+    "item": "13b",
+    "side": "refuse",
+    "expr": "takes(\"cyclophosphamide\") or ask(\"Do you use or plan to use cyclophosphamide or systemic retinoids during the study, or have you used them within the last 28 days without a 28-day washout?\")",
+    "label": "Uses cyclophosphamide or systemic retinoids",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Patients are excluded if they use cyclophosphamide or systemic retinoids during the screening period (after Visit 1) and/or plan to use during the treatment/follow-up period of the study.",
+        "page": 43
+      },
+      {
+        "text": "patients who are taking these medications within 28 days before Visit 1, need to go through a washout period of at least 28 days since their last use",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-36",
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Have you been diagnosed with AIDS (not just HIV positive without AIDS)?\")",
+    "label": "Diagnosed with AIDS",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Known to have AIDS (patients who are HIV positive without AIDS are allowed).",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-37",
+    "item": "15",
+    "side": "refuse",
+    "expr": "dialysis or ask(\"Is your creatinine clearance (CrCL) under 30 mL/min?\")",
+    "label": "On dialysis or weak kidneys",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Requirement for peritoneal dialysis or hemodialysis for renal insufficiency or if creatinine clearance (CrCL) <30 mL/min.",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-38",
+    "item": "16",
+    "side": "refuse",
+    "expr": "ask(\"Do you have an unexplained creatine kinase level above 10 times the upper limit of normal, or elevated creatine kinase due to a known muscle disease?\")",
+    "label": "High creatine kinase or muscle disease",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Unexplained creatine kinase concentration >10 × ULN or creatine kinase elevation due to known muscle disease (e.g., polymyositis, mitochondrial dysfunction) at Visit 1.",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-39",
+    "item": "17",
+    "side": "refuse",
+    "expr": "judge(\"condition or therapy might pose a risk to the patient or make participation not in the patient's best interest\")",
+    "label": "Doctor thinks study is unsafe",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Any condition or therapy which, in the opinion of the investigator, might pose a risk to the patient or make participation in the study not in the patient’s best interest.",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-40",
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\")",
+    "label": "Recent drug or alcohol abuse",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "Drug or alcohol abuse within the past 6 months",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT01492361-41",
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\") and ask(\"Are you unable or unwilling to abstain from drug abuse and excessive alcohol consumption (on average more than 2 units of alcohol per day) during the study?\")",
+    "label": "Recent drug or alcohol abuse",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "Drug or alcohol abuse within the past 6 months, and unable/unwilling to abstain from drug abuse and excessive alcohol consumption during the study.",
+        "page": 43
+      },
+      {
+        "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT01492361-42",
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Do you drink on average more than 2 units of alcohol per day?\")",
+    "label": "Drinks too much alcohol",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "The sentence defines excessive alcohol consumption but does not state that it affects eligibility."
+  },
+  {
+    "id": "NCT01492361-43",
+    "item": "19",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a mental or psychological impairment, or any other reason to expect difficulty complying with the study or understanding its goal and risks?\")",
+    "label": "Cannot follow the study",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Mental/psychological impairment or any other reason to expect patient difficulty in complying with the requirements of the study or understanding the goal and potential risks of participating in the study",
+        "page": 43
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  }
+]

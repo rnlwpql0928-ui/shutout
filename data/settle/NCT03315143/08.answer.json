@@ -1,0 +1,1 @@
+{"why":"The words exclude any disease with evidence of malabsorption, a medical fact not covered by the listed facts.","rule":{"item":"E 18","side":"refuse","expr":"ask(\"Do you have any disease with evidence of malabsorption?\")","label":"Disease with malabsorption","topic":"gut","quotes":[{"text":"any diseases with evidence of malabsorption","page":48}]}}

@@ -1,0 +1,887 @@
+[
+  {
+    "id": "NCT05011513-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "age >= 18",
+    "label": "Age 18 or older",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "Participants ≥18 years of age (or the minimum country-specific age of consent if >18) at the time of the Screening Visit.",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-02",
+    "item": "1",
+    "side": "admit",
+    "expr": "past_menopause or promise(\"use a highly effective method of contraception\")",
+    "label": "Must use birth control if fertile",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "All fertile participants must agree to use a highly effective method of contraception.",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-03",
+    "item": "2",
+    "side": "admit",
+    "expr": "ask(\"Have you had a positive SARS-CoV-2 RT-PCR, molecular, or antigen test from a specimen collected within the past 5 days with the result available?\")",
+    "label": "Positive COVID-19 test within 5 days",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Confirmed SARS-CoV-2 infection as determined by RT-PCR in any specimen collected within 5 days prior to randomization.",
+        "page": 36
+      },
+      {
+        "text": "other molecular or antigen tests that detect viral RNA or protein are allowed. The test result must be available to confirm eligibility.",
+        "page": 36
+      },
+      {
+        "text": "Participants may be enrolled based on positive results of a rapid SARS-CoV-2 antigen test performed at screening.",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-04",
+    "item": "3",
+    "side": "admit",
+    "expr": "ask(\"Did your COVID-19 signs or symptoms first start within the past 5 days?\") and ask(\"Do you still have at least one specified COVID-19 sign or symptom today?\")",
+    "label": "COVID-19 symptoms started within 5 days",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Initial onset of signs/symptoms attributable to COVID-19 within 5 days prior to the day of randomization and at least 1 of the specified signs/symptoms attributable to COVID-19 present on the day of randomization (see Appendix 9 for criteria).",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-05",
+    "item": "4",
+    "side": "admit",
+    "expr": "promise(\"comply with all scheduled visits, treatment plan, laboratory tests, lifestyle considerations, and other study procedures\")",
+    "label": "Willing to follow all study rules",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Participants who are willing and able to comply with all scheduled visits, treatment plan, laboratory tests, lifestyle considerations, and other study procedures.",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-06",
+    "item": "5",
+    "side": "admit",
+    "expr": "promise(\"give signed informed consent and follow the protocol requirements and restrictions\")",
+    "label": "Can sign informed consent",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Capable of giving signed informed consent as described in Appendix 1, which includes compliance with the requirements and restrictions listed in the ICD and in this protocol.",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-07",
+    "item": "1",
+    "side": "admit",
+    "expr": "vague(\"at least 1 characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
+    "label": "High-risk COVID-19 condition",
+    "topic": "covid_19_severity_risk",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-08",
+    "item": "1",
+    "side": "refuse",
+    "expr": "age >= 65",
+    "label": "Age 65 or older",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "≥65 years of age;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-09",
+    "item": "1",
+    "side": "refuse",
+    "expr": "bmi >= 30",
+    "label": "BMI 30 or higher",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "BMI≥30 kg/m2;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-10",
+    "item": "1",
+    "side": "refuse",
+    "expr": "smoker_now and smoked_ever",
+    "label": "Current smoker with 100+ cigarettes",
+    "topic": "habits",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Current smoker (cigarette smoking within the past 30 days) and history of at least 100 lifetime cigarettes;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-11",
+    "item": "1",
+    "side": "refuse",
+    "expr": "copd or (asthma_now and ask(\"Does your asthma require daily prescribed therapy?\")) or ask(\"Do you have any other chronic lung disease?\")",
+    "label": "Chronic lung disease",
+    "topic": "lungs",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Chronic lung disease (if asthma, requires daily prescribed therapy);",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-12",
+    "item": "1",
+    "side": "refuse",
+    "expr": "hypertension",
+    "label": "High blood pressure diagnosis",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Known diagnosis of hypertension;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-13",
+    "item": "1",
+    "side": "admit",
+    "expr": "heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you ever been prescribed nitroglycerin for your angina?\"))) or ask(\"Have you ever had a transient ischemic attack (TIA), CABG, PCI, carotid endarterectomy, or aortic bypass?\")",
+    "label": "History of cardiovascular disease",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass;",
+        "page": 37
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-14",
+    "item": "1",
+    "side": "refuse",
+    "expr": "diabetes",
+    "label": "Type 1 or 2 diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Type 1 or Type 2 diabetes mellitus;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-15",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Do you have chronic kidney disease (CKD)?\")",
+    "label": "Chronic kidney disease",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "CKD;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-16",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Do you have sickle cell disease?\")",
+    "label": "Sickle cell disease",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Sickle cell disease;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-17",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a neurodevelopmental disorder (such as cerebral palsy or Down's syndrome) or another condition that confers medical complexity (such as a genetic or metabolic syndrome or severe congenital anomaly)?\")",
+    "label": "Brain development or complex medical disorder",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Neurodevelopmental disorders (eg, cerebral palsy, Down’s syndrome) or other conditions that confer medical complexity (eg, genetic or metabolic syndromes and severe congenital anomalies);",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-18",
+    "item": "1",
+    "side": "refuse",
+    "expr": "cancer_other_than_skin_ever and ask(\"Is your cancer active and not a localized skin cancer?\")",
+    "label": "Active cancer beyond local skin cancer",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Active cancer other than localized skin cancer, including those requiring treatment (including palliative treatment), as long as the treatment is not among the prohibited medications that must be administered/continued during the trial period;",
+        "page": 37
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-19",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Do you have medical-related technological dependence (such as CPAP not related to COVID-19)?\")",
+    "label": "Depends on medical equipment",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+        "page": 37
+      },
+      {
+        "text": "Medical-related technological dependence (eg, CPAP [not related to COVID-19]).",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-20",
+    "item": "2",
+    "side": "refuse",
+    "expr": "ask(\"Do you have an immunosuppressive disease (such as a bone marrow or organ transplant or primary immune deficiency)?\")",
+    "label": "Weakened immune system disease",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Immunosuppressive disease (eg, bone marrow or organ transplantation or primary immune deficiencies)",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-21",
+    "item": "2",
+    "side": "refuse",
+    "expr": "ask(\"Have you received corticosteroids equivalent to prednisone 20 mg or more daily for at least 14 consecutive days within the past 30 days?\")",
+    "label": "Recent high-dose steroid treatment",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "OR prolonged use of immune-weakening medications:",
+        "page": 38
+      },
+      {
+        "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry;",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-22",
+    "item": "2",
+    "side": "refuse",
+    "expr": "ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within 90 days prior to study entry?\")",
+    "label": "Recent immune-weakening treatment",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-23",
+    "item": "2",
+    "side": "refuse",
+    "expr": "ask(\"Do you have HIV infection with a CD4+ cell count below 200/mm3?\")",
+    "label": "HIV with very low CD4 cells",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "HIV infection with CD4+ cell count <200/mm3.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-24",
+    "item": "3",
+    "side": "refuse",
+    "expr": "ask(\"Have you ever been hospitalized for the medical treatment of COVID-19?\")",
+    "label": "Past hospital stay for COVID-19",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "History of hospitalization for the medical treatment of COVID-19.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-25",
+    "item": "4",
+    "side": "refuse",
+    "expr": "judge(\"currently needs hospitalization or is anticipated to need hospitalization within 48 hours after randomization\")",
+    "label": "Needs hospital care now or soon",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Current need for hospitalization or anticipated need for hospitalization within 48 hours after randomization in the clinical opinion of the site investigator (see Section 8.1.2).",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-26",
+    "item": "5",
+    "side": "refuse",
+    "expr": "ask(\"Prior to this illness, have you ever had a confirmed SARS-CoV-2 infection by an antigen or nucleic acid test?\")",
+    "label": "Earlier confirmed COVID-19 infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Prior to current disease episode, any confirmed SARS-CoV-2 infection, as determined by a molecular test (antigen or nucleic acid) from any specimen collection.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-27",
+    "item": "6",
+    "side": "refuse",
+    "expr": "hepatitis_b_now or hepatitis_c_now or cirrhosis or (liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic hepatic steatosis?\")) or ask(\"Have you ever had primary biliary cirrhosis, Child-Pugh class B or C, or acute liver failure?\")",
+    "label": "Active liver disease",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Known medical history of active liver disease (other than nonalcoholic hepatic steatosis), including chronic or active hepatitis B or C infection, primary biliary cirrhosis, Child-Pugh Class B or C or acute liver failure",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-28",
+    "item": "7",
+    "side": "refuse",
+    "expr": "dialysis or ask(\"Do you have known renal impairment?\")",
+    "label": "Dialysis or known kidney impairment",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Receiving dialysis or have known renal impairment.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-29",
+    "item": "8",
+    "side": "refuse",
+    "expr": "ask(\"Have you had known HIV infection with a viral load above 400 copies/mL within the past 6 months?\") or ask(\"Have you taken prohibited medications for HIV treatment within the past 6 months?\")",
+    "label": "Uncontrolled HIV or barred HIV drugs",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Known HIV infection with viral load >400 copies/mL or taking prohibited medications for HIV treatment (from known medical history within past 6 months of the screening visit) (Appendix 8).",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-30",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a suspected or confirmed active systemic infection other than COVID-19?\") and judge(\"the infection may interfere with evaluating response to the study intervention\")",
+    "label": "Another active body-wide infection",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Suspected or confirmed concurrent active systemic infection other than COVID-19 that may interfere with the evaluation of response to the study intervention.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-31",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Have you had any comorbidity requiring hospitalization or surgery within the past 7 days?\") or judge(\"has a comorbidity considered life threatening within 30 days prior to study entry\")",
+    "label": "Recent hospital, surgery, or deadly illness",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Any comorbidity requiring hospitalization and/or surgery within 7 days prior to study entry, or that is considered life threatening within 30 days prior to study entry, as determined by the investigator.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-32",
+    "item": "11",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a history of hypersensitivity to any component of the study intervention?\") or judge(\"has another contraindication to any component of the study intervention\")",
+    "label": "Allergic or unable to take drug",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "History of hypersensitivity or other contraindication to any of the components of the study intervention, as determined by the investigator.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-33",
+    "item": "12",
+    "side": "refuse",
+    "expr": "judge(\"has another medical or psychiatric condition or laboratory abnormality that may increase the risk of study participation or make the participant inappropriate for the study\")",
+    "label": "Doctor thinks study is unsafe",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-34",
+    "item": "12",
+    "side": "refuse",
+    "expr": "vague(\"Other medical or psychiatric condition\") or ask(\"Have you had suicidal ideation or behavior within the past year, or do you currently have active suicidal ideation or behavior?\")",
+    "label": "Other conditions and recent suicidality",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior",
+        "page": 38
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-35",
+    "item": "13",
+    "side": "refuse",
+    "expr": "ask(\"Are you using, or expected to use during treatment or for 4 days after, any medication or substance highly dependent on CYP3A4 for clearance that could cause serious or life-threatening events?\")",
+    "label": "Takes risky CYP3A4-cleared drugs",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Current or expected use of any medications or substances that are highly dependent on CYP3A4 for clearance and for which elevated plasma concentrations may be associated",
+        "page": 38
+      },
+      {
+        "text": "with serious and/or life-threatening events during treatment and for 4 days after the last dose of [NAME]/ritonavir (see Appendix 8).",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: quote 2 absent on page 38 and the next page"
+  },
+  {
+    "id": "NCT05011513-36",
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Have you used any strong CYP3A4-inducing medication or substance within the past 28 days, or will you use one during study treatment?\")",
+    "label": "Uses strong CYP3A4 inducer drugs",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Concomitant use of any medications or substances that are strong inducers of CYP3A4 are prohibited within 28 days prior to first dose of [NAME]/ritonavir and during study treatment (see Appendix 8).",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-37",
+    "item": "15",
+    "side": "refuse",
+    "expr": "takes(\"molnupiravir\") or ask(\"Have you received, or are you expected to receive, monoclonal antibody treatment, antiviral treatment, or convalescent COVID-19 plasma?\")",
+    "label": "Got or expects other COVID-19 treatment",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Has received or is expected to receive monoclonal antibody treatment, antiviral treatment (eg, molnupiravir), or convalescent COVID-19 plasma.",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-38",
+    "item": "16",
+    "side": "refuse",
+    "expr": "ask(\"Have you received any SARS-CoV-2 vaccination within the past 12 months?\")",
+    "label": "COVID-19 vaccine in past 12 months",
+    "topic": "infection",
+    "quotes": [
+      {
+        "text": "Has received any SARS-CoV-2 vaccination within 12 months of screening.",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-39",
+    "item": "16",
+    "side": "admit",
+    "expr": "promise(\"not receive any dose of a SARS-CoV-2 vaccine prior to Day 34\")",
+    "label": "Must delay COVID-19 vaccine",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Note: Participants entering the study must not receive any dose of a SARS-CoV-2 vaccine prior to Day 34.",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-40",
+    "item": "17",
+    "side": "refuse",
+    "expr": "not promise(\"abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit\")",
+    "label": "Unwilling to skip other clinical trials",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Is unwilling to abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit.",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-41",
+    "item": "17",
+    "side": "refuse",
+    "expr": "ask(\"Have you received any investigational drug or vaccine within the past 30 days or 5 half-lives (whichever is longer)?\")",
+    "label": "Recent experimental drug or vaccine",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Previous administration with any investigational drug or vaccine within 30 days (or as determined by the local requirement) or 5 halflives preceding the first dose of study intervention used in this study (whichever is longer).",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-42",
+    "item": "18",
+    "side": "refuse",
+    "expr": "ask(\"Have you previously participated in this trial or another trial involving the study drug?\")",
+    "label": "Past trial of this study drug",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Known prior participation in this trial or other trial involving [NAME].",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-43",
+    "item": "19",
+    "side": "refuse",
+    "expr": "ast_x_upper_limit >= 2.5 or alt_x_upper_limit >= 2.5",
+    "label": "High liver enzymes",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+        "page": 39
+      },
+      {
+        "text": "AST or ALT level ≥2.5 X ULN;",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-44",
+    "item": "19",
+    "side": "refuse",
+    "expr": "bilirubin_x_upper_limit >= 3 or (bilirubin_x_upper_limit >= 2 and not ask(\"Do you have Gilbert's syndrome?\"))",
+    "label": "High blood bilirubin",
+    "topic": "liver",
+    "quotes": [
+      {
+        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+        "page": 39
+      },
+      {
+        "text": "Total bilirubin ≥2 X ULN (≥3 X ULN for Gilbert’s syndrome);",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-45",
+    "item": "19",
+    "side": "refuse",
+    "expr": "egfr < 45",
+    "label": "Kidneys too weak",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+        "page": 39
+      },
+      {
+        "text": "eGFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula;28",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-46",
+    "item": "19",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known clinical laboratory test result within the past 6 months of the screening visit showing an absolute neutrophil count below 1000/mm3?\")",
+    "label": "Recent low absolute neutrophil count",
+    "topic": "blood",
+    "quotes": [
+      {
+        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+        "page": 39
+      },
+      {
+        "text": "Absolute neutrophil count <1000/mm3.",
+        "page": 39
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-47",
+    "item": "20",
+    "side": "refuse",
+    "expr": "ask(\"Was your resting oxygen saturation below 92% within the past 24 hours (on room air, or on your standard home oxygen if you regularly use chronic supplementary oxygen for a lung condition)?\")",
+    "label": "Low blood oxygen level",
+    "topic": "lungs",
+    "quotes": [
+      {
+        "text": "Oxygen saturation of < 92% on room air obtained at rest within 24 hours prior to randomization.",
+        "page": 39
+      },
+      {
+        "text": "NOTE: For a potential participant who regularly receives chronic supplementary oxygen for an underlying lung condition, oxygen saturation should be measured while on their standard home oxygen supplementation.",
+        "page": 40
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT05011513-48",
+    "item": "21",
+    "side": "refuse",
+    "expr": "pregnant or breastfeeding",
+    "label": "Pregnant or breastfeeding",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Females who are pregnant or breastfeeding.",
+        "page": 40
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-49",
+    "item": "21",
+    "side": "refuse",
+    "expr": "pregnant or breastfeeding",
+    "label": "Pregnant or breastfeeding",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Females who are pregnant or breastfeeding",
+        "page": 40
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT05011513-50",
+    "item": "22",
+    "side": "refuse",
+    "expr": "ask(\"Are you investigator site staff or a Pfizer employee directly involved in conducting the study, site staff supervised by the investigator, or a family member of any of these?\")",
+    "label": "Study staff, sponsor worker, or family",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Investigator site staff or Pfizer employees directly involved in the conduct of the study, site staff otherwise supervised by the investigator, and their respective family members.",
+        "page": 40
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  }
+]
