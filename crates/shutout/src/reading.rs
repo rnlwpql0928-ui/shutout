@@ -11,39 +11,45 @@ use unicode_normalization::UnicodeNormalization;
 use crate::{facts, read_json};
 
 #[derive(Deserialize)]
-struct Reading {
-    rules: Vec<Rule>,
+pub(crate) struct Reading {
+    pub(crate) rules: Vec<Rule>,
 }
 
-#[derive(Deserialize)]
-struct Rule {
-    id: Option<String>,
-    item: Option<String>,
+#[derive(Clone, Deserialize, Serialize)]
+pub(crate) struct Rule {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) id: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) item: Option<String>,
     #[serde(default)]
-    side: String,
+    pub(crate) side: String,
     #[serde(default)]
-    expr: String,
+    pub(crate) expr: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) topic: Option<String>,
     #[serde(default)]
-    quotes: Vec<Quote>,
+    pub(crate) quotes: Vec<Quote>,
 }
 
-#[derive(Deserialize)]
-struct Quote {
+#[derive(Clone, Deserialize, Serialize)]
+pub(crate) struct Quote {
     #[serde(default)]
-    text: String,
+    pub(crate) text: String,
     #[serde(default)]
-    page: usize,
+    pub(crate) page: usize,
 }
 
 impl Rule {
-    fn name(&self, index: usize) -> String {
+    pub(crate) fn name(&self, index: usize) -> String {
         self.id
             .clone()
             .or_else(|| self.item.clone())
             .unwrap_or_else(|| (index + 1).to_string())
     }
 
-    fn side(&self) -> Result<Side> {
+    pub(crate) fn side(&self) -> Result<Side> {
         match self.side.as_str() {
             "admit" => Ok(Side::Admit),
             "refuse" => Ok(Side::Refuse),
@@ -53,11 +59,11 @@ impl Rule {
 }
 
 #[derive(Serialize)]
-struct Finding {
-    rule_id: String,
-    rule_index: usize,
-    failures: Vec<String>,
-    warnings: Vec<String>,
+pub(crate) struct Finding {
+    pub(crate) rule_id: String,
+    pub(crate) rule_index: usize,
+    pub(crate) failures: Vec<String>,
+    pub(crate) warnings: Vec<String>,
 }
 
 pub(super) fn compact(text: &str) -> String {
@@ -154,7 +160,7 @@ pub fn check(reading: &Path, text: &Path) -> Result<()> {
 }
 
 /// One finding per rule, in order, over already-compacted pages.
-fn findings(
+pub(crate) fn findings(
     rules: &[Rule],
     pages: &[String],
     facts: &[shutout_engine::Fact],
@@ -327,7 +333,9 @@ pub fn compare(a: &Path, b: &Path) -> Result<()> {
     Ok(())
 }
 
-fn matches(a: &[Rule], b: &[Rule]) -> Vec<(usize, usize)> {
+/// Pairs a rule of `a` with a rule of `b` when their quotes cover the same
+/// words on the same page, best coverage first, each rule used at most once.
+pub(crate) fn matches(a: &[Rule], b: &[Rule]) -> Vec<(usize, usize)> {
     fn quotes(rules: &[Rule]) -> Vec<Vec<(usize, String)>> {
         rules
             .iter()
@@ -417,6 +425,8 @@ mod tests {
             item: None,
             side: "refuse".into(),
             expr: expr.into(),
+            label: None,
+            topic: None,
             quotes: vec![Quote {
                 text: quote.into(),
                 page: 1,

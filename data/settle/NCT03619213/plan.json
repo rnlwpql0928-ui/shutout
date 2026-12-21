@@ -1,0 +1,1215 @@
+{
+  "nct": "NCT03619213",
+  "a": "gemini-4-neon",
+  "b": "deepseek-1214",
+  "n": 8965,
+  "agreement": 0.7408331755472132,
+  "agreed": [
+    {
+      "source": "a",
+      "a_index": 0,
+      "b_index": 0,
+      "rule": {
+        "item": "5.1.1",
+        "side": "admit",
+        "expr": "promise(\"Sign informed consent before any study procedures\")",
+        "label": "Sign consent form",
+        "topic": "agreement",
+        "quotes": [
+          {
+            "text": "Provision of signed informed consent prior to any study specific procedures.",
+            "page": 31
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 1,
+      "b_index": 1,
+      "rule": {
+        "item": "5.1.2",
+        "side": "admit",
+        "expr": "age >= 40",
+        "label": "Age 40 or older",
+        "topic": "age",
+        "quotes": [
+          {
+            "text": "Male or female patients age ≥40 years.",
+            "page": 31
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 2,
+      "b_index": 2,
+      "rule": {
+        "item": "5.1.3",
+        "side": "admit",
+        "expr": "heart_failure and ask(\"Do you have a documented diagnosis of symptomatic heart failure (NYHA class II-IV)?\") and ask(\"Have you had typical symptoms or signs of heart failure for at least 6 weeks?\") and (on_diuretic or ask(\"Do you have at least an intermittent need for diuretic treatment?\"))",
+        "label": "Symptomatic heart failure needing diuretics",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Documented diagnosis of symptomatic heart failure (NYHA class II-IV) at enrolment,",
+            "page": 31
+          },
+          {
+            "text": "and a medical history of typical symptoms/signs2 of heart failure ≥6 weeks before enrolment with at least intermittent need for diuretic treatment.",
+            "page": 31
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 3,
+      "b_index": 3,
+      "rule": {
+        "item": "4",
+        "side": "admit",
+        "expr": "ask(\"Did your most recent echocardiogram and/or cardiac MR show an LVEF greater than 40%?\") and ask(\"Did it show left ventricular hypertrophy or left atrial enlargement?\") and ask(\"Was that echocardiogram and/or cardiac MR within the last 12 months before enrolment?\") and (not ask(\"Have you had a prior acute cardiac event or procedure that may reduce LVEF?\") or ask(\"Was your qualifying cardiac imaging at least 12 weeks after that event or procedure?\"))",
+        "label": "LVEF above 40% with structural disease",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Left Ventricular Ejection Fraction (LVEF) >40% and evidence of structural heart disease (i.e. left ventricular hypertrophy or left atrial enlargement3)",
+            "page": 31
+          },
+          {
+            "text": "documented by the most recent echocardiogram, and/or cardiac MR within the last 12 months prior to enrolment.",
+            "page": 31
+          },
+          {
+            "text": "For patients with prior acute cardiac events or procedures that may reduce LVEF, e.g. as defined in exclusion criterion 6,",
+            "page": 31
+          },
+          {
+            "text": "qualifying cardiac imaging assessment at least 12 weeks following the procedure/event is required.",
+            "page": 31
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 4,
+      "b_index": 4,
+      "rule": {
+        "item": "5.1.5",
+        "side": "admit",
+        "expr": "(not ask(\"Do you have ongoing atrial fibrillation or flutter?\") and ask(\"Is your NT-pro BNP at least 300 pg/mL?\")) or (ask(\"Do you have ongoing atrial fibrillation or flutter?\") and ask(\"Is your NT-pro BNP at least 600 pg/mL?\"))",
+        "label": "High NT-pro BNP blood level",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "NT-pro BNP ≥300 pg/ml at Visit 1 for patients without ongoing atrial fibrillation/flutter.",
+            "page": 31
+          },
+          {
+            "text": "If ongoing atrial fibrillation/flutter at Visit 1, NT-pro BNP must be ≥600 pg/mL.",
+            "page": 31
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 6,
+      "b_index": 6,
+      "rule": {
+        "item": "1",
+        "side": "refuse",
+        "expr": "on_sglt2 or ask(\"Did you take an SGLT2 inhibitor within 4 weeks before randomisation?\") or ask(\"Have you ever had intolerance to an SGLT2 inhibitor?\")",
+        "label": "SGLT2 inhibitor use or intolerance",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Receiving therapy with an SGLT2 inhibitor within 4 weeks prior to randomisation",
+            "page": 32
+          },
+          {
+            "text": "or previous intolerance to an SGLT2 inhibitor.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 8,
+      "b_index": 7,
+      "rule": {
+        "item": "5.2.2",
+        "side": "refuse",
+        "expr": "likely_type1_diabetes",
+        "label": "Type 1 diabetes",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Type 1 diabetes mellitus (T1D).",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 9,
+      "b_index": 8,
+      "rule": {
+        "item": "5.2.3",
+        "side": "refuse",
+        "expr": "egfr < 25",
+        "label": "Kidneys too weak",
+        "topic": "kidney",
+        "quotes": [
+          {
+            "text": "eGFR <25 mL/min/1.73 m2 (CKD-EPI formula) at Visit 1.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 10,
+      "b_index": 9,
+      "rule": {
+        "item": "5.2.4",
+        "side": "refuse",
+        "expr": "systolic_bp < 95",
+        "label": "Blood pressure too low",
+        "topic": "blood_pressure",
+        "quotes": [
+          {
+            "text": "Systolic blood pressure (BP) <95 mmHg on 2 consecutive measurements at 5-minute intervals, at Visit 1 or at Visit 2.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 11,
+      "b_index": 10,
+      "rule": {
+        "item": "5.2.5",
+        "side": "refuse",
+        "expr": "(systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180",
+        "label": "Blood pressure too high",
+        "topic": "blood_pressure",
+        "quotes": [
+          {
+            "text": "Systolic BP≥160 mmHg if not on treatment with ≥3 blood pressure lowering medications or ≥180 mmHg irrespective of treatments, on 2 consecutive measurements at 5-minute intervals, at Visit 1 or at Visit 2.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 19,
+      "b_index": 17,
+      "rule": {
+        "item": "5.2.7",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a planned ablation of atrial flutter or fibrillation?\")",
+        "label": "Planned heart rhythm ablation",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Planned",
+            "page": 32
+          },
+          {
+            "text": "ablation of atrial flutter/fibrillation",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 15,
+      "b_index": 14,
+      "rule": {
+        "item": "5.2.6",
+        "side": "refuse",
+        "expr": "ask(\"Have you had an ablation of atrial flutter or fibrillation within the last 12 weeks?\")",
+        "label": "Heart rhythm ablation within 12 weeks",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "ablation of atrial flutter/fibrillation,",
+            "page": 32
+          },
+          {
+            "text": "within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 16,
+      "b_index": 15,
+      "rule": {
+        "item": "5.2.6",
+        "side": "refuse",
+        "expr": "ask(\"Have you had heart valve repair or replacement within the last 12 weeks?\")",
+        "label": "Heart valve procedure within 12 weeks",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "valve repair/replacement within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 18,
+      "b_index": 16,
+      "rule": {
+        "item": "5.2.7",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a planned coronary revascularization procedure?\")",
+        "label": "Planned heart artery procedure",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Planned coronary revascularization,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 20,
+      "b_index": 18,
+      "rule": {
+        "item": "5.2.7",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a planned heart valve repair or replacement?\")",
+        "label": "Planned heart valve procedure",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Planned",
+            "page": 32
+          },
+          {
+            "text": "valve repair/replacement.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 23,
+      "b_index": 21,
+      "rule": {
+        "item": "5.2.9",
+        "side": "refuse",
+        "expr": "judge(\"Investigator thinks another diagnosis (such as anaemia or hypothyroidism) could explain the heart failure symptoms and signs\")",
+        "label": "Other illness explains symptoms",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "Probable alternative or concomitant diagnoses which in the opinion of the investigator could account for the patient's HF symptoms and signs (e.g. anaemia, hypothyroidism).",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 24,
+      "b_index": 22,
+      "rule": {
+        "item": "5.2.10",
+        "side": "refuse",
+        "expr": "bmi > 50",
+        "label": "BMI over 50",
+        "topic": "weight",
+        "quotes": [
+          {
+            "text": "Body mass index >50 kg/m2.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 25,
+      "b_index": 23,
+      "rule": {
+        "item": "5.2.11",
+        "side": "refuse",
+        "expr": "ask(\"Do you have primary pulmonary hypertension?\")",
+        "label": "Primary pulmonary hypertension",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Primary pulmonary hypertension,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 26,
+      "b_index": 24,
+      "rule": {
+        "item": "5.2.11",
+        "side": "refuse",
+        "expr": "ask(\"Do you have chronic pulmonary embolism?\")",
+        "label": "Chronic lung blood clots",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "chronic pulmonary embolism,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 27,
+      "b_index": 25,
+      "rule": {
+        "item": "5.2.11",
+        "side": "refuse",
+        "expr": "((copd or asthma_now or ask(\"Do you have another lung disease?\")) and (ask(\"Do you require home oxygen for your lung disease?\") or ask(\"Do you require chronic nebulizer therapy for your lung disease?\") or (on_steroid_pills and ask(\"Do you take oral steroids chronically for your lung disease?\")))) or (copd and ask(\"Were you hospitalised for a COPD exacerbation requiring ventilatory assist within the last 12 months?\"))",
+        "label": "Severe lung disease or COPD",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "severe pulmonary disease including COPD (i.e., requiring home oxygen, chronic nebulizer therapy or chronic oral steroid therapy, or hospitalisation for exacerbation of COPD requiring ventilatory assist within 12 months prior to enrolment).",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 28,
+      "b_index": 26,
+      "rule": {
+        "item": "5.2.12",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever had a heart transplant?\")",
+        "label": "Previous heart transplant",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Previous cardiac transplantation,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 29,
+      "b_index": 27,
+      "rule": {
+        "item": "5.2.12",
+        "side": "refuse",
+        "expr": "ask(\"Do you have complex congenital heart disease?\")",
+        "label": "Complex congenital heart disease",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "complex congenital heart disease.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 30,
+      "b_index": 28,
+      "rule": {
+        "item": "5.2.12",
+        "side": "refuse",
+        "expr": "ask(\"Do you have planned cardiac resynchronisation therapy?\")",
+        "label": "Planned heart resynchronisation therapy",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Planned cardiac resynchronisation therapy.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 38,
+      "b_index": 36,
+      "rule": {
+        "item": "5.2.14",
+        "side": "refuse",
+        "expr": "judge(\"Investigator judges life expectancy is less than 2 years due to a non-cardiovascular condition\")",
+        "label": "Life expectancy under 2 years",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "A life expectancy of less than 2 years due to any non-cardiovascular condition, based on investigator's clinical judgement.",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 39,
+      "b_index": 37,
+      "rule": {
+        "item": "5.2.15",
+        "side": "refuse",
+        "expr": "judge(\"Investigator thinks patient cannot understand or comply with study medications, procedures, or follow-up\")",
+        "label": "Cannot follow study rules",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 41,
+      "b_index": 38,
+      "rule": {
+        "item": "5.2.16",
+        "side": "refuse",
+        "expr": "cancer_other_than_skin_ever and ask(\"Is your cancer active and requiring treatment?\")",
+        "label": "Active cancer needing treatment",
+        "topic": "cancer",
+        "quotes": [
+          {
+            "text": "Active malignancy requiring treatment (with the exception of basal cell or squamous cell carcinomas of the skin).",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 42,
+      "b_index": 39,
+      "rule": {
+        "item": "5.2.17",
+        "side": "refuse",
+        "expr": "(liver_disease_now or cirrhosis or hepatitis_b_now or hepatitis_c_now or ask(\"Do you have another acute or chronic liver disease?\")) and ask(\"Does your liver disease cause severe impairment of liver function (such as ascites, oesophageal varices, or coagulopathy)?\")",
+        "label": "Severe liver disease",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "Acute or chronic liver disease with severe impairment of liver function (e.g., ascites, oesophageal varices, coagulopathy).",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 44,
+      "b_index": 41,
+      "rule": {
+        "item": "5.2.18",
+        "side": "refuse",
+        "expr": "pregnant",
+        "label": "Pregnant now",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "who have a positive pregnancy test at randomisation",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 45,
+      "b_index": 42,
+      "rule": {
+        "item": "5.2.18",
+        "side": "refuse",
+        "expr": "breastfeeding",
+        "label": "Breastfeeding now",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "who are breast-feeding.",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 46,
+      "b_index": 43,
+      "rule": {
+        "item": "5.2.19",
+        "side": "refuse",
+        "expr": "ask(\"Are you involved in planning or conducting this study (as AstraZeneca or study site personnel)?\")",
+        "label": "Works on this study",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Involvement in the planning and/or conduct of the study (applies to both AstraZeneca personnel and/or personnel at the study site).",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 47,
+      "b_index": 44,
+      "rule": {
+        "item": "5.2.20",
+        "side": "refuse",
+        "expr": "ask(\"Have you previously been randomised in this study?\")",
+        "label": "Already randomised in this study",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Previous randomisation in the present study.",
+            "page": 33
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 48,
+      "b_index": 45,
+      "rule": {
+        "item": "5.2.21",
+        "side": "refuse",
+        "expr": "ask(\"Have you participated in another clinical study with an investigational product or device during the last month?\")",
+        "label": "In another trial last month",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Participation in another clinical study with an IP or device during the last month prior to enrolment.",
+            "page": 33
+          }
+        ]
+      }
+    }
+  ],
+  "disputed": [
+    {
+      "nn": "01",
+      "why": "the two sides differ",
+      "a_index": 5,
+      "b_index": 5,
+      "a": {
+        "item": "5.1.6",
+        "side": "refuse",
+        "expr": "ask(\"Have you received intravenous heart failure therapy (including diuretics) within 12 hours before enrolment or 24 hours before randomisation?\")",
+        "label": "Recent IV heart failure therapy",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "patients must be off intravenous heart failure therapy (including diuretics) for at least 12 hours prior to enrolment and 24 hours prior to randomisation.",
+            "page": 31
+          }
+        ]
+      },
+      "b": {
+        "item": "6",
+        "side": "admit",
+        "expr": "ask(\"Have you been off intravenous heart failure therapy, including intravenous diuretics, for at least 12 hours before enrolment and 24 hours before randomisation?\")",
+        "label": "Off IV heart failure therapy",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "patients must be off intravenous heart failure therapy (including diuretics) for at least 12 hours prior to enrolment and 24 hours prior to randomisation.",
+            "page": 31
+          }
+        ]
+      }
+    },
+    {
+      "nn": "02",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 7,
+      "b_index": null,
+      "a": {
+        "item": "5.2.1",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever had an intolerance to an SGLT2 inhibitor?\")",
+        "label": "Intolerant to SGLT2 inhibitors",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "previous intolerance to an SGLT2 inhibitor.",
+            "page": 32
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "03",
+      "why": "the verdicts differ for 0.975 of people",
+      "a_index": 14,
+      "b_index": 12,
+      "a": {
+        "item": "5.2.6",
+        "side": "refuse",
+        "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) within the last 12 weeks?\")",
+        "label": "Heart artery procedure within 12 weeks",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)),",
+            "page": 32
+          },
+          {
+            "text": "within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "6",
+        "side": "refuse",
+        "expr": "angina and ask(\"Was that unstable angina within 12 weeks before enrolment?\")",
+        "label": "Recent unstable angina",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "04",
+      "why": "the verdicts differ for 0.963 of people",
+      "a_index": 17,
+      "b_index": 11,
+      "a": {
+        "item": "5.2.6",
+        "side": "refuse",
+        "expr": "(heart_attack_ever or (angina and ask(\"Have you ever had unstable angina?\")) or ask(\"Have you ever had coronary revascularization (PCI or CABG), ablation of atrial flutter/fibrillation, or valve repair/replacement?\")) and not ask(\"Was your qualifying echocardiography or cardiac MRI examination done at least 12 weeks after that event?\")",
+        "label": "Heart scan too soon after event",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement",
+            "page": 32
+          },
+          {
+            "text": "Before enrolment, these patients must have their qualifying echocardiography and/or cardiac MRI examination at least 12 weeks after the event.",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "6",
+        "side": "refuse",
+        "expr": "heart_attack_ever and ask(\"Was your heart attack within 12 weeks before enrolment?\")",
+        "label": "Recent heart attack",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "05",
+      "why": "the verdicts differ for 0.963 of people",
+      "a_index": 12,
+      "b_index": 13,
+      "a": {
+        "item": "5.2.6",
+        "side": "refuse",
+        "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 12 weeks?\")",
+        "label": "Heart attack within 12 weeks",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "MI,",
+            "page": 32
+          },
+          {
+            "text": "within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "6",
+        "side": "refuse",
+        "expr": "ask(\"Have you had coronary revascularization, such as PCI or CABG, within 12 weeks before enrolment?\")",
+        "label": "Recent coronary revascularization",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG))",
+            "page": 32
+          },
+          {
+            "text": "within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "06",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 13,
+      "b_index": null,
+      "a": {
+        "item": "5.2.6",
+        "side": "refuse",
+        "expr": "angina and ask(\"Have you had unstable angina within the last 12 weeks?\")",
+        "label": "Unstable angina within 12 weeks",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "unstable angina,",
+            "page": 32
+          },
+          {
+            "text": "within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "07",
+      "why": "the verdicts differ for 0.963 of people",
+      "a_index": 21,
+      "b_index": 20,
+      "a": {
+        "item": "5.2.8",
+        "side": "refuse",
+        "expr": "stroke_ever and ask(\"Was your stroke within the last 12 weeks?\")",
+        "label": "Stroke within 12 weeks",
+        "topic": "stroke",
+        "quotes": [
+          {
+            "text": "Stroke",
+            "page": 32
+          },
+          {
+            "text": "within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks before enrolment?\")",
+        "label": "Recent transient ischemic attack",
+        "topic": "stroke",
+        "quotes": [
+          {
+            "text": "Stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "08",
+      "why": "the verdicts differ for 0.963 of people",
+      "a_index": 22,
+      "b_index": 19,
+      "a": {
+        "item": "5.2.8",
+        "side": "refuse",
+        "expr": "ask(\"Have you had a transient ischemic attack (TIA) within the last 12 weeks?\")",
+        "label": "Mini-stroke within 12 weeks",
+        "topic": "stroke",
+        "quotes": [
+          {
+            "text": "transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "stroke_ever and ask(\"Was your stroke within 12 weeks before enrolment?\")",
+        "label": "Recent stroke",
+        "topic": "stroke",
+        "quotes": [
+          {
+            "text": "Stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "09",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 31,
+      "b_index": 29,
+      "a": {
+        "item": "5.2.13",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure due to known infiltrative cardiomyopathy (such as amyloid, sarcoid, lymphoma, or endomyocardial fibrosis)?\")",
+        "label": "Heart failure from infiltrative cardiomyopathy",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "known infiltrative cardiomyopathy (e.g. amyloid, sarcoid, lymphoma, endomyocardial fibrosis),",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Is your heart failure due to a known infiltrative cardiomyopathy such as amyloid, sarcoid, lymphoma or endomyocardial fibrosis?\")",
+        "label": "Infiltrative cardiomyopathy",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "known infiltrative cardiomyopathy (e.g. amyloid, sarcoid, lymphoma, endomyocardial fibrosis),",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "10",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 32,
+      "b_index": 30,
+      "a": {
+        "item": "5.2.13",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure due to active myocarditis?\")",
+        "label": "Heart failure from active myocarditis",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "active myocarditis,",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Is your heart failure due to active myocarditis?\")",
+        "label": "Active myocarditis",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "active myocarditis,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "11",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 33,
+      "b_index": 31,
+      "a": {
+        "item": "5.2.13",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure due to constrictive pericarditis?\")",
+        "label": "Heart failure from constrictive pericarditis",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "constrictive pericarditis,",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Is your heart failure due to constrictive pericarditis?\")",
+        "label": "Constrictive pericarditis",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "constrictive pericarditis,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "12",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 34,
+      "b_index": 32,
+      "a": {
+        "item": "5.2.13",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure due to cardiac tamponade?\")",
+        "label": "Heart failure from cardiac tamponade",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "cardiac tamponade,",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Is your heart failure due to cardiac tamponade?\")",
+        "label": "Cardiac tamponade",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "cardiac tamponade,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "13",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 35,
+      "b_index": 33,
+      "a": {
+        "item": "5.2.13",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure due to known genetic or obstructive hypertrophic cardiomyopathy?\")",
+        "label": "Heart failure from hypertrophic cardiomyopathy",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "known genetic hypertrophic cardiomyopathy or obstructive hypertrophic cardiomyopathy,",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Is your heart failure due to known genetic or obstructive hypertrophic cardiomyopathy?\")",
+        "label": "Hypertrophic cardiomyopathy",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "known genetic hypertrophic cardiomyopathy or obstructive hypertrophic cardiomyopathy,",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "14",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 36,
+      "b_index": 34,
+      "a": {
+        "item": "5.2.13",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure due to arrhythmogenic right ventricular cardiomyopathy/dysplasia (ARVC/D)?\")",
+        "label": "Heart failure from ARVC/D",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "arrhythmogenic right ventricular cardiomyopathy/dysplasia (ARVC/D),",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Is your heart failure due to arrhythmogenic right ventricular cardiomyopathy or dysplasia (ARVC/D)?\")",
+        "label": "ARVC/D",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "arrhythmogenic right ventricular cardiomyopathy/dysplasia (ARVC/D),",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "15",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 37,
+      "b_index": 35,
+      "a": {
+        "item": "5.2.13",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure due to uncorrected primary valvular disease?\")",
+        "label": "Heart failure from valve disease",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "or uncorrected primary valvular disease.",
+            "page": 32
+          }
+        ]
+      },
+      "b": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Is your heart failure due to uncorrected primary valvular disease?\")",
+        "label": "Uncorrected primary valve disease",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "HF due to any of the following:",
+            "page": 32
+          },
+          {
+            "text": "or uncorrected primary valvular disease.",
+            "page": 32
+          }
+        ]
+      }
+    },
+    {
+      "nn": "16",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 40,
+      "b_index": null,
+      "a": {
+        "item": "5.2.15",
+        "side": "refuse",
+        "expr": "judge(\"Investigator thinks patient has a condition that may prevent completing the study\")",
+        "label": "Condition prevents finishing study",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "any conditions that, in the opinion of the investigator, may render the patient unable to complete the study.",
+            "page": 33
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "17",
+      "why": "the verdicts differ for 0.281 of people",
+      "a_index": 43,
+      "b_index": 40,
+      "a": {
+        "item": "5.2.18",
+        "side": "refuse",
+        "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not promise(\"Use a medically accepted method of contraception considered reliable by the investigator\")",
+        "label": "Won't use reliable birth control",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Women of child-bearing potential (i.e. those who are not chemically or surgically sterilised or post-menopausal) not willing to use a medically accepted method of contraception considered reliable in the judgment of the investigator",
+            "page": 33
+          }
+        ]
+      },
+      "b": {
+        "item": "18",
+        "side": "refuse",
+        "expr": "not male and not (past_menopause or ask(\"Have you been chemically or surgically sterilised?\")) and not (promise(\"use a medically accepted method of contraception\") and judge(\"Is that method of contraception considered reliable in the judgment of the investigator?\"))",
+        "label": "Child-bearing potential, no contraception",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Women of child-bearing potential (i.e. those who are not chemically or surgically sterilised or post-menopausal)",
+            "page": 33
+          },
+          {
+            "text": "not willing to use a medically accepted method of contraception considered reliable in the judgment of the investigator",
+            "page": 33
+          }
+        ]
+      }
+    }
+  ]
+}

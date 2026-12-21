@@ -1,0 +1,134 @@
+Two readers turned the same words of a clinical trial's entry rules into logic, and their logic does not agree. Read the words yourself and settle it. Trust the words on the page, not the readers.
+
+FACTS a program may know about a person:
+- age (years): age in years; 80 stands for 80 and over
+- male (yes/no): sex recorded as male
+- pregnant (yes/no): pregnant now
+- breastfeeding (yes/no): breastfeeding now
+- past_menopause (yes/no): no periods because of menopause or removed womb or ovaries
+- bmi (kg/m2): body mass index, measured
+- weight_kg (kg): body weight, measured
+- systolic_bp (mmHg): mean of the readings
+- diastolic_bp (mmHg): mean of the readings
+- resting_pulse (beats/min): mean of the readings
+- a1c (%): HbA1c, blood sugar over three months
+- glucose_mg_dl (mg/dL): blood glucose at any time of day, not fasting
+- egfr (mL/min/1.73m2): kidney filtration, CKD-EPI 2021 from creatinine, age and sex
+- creatinine (mg/dL): serum creatinine
+- urine_albumin_ratio (mg/g): urine albumin to creatinine ratio
+- alt_x_upper_limit (times the upper limit of normal): ALT divided by 40 U/L
+- ast_x_upper_limit (times the upper limit of normal): AST divided by 40 U/L
+- bilirubin_x_upper_limit (times the upper limit of normal): total bilirubin divided by 1.2 mg/dL
+- alkaline_phosphatase_x_upper_limit (times the upper limit of normal): alkaline phosphatase divided by 120 U/L
+- albumin_g_dl (g/dL): serum albumin
+- potassium (mmol/L): serum potassium
+- sodium_mmol_l (mmol/L): serum sodium
+- calcium_mg_dl (mg/dL): serum calcium
+- uric_acid (mg/dL): serum uric acid
+- triglycerides (mg/dL): triglycerides, fasting if known, else from the general blood panel
+- ldl (mg/dL): LDL cholesterol (fasting half of the sample only)
+- hdl (mg/dL): HDL cholesterol
+- total_cholesterol (mg/dL): total cholesterol
+- hemoglobin (g/dL): blood hemoglobin
+- platelets (1000 cells/uL): platelets, 1000 per microliter (same as 10^9 per liter)
+- white_cells (1000 cells/uL): white blood cells, 1000 per microliter
+- neutrophils (1000 cells/uL): neutrophils, 1000 per microliter
+- lymphocytes (1000 cells/uL): lymphocytes, 1000 per microliter
+- diabetes (yes/no): told by a doctor, not only in pregnancy; borderline is false
+- likely_type1_diabetes (yes/no): diabetes told before age 30 and on insulin now
+- years_since_diabetes_found (years): age now minus age when told
+- diabetic_eye_disease (yes/no): told diabetes affected the eyes
+- hypertension (yes/no): told by a doctor
+- high_cholesterol (yes/no): told by a doctor
+- heart_attack_ever (yes/no): told by a doctor
+- years_since_heart_attack (years): age now minus age when told; 0 means this year
+- stroke_ever (yes/no): told by a doctor
+- years_since_stroke (years): age now minus age when told; 0 means this year
+- coronary_disease (yes/no): told by a doctor
+- angina (yes/no): told by a doctor
+- heart_failure (yes/no): told by a doctor
+- dialysis (yes/no): dialysis in the past 12 months
+- kidney_stones_ever (yes/no): ever had kidney stones
+- urge_leaks_weekly (yes/no): leaks with urgency a few times a week or every day
+- night_urination_times (times a night): times getting up to urinate at night, 5 stands for 5 or more
+- liver_disease_now (yes/no): still has a liver condition a doctor named
+- cirrhosis (yes/no): told liver cirrhosis
+- liver_stiffness_kpa (kPa): median liver stiffness by scan
+- liver_fat_db_m (dB/m): median CAP by scan
+- hepatitis_b_now (yes/no): hepatitis B surface antigen positive
+- hepatitis_c_now (yes/no): hepatitis C RNA found
+- gallstones_ever (yes/no): told by a doctor
+- thyroid_problem_now (yes/no): still has a thyroid problem
+- copd (yes/no): told by a doctor
+- asthma_now (yes/no): still has asthma
+- breathing_stops_in_sleep_3_nights (yes/no): snorts or stops breathing in sleep 3 or more nights a week; a sign of sleep apnea, not a diagnosis
+- rheumatoid_arthritis (yes/no): told by a doctor
+- cancer_ever (yes/no): told by a doctor, any kind
+- cancer_other_than_skin_ever (yes/no): told of a cancer that is not non-melanoma or unknown-type skin cancer
+- depression_score (PHQ-9 points, 0 to 27): PHQ-9 score over the last two weeks
+- thoughts_of_death_2_weeks (yes/no): any answer above 'not at all' on PHQ-9 item 9
+- smoker_now (yes/no): smokes cigarettes every day or some days
+- smoked_ever (yes/no): smoked 100 or more cigarettes ever
+- drinks_per_week (drinks a week): drinking days a week times drinks a day, past 12 months
+- on_insulin (yes/no): taking insulin now
+- on_glp1 (yes/no): takes a GLP-1 receptor agonist
+- on_dpp4 (yes/no): takes a DPP-4 inhibitor
+- on_sglt2 (yes/no): takes an SGLT2 inhibitor
+- on_metformin (yes/no): takes metformin, alone or in a combination
+- on_sulfonylurea (yes/no): takes a sulfonylurea
+- on_glitazone (yes/no): takes a thiazolidinedione
+- on_any_diabetes_drug (yes/no): takes insulin or any drug that lowers blood sugar
+- diabetes_pill_kinds (kinds): number of classes of oral diabetes drugs
+- on_statin (yes/no): takes a statin
+- blood_pressure_drug_kinds (kinds): number of classes of blood pressure drugs
+- on_ace_or_arb (yes/no): takes an ACE inhibitor or ARB
+- on_diuretic (yes/no): takes any diuretic
+- on_mineralocorticoid_blocker (yes/no): takes spironolactone or eplerenone
+- on_blood_thinner (yes/no): takes an anticoagulant (not aspirin or clopidogrel)
+- on_steroid_pills (yes/no): takes an oral corticosteroid
+- on_antidepressant (yes/no): takes an antidepressant
+- on_antipsychotic (yes/no): takes an antipsychotic
+- on_opioid (yes/no): takes an opioid painkiller
+- on_thyroid_hormone (yes/no): takes levothyroxine or similar
+- on_immune_suppressant (yes/no): takes a biologic, JAK inhibitor, transplant drug or methotrexate-type drug
+- prescription_count (medicines): number of prescription medicines in the past month
+
+THE LOGIC MAY USE: those facts; numbers; and, or, not; < <= > >= ==; count(a, b, c); and
+- takes("drug"): the person takes a prescription medicine with this generic name; the name must stand in the words
+- ask("..."): a medical fact not in the list, as a yes/no question to the person where yes means true
+- promise("..."): something a willing person can agree to; counts as agreed
+- judge("..."): left to somebody's opinion
+- vague("..."): words the document never defines
+side "admit": the logic is true when the person satisfies the rule. side "refuse": the logic is true when the person is sent home.
+
+Check in this order
+1. Which side is right, and is the direction of the logic right?
+2. Is anyone sent home by the logic who is not sent home by the words? That is the worse mistake. If the words are narrower than a fact, add ask.
+3. Is anyone let in who is not let in by the words?
+4. Are exceptions, time windows, "and" and "or" as in the words?
+5. Every number stands in the words. No unit is converted.
+
+THE WORDS (with page numbers)
+p. 34: "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up"
+
+READING 1
+the other reader found no such rule
+
+READING 2
+{
+  "item": "20",
+  "side": "refuse",
+  "expr": "judge(\"In the investigator's opinion, the patient is unable to understand and/or comply with study medications, procedures and/or follow-up\")",
+  "label": "Investigator thinks cannot comply",
+  "topic": "opinion",
+  "quotes": [
+    {
+      "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up",
+      "page": 34
+    }
+  ]
+}
+
+Answer with JSON only. Give the right rule, which may be one of the two or a better one:
+{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
+If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.

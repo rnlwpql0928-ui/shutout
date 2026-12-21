@@ -1,0 +1,1769 @@
+{
+  "nct": "NCT04657003",
+  "a": "gemini-4-neon",
+  "b": "deepseek-1214",
+  "n": 8965,
+  "agreement": 0.8627143446263908,
+  "agreed": [
+    {
+      "source": "a",
+      "a_index": 0,
+      "b_index": 0,
+      "rule": {
+        "item": "1",
+        "side": "admit",
+        "expr": "bmi >= 27",
+        "label": "BMI 27 or higher",
+        "topic": "weight",
+        "quotes": [
+          {
+            "text": "Have a BMI ≥27 kg/m2",
+            "page": 34
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 2,
+      "b_index": 2,
+      "rule": {
+        "item": "3",
+        "side": "admit",
+        "expr": "ask(\"Have you ever tried to lose weight by dieting without success?\")",
+        "label": "Tried dieting without losing weight",
+        "topic": "weight",
+        "quotes": [
+          {
+            "text": "Have a history of at least 1 self-reported unsuccessful dietary effort to lose body weight",
+            "page": 34
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 3,
+      "b_index": 3,
+      "rule": {
+        "item": "4",
+        "side": "admit",
+        "expr": "judge(\"Well-motivated and capable of performing finger stick blood glucose monitoring, injecting or receiving study drug injections with trained help if visually or physically unable, and following study procedures\") and promise(\"Perform finger stick blood glucose monitoring, learn and perform or receive study drug injections, and follow study procedures, lifestyle advice, diary, and questionnaires\")",
+        "label": "Able and willing for study tasks",
+        "topic": "agreement",
+        "quotes": [
+          {
+            "text": "In the investigator’s opinion, are well-motivated, capable, and willing to:",
+            "page": 34
+          },
+          {
+            "text": "perform finger stick BG monitoring, including weekly fasting glucose measurements and scheduled BG profiles with up to 7 measurements in 1 day",
+            "page": 34
+          },
+          {
+            "text": "learn how to self-inject study drug, as required for this protocol (visually impaired persons who are not able to perform the injections must have the assistance of a sighted individual trained to inject the study drug; persons with physical limitations who are not able to perform the injections must have the assistance of an individual trained to inject the study drug)",
+            "page": 34
+          },
+          {
+            "text": "inject study drug (or receive an injection from a trained individual if visually impaired or with physical limitations)",
+            "page": 34
+          },
+          {
+            "text": "follow study procedures for the duration of the study, including, but not limited to follow lifestyle advice (for example, dietary restrictions and exercise plan), maintain a study diary, and complete required questionnaires",
+            "page": 34
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 4,
+      "b_index": 4,
+      "rule": {
+        "item": "5",
+        "side": "admit",
+        "expr": "age >= 18 and ask(\"Are you at least the legal age of majority where you live?\")",
+        "label": "At least 18 and legal adult",
+        "topic": "age",
+        "quotes": [
+          {
+            "text": "Are at least 18 years of age and age of majority per local laws and regulations",
+            "page": 34
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 5,
+      "b_index": 5,
+      "rule": {
+        "item": "5a",
+        "side": "admit",
+        "expr": "not male or not ask(\"Do you have a partner who can become pregnant?\") or promise(\"Use reliable contraceptive methods throughout the study and for 4 months after the last injection, consistent with local regulations\")",
+        "label": "Men use birth control if needed",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and",
+            "page": 34
+          },
+          {
+            "text": "for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection",
+            "page": 35
+          },
+          {
+            "text": "Note: Contraceptive use by men or women should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies.",
+            "page": 35
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 11,
+      "b_index": 10,
+      "rule": {
+        "item": "7",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever had ketosis or a hyperosmolar state or coma?\")",
+        "label": "History of ketosis or coma",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "history of ketosis or hyperosmolar state/coma,",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 12,
+      "b_index": 13,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Have you had 1 or more episodes of severe low blood sugar or been unable to feel low blood sugar within the last 6 months?\")",
+        "label": "Recent severe low blood sugar",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have had 1 or more episode of severe hypoglycemia and/or 1 or more episode of hypoglycemia unawareness within the 6 months prior to Visit 1",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 13,
+      "b_index": 14,
+      "rule": {
+        "item": "9",
+        "side": "refuse",
+        "expr": "ask(\"Have you had at least 2 confirmed fasting finger-stick blood glucose readings above 270 mg/dL on 2 nonconsecutive days?\")",
+        "label": "Very high fasting blood sugar",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have at least 2 confirmed fasting SMBG values >270 mg/dL (15.0 mmol/L) (on 2 nonconsecutive days) prior to Visit 3",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 16,
+      "b_index": 19,
+      "rule": {
+        "item": "12",
+        "side": "refuse",
+        "expr": "ask(\"Has your body weight changed by more than 5 kg within the last 3 months?\")",
+        "label": "Recent weight change over 5 kg",
+        "topic": "weight",
+        "quotes": [
+          {
+            "text": "Have a self-reported change in body weight >5 kg within 3 months prior to screening",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 17,
+      "b_index": 20,
+      "rule": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "ask(\"Have you had or do you plan to have surgery for obesity, not counting liposuction or a tummy tuck performed more than 1 year ago?\")",
+        "label": "Past or planned weight-loss surgery",
+        "topic": "weight",
+        "quotes": [
+          {
+            "text": "Have a prior or planned surgical treatment for obesity (excluding liposuction or abdominoplasty if performed >1 year prior to screening)",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 18,
+      "b_index": 21,
+      "rule": {
+        "item": "14",
+        "side": "refuse",
+        "expr": "ask(\"Have you had, do you plan to have, or did you have removed within the last 6 months an endoscopic or device-based treatment for obesity, such as mucosal ablation, gastric artery embolization, an intragastric balloon, or a duodenal-jejunal endoluminal liner?\")",
+        "label": "Endoscopic or device weight-loss treatment",
+        "topic": "weight",
+        "quotes": [
+          {
+            "text": "Have or plan to have endoscopic and/or device-based therapy for obesity or have had device removal within the last 6 months prior to screening",
+            "page": 36
+          },
+          {
+            "text": "mucosal ablation",
+            "page": 36
+          },
+          {
+            "text": "gastric artery embolization",
+            "page": 36
+          },
+          {
+            "text": "intragastric balloon",
+            "page": 36
+          },
+          {
+            "text": "duodenal-jejunal endoluminal liner",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 19,
+      "b_index": 22,
+      "rule": {
+        "item": "15",
+        "side": "refuse",
+        "expr": "egfr < 30 or (on_metformin and ask(\"Is your kidney function at or below your country's threshold for stopping metformin?\"))",
+        "label": "Kidneys too weak",
+        "topic": "kidney",
+        "quotes": [
+          {
+            "text": "Have renal impairment measured as estimated glomerular filtration rate (eGFR) <30 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology as determined by central laboratory during screening",
+            "page": 36
+          },
+          {
+            "text": "Note: For participants on metformin therapy, their renal function must be greater than the country-specific threshold criteria for discontinuing metformin therapy per local label.",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 20,
+      "b_index": 23,
+      "rule": {
+        "item": "16",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a known stomach emptying problem, such as severe gastroparesis or gastric outlet obstruction?\") and judge(\"The gastric emptying abnormality is clinically significant\")",
+        "label": "Serious stomach emptying problem",
+        "topic": "gut",
+        "quotes": [
+          {
+            "text": "Have a known clinically significant gastric emptying abnormality (for example, severe gastroparesis or gastric outlet obstruction)",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 21,
+      "b_index": 24,
+      "rule": {
+        "item": "16",
+        "side": "refuse",
+        "expr": "ask(\"Do you regularly take drugs that directly affect stomach or gut movement?\")",
+        "label": "Takes gut movement drugs regularly",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "or chronically take drugs that directly affect GI motility",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 22,
+      "b_index": 25,
+      "rule": {
+        "item": "17",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever had acute or chronic pancreatitis?\")",
+        "label": "History of pancreatitis",
+        "topic": "gut",
+        "quotes": [
+          {
+            "text": "Have a history of chronic or acute pancreatitis",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 23,
+      "b_index": 26,
+      "rule": {
+        "item": "18",
+        "side": "refuse",
+        "expr": "ask(\"Is your screening TSH below 0.4 or above 6.0 mIU/L?\") or (on_thyroid_hormone and not ask(\"Has your thyroid hormone replacement dose been stable for at least 3 months?\")) or (ask(\"Do you have a history of subclinical hypothyroidism?\") and judge(\"Likely to require initiation of thyroid hormone replacement during the study\"))",
+        "label": "Abnormal or unstable thyroid problem",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Have a thyroid-stimulating hormone (TSH) outside of 0.4 to 6.0 mIU/L at the screening visit",
+            "page": 37
+          },
+          {
+            "text": "Note: Participants receiving treatment for hypothyroidism may be included, provided their thyroid hormone replacement dose has been stable for at least 3 months and their TSH at screening falls within the range indicated above.",
+            "page": 37
+          },
+          {
+            "text": "Note: Participants with a history of subclinical hypothyroidism but a TSH at screening within the range indicated above, may be included if, in the investigator’s opinion, the participant is unlikely to require initiation of thyroid hormone replacement during the course of the study.",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 24,
+      "b_index": 28,
+      "rule": {
+        "item": "19",
+        "side": "refuse",
+        "expr": "ask(\"Is your obesity caused by another hormone disorder (such as Cushing syndrome) or a diagnosed genetic or syndromic form of obesity (such as Melanocortin 4 Receptor deficiency or Prader-Willi syndrome)?\")",
+        "label": "Hormone or genetic cause of obesity",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome) or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 25,
+      "b_index": 29,
+      "rule": {
+        "item": "20",
+        "side": "refuse",
+        "expr": "(ask(\"Have you had significant active or unstable major depressive disorder within the last 2 years?\") or ask(\"Have you had another severe psychiatric disorder, such as schizophrenia, bipolar disorder, or another serious mood or anxiety disorder, within the last 2 years?\")) and not (ask(\"Do you have major depressive disorder or generalized anxiety disorder that has been stable for the past 2 years?\") and judge(\"In the investigator's opinion, is it expected to remain stable throughout the study?\") and not ask(\"Are you on an excluded medication?\"))",
+        "label": "Unstable psychiatric illness",
+        "topic": "mind",
+        "quotes": [
+          {
+            "text": "Have a history of significant active or unstable Major Depressive Disorder (MDD) or other severe psychiatric disorder",
+            "page": 37
+          },
+          {
+            "text": "for example, schizophrenia, bipolar disorder, or other serious mood or anxiety disorder) within the last 2 years",
+            "page": 37
+          },
+          {
+            "text": "Participants with MDD or generalized anxiety disorder whose disease state is considered stable for the past 2 years and expected to remain stable throughout the course of the study, in the opinion of the investigator, may be considered for inclusion if they are not on excluded medications.",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 26,
+      "b_index": 30,
+      "rule": {
+        "item": "21",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever tried to end your life?\")",
+        "label": "Ever tried suicide",
+        "topic": "mind",
+        "quotes": [
+          {
+            "text": "Have any lifetime history of a suicide attempt",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 27,
+      "b_index": 31,
+      "rule": {
+        "item": "22",
+        "side": "refuse",
+        "expr": "depression_score >= 15",
+        "label": "PHQ-9 depression score 15 or higher",
+        "topic": "mind",
+        "quotes": [
+          {
+            "text": "Have a PHQ-9 score of 15 or more on or before Visit 3",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 28,
+      "b_index": 32,
+      "rule": {
+        "item": "23",
+        "side": "refuse",
+        "expr": "ask(\"Within the past month, have you had active thoughts of suicide with some intent to act (with or without a specific plan), or any suicide-related behavior such as an actual, interrupted, or aborted attempt or preparatory act?\")",
+        "label": "Recent suicidal intent or behavior",
+        "topic": "mind",
+        "quotes": [
+          {
+            "text": "On the C-SSRS at Visits 1, 2, or 3, prior to randomization:",
+            "page": 37
+          },
+          {
+            "text": "a “yes” answer to Question 4 (Active Suicidal Ideation with Some Intent to Act, Without Specific Plan) on the “Suicidal Ideation” portion of the C-SSRS",
+            "page": 37
+          },
+          {
+            "text": "a “yes” answer to Question 5 (Active Suicidal Ideation with Specific Plan and Intent) on the “Suicidal Ideation” portion of the C-SSRS",
+            "page": 37
+          },
+          {
+            "text": "a “yes” answer to any of the suicide-related behaviors (actual attempt, interrupted attempt, aborted attempt, preparatory act or behavior) on the “Suicidal Behavior” portion of the C-SSRS",
+            "page": 37
+          },
+          {
+            "text": "and",
+            "page": 38
+          },
+          {
+            "text": "the ideation or behavior occurred within the past month",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 29,
+      "b_index": 33,
+      "rule": {
+        "item": "24",
+        "side": "refuse",
+        "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+        "label": "Uncontrolled high blood pressure",
+        "topic": "blood_pressure",
+        "quotes": [
+          {
+            "text": "Have uncontrolled hypertension (systolic blood pressure [SBP] ≥160 mmHg and/or diastolic blood pressure ≥ 100 mmHg)",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 36,
+      "b_index": 41,
+      "rule": {
+        "item": "27",
+        "side": "refuse",
+        "expr": "alt_x_upper_limit > 3.0",
+        "label": "High ALT liver enzyme",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "alanine aminotransferase (ALT) level >3.0X the upper limit of normal (ULN) for the reference range,",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 37,
+      "b_index": 42,
+      "rule": {
+        "item": "27",
+        "side": "refuse",
+        "expr": "alkaline_phosphatase_x_upper_limit > 1.5",
+        "label": "High ALP liver enzyme",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "alkaline phosphatase (ALP) level >1.5X the ULN for the reference range, or",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 38,
+      "b_index": 43,
+      "rule": {
+        "item": "27",
+        "side": "refuse",
+        "expr": "bilirubin_x_upper_limit > 1.2 and not ask(\"Do you have known Gilbert's syndrome?\")",
+        "label": "High bilirubin without Gilbert's syndrome",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "total bilirubin level (TBL) >1.2X the ULN for the reference range (except for cases of known Gilbert’s Syndrome)",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 39,
+      "b_index": 44,
+      "rule": {
+        "item": "28",
+        "side": "refuse",
+        "expr": "(egfr >= 60 and ask(\"Is your serum calcitonin level 20 ng/L or higher?\")) or (egfr < 60 and ask(\"Is your serum calcitonin level 35 ng/L or higher?\"))",
+        "label": "High blood calcitonin level",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Have a serum calcitonin level (at Visit 1) of:",
+            "page": 38
+          },
+          {
+            "text": "≥20 ng/L, if eGFR ≥60 mL/min/1.73 m2",
+            "page": 38
+          },
+          {
+            "text": "≥35 ng/L, if eGFR <60 mL/min/1.73 m2",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 40,
+      "b_index": 45,
+      "rule": {
+        "item": "29",
+        "side": "refuse",
+        "expr": "ask(\"Have you or anyone in your family ever had medullary thyroid carcinoma or multiple endocrine neoplasia syndrome type 2?\")",
+        "label": "Personal or family MTC or MEN2",
+        "topic": "cancer",
+        "quotes": [
+          {
+            "text": "Have a family or personal history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia (MEN) syndrome type 2",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 42,
+      "b_index": 48,
+      "rule": {
+        "item": "31",
+        "side": "refuse",
+        "expr": "ask(\"Do you have any other condition, such as an allergy or intolerance, that makes GLP-1 drugs unsafe for you?\")",
+        "label": "Cannot safely take GLP-1 drugs",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Have any other condition not listed in this section (for example, hypersensitivity or intolerance) that is a contraindication to GLP-1R agonists",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 43,
+      "b_index": 49,
+      "rule": {
+        "item": "32",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a history of any other condition, such as drug or alcohol abuse, a diagnosed eating disorder, or another psychiatric disorder?\") and judge(\"The condition may preclude the participant from following and completing the protocol\")",
+        "label": "Condition preventing study completion",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "Have a history of any other condition (such as known drug or alcohol abuse, diagnosed eating disorder, or other psychiatric disorder) that, in the opinion of the investigator, may preclude the participant from following and completing the protocol",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 44,
+      "b_index": 50,
+      "rule": {
+        "item": "33",
+        "side": "refuse",
+        "expr": "ask(\"Have you used marijuana or any THC-containing product within the last 3 months?\") or not promise(\"Abstain from marijuana and THC-containing products during the trial\") or (ask(\"Have you used cannabidiol oil during the past 3 months?\") and not promise(\"Refrain from using cannabidiol oil for the duration of the study\"))",
+        "label": "Recent marijuana or THC use",
+        "topic": "habits",
+        "quotes": [
+          {
+            "text": "Have history of use of marijuana or tetrahydrocannabinol (THC)-containing products within 3 months of enrollment or unwillingness to abstain from marijuana or THC-containing products use during the trial.",
+            "page": 38
+          },
+          {
+            "text": "Note: If a participant has used cannabidiol oil during the past 3 months but agrees to refrain from use for the duration of the study, the participant can be enrolled.",
+            "page": 39
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 45,
+      "b_index": 51,
+      "rule": {
+        "item": "34",
+        "side": "refuse",
+        "expr": "ask(\"Have you had an organ transplant other than a corneal transplant, or are you waiting for an organ transplant?\")",
+        "label": "Had or awaiting organ transplant",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Have had a transplanted organ (corneal transplants [keratoplasty] allowed) or awaiting an organ transplant",
+            "page": 39
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 46,
+      "b_index": 52,
+      "rule": {
+        "item": "35",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a blood disorder, such as hemolytic anemia or sickle cell disease, that may interfere with HbA1c measurement?\")",
+        "label": "Blood condition affecting HbA1c",
+        "topic": "blood",
+        "quotes": [
+          {
+            "text": "Have any hematological condition that may interfere with HbA1c measurement (for example, hemolytic anemias, sickle cell disease)",
+            "page": 39
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 48,
+      "b_index": 53,
+      "rule": {
+        "item": "36",
+        "side": "refuse",
+        "expr": "((rheumatoid_arthritis and ask(\"Is your rheumatoid arthritis currently active?\")) or ask(\"Do you have another active autoimmune disorder, such as lupus?\")) and vague(\"significant autoimmune abnormality\") and (ask(\"Has it required systemic steroid treatment (excluding topical, eye, nasal, joint, or inhaled forms) within the last 3 months?\") or judge(\"Likely to require concurrent treatment with systemic glucocorticoids during the study\"))",
+        "label": "Active autoimmune disease needing steroids",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "or have evidence of a significant, active autoimmune abnormality (for example, lupus or rheumatoid arthritis) that has required (within the last 3 months) or is likely to require, in the opinion of the investigator, concurrent treatment with systemic glucocorticoids (excluding topical, intraocular, intranasal, intraarticular, or inhaled preparations) during the course of the study",
+            "page": 39
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 51,
+      "b_index": 56,
+      "rule": {
+        "item": "39",
+        "side": "refuse",
+        "expr": "ask(\"Have you started an implantable or injectable birth control method, such as Depo Provera, within the last 18 months?\")",
+        "label": "Recent implant or shot birth control",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Have started implantable or injectable contraceptives (such as Depo Provera®) within 18 months prior to screening",
+            "page": 40
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 52,
+      "b_index": 57,
+      "rule": {
+        "item": "40",
+        "side": "refuse",
+        "expr": "ask(\"Are you currently enrolled in another clinical study involving an investigational product?\") or (ask(\"Are you currently enrolled in any other type of medical research?\") and judge(\"Not scientifically or medically compatible with this study\"))",
+        "label": "In another clinical research study",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Are currently enrolled in any other clinical study involving an investigational product (IP) or any other type of medical research judged not to be scientifically or medically compatible with this study",
+            "page": 40
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 53,
+      "b_index": 58,
+      "rule": {
+        "item": "41",
+        "side": "refuse",
+        "expr": "ask(\"In the last 30 days, have you participated in a clinical study and received treatment, active or placebo?\") or ask(\"Have you received an investigational product in a clinical study within 5 half-lives or 30 days, whichever is longer, before now?\")",
+        "label": "Recent study treatment",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Within the last 30 days, have participated in a clinical study and received treatment, whether active or placebo.",
+            "page": 40
+          },
+          {
+            "text": "If the study involved an IP, 5 half-lives or 30 days, whichever is longer, should have passed",
+            "page": 40
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 54,
+      "b_index": 59,
+      "rule": {
+        "item": "42",
+        "side": "refuse",
+        "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study of this study drug after receiving at least 1 dose?\")",
+        "label": "Already took this study drug",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Have previously completed or withdrawn from this study or any other study investigating [NAME] after receiving at least 1 dose of IP",
+            "page": 40
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 55,
+      "b_index": 60,
+      "rule": {
+        "item": "43",
+        "side": "refuse",
+        "expr": "ask(\"Are you study site staff directly affiliated with this study, or a spouse, parent, child, or sibling (biological or legally adopted) of such staff?\")",
+        "label": "Study site staff or family",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Are investigator site personnel directly affiliated with this study and/or their immediate family. Immediate family is defined as a spouse, parent, child, or sibling, whether biological or legally adopted",
+            "page": 40
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 56,
+      "b_index": 61,
+      "rule": {
+        "item": "44",
+        "side": "refuse",
+        "expr": "ask(\"Are you a Lilly employee?\")",
+        "label": "Lilly employee",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Are Lilly employees",
+            "page": 40
+          }
+        ]
+      }
+    }
+  ],
+  "disputed": [
+    {
+      "nn": "01",
+      "why": "the verdicts differ for 0.011 of people",
+      "a_index": 1,
+      "b_index": 1,
+      "a": {
+        "item": "2",
+        "side": "admit",
+        "expr": "diabetes and not likely_type1_diabetes and a1c >= 7 and a1c <= 10 and not on_dpp4 and not on_glp1 and not on_insulin and ask(\"Has your type 2 diabetes treatment been stable for the last 3 months and limited to diet and exercise or approved oral medicines?\")",
+        "label": "Type 2 diabetes with qualifying HbA1c",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have a diagnosis of T2DM according to the World Health Organization (WHO) classification or other locally applicable standards (see Section 10.10), with HbA1c ≥7% (≥53 mmol/mol) to ≤10% (86 mmol/mol) at screening, on stable therapy for the last 3 months prior to screening.",
+            "page": 34
+          },
+          {
+            "text": "Type 2 diabetes mellitus may be treated with diet/exercise alone or any oral glycemic-lowering agent (as per local labeling) EXCEPT dipeptidyl peptidase 4 (DPP-4) inhibitors or GLP-1R agonists",
+            "page": 34
+          }
+        ]
+      },
+      "b": {
+        "item": "2",
+        "side": "admit",
+        "expr": "diabetes and not likely_type1_diabetes and a1c >= 7 and a1c <= 10 and not on_dpp4 and not on_glp1 and ask(\"Have you been on stable diabetes therapy for the last 3 months?\")",
+        "label": "T2DM with HbA1c 7 to 10",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have a diagnosis of T2DM according to the World Health Organization",
+            "page": 34
+          },
+          {
+            "text": "with HbA1c ≥7% (≥53 mmol/mol) to ≤10% (86 mmol/mol) at screening, on",
+            "page": 34
+          },
+          {
+            "text": "stable therapy for the last 3 months prior to screening.",
+            "page": 34
+          },
+          {
+            "text": "may be treated with diet/exercise alone or any oral glycemic-lowering agent",
+            "page": 34
+          },
+          {
+            "text": "EXCEPT dipeptidyl peptidase 4 (DPP-4) inhibitors or GLP-1R agonists",
+            "page": 34
+          }
+        ]
+      }
+    },
+    {
+      "nn": "02",
+      "why": "the verdicts differ for 0.483 of people",
+      "a_index": 8,
+      "b_index": 6,
+      "a": {
+        "item": "5b",
+        "side": "admit",
+        "expr": "male or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly such as Mullerian agenesis?\") or (past_menopause and ((age >= 40 and not ask(\"Are you on hormone therapy?\") and ask(\"Do you have an intact uterus, at least 1 year without periods without another medical cause, and an FSH of 40 mIU/mL or higher?\")) or (age >= 55 and not ask(\"Are you on hormone therapy?\") and ask(\"Have you had at least 12 months without periods naturally?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\")))) or not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, with at least 1 highly effective form, for the duration of the trial plus 30 days (2 months after the last injection), consistent with local regulations\")",
+        "label": "Women use birth control if needed",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Female participants not of childbearing potential may participate and include those who are:",
+            "page": 35
+          },
+          {
+            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Mullerian agenesis; or",
+            "page": 35
+          },
+          {
+            "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥ 40 mIU/mL;",
+            "page": 35
+          },
+          {
+            "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+            "page": 35
+          },
+          {
+            "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy (HRT)",
+            "page": 35
+          },
+          {
+            "text": "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+            "page": 35
+          },
+          {
+            "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection, and",
+            "page": 35
+          },
+          {
+            "text": "Note: Contraceptive use by men or women should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies.",
+            "page": 35
+          }
+        ]
+      },
+      "b": {
+        "item": "5b",
+        "side": "admit",
+        "expr": "not male or ask(\"Are you infertile due to surgical sterilization or a congenital anomaly?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, and have you had no periods for at least 1 year without another cause?\") and ask(\"Is your FSH at least 40 mIU/mL?\") and not pregnant) or (age >= 55 and ask(\"Are you not on hormone therapy and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\")) or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1 year postmenopausal)?\") and not pregnant and not breastfeeding and (not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, at least 1 highly effective, throughout the trial and for 2 months after the last injection\")))",
+        "label": "Female eligibility",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Female participants not of childbearing potential may participate and include those who are:",
+            "page": 35
+          },
+          {
+            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Mullerian agenesis; or",
+            "page": 35
+          },
+          {
+            "text": "postmenopausal – defined as either:",
+            "page": 35
+          },
+          {
+            "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥ 40 mIU/mL",
+            "page": 35
+          },
+          {
+            "text": "women in this category must test negative in pregnancy test prior to study entry",
+            "page": 35
+          },
+          {
+            "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+            "page": 35
+          },
+          {
+            "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy (HRT)",
+            "page": 35
+          },
+          {
+            "text": "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+            "page": 35
+          },
+          {
+            "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test,",
+            "page": 35
+          },
+          {
+            "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection, and",
+            "page": 35
+          },
+          {
+            "text": "not be breastfeeding",
+            "page": 35
+          }
+        ]
+      }
+    },
+    {
+      "nn": "03",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 6,
+      "b_index": null,
+      "a": {
+        "item": "5b",
+        "side": "refuse",
+        "expr": "pregnant",
+        "label": "Currently pregnant",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "women in this category must test negative in pregnancy test prior to study entry",
+            "page": 35
+          },
+          {
+            "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test,",
+            "page": 35
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "04",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 7,
+      "b_index": null,
+      "a": {
+        "item": "5b",
+        "side": "refuse",
+        "expr": "not male and breastfeeding and not ask(\"Are you surgically sterilized or at least 1 year past menopause?\")",
+        "label": "Currently breastfeeding",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+            "page": 35
+          },
+          {
+            "text": "not be breastfeeding",
+            "page": 35
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "05",
+      "why": "the verdicts differ for 1.000 of people",
+      "a_index": 9,
+      "b_index": 7,
+      "a": {
+        "item": "6",
+        "side": "admit",
+        "expr": "promise(\"Give signed informed consent and comply with the requirements and restrictions in the informed consent form and protocol\")",
+        "label": "Can sign informed consent",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Capable of giving signed informed consent as described in Appendix 1 which includes compliance with the requirements and restrictions listed in the ICF and in this protocol",
+            "page": 35
+          }
+        ]
+      },
+      "b": {
+        "item": "6",
+        "side": "admit",
+        "expr": "ask(\"Are you capable of giving signed informed consent?\") and promise(\"Give signed informed consent and comply with the requirements and restrictions in the ICF and protocol\")",
+        "label": "Informed consent",
+        "topic": "agreement",
+        "quotes": [
+          {
+            "text": "Capable of giving signed informed consent as described in Appendix 1 which",
+            "page": 35
+          },
+          {
+            "text": "includes compliance with the requirements and restrictions listed in the ICF and in this protocol",
+            "page": 35
+          }
+        ]
+      }
+    },
+    {
+      "nn": "06",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 8,
+      "a": null,
+      "b": {
+        "item": "7a",
+        "side": "refuse",
+        "expr": "likely_type1_diabetes",
+        "label": "Type 1 diabetes",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have type 1 diabetes mellitus (T1DM)",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "07",
+      "why": "the verdicts differ for 0.007 of people",
+      "a_index": 10,
+      "b_index": 11,
+      "a": {
+        "item": "7",
+        "side": "refuse",
+        "expr": "likely_type1_diabetes or ask(\"Do you have any type of diabetes other than type 2 diabetes?\")",
+        "label": "Type 1 or other diabetes type",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have type 1 diabetes mellitus (T1DM)",
+            "page": 36
+          },
+          {
+            "text": "or any other types of diabetes except T2DM",
+            "page": 36
+          }
+        ]
+      },
+      "b": {
+        "item": "7d",
+        "side": "refuse",
+        "expr": "ask(\"Do you have any type of diabetes other than type 2 diabetes?\")",
+        "label": "Other type of diabetes",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "or any other types of diabetes except T2DM",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "08",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 9,
+      "a": null,
+      "b": {
+        "item": "7b",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever had ketosis?\")",
+        "label": "History of ketosis",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "history of ketosis",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "09",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 12,
+      "a": null,
+      "b": {
+        "item": "8a",
+        "side": "refuse",
+        "expr": "ask(\"Have you had severe hypoglycemia within the 6 months prior to Visit 1?\")",
+        "label": "Recent severe hypoglycemia",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have had 1 or more episode of severe hypoglycemia",
+            "page": 36
+          },
+          {
+            "text": "within the 6 months prior to Visit 1",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "10",
+      "why": "the verdicts differ for 0.977 of people",
+      "a_index": 14,
+      "b_index": 15,
+      "a": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "diabetic_eye_disease and ask(\"Have you ever had proliferative diabetic retinopathy, diabetic macular edema, or nonproliferative diabetic retinopathy that requires acute treatment?\")",
+        "label": "Serious diabetic eye disease",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Have history of:",
+            "page": 36
+          },
+          {
+            "text": "proliferative diabetic retinopathy OR",
+            "page": 36
+          },
+          {
+            "text": "diabetic macular edema OR",
+            "page": 36
+          },
+          {
+            "text": "nonproliferative diabetic retinopathy that requires acute treatment.",
+            "page": 36
+          }
+        ]
+      },
+      "b": {
+        "item": "10a",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever had proliferative diabetic retinopathy?\")",
+        "label": "Proliferative diabetic retinopathy",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "proliferative diabetic retinopathy",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "11",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 16,
+      "a": null,
+      "b": {
+        "item": "10b",
+        "side": "refuse",
+        "expr": "ask(\"Have you ever had diabetic macular edema?\")",
+        "label": "Diabetic macular edema",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "diabetic macular edema",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "12",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 17,
+      "a": null,
+      "b": {
+        "item": "10c",
+        "side": "refuse",
+        "expr": "ask(\"Have you had nonproliferative diabetic retinopathy needing acute treatment?\")",
+        "label": "Retinopathy needing acute care",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "nonproliferative diabetic retinopathy that requires acute treatment",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "13",
+      "why": "the verdicts differ for 0.024 of people",
+      "a_index": 15,
+      "b_index": 18,
+      "a": {
+        "item": "11",
+        "side": "refuse",
+        "expr": "on_dpp4 or on_glp1 or on_insulin or ask(\"Have you been treated now or within the last 3 months with a DPP-4 inhibitor, an oral GLP-1 drug, or any injectable therapy for type 2 diabetes?\")",
+        "label": "Recent excluded diabetes medicines",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Current or prior treatment (within 3 months prior to Visit 1) with DPP-4 inhibitors, oral GLP-1R agonist, or any injectable therapy for T2DM",
+            "page": 36
+          }
+        ]
+      },
+      "b": {
+        "item": "11",
+        "side": "refuse",
+        "expr": "on_dpp4 or on_glp1 or ask(\"Have you taken a DPP-4 inhibitor, oral GLP-1 receptor agonist, or any injectable therapy for T2DM within 3 months prior to Visit 1?\")",
+        "label": "Recent DPP-4 or GLP-1 therapy",
+        "topic": "diabetes",
+        "quotes": [
+          {
+            "text": "Current or prior treatment (within 3 months prior to Visit 1) with DPP-4",
+            "page": 36
+          },
+          {
+            "text": "inhibitors, oral GLP-1R agonist, or any injectable therapy for T2DM",
+            "page": 36
+          }
+        ]
+      }
+    },
+    {
+      "nn": "14",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 27,
+      "a": null,
+      "b": {
+        "item": "19a",
+        "side": "refuse",
+        "expr": "ask(\"Do you have obesity caused by another endocrine disorder, such as Cushing syndrome?\")",
+        "label": "Obesity from endocrine disease",
+        "topic": "weight",
+        "quotes": [
+          {
+            "text": "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome)",
+            "page": 37
+          }
+        ]
+      }
+    },
+    {
+      "nn": "15",
+      "why": "the verdicts differ for 0.963 of people",
+      "a_index": 30,
+      "b_index": 34,
+      "a": {
+        "item": "25",
+        "side": "refuse",
+        "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
+        "label": "Recent heart attack",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction,",
+            "page": 38
+          }
+        ]
+      },
+      "b": {
+        "item": "25a",
+        "side": "refuse",
+        "expr": "ask(\"Have you had an acute myocardial infarction within 3 months prior to randomization?\")",
+        "label": "Recent heart attack",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "16",
+      "why": "the verdicts differ for 0.963 of people",
+      "a_index": 31,
+      "b_index": 35,
+      "a": {
+        "item": "25",
+        "side": "refuse",
+        "expr": "stroke_ever and ask(\"Was your stroke within the last 3 months?\")",
+        "label": "Recent stroke",
+        "topic": "stroke",
+        "quotes": [
+          {
+            "text": "within 3 months prior to randomization:",
+            "page": 38
+          },
+          {
+            "text": "cerebrovascular accident (stroke),",
+            "page": 38
+          }
+        ]
+      },
+      "b": {
+        "item": "25b",
+        "side": "refuse",
+        "expr": "ask(\"Have you had a stroke within 3 months prior to randomization?\")",
+        "label": "Recent stroke",
+        "topic": "stroke",
+        "quotes": [
+          {
+            "text": "cerebrovascular accident (stroke)",
+            "page": 38
+          },
+          {
+            "text": "within 3 months prior to randomization",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "17",
+      "why": "the verdicts differ for 0.975 of people",
+      "a_index": 32,
+      "b_index": 36,
+      "a": {
+        "item": "25",
+        "side": "refuse",
+        "expr": "angina and ask(\"Have you had unstable angina within the last 3 months?\")",
+        "label": "Recent unstable angina",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "within 3 months prior to randomization:",
+            "page": 38
+          },
+          {
+            "text": "unstable angina,",
+            "page": 38
+          }
+        ]
+      },
+      "b": {
+        "item": "25c",
+        "side": "refuse",
+        "expr": "ask(\"Have you had unstable angina within 3 months prior to randomization?\")",
+        "label": "Recent unstable angina",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "unstable angina",
+            "page": 38
+          },
+          {
+            "text": "within 3 months prior to randomization",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "18",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 33,
+      "b_index": 37,
+      "a": {
+        "item": "25",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Have you been hospitalized for congestive heart failure within the last 3 months?\")",
+        "label": "Recent heart failure hospital stay",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "within 3 months prior to randomization:",
+            "page": 38
+          },
+          {
+            "text": "or hospitalization due to congestive heart failure (CHF)",
+            "page": 38
+          }
+        ]
+      },
+      "b": {
+        "item": "25d",
+        "side": "refuse",
+        "expr": "ask(\"Were you hospitalized for congestive heart failure within 3 months prior to randomization?\")",
+        "label": "Recent heart failure admission",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "hospitalization due to congestive heart failure (CHF)",
+            "page": 38
+          },
+          {
+            "text": "within 3 months prior to randomization",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "19",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 34,
+      "b_index": 38,
+      "a": {
+        "item": "26",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Do you have NYHA Class IV congestive heart failure?\")",
+        "label": "Severe Class IV heart failure",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Have NYHA Functional Classification class IV CHF",
+            "page": 38
+          }
+        ]
+      },
+      "b": {
+        "item": "26",
+        "side": "refuse",
+        "expr": "ask(\"Do you have NYHA Functional Classification class IV congestive heart failure?\")",
+        "label": "Class IV heart failure",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Have NYHA Functional Classification class IV CHF",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "20",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 39,
+      "a": null,
+      "b": {
+        "item": "27a",
+        "side": "refuse",
+        "expr": "ask(\"Do you have acute or chronic hepatitis?\")",
+        "label": "Acute or chronic hepatitis",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "Have acute or chronic hepatitis",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "21",
+      "why": "the verdicts differ for 0.008 of people",
+      "a_index": 35,
+      "b_index": 40,
+      "a": {
+        "item": "27",
+        "side": "refuse",
+        "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis, or signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+        "label": "Hepatitis or other liver disease",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "Have acute or chronic hepatitis, signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD),",
+            "page": 38
+          },
+          {
+            "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range.",
+            "page": 38
+          }
+        ]
+      },
+      "b": {
+        "item": "27b",
+        "side": "refuse",
+        "expr": "ask(\"Do you have signs or symptoms of liver disease other than nonalcoholic fatty liver disease?\")",
+        "label": "Liver disease not NAFLD",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "22",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 46,
+      "a": null,
+      "b": {
+        "item": "29b",
+        "side": "refuse",
+        "expr": "ask(\"Do you or a family member have a history of multiple endocrine neoplasia syndrome type 2?\")",
+        "label": "MEN type 2 history",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "multiple endocrine neoplasia (MEN) syndrome type 2",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "23",
+      "why": "the verdicts differ for 0.025 of people",
+      "a_index": 41,
+      "b_index": 47,
+      "a": {
+        "item": "30",
+        "side": "refuse",
+        "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical cancer or in situ prostate cancer?\") and judge(\"The malignancy is clinically significant\"))",
+        "label": "Active or recent cancer",
+        "topic": "cancer",
+        "quotes": [
+          {
+            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+            "page": 38
+          }
+        ]
+      },
+      "b": {
+        "item": "30",
+        "side": "refuse",
+        "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active, untreated, or in remission for less than 5 years?\") and not ask(\"Was it in situ carcinoma of the cervix or in situ prostate cancer?\")",
+        "label": "Recent or active cancer",
+        "topic": "cancer",
+        "quotes": [
+          {
+            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy",
+            "page": 38
+          },
+          {
+            "text": "other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer",
+            "page": 38
+          },
+          {
+            "text": "for less than 5 years",
+            "page": 38
+          }
+        ]
+      }
+    },
+    {
+      "nn": "24",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 47,
+      "b_index": null,
+      "a": {
+        "item": "36",
+        "side": "refuse",
+        "expr": "(on_steroid_pills and ask(\"Have you taken your oral steroid for more than 14 days?\")) or ask(\"Are you receiving or have you received within the last 3 months systemic steroid treatment for more than 14 days, not counting topical, eye, nasal, joint, or inhaled forms?\")",
+        "label": "Recent long-term systemic steroids",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intraarticular, or inhaled preparations)",
+            "page": 39
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "25",
+      "why": "the verdicts differ for 0.024 of people",
+      "a_index": 49,
+      "b_index": 54,
+      "a": {
+        "item": "37",
+        "side": "refuse",
+        "expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"Are you taking, or have you taken within the last 3 months, any other medicine that may cause significant weight gain, such as tricyclic antidepressants, atypical antipsychotics, mood stabilizers, or valproic acid derivatives (not counting SSRIs other than paroxetine or diabetes medicines)?\")",
+        "label": "Takes medicines causing weight gain",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Have a current or history of (within 3 months prior to randomization) treatment with medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers",
+            "page": 39
+          },
+          {
+            "text": "imipramine",
+            "page": 39
+          },
+          {
+            "text": "amitriptyline",
+            "page": 39
+          },
+          {
+            "text": "mirtazapine",
+            "page": 39
+          },
+          {
+            "text": "paroxetine",
+            "page": 39
+          },
+          {
+            "text": "phenelzine",
+            "page": 39
+          },
+          {
+            "text": "chlorpromazine",
+            "page": 39
+          },
+          {
+            "text": "thioridazine",
+            "page": 39
+          },
+          {
+            "text": "clozapine",
+            "page": 39
+          },
+          {
+            "text": "olanzapine",
+            "page": 39
+          },
+          {
+            "text": "valproic acid (and its derivatives), or",
+            "page": 39
+          },
+          {
+            "text": "lithium",
+            "page": 39
+          },
+          {
+            "text": "Note: Selective serotonin reuptake inhibitors (SSRIs) other than paroxetine are permitted. Antihyperglycemic medications (for example, sulfonylureas, thiazolidinediones) for the management of T2DM are permitted.",
+            "page": 39
+          }
+        ]
+      },
+      "b": {
+        "item": "37",
+        "side": "refuse",
+        "expr": "ask(\"Have you taken within 3 months prior to randomization any medication that may cause significant weight gain, such as a tricyclic antidepressant, atypical antipsychotic, or mood stabilizer, including imipramine, amitriptyline, mirtazapine, paroxetine, phenelzine, chlorpromazine, thioridazine, clozapine, olanzapine, valproic acid, or lithium?\")",
+        "label": "Weight-gain medication",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Have a current or history of (within 3 months prior to randomization) treatment with medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers",
+            "page": 39
+          },
+          {
+            "text": "Examples:",
+            "page": 39
+          }
+        ]
+      }
+    },
+    {
+      "nn": "26",
+      "why": "the verdicts differ for 0.008 of people",
+      "a_index": 50,
+      "b_index": 55,
+      "a": {
+        "item": "38",
+        "side": "refuse",
+        "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription, over-the-counter, or alternative medicine or remedy for weight loss (not counting type 2 diabetes medicines like SGLT-2 inhibitors) within the last 3 months?\")",
+        "label": "Recent weight-loss medicines or remedies",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+            "page": 39
+          },
+          {
+            "text": "Saxenda (liraglutide 3.0 mg)",
+            "page": 39
+          },
+          {
+            "text": "Xenical®/Alli® (orlistat)",
+            "page": 39
+          },
+          {
+            "text": "Meridia® (sibutramine)",
+            "page": 40
+          },
+          {
+            "text": "Acutrim® (phenylpropanolamine)",
+            "page": 40
+          },
+          {
+            "text": "Sanorex® (mazindol)",
+            "page": 40
+          },
+          {
+            "text": "Apidex® (phentermine)",
+            "page": 40
+          },
+          {
+            "text": "BELVIQ® (lorcaserin)",
+            "page": 40
+          },
+          {
+            "text": "Bontril® (phendimetrazine)",
+            "page": 40
+          },
+          {
+            "text": "Qsymia™ (phentermine/topiramate combination)",
+            "page": 40
+          },
+          {
+            "text": "Contrave® (naltrexone/bupropion)",
+            "page": 40
+          },
+          {
+            "text": "Note: Antihyperglycemic medications for the management of T2DM (for example, sodium-glucose cotransporter [SGLT]-2 inhibitors) are permitted.",
+            "page": 40
+          }
+        ]
+      },
+      "b": {
+        "item": "38",
+        "side": "refuse",
+        "expr": "ask(\"Have you taken within 3 months prior to randomization any prescribed, over-the-counter, or alternative remedy that promotes weight loss, other than antihyperglycemic medicines for T2DM, including liraglutide, orlistat, sibutramine, phenylpropanolamine, mazindol, phentermine, lorcaserin, phendimetrazine, phentermine/topiramate, or naltrexone/bupropion?\")",
+        "label": "Weight-loss medicine",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+            "page": 39
+          },
+          {
+            "text": "Antihyperglycemic medications for the management of T2DM (for example, sodium-glucose cotransporter [SGLT]-2 inhibitors) are permitted.",
+            "page": 40
+          }
+        ]
+      }
+    }
+  ]
+}

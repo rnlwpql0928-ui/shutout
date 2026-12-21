@@ -191,6 +191,18 @@ impl Expression {
         found
     }
 
+    /// How many `ask(...)` atoms this expression holds, each occurrence
+    /// counted once. A reader who asks more questions leans on fewer guesses.
+    pub fn ask_atoms(&self) -> usize {
+        let mut count = 0;
+        self.root.visit(false, &mut |node, _| {
+            if matches!(node, Node::Gap(Gap::Ask, _)) {
+                count += 1;
+            }
+        });
+        count
+    }
+
     /// Every generic name a `takes` atom in this expression mentions.
     pub fn taken_names(&self) -> Vec<String> {
         let mut names = Vec::new();

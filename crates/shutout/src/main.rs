@@ -1,6 +1,7 @@
 mod bundle;
 mod pdf;
 mod reading;
+mod settle;
 mod survey;
 
 use std::{
@@ -44,6 +45,24 @@ enum Command {
     Score,
     Read,
     Serve,
+    Settle {
+        #[command(subcommand)]
+        step: SettleStep,
+    },
+}
+
+#[derive(Subcommand)]
+enum SettleStep {
+    /// Read two readings, check and pair them, write the third reader's prompts
+    Prepare {
+        nct: String,
+        #[arg(long, default_value = "gemini-4-neon")]
+        a: String,
+        #[arg(long, default_value = "deepseek-1214")]
+        b: String,
+    },
+    /// Read the answers and the plan, write the settled rule file
+    Apply { nct: String },
 }
 
 fn main() -> Result<()> {
@@ -56,6 +75,10 @@ fn main() -> Result<()> {
         Command::Score => bail!("score is not built yet"),
         Command::Read => bail!("read is not built yet"),
         Command::Serve => bail!("serve is not built yet"),
+        Command::Settle { step } => match step {
+            SettleStep::Prepare { nct, a, b } => settle::prepare(&nct, &a, &b),
+            SettleStep::Apply { nct } => settle::apply(&nct),
+        },
     }
 }
 

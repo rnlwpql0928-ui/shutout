@@ -21,7 +21,7 @@ pub struct Fact {
     pub role: String,
 }
 
-#[derive(Clone, Copy, Debug, Deserialize)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
 #[serde(rename_all = "lowercase")]
 pub enum Side {
     Admit,
@@ -59,6 +59,32 @@ enum Settlement {
     Both,
     Third,
     Open,
+}
+
+/// The kind of one door, set by code, never by a model: `stage` when the
+/// expression uses a target fact of the drug use, or when an `admit` rule
+/// demands an illness, a lab problem or a drug.
+pub fn kind_of(side: Side, expr: &Expression, facts: &[Fact], target_facts: &[String]) -> Kind {
+    let targets = target_facts
+        .iter()
+        .map(String::as_str)
+        .collect::<BTreeSet<_>>();
+    let stage = expr.uses(|used, under_not| match used {
+        Used::Fact(index) => {
+            let fact = &facts[index];
+            targets.contains(fact.name.as_str())
+                || (matches!(side, Side::Admit)
+                    && !under_not
+                    && matches!(fact.role.as_str(), "illness" | "drug"))
+        }
+        // A `takes` atom is a fact about a drug.
+        Used::Takes => matches!(side, Side::Admit) && !under_not,
+    });
+    if stage {
+        Kind::Stage
+    } else {
+        Kind::Who
+    }
 }
 
 #[derive(Deserialize)]
@@ -351,8 +377,8 @@ impl Engine {
             let members = (0..people.len())
                 .filter(|&row| people.truth(&expr, row) == Truth::True)
                 .collect();
-            let targets = input.target_facts.iter().collect::<BTreeSet<_>>();
-            if let Some(target) = targets.iter().find(|name| !names.contains(**name)) {
+            let targets = input.target_facts.clone();
+            if let Some(target) = targets.iter().find(|name| !names.contains(*name)) {
                 return Err(format!("{}: unknown target fact '{target}'", input.id));
             }
             let mut kinds = BTreeMap::new();
@@ -362,23 +388,7 @@ impl Engine {
                     .ok_or_else(|| format!("{}: missing trial '{nct}'", input.id))?;
                 let classified = rules
                     .iter()
-                    .map(|rule| {
-                        if rule.expr.uses(|used, under_not| match used {
-                            Used::Fact(index) => {
-                                let fact = &facts[index];
-                                targets.contains(&fact.name)
-                                    || (matches!(rule.side, Side::Admit)
-                                        && !under_not
-                                        && matches!(fact.role.as_str(), "illness" | "drug"))
-                            }
-                            // A `takes` atom is a fact about a drug.
-                            Used::Takes => matches!(rule.side, Side::Admit) && !under_not,
-                        }) {
-                            Kind::Stage
-                        } else {
-                            Kind::Who
-                        }
-                    })
+                    .map(|rule| kind_of(rule.side, &rule.expr, &facts, &targets))
                     .collect();
                 if kinds.insert(nct.clone(), classified).is_some() {
                     return Err(format!("{}: duplicate trial '{nct}'", input.id));
