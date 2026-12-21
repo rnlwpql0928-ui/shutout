@@ -1,8 +1,9 @@
-import type {Crowd,Trial,Personal,Rule} from './engine.ts'
-import {escape, lineOf} from './paper.ts'
+import type {Crowd,Personal,Rule,Trial,Use} from './engine.ts'
+import {escape, lineOf, pageOf} from './paper.ts'
 import {number,result,safety,type Frame} from './story.ts'
 
 export function source(trial:Trial,page:number) {
+  if (!trial.source_url) return `<span>Protocol p. ${page}</span>`
   return `<a target="_blank" rel="noopener noreferrer" href="${escape(trial.source_url)}#page=${page}">Protocol p. ${page}<span aria-hidden="true"> ↗</span></a>`
 }
 export const quotes=(trial:Trial,rule:Rule)=>rule.quotes.map(q=>
@@ -18,22 +19,23 @@ const topics:Record<string,string>={
   blood_pressure:'Blood pressure',heart:'Heart',stroke:'Stroke',liver:'Liver',cancer:'Cancer',
   habits:'Habits',blood:'Blood',paperwork:'Study participation'
 }
-export function readerDoors(trial:Trial,c:Crowd) {
+export const topicName=(topic:string)=>topics[topic]??topic.replaceAll('_',' ')
+export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
   const groups=new Map<string,number[]>()
-  trial.rules.forEach((rule,i)=>{
+  rules.forEach((rule,i)=>{
     const ids=groups.get(rule.topic)??[]
     ids.push(i)
     groups.set(rule.topic,ids)
   })
   return [...groups].map(([topic,ids])=>`<details class="topic">
-    <summary>${escape(topics[topic]??topic.replaceAll('_',' '))}<span>${ids.length} ${ids.length===1?'door':'doors'}</span></summary>
+    <summary>${escape(topicName(topic))}<span>${ids.length} ${ids.length===1?'door':'doors'}</span></summary>
     ${ids.map(i=>{
-      const rule=trial.rules[i]
+      const rule=rules[i], page=pageOf(rule)
       return `<section id="door-${i}" tabindex="0" aria-labelledby="title-${i}">
         <h3 id="title-${i}">${i+1}. ${escape(rule.label)}</h3>
         <p>${kind(rule)} · ${rule.side==='admit'?'Required for entry':'Reason for exclusion'}</p>
         <p><b>${number(c.doors[i].n_first)}</b> stopped here first.</p>
-        <blockquote>${escape(lineOf(rule))}</blockquote>${source(trial,rule.quotes[0].page)}
+        <blockquote>${escape(lineOf(rule))}</blockquote>${page===null?'':source(trial,page)}
         <div class="door-tools"><span class="status" data-index="${i}"></span>
         <button type="button" data-rule="${i}">Read the full rule</button></div>
       </section>`
@@ -52,23 +54,26 @@ export function stopText(rules:Rule[],i:number) {
   return i<0?'No known stop at a rule about who you are. Unknown rules may still apply.':
     'Your first stop is door '+(i+1)+', '+escape(rules[i].label)+'.'
 }
-export function story(f:Frame,trial:Trial,c:Crowd,me:Personal[],sample:boolean,stop:number,active:boolean,film:boolean) {
-  const {rules}=trial, i=f.index, rule=rules[i], v=me[i], d=c.doors[i]
+export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Personal[],sample:boolean,
+  stop:number,active:boolean,film:boolean) {
+  const i=f.index, rule=rules[i], v=me[i], d=c.doors[i]
   const unit=sample?'sample people':'survey participants'
+  const book=(left:string,right:string)=>`<div class="book">${escape(left)} <span> / </span> ${escape(right)}</div>`
   if (f.step===0) return `
-    <div class="book">Zepbound <span> / </span> SURMOUNT-1</div>
+    ${book(use.brand,trial.name)}
     <h1>Shut Out</h1>
-    <p class="lead">Who is Zepbound for?</p>
-    <p class="note"><strong class="figure">${number(c.n)}</strong> ${unit} meet the label conditions for weight loss. The trial had ${rules.length} narrower doors.</p>
-    ${!sample&&c.people>0?`<p class="unit">Each figure represents about ${number(Math.round(c.people/3500000)*1000)} people.</p>`:''}
+    <p class="lead">Who is ${escape(use.brand)} for?</p>
+    <p class="note"><strong class="figure">${number(c.n)}</strong> ${unit} meet the label conditions for ${escape(use.use)}. ${escape(trial.name)} had ${rules.length} narrower doors.</p>
+    ${!sample&&c.people>0?`<p class="unit">Each figure represents about ${number(Math.max(1,Math.round(c.people/3500000)*1000))} people.</p>`:''}
     ${film?'':'<p class="cue">Scroll or use the arrow keys to walk.</p>'}`
-  if (f.ending) return `<div class="book">Zepbound <span> / </span> SURMOUNT-1</div>${headline(c,sample)}
+  if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample)}
     ${active?`<p class="your-stop">${stopText(rules,stop)}</p>`:''}`
-  if (f.above) return `<div class="book">SURMOUNT-1 <span> / </span> ${rules.length} doors</div>
+  if (f.above) return `${book(trial.name,rules.length+' doors')}
     <h1>Those who stayed behind</h1>
     <p class="lead"><strong class="figure">${number(c.first_shut.filter(i=>i===-1).length)}</strong> of ${number(c.n)} ${unit} reached the end.</p>
     <p class="note">Each group stands by its first shut door. The people who walked through mist still have unanswered questions.</p>`
   const stage=rule.kind==='stage'
+  const page=pageOf(rule)
   const status=active?'<p class="personal">For you · '+verdict(v)+
     (stop>=0&&i>stop?' · You stayed at door '+(stop+1)+'.':'')+'</p>':''
   const personalStop=active && i===stop
@@ -78,13 +83,13 @@ export function story(f:Frame,trial:Trial,c:Crowd,me:Personal[],sample:boolean,s
       d.n_shut===0&&d.n_fog===0?'This door opens for everyone in the group.':
       number(d.n_fog)+' unknown. No one stopped here first.'
   const offer=v.verdict==='fog'&&v.asks.length>0
-  return `<div class="book">Door ${String(i+1).padStart(2,'0')} <span> / </span> ${kind(rule)}</div>
+  return `${book('Door '+String(i+1).padStart(2,'0'),kind(rule))}
     <h1>${escape(rule.label)}</h1>
     <p class="lead">${outcome}</p>
     ${stage?'<p class="note">Stage rules are counted separately.</p>':''}
     ${status}
-    <p class="tools">${film?'Protocol p. '+rule.quotes[0].page:
-      source(trial,rule.quotes[0].page)+` <button type="button" data-rule="${i}">${offer?'Answer a question':'Read this rule'}</button>`}</p>
+    <p class="tools">${film?'Protocol p. '+(page??'—'):
+      (page===null?'':source(trial,page)+' ')+`<button type="button" data-rule="${i}">${offer?'Answer a question':'Read this rule'}</button>`}</p>
     <span class="sr">${escape(lineOf(rule))}</span>
     ${personalStop?'<p class="safety">'+safety+'</p>':''}`
 }

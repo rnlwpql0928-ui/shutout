@@ -1,21 +1,35 @@
-import {compile, type Facts, type Answers, type Limit} from './expression.ts'
+import {compile, isUnnamed, namesOf, type Answers, type Facts, type Limit, type Medicines} from './expression.ts'
 
-export type Fact = {name:string,type:'number'|'bool',ask:string,role:string,unit?:string}
+export type Fact = {name:string,type:'number'|'bool',ask:string,role:string,unit?:string,means?:string,from?:string}
 export type Rule = {
   id:string, item?:string, label:string, topic:string, kind:'who'|'stage', side:'admit'|'refuse',
   quotes:{page:number,text:string}[], expr:string, settled_by:'both'|'open'|'third'
 }
-export type Trial = {name:string, rules:Rule[], source_url:string, people_in_trial:number}
-export type Bundle = {
-  draft?: string, facts:Fact[], trials:Record<string,Trial>,
-  uses:{id:string,for_expr:string,for_quotes:string[],trials:string[],target_facts:string[]}[]
+export type Trial = {
+  name:string, title?:string, people_in_trial?:number, source?:string, source_url?:string,
+  status?:'read'|'unread', reason?:string, rules?:Rule[], readers?:string[]
 }
-export type People = {n:number,weight:number[],facts:Record<string,(number|boolean|null)[]>,sample?:boolean}
-type Share = number|null
-type Group = {n:number,people:number}
-type Split = 'age'|'kidney'|'conditions'
-type Everywhere = Group & {shut_everywhere_who:Share,shut_everywhere_any:Share,bands?:(Everywhere & {band:string})[]}
-type Door = {rule_id:string,shut_alone:Share,shut_in_order:Share,fog_alone:Share,n_shut:number,n_first:number,n_fog:number}
+export type Share = number|null
+export type Group = {n:number,people:number}
+export type Counts = {
+  trials_listed?:number, trials_read?:number,
+  trials?:Record<string,Group&{shut_who:Share,shut_any:Share}>,
+  everywhere?:Group&{shut_everywhere_who:Share,shut_everywhere_any:Share}
+}
+export type Use = {
+  id:string, brand:string, generic:string, use:string, label_set_id?:string, label_date?:string,
+  for_expr:string, for_quotes:string[], target_facts:string[], trials:string[],
+  left_out?:{nct:string,why:string}[], counts?:Counts
+}
+export type Bundle = {made?:string, draft?:string, facts:Fact[], uses:Use[], trials:Record<string,Trial>}
+export type People = {
+  n:number, weight:number[], facts:Record<string,(number|boolean|null)[]>,
+  drugs?:string[], takes?:(number[]|null)[], sample?:boolean
+}
+export type Split = 'age'|'kidney'|'conditions'
+export type Band = Group & {band:string,shut_everywhere_who:Share,shut_everywhere_any:Share}
+export type Everywhere = Group & {shut_everywhere_who:Share,shut_everywhere_any:Share,bands?:Band[]}
+export type Door = {rule_id:string,shut_alone:Share,shut_in_order:Share,fog_alone:Share,n_shut:number,n_first:number,n_fog:number}
 export type Crowd = Group & {
   shut_who:Share,shut_any:Share,doors:Door[],first_shut:number[],members:number[]
 }
@@ -28,34 +42,74 @@ export interface TrialEngine {
   limits(nct:string):Limit[]
   what_if(use_id:string,nct:string,changes_json:string):Crowd
 }
+export type Backend='wasm'|'ts'
 type Change = Pick<Limit,'rule_id'|'slot'|'value'>
+type Prepared=ReturnType<typeof prepare>
 const numeric=(v:number|boolean|null|undefined) => v==null?null:+v
 const share=(g:Group,w:number) => g.n>=30 && g.people>0?w/g.people:null
 const empty:Answers={}
 function prepare(rule:Rule, changes?:Map<number,number>) {
   const expr=compile(rule.expr,rule.id,changes)
-  return {...expr,rule,decide:(get:(name:string)=>number|null,answers:Answers)=>{
+  return {...expr,rule,decide:(get:(name:string)=>number|null,answers:Answers,medicines:Medicines|null)=>{
     if (rule.settled_by==='open') return 'fog'
-    const value=expr.run(get,answers)
+    const value=expr.run(get,answers,medicines)
     if (value===null) return 'fog'
+    if (Array.isArray(value)) {
+      if (value[0]!==value[1]) return 'fog'
+      return (value[0]===1)===(rule.side==='admit')?'open':'shut'
+    }
     return (value===1)===(rule.side==='admit')?'open':'shut'
   }}
 }
+// A survey row lists the medicines a person takes by number. A row that was
+// never recorded, or a medicine written as "?", leaves the question open.
+function fromRow(row:number[]|null|undefined, name:(index:number)=>string|undefined):Medicines|null {
+  if (!Array.isArray(row)) return null
+  const names=new Set<string>()
+  let unnamed=false
+  for (const index of row) {
+    const text=name(index)
+    if (text===undefined) continue
+    if (isUnnamed(text)) {unnamed=true; continue}
+    namesOf(text,names)
+  }
+  return {names,unnamed}
+}
+// A visitor's own list. An empty list means "I take none of these".
+function fromVisitor(raw:unknown):Medicines|null {
+  if (raw===null || raw===undefined) return null
+  if (!Array.isArray(raw)) throw Error('medicines: expected a list of names')
+  const names=new Set<string>()
+  let unnamed=false
+  for (const entry of raw) {
+    if (typeof entry!=='string') throw Error('medicines: expected a list of names')
+    if (isUnnamed(entry)) {unnamed=true; continue}
+    namesOf(entry,names)
+  }
+  return {names,unnamed}
+}
+export const readable=(trial:Trial|undefined):trial is Trial=>
+  !!trial && trial.status!=='unread' && (trial.rules?.length ?? 0)>0
 
 // TypeScript stand-in for the wasm-bindgen Engine. Public method inputs use the same JSON strings.
 export class Engine implements TrialEngine {
   private bundle:Bundle
   private data:People
-  private trials=new Map<string,ReturnType<typeof prepare>[]>()
+  private trials=new Map<string,Prepared[]>()
   private groups=new Map<string,number[]>()
+  private medicines:(Medicines|null)[]
   constructor(bundle_json:string,people_json:string) {
     this.bundle=JSON.parse(bundle_json)
     this.data=JSON.parse(people_json)
-    const {n,facts,weight}=this.data
+    const {n,facts,weight,drugs,takes}=this.data
     if (!Number.isInteger(n)||weight.length!==n||weight.some(w=>!Number.isInteger(w)||w<0)||
       Object.values(facts).some(column=>column.length!==n)) throw Error('Invalid survey columns')
+    const names=drugs??[]
+    const name=(index:number)=>{const text=names[index]; return text===undefined?undefined:text}
+    this.medicines=takes?.length===n?takes.map(row=>fromRow(row,name))
+      :Array.from({length:n},()=>null)
     for (const [key,trial] of Object.entries(this.bundle.trials))
-      this.trials.set(key,trial.rules.map(rule=>prepare(rule)))
+      if (readable(trial)) this.trials.set(key,trial.rules!.map(rule=>prepare(rule)))
   }
   private trial(nct:string) {
     const rules=this.trials.get(nct)
@@ -69,7 +123,7 @@ export class Engine implements TrialEngine {
     if (!use) throw Error('Unknown use '+id)
     const expr=compile(use.for_expr), rows:number[]=[]
     const {n,facts}=this.data
-    for (let i=0;i<n;i++) if (expr.run(k=>numeric(facts[k]?.[i]),empty)===1) rows.push(i)
+    for (let i=0;i<n;i++) if (expr.run(k=>numeric(facts[k]?.[i]),empty,null)===1) rows.push(i)
     this.groups.set(id,rows)
     return rows
   }
@@ -78,19 +132,20 @@ export class Engine implements TrialEngine {
   }
   group(id:string) {return this.total(this.rows(id))}
   crowd(id:string,nct:string) {return this.count(id,this.trial(nct))}
-  private count(id:string,rules:ReturnType<typeof prepare>[]):Crowd {
+  private count(id:string,rules:Prepared[]):Crowd {
     const members=this.rows(id), group=this.total(members)
     const {weight,facts}=this.data
     const first_shut=members.map(()=>-1), who=new Uint8Array(group.n)
     let anyWeight=0,whoWeight=0
-    const doors=rules.map(({rule,decide,names},index)=>{
+    const doors=rules.map(({rule,decide,names,prescribed},index)=>{
       let alone=0,ordered=0,fog=0,n_shut=0,n_first=0,n_fog=0
       let row=0
       const get=(k:string)=>numeric(facts[k]?.[row])
-      const fixed=names.length===0?decide(get,empty):null
+      // A rule that reads no survey column is the same verdict for everyone in the group.
+      const fixed=names.length===0&&!prescribed?decide(get,empty,null):null
       for (let i=0;i<members.length;i++) {
         row=members[i]
-        const v=fixed??decide(get,empty), w=weight[row]
+        const v=fixed??decide(get,empty,this.medicines[row]??null), w=weight[row]
         if (v==='fog') {fog+=w; n_fog++}
         if (v!=='shut') continue
         n_shut++
@@ -106,13 +161,15 @@ export class Engine implements TrialEngine {
       return {rule_id:rule.id,shut_alone:share(group,alone),shut_in_order:share(group,ordered),
         fog_alone:share(group,fog),n_shut,n_first,n_fog}
     })
-    return {...group,doors,first_shut,members:[...members],shut_who:share(group,whoWeight),shut_any:share(group,anyWeight)}
+    return {...group,shut_who:share(group,whoWeight),shut_any:share(group,anyWeight),
+      doors,first_shut,members:[...members]}
   }
   me(nct:string,facts_json:string,answers_json:string):Personal[] {
     const facts:Facts=JSON.parse(facts_json), answers:Answers=JSON.parse(answers_json)
+    const medicines=fromVisitor((facts as unknown as Record<string,unknown>).medicines)
     return this.trial(nct).map(({rule,decide,asks,promises})=>({
-      rule_id:rule.id,verdict:decide(k=>numeric(facts[k]),answers),
-      asks:asks.filter(k=>!Object.hasOwn(answers,k)), promises:[...promises]
+      rule_id:rule.id, verdict:decide(k=>numeric(facts[k]),answers,medicines),
+      asks:asks.filter(k=>!Object.hasOwn(answers,k) && !(medicines!==null && k.startsWith('Do you take any of these: '))), promises:[...promises]
     }))
   }
   limits(nct:string) {return this.trial(nct).flatMap(r=>r.limits.map(l=>({...l})))}
@@ -128,7 +185,12 @@ export class Engine implements TrialEngine {
     return this.count(id,this.trial(nct).map(r=>all.has(r.rule.id)?prepare(r.rule,all.get(r.rule.id)):r))
   }
   everywhere(id:string,split:Split|null):Everywhere {
-    const rows=this.rows(id), trials=this.bundle.uses.find(u=>u.id===id)!.trials.map(t=>this.trial(t))
+    if (split!==null && !['age','kidney','conditions'].includes(split)) throw Error('Unknown split '+split)
+    const use=this.bundle.uses.find(u=>u.id===id)
+    if (!use) throw Error('Unknown use '+id)
+    const rows=this.rows(id)
+    // Only trials that were actually read can shut anybody out.
+    const trials=use.trials.map(t=>this.trials.get(t)).filter((r):r is Prepared[]=>!!r)
     const tags=new Uint8Array(this.data.n)
     const get=(i:number,k:string)=>numeric(this.data.facts[k]?.[i])
     const indices:number[][]=[[],[],[],[]]
@@ -136,7 +198,7 @@ export class Engine implements TrialEngine {
       let all=trials.length?3:0
       for (const rules of trials) {
         let flags=0
-        for (const r of rules) if (r.decide(k=>get(i,k),empty)==='shut') {
+        for (const r of rules) if (r.decide(k=>get(i,k),empty,this.medicines[i]??null)==='shut') {
           flags|=r.rule.kind==='who'?3:1
           if (flags===3) break
         }
@@ -158,7 +220,9 @@ export class Engine implements TrialEngine {
     const measure=(ids:number[])=>{
       const group=this.total(ids)
       const sum=(bit:number)=>ids.reduce((n,i)=>n+((tags[i]&bit)?this.data.weight[i]:0),0)
-      return {...group,shut_everywhere_who:share(group,sum(2)),shut_everywhere_any:share(group,sum(1))}
+      return {...group,
+        shut_everywhere_who:trials.length?share(group,sum(2)):null,
+        shut_everywhere_any:trials.length?share(group,sum(1)):null}
     }
     const result:Everywhere=measure(rows)
     if (split) {
@@ -167,5 +231,46 @@ export class Engine implements TrialEngine {
       result.bands=indices.map((ids,i)=>({band:labels[i]??'Unknown',...measure(ids)}))
     }
     return result
+  }
+}
+
+type WasmRaw = {
+  group(use_id:string):string
+  crowd(use_id:string,nct:string):string
+  everywhere(use_id:string,split?:string|null):string
+  me(nct:string,facts_json:string,answers_json:string):string
+  limits(nct:string):string
+  what_if(use_id:string,nct:string,changes_json:string):string
+}
+// The Rust engine answers with JSON text. Wrap it so both engines share one interface.
+class WasmTrialEngine implements TrialEngine {
+  private inner:WasmRaw
+  constructor(inner:WasmRaw) {this.inner=inner}
+  group(use_id:string) {return JSON.parse(this.inner.group(use_id)) as Group}
+  crowd(use_id:string,nct:string) {return JSON.parse(this.inner.crowd(use_id,nct)) as Crowd}
+  everywhere(use_id:string,split:Split|null) {
+    return JSON.parse(this.inner.everywhere(use_id,split)) as Everywhere
+  }
+  me(nct:string,facts_json:string,answers_json:string) {
+    return JSON.parse(this.inner.me(nct,facts_json,answers_json)) as Personal[]
+  }
+  limits(nct:string) {return JSON.parse(this.inner.limits(nct)) as Limit[]}
+  what_if(use_id:string,nct:string,changes_json:string) {
+    return JSON.parse(this.inner.what_if(use_id,nct,changes_json)) as Crowd
+  }
+}
+
+// Start the Rust engine, and fall back to the TypeScript reading if it will not start.
+export async function createEngine(bundle_json:string,people_json:string):Promise<{engine:TrialEngine,backend:Backend}> {
+  try {
+    const [module, wasm] = await Promise.all([
+      import('./wasm/shutout_engine_wasm.js'),
+      import('./wasm/shutout_engine_wasm_bg.wasm?url')
+    ])
+    await module.default({ module_or_path: wasm.default })
+    return {engine:new WasmTrialEngine(new module.Engine(bundle_json,people_json) as unknown as WasmRaw),backend:'wasm'}
+  } catch (error) {
+    console.warn('The Rust engine could not start, so the TypeScript reading is used instead.',error)
+    return {engine:new Engine(bundle_json,people_json),backend:'ts'}
   }
 }

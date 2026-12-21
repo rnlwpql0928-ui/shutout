@@ -1,25 +1,34 @@
 import {compile,type Answers,type Facts} from './expression.ts'
-import type {Bundle,Crowd,Personal,TrialEngine} from './engine.ts'
+import type {Bundle,Crowd,Personal,Trial,Rule,TrialEngine} from './engine.ts'
 import {escape} from './paper.ts'
-import {NCT,safety} from './story.ts'
+import {safety} from './story.ts'
 import {quotes,verdict,stopText,tally} from './words.ts'
 
-export function visitor(bundle:Bundle,engine:TrialEngine,crowd:Crowd,changed:(jump?:number)=>void) {
-  const trial=bundle.trials[NCT], rules=trial.rules
+export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,trial:Trial,crowd:Crowd},
+  changed:(jump?:number)=>void) {
   const panel=document.querySelector<HTMLDialogElement>('#panel')!
   const form=document.querySelector<HTMLFormElement>('#form')!
   const title=document.querySelector<HTMLElement>('#dialog-title')!
   const contents=document.querySelector<HTMLElement>('#contents')!
   const map=new Map(bundle.facts.map(f=>[f.name,f]))
-  const questions=rules.map(rule=>compile(rule.expr))
-  let facts:Facts={},answers:Answers={},height:number|null=null
+  let nct=initial.nct, trial=initial.trial, crowd=initial.crowd
+  let rules:Rule[]=trial.rules??[]
+  let questions=rules.map(rule=>compile(rule.expr))
+  let facts:Facts={},answers:Answers={},height:number|null=null,medicines=''
   let results:Personal[]=[],stop=-1,current=-1
   const recompute=()=>{
-    results=engine.me(NCT,JSON.stringify(facts),JSON.stringify(answers))
-    stop=results.findIndex((p,i)=>p.verdict==='shut'&&rules[i].kind==='who')
+    // A trial that has not been read has no rules to answer for.
+    if (!rules.length) {results=[];stop=-1;return}
+    const list=medicines.split(',').map(name=>name.trim()).filter(Boolean)
+    // A blank medicine list is left out, so those questions stay unknown.
+    const asked:Facts=list.length?{...facts,medicines:list as unknown as number}:facts
+    results=engine.me(nct,JSON.stringify(asked),JSON.stringify(answers))
+    stop=results.findIndex((p,i)=>p.verdict==='shut'&&rules[i]?.kind==='who')
   }
   recompute()
-  function active() { return Object.values(facts).some(v=>v!=null) || Object.keys(answers).length>0 }
+  function active() {
+    return Object.values(facts).some(v=>v!=null) || Object.keys(answers).length>0 || medicines.trim()!==''
+  }
   function pick(text:string,key:string,value:unknown,items=['Yes','No']) {
     return `<label>${escape(text)}<select name="${escape(key)}">
       <option value="">Not answered</option>
@@ -33,7 +42,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,crowd:Crowd,changed:(ju
     const value=key==='height'?height:facts[key]
     if (def?.type==='bool') return pick(text,key,value,key==='male'?['Male','Female']:undefined)
     const extra=key==='age'?'min="0" step="1"':key==='height'||key==='weight_kg'?'min=".01" step="any"':'step="any"'
-    return `<label>${escape(text)}<input type="number" inputmode="decimal" name="${key}" ${extra} value="${value??''}"></label>`
+    return `<label>${escape(text)}<input type="number" inputmode="decimal" name="${escape(key)}" ${extra} value="${escape(String(value??''))}"></label>`
   }
   function open(index=-1) {
     current=index
@@ -42,11 +51,15 @@ export function visitor(bundle:Bundle,engine:TrialEngine,crowd:Crowd,changed:(ju
       contents.innerHTML=`<p>Share only what you want. Your answers stay in this tab. Blank answers stay unknown.</p>
         <div class="pair">${['age','male','height','weight_kg'].map(field).join('')}</div>
         ${['pregnant','diabetes','hypertension','high_cholesterol','on_metformin','on_any_diabetes_drug','on_steroid_pills','on_thyroid_hormone'].map(field).join('')}
+        <label>Prescription medicines you take<textarea name="medicines" rows="2" spellcheck="false"
+          placeholder="metformin, lisinopril">${escape(medicines)}</textarea></label>
+        <small>Write them separated by commas. Leave it blank if you would rather not say.</small>
         <button class="primary" type="submit">Show my walk</button>
         <button type="button" data-reset>Clear my answers</button>
         <p class="safety">${safety}</p>`
     } else {
       const rule=rules[index], me=results[index], expr=questions[index]
+      if (!rule||!expr) return
       title.textContent='Door '+(index+1)+' · '+rule.label
       const names=new Set(expr.names)
       if (names.delete('bmi')) {names.add('height');names.add('weight_kg')}
@@ -57,6 +70,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,crowd:Crowd,changed:(ju
         <p id="decision" role="status" class="person">For you · ${verdict(me)}</p>
         <small>${rule.side==='admit'?'You have to meet this rule.':'This rule keeps people out.'}</small>
         ${prompt}${fields}
+        ${rule.settled_by==='open'?'':'<p>Some questions are about the medicines you take. They are answered from the list in “Add yourself”.</p>'}
         ${me.promises.map(text=>'<p>You would have to agree to the following.</p><blockquote>'+escape(text)+'</blockquote>').join('')}
         ${rule.settled_by==='open'?'<p>The reading of this rule is unsettled.</p>':''}
         <p id="unknown"></p>
@@ -79,10 +93,12 @@ export function visitor(bundle:Bundle,engine:TrialEngine,crowd:Crowd,changed:(ju
   function save() {
     const entries=new FormData(form)
     for(const [key,raw] of entries) {
+      if (key==='medicines') {medicines=typeof raw==='string'?raw:''; continue}
       const value=raw===''?null:Number(raw)
       if (key==='height') height=value
       else if (key.startsWith('ask')) {
-        const q=questions[current].asks[+key.slice(3)]
+        const q=questions[current]?.asks[+key.slice(3)]
+        if (q===undefined) continue
         if (value===null) delete answers[q]
         else answers[q]=!!value
       } else facts[key]=value
@@ -102,12 +118,20 @@ export function visitor(bundle:Bundle,engine:TrialEngine,crowd:Crowd,changed:(ju
   })
   form.addEventListener('click',event=>{
     if ((event.target as HTMLElement).hasAttribute('data-reset')) {
-      facts={};answers={};height=null
+      facts={};answers={};height=null;medicines=''
       recompute();panel.close();changed()
     }
   })
   document.querySelector('#close')!.addEventListener('click',()=>panel.close())
-  return {open,active,get results(){return results},get stop(){return stop},
+  // Another drug or trial means new doors. The form listeners above stay as they are.
+  function setTrial(next:string, nextTrial:Trial, nextCrowd:Crowd) {
+    nct=next; trial=nextTrial; crowd=nextCrowd
+    rules=trial.rules??[]
+    questions=rules.map(rule=>compile(rule.expr))
+    answers={}
+    recompute()
+  }
+  return {open,active,setTrial,get results(){return results},get stop(){return stop},
     get description(){return stopText(rules,stop)},
     get body(){return Object.fromEntries(Object.entries(facts).filter(([,v])=>v!=null).map(([k,v])=>[k,Number(v)]))}}
 }

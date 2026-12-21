@@ -1,20 +1,28 @@
-import type {Crowd,Rule} from './engine.ts'
+import type {Crowd,Rule,Trial,Use} from './engine.ts'
 import {number,overview,stations,type Layout} from './story.ts'
 
 export const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 export type Light='open'|'fog'|'shut'
 
-export function lineOf(rule:Rule) {
-  const quotes=rule.quotes
-  if (rule.id.endsWith('-01')) return quotes.slice(0,3).map(q=>q.text).join(' ')
-  if (rule.id.endsWith('-06')) return quotes.at(-1)!.text
-  return quotes[0].text
-}
+// The line that is printed large on a door's page and on its plaque from above.
+export function lineOf(rule:Rule) {return rule.quotes[0]?.text ?? rule.label}
+export function pageOf(rule:Rule) {return rule.quotes[0]?.page ?? null}
 
 function lines(text:string, width:number, size:number, measured:(s:string,size:number)=>number) {
   const out:string[]=[]
   let row=''
   for (const word of text.split(/\s+/)) {
+    if (!word) continue
+    if (measured(word,size)>width) {
+      if (row) {out.push(row); row=''}
+      let chunk=''
+      for (const ch of word) {
+        if (chunk && measured(chunk+ch,size)>width) {out.push(chunk); chunk=''}
+        chunk+=ch
+      }
+      row=chunk
+      continue
+    }
     if (row && measured(row+' '+word,size)>width) {out.push(row); row=''}
     row+= (row?' ':'')+word
   }
@@ -82,15 +90,20 @@ function printing(text:string[],x:number,y:number,width:number,measure:(s:string
   }
   return result
 }
-export function page(rules:Rule[],label:string,index:number,light:Light,measure:(s:string,n:number)=>number) {
+// The heading over each page names its own side of the rule, so an entry
+// requirement is never filed under the exclusion criteria.
+export function page(use:Use,trial:Trial,rules:Rule[],label:string,index:number,light:Light,
+  measure:(s:string,n:number)=>number) {
   const rule=rules[index], intro=index<0, stage=rule?.kind==='stage'
   const half=intro?243:134, top=intro?-302:-313
-  const {rows,size}=typeset(intro?label:lineOf(rule),measure)
-  const head=intro?'Zepbound   /   Prescribing information':(rule.side==='admit'?'Inclusion':'Exclusion')+' criteria     '+(rule.item??index+1)
-  const folio=intro?'Indications and usage':'SURMOUNT-1      /      '+rule.quotes[0].page
-  const source=rules.filter(r=>intro||r.quotes.some(q=>q.page===rule.quotes[0].page))
-  const n=Math.max(0,source.indexOf(rule))
-  const body=source.slice(n).concat(source.slice(0,n)).flatMap(r=>r.quotes.map(q=>q.text))
+  const {rows,size}=typeset(intro?label:rule?lineOf(rule):label,measure)
+  const head=intro?`${use.brand}   /   Prescribing information`:
+    (rule.side==='admit'?'Entry requirement':'Exclusion rule')+(rule.item?'     '+rule.item:'')
+  const folio=intro?use.use:`${trial.name}      /      ${rule?pageOf(rule)??'—':'—'}`
+  const at=rule?pageOf(rule):null
+  const source=rules.filter(r=>intro||at===null||r.quotes.some(q=>q.page===at))
+  const n=Math.max(0,rule?source.indexOf(rule):0)
+  const body=source.slice(n).concat(source.slice(0,n)).flatMap(r=>r.quotes.length?r.quotes.map(q=>q.text):[r.label])
   const column=421-half, ink=light==='shut'?'#080e17':light==='fog'?'url(#vellum)':'url(#light)'
   const printLeft=printing(body,-455,top+40,column,measure)
   const printRight=printing(body.slice(2).concat(body.slice(0,2)),half+34,top+40,column,measure)
@@ -118,7 +131,7 @@ export function page(rules:Rule[],label:string,index:number,light:Light,measure:
   <path d="M-455 -560H455 M-455 -555H455 M-455 -326H455" fill="none" stroke="#272d33" stroke-width="1.25"/>
   <path d="M-499 -170L499 -166M-499 -168L499 -164M-200 -632L-196 -1" stroke="#6e7274" opacity=".112" stroke-width="1.8"/>
   <g fill="#20282e" font-family="Arial, sans-serif" font-size="20" letter-spacing=".4">
-  <text x="-455" y="-580">${head}</text><text x="455" y="-580" text-anchor="end">${folio}</text></g>
+  <text x="-455" y="-580">${escape(head)}</text><text x="455" y="-580" text-anchor="end">${escape(folio)}</text></g>
   <g fill="#141c23" font-size="${size}" text-anchor="middle">${text}</g>
   <g fill="#1c2129" opacity=".56" font-size="11.5">${printLeft}${printRight}</g>
   <path d="M-${half} 0V${top}H${half}V0" stroke="${light==='open'?'#ffefd1':light==='fog'?'#b5c3cb':'#232d36'}" stroke-width="3.6" fill="none"/>
@@ -145,7 +158,8 @@ export function aerial(l:Layout,rules:Rule[],crowd:Crowd,measure:Measure) {
   <path d="${stream}" stroke="url(#thread)" stroke-width="${unit*.026}" fill="none"/>`]
   const leaves:string[]=[]
   for (let i=rules.length-1;i>=0;i--) {
-    const rule=rules[i], {t,side,count}=stops[i], [x,y]=overview(l,t)
+    const rule=rules[i], stop=stops[i]??{t:i/Math.max(1,rules.length),side:i%2===0?-1:1,count:0}
+    const {t,side,count}=stop, [x,y]=overview(l,t)
     const stage=rule.kind==='stage'
     const k=unit/1000*(stage?.8:1)
     if (!count) {
@@ -174,6 +188,7 @@ export function aerial(l:Layout,rules:Rule[],crowd:Crowd,measure:Measure) {
     const noteX=left?end-width:end
     const pad=width*.047
     const text=lineOf(rule)
+    const page=pageOf(rule)
     const maximum=h*(narrow?.049:.129)
     let size=Math.min(h*.0187,width*.046)
     let rows=lines(text,width-2*pad,size,measure)
@@ -187,7 +202,7 @@ export function aerial(l:Layout,rules:Rule[],crowd:Crowd,measure:Measure) {
       <path d="M0 0H${width}V${height}H0Z" transform="translate(3 5)" fill="#050c12" opacity=".62"/>
       <path d="M0 0H${width}V${height}H0Z" fill="${stage?'#bdc7cc':'url(#overleaf)'}"/>
       <g font-size="${labelSize}" fill="#14202b" font-family="Arial, sans-serif">
-        <text x="${pad}" y="${labelSize*1.27}">${narrow?'#'+(i+1):'Door '+(i+1)+'    /    p. '+rule.quotes[0].page+(stage?'    /    stage':'')}</text>
+        <text x="${pad}" y="${labelSize*1.27}">${narrow?'#'+(i+1):'Door '+(i+1)+'    /    p. '+escape(String(page??'—'))+(stage?'    /    stage':'')}</text>
         <text x="${width-pad}" y="${labelSize*1.27}" text-anchor="end" font-weight="600">${number(count)}${narrow?'':' stopped'}</text>
       </g>
       ${narrow?'':`<path d="M${pad} ${size*1.56}H${width-pad}" stroke="#738087" stroke-width=".8"/>

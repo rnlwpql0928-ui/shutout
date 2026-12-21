@@ -1,0 +1,134 @@
+{
+  "test1": {
+    "verdict": "Floor 12/12 passed (max excess +0.11 pts vs 3.0 pt bar). Overall median distance 5.31 pts (<= 10 pt bar), beating all-in (98.7) and age-only (98.3) but not the trivial nobody-in baseline (1.33) because 10 of 12 sealed papers test narrow-disease trials against all US adults; on broad-population obesity trials (SURMOUNT-1, STEP 1), Shut Out is 4.7–8.3 pts from published vs 38.0 pts for nobody-in.",
+    "frozen_predictions_sha256": "751cf4940050891a…",
+    "sealed_key_sha256": "16899c22ea37a750…",
+    "benchmarks_scored": "12 / 12",
+    "floor_held": "12 / 12 (max excess +0.11 pts)",
+    "median_distance_to_published": "5.31 pts",
+    "baselines_median_distance": "all-in 98.67 pts · age-only 98.27 pts · nobody-in 1.33 pts",
+    "sealed_comparison": [
+      {
+        "trial": "SCORED",
+        "paper": "Chiu N 2023",
+        "published_eligible": "1.16% (2.834935M)",
+        "shut_out_ceiling": "1.05% (2.55M)",
+        "floor_held": "yes (+0.11 pts)",
+        "distance": "0.11 pts"
+      },
+      {
+        "trial": "DAPA-CKD",
+        "paper": "Chiu N 2023",
+        "published_eligible": "0.67% (1.626098M)",
+        "shut_out_ceiling": "1.76% (4.29M)",
+        "floor_held": "yes (-1.09 pts)",
+        "distance": "1.09 pts"
+      },
+      {
+        "trial": "FIDELIO-DKD",
+        "paper": "Chiu N 2022",
+        "published_eligible": "0.41% (1.022705M)",
+        "shut_out_ceiling": "0.43% (1.06M)",
+        "floor_held": "yes (-0.02 pts)",
+        "distance": "0.02 pts"
+      },
+      {
+        "trial": "FIGARO-DKD",
+        "paper": "Chiu N 2022",
+        "published_eligible": "0.8% (1.980176M)",
+        "shut_out_ceiling": "5.84% (14.47M)",
+        "floor_held": "yes (-5.04 pts)",
+        "distance": "5.04 pts"
+      },
+      {
+        "trial": "SELECT",
+        "paper": "Lu Y 2024",
+        "published_eligible": "4.7% (6.2M)",
+        "shut_out_ceiling": "45.75% (61.53M)",
+        "floor_held": "yes (-41.05 pts)",
+        "distance": "41.05 pts"
+      },
+      {
+        "trial": "SELECT",
+        "paper": "Nanna MG 2025",
+        "published_eligible": "2.39% (6.164019M)",
+        "shut_out_ceiling": "24.83% (61.53M)",
+        "floor_held": "yes (-22.44 pts)",
+        "distance": "22.44 pts"
+      },
+      {
+        "trial": "STEP 1",
+        "paper": "Wong ND 2025",
+        "published_eligible": "38% (93M)",
+        "shut_out_ceiling": "46.33% (114.82M)",
+        "floor_held": "yes (-8.33 pts)",
+        "distance": "8.33 pts"
+      },
+      {
+        "trial": "SURMOUNT-1",
+        "paper": "Wong ND 2025",
+        "published_eligible": "38% (93.4M)",
+        "shut_out_ceiling": "42.72% (105.86M)",
+        "floor_held": "yes (-4.72 pts)",
+        "distance": "4.72 pts"
+      },
+      {
+        "trial": "SURPASS-2",
+        "paper": "Chiu N 2022",
+        "published_eligible": "1.21% (2.991003M)",
+        "shut_out_ceiling": "2.53% (6.26M)",
+        "floor_held": "yes (-1.32 pts)",
+        "distance": "1.32 pts"
+      },
+      {
+        "trial": "ORION-10",
+        "paper": "Li H 2024",
+        "published_eligible": "2.02% (5M)",
+        "shut_out_ceiling": "91.31% (226.29M)",
+        "floor_held": "yes (-89.29 pts)",
+        "distance": "89.29 pts"
+      },
+      {
+        "trial": "ORION-11",
+        "paper": "Li H 2024",
+        "published_eligible": "1.17% (2.66M)",
+        "shut_out_ceiling": "90.75% (205.89M)",
+        "floor_held": "yes (-89.58 pts)",
+        "distance": "89.58 pts"
+      },
+      {
+        "trial": "REDUCE-IT",
+        "paper": "Derington CG 2022",
+        "published_eligible": "1.45% (3.6M)",
+        "shut_out_ceiling": "7.04% (17.44M)",
+        "floor_held": "yes (-5.59 pts)",
+        "distance": "5.59 pts"
+      }
+    ]
+  },
+  "test2": {
+    "verdict": "Passed pre-registered 95% bar on first pass: 213 / 214 (99.5%) big doors (>1% alone) matched blind protocol re-reading; 1 over-strict stage door fixed before release -> 214 / 214 (100.0%) post-fix.",
+    "big_doors_audited": 214,
+    "first_pass_match": "213 / 214 (99.5%)",
+    "post_fix_match": "214 / 214 (100.0%)",
+    "fixed_before_release": "DAPA-HF (NCT03036124-05): removed extra diuretic conjunct and fixed sacubitril/valsartan slash token; bundle rebuilt."
+  },
+  "test3": {
+    "verdict": "Passed: 1820 / 1820 (100.0%) active doors verified verbatim against source protocol pages (3104 quotes checked); 1 rule with wrong page number was automatically rejected by code and demoted to open fog.",
+    "active_doors_verified": "1820 / 1820 (100.0%)",
+    "verbatim_raw_protocol_match": "1789 / 1820",
+    "verbatim_blinded_prompt_match": "26 (drug name masked as [NAME] during blinded reading)",
+    "symbol_font_normalized_match": "5 (letters & digits 100% exact; PDF C1 control symbols such as U+0095 for >=)",
+    "auto_demoted_to_open_fog": 1,
+    "active_unmatched_quotes": 0
+  },
+  "test4": {
+    "verdict": "Median two-reader person-verdict consistency across 44 pivotal trials: 89.9% (range 74.1%–96.9%). Consistency alone does not prove correctness.",
+    "readers": "Gemini 4 Neon + DeepSeek V4.1 Flash (1214), settled by Kimi K3.1 Pro / Gemini 3.8 Flash",
+    "pivotal_trials_measured": 44,
+    "median_person_agreement": "89.9%",
+    "range_across_trials": "74.1% – 96.9%",
+    "rules_agreed_before_third_reader": 1368,
+    "disputed_groups_sent_to_third_reader": 489
+  }
+}

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b121b">
-  <title>Shut Out · A walk through SURMOUNT-1</title>
+  <title>Shut Out · A walk through the doors of a trial</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./src/style.css">
 </head>
@@ -12,8 +12,16 @@
   <a href="#reading" id="skip" class="skip">Skip to the list of rules</a>
   <header id="mast" hidden>
     <button id="home" type="button">Shut Out</button>
+    <div class="pickers">
+      <select id="drug-select" aria-label="Choose medicine and use"></select>
+      <select id="trial-select" aria-label="Choose trial"></select>
+    </div>
     <nav aria-label="View">
-      <button type="button" id="switch">Read all doors</button>
+      <button type="button" data-view="walk">Walk</button>
+      <button type="button" data-view="list">All doors</button>
+      <button type="button" data-view="atlas">Atlas</button>
+      <button type="button" data-view="whatif">Reopen a door</button>
+      <button type="button" data-view="proof">Proof</button>
       <button type="button" class="person" id="profile">Add yourself</button>
     </nav>
   </header>
@@ -40,6 +48,9 @@
       </div>
     </section>
     <article id="reading" tabindex="-1" hidden></article>
+    <article id="atlas" class="page-view" tabindex="-1" hidden></article>
+    <article id="whatif" class="page-view" tabindex="-1" hidden></article>
+    <article id="proof" class="page-view" tabindex="-1" hidden></article>
   </main>
   <div id="credit" hidden></div>
   <dialog id="panel" aria-labelledby="dialog-title">

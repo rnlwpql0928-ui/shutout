@@ -121,13 +121,20 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
   for (const [type,src] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]] as const) {
     const shader=gl.createShader(type)!
     gl.shaderSource(shader,src); gl.compileShader(shader)
-    if (!gl.getShaderParameter(shader,gl.COMPILE_STATUS))
-      throw new SceneFailure('Your graphics driver could not compile the scene.',{cause:gl.getShaderInfoLog(shader)})
+    const compiled=gl.getShaderParameter(shader,gl.COMPILE_STATUS)
+    const log=compiled?'':gl.getShaderInfoLog(shader)
     gl.attachShader(program,shader);gl.deleteShader(shader)
+    if (!compiled) {
+      gl.deleteProgram(program)
+      throw new SceneFailure('Your graphics driver could not compile the scene.',{cause:log})
+    }
   }
   gl.linkProgram(program)
-  if (!gl.getProgramParameter(program,gl.LINK_STATUS))
-    throw new SceneFailure('Your graphics driver could not link the scene’s shaders.',{cause:gl.getProgramInfoLog(program)})
+  if (!gl.getProgramParameter(program,gl.LINK_STATUS)) {
+    const log=gl.getProgramInfoLog(program)
+    gl.deleteProgram(program)
+    throw new SceneFailure('Your graphics driver could not link the scene’s shaders.',{cause:log})
+  }
   gl.useProgram(program)
   const texture=gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D,texture)
@@ -272,5 +279,15 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
     }
     return {x,y,h}
   }
-  return {draw,resize}
+  // Free the shaders, texture and vertex buffer when the crowd is rebuilt for another trial.
+  function dispose() {
+    gl.useProgram(null)
+    gl.bindBuffer(gl.ARRAY_BUFFER,null)
+    gl.deleteBuffer(buffer)
+    gl.deleteTexture(texture)
+    gl.deleteProgram(program)
+    slots.length=0
+    order.length=0
+  }
+  return {draw,resize,dispose}
 }
