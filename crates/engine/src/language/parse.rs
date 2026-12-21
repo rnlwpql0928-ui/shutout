@@ -213,6 +213,30 @@ impl Parser<'_, '_> {
                 };
                 Ok(Node::Gap(gap, text))
             }
+            Token::Word("takes") => {
+                self.punctuation('(')?;
+                let mut names = Vec::new();
+                loop {
+                    let Token::Quoted(raw) = self.token else {
+                        return Err(self.error("expected a quoted string"));
+                    };
+                    let name: String = serde_json::from_str(raw)
+                        .map_err(|_| self.error("invalid quoted string"))?;
+                    let name = super::drugs::normalize(&name);
+                    if name.is_empty() {
+                        return Err(self.error("expected a medicine name"));
+                    }
+                    if !names.contains(&name) {
+                        names.push(name);
+                    }
+                    self.advance();
+                    if !self.take(Token::Punctuation(',')) {
+                        break;
+                    }
+                }
+                self.punctuation(')')?;
+                Ok(Node::Drugs(names))
+            }
             Token::Word(word) => {
                 let &(index, kind) = self
                     .facts

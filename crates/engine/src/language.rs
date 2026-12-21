@@ -1,3 +1,4 @@
+mod drugs;
 mod parse;
 mod population;
 mod print;
@@ -5,6 +6,10 @@ mod print;
 use std::collections::BTreeMap;
 
 use serde::Serialize;
+
+pub use drugs::medicine_matches;
+pub(crate) use drugs::{Patient, Prescriptions, Visitor};
+pub(crate) use population::Survey;
 
 use crate::model::{Fact, FactType, Limit};
 
@@ -124,11 +129,19 @@ enum Node {
     Number(f64, usize),
     Fact(usize, String, FactType),
     Gap(Gap, String),
+    Drugs(Vec<String>),
     Not(Box<Node>),
     And(Vec<Node>),
     Or(Vec<Node>),
     Count(Vec<Node>),
     Chain(Vec<Node>, Vec<Op>),
+}
+
+/// What one expression mentions: a fact of the person, or medicine names.
+#[derive(Clone, Copy, Debug)]
+pub(crate) enum Used {
+    Fact(usize),
+    Takes,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -160,32 +173,58 @@ impl Expression {
         self.root.truth(&fact, answers)
     }
 
-    pub(crate) fn crowd(&self, fact: impl Fn(usize) -> Option<f64>) -> Truth {
-        self.root.truth(&fact, &())
+    pub(crate) fn truth(
+        &self,
+        fact: impl Fn(usize) -> Option<f64>,
+        answers: &impl Answers,
+    ) -> Truth {
+        self.root.truth(&fact, answers)
     }
 
-    pub(crate) fn uses(&self, mut include: impl FnMut(usize, bool) -> bool) -> bool {
+    pub(crate) fn uses(&self, mut include: impl FnMut(Used, bool) -> bool) -> bool {
         let mut found = false;
-        self.root.visit(false, &mut |node, negated| {
-            if let Node::Fact(index, _, _) = node {
-                found |= include(*index, negated);
-            }
+        self.root.visit(false, &mut |node, negated| match node {
+            Node::Fact(index, _, _) => found |= include(Used::Fact(*index), negated),
+            Node::Drugs(_) => found |= include(Used::Takes, negated),
+            _ => {}
         });
         found
     }
 
-    pub(crate) fn questions(&self, answers: &BTreeMap<String, bool>) -> (Vec<String>, Vec<String>) {
+    /// Every generic name a `takes` atom in this expression mentions.
+    pub fn taken_names(&self) -> Vec<String> {
+        let mut names = Vec::new();
+        self.root.visit(false, &mut |node, _| {
+            if let Node::Drugs(list) = node {
+                for name in list {
+                    if !names.contains(name) {
+                        names.push(name.clone());
+                    }
+                }
+            }
+        });
+        names
+    }
+
+    pub(crate) fn questions(&self, answers: &impl Answers) -> (Vec<String>, Vec<String>) {
         let (mut asks, mut promises) = (Vec::new(), Vec::new());
         self.root.visit(false, &mut |node, _| {
-            if let Node::Gap(kind, text) = node {
-                let list = match kind {
-                    Gap::Ask if !answers.contains_key(text) => &mut asks,
-                    Gap::Promise => &mut promises,
-                    _ => return,
-                };
-                if !list.contains(text) {
-                    list.push(text.clone());
-                }
+            let (question, open) = match node {
+                Node::Gap(Gap::Ask, text) => (text.clone(), answers.answer(text) == Truth::Unknown),
+                Node::Gap(Gap::Promise, text) => (text.clone(), true),
+                Node::Drugs(names) => (
+                    drugs::question(names),
+                    answers.takes(names) == Truth::Unknown,
+                ),
+                _ => return,
+            };
+            let list = match node {
+                Node::Gap(Gap::Promise, _) => &mut promises,
+                _ if open => &mut asks,
+                _ => return,
+            };
+            if !list.contains(&question) {
+                list.push(question);
             }
         });
         (asks, promises)
@@ -247,8 +286,13 @@ impl Expression {
     }
 }
 
-trait Answers {
+pub(crate) trait Answers {
     fn answer(&self, question: &str) -> Truth;
+
+    /// What a visitor says they take: unknown unless the visitor told us.
+    fn takes(&self, _: &[String]) -> Truth {
+        Truth::Unknown
+    }
 }
 
 impl Answers for () {
@@ -299,6 +343,7 @@ impl Node {
             Self::Fact(index, _, _) => fact(*index).map_or(Unknown, |v| Truth::from_bool(v != 0.)),
             Self::Gap(Gap::Promise, _) => True,
             Self::Gap(Gap::Ask, question) => answers.answer(question),
+            Self::Drugs(names) => answers.takes(names),
             Self::Not(node) => !node.truth(fact, answers),
             Self::And(nodes) => {
                 let mut result = True;

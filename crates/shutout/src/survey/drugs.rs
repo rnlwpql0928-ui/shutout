@@ -49,11 +49,34 @@ pub(super) struct Medicines {
     incomplete: bool,
     count: Option<f64>,
     classes: BTreeSet<usize>,
+    names: BTreeSet<String>,
+}
+
+/// Lower case, one space between words.
+fn normalize(text: &str) -> String {
+    text.split_whitespace()
+        .map(str::to_lowercase)
+        .collect::<Vec<_>>()
+        .join(" ")
+}
+
+/// True for a drug name the person really gave us.
+fn usable(drug: &str) -> bool {
+    !drug.contains("UNKNOWN")
+        && !drug.contains("REFUSED")
+        && !drug.contains("DON'T KNOW")
+        && !drug.contains("NOT SPECIFIED")
 }
 
 impl Medicines {
     fn complete(&self) -> bool {
         self.recorded && !self.incomplete
+    }
+
+    /// The generic names this person takes, or none when the answer about
+    /// medicines is unusable.
+    pub(super) fn names(&self) -> Option<&BTreeSet<String>> {
+        self.complete().then_some(&self.names)
     }
 
     fn has(&self, name: &str) -> Option<bool> {
@@ -128,17 +151,16 @@ pub(super) fn summarize(table: &Table) -> BTreeMap<u32, Medicines> {
                     .filter(|v| !matches!(*v, 77. | 99. | 777. | 999.))
                     .or(person.count);
                 match table.string(row, "RXDDRUG") {
-                    Some(drug)
-                        if !drug.contains("UNKNOWN")
-                            && !drug.contains("REFUSED")
-                            && !drug.contains("DON'T KNOW")
-                            && !drug.contains("NOT SPECIFIED") =>
-                    {
+                    Some(drug) if usable(drug) => {
                         person.classes.extend(
                             drug.split(';')
                                 .filter_map(|part| names.get(part.trim()))
                                 .copied(),
                         );
+                        let name = normalize(drug);
+                        if !name.is_empty() {
+                            person.names.insert(name);
+                        }
                     }
                     _ => person.incomplete = true,
                 }

@@ -25,7 +25,42 @@ const FILES: &[&str] = &[
 struct Survey {
     n: usize,
     weight: Vec<u64>,
+    drugs: Vec<String>,
+    takes: Vec<Option<Vec<u32>>>,
     facts: BTreeMap<String, Vec<Option<f64>>>,
+    #[serde(skip)]
+    medicines: Vec<Option<BTreeSet<String>>>,
+}
+
+impl Survey {
+    /// Turn every person's medicine names into indexes into one sorted list.
+    ///
+    /// A person who gave no usable answer about medicines keeps no entry, so
+    /// the reader sees a missing list and `takes` is unknown for them.
+    fn close(&mut self) {
+        let mut names: BTreeSet<&str> = BTreeSet::new();
+        for list in self.medicines.iter().flatten() {
+            names.extend(list.iter().map(String::as_str));
+        }
+        let drugs: Vec<String> = names.into_iter().map(str::to_owned).collect();
+        let index = drugs
+            .iter()
+            .enumerate()
+            .map(|(position, name)| (name.as_str(), position as u32))
+            .collect::<BTreeMap<_, _>>();
+        self.takes = self
+            .medicines
+            .iter()
+            .map(|list| {
+                list.as_ref().map(|list| {
+                    list.iter()
+                        .filter_map(|name| index.get(name.as_str()).copied())
+                        .collect()
+                })
+            })
+            .collect();
+        self.drugs = drugs;
+    }
 }
 
 struct Person<'a> {
@@ -77,15 +112,19 @@ pub fn run(cycles: &[String]) -> Result<()> {
     let mut survey = Survey {
         n: 0,
         weight: Vec::new(),
+        drugs: Vec::new(),
+        takes: Vec::new(),
         facts: facts
             .iter()
             .map(|fact| (fact.name.clone(), Vec::new()))
             .collect(),
+        medicines: Vec::new(),
     };
     for &cycle in &cycles {
         append_cycle(cycle, cycles.len(), &facts, &mut survey)?;
     }
     ensure!(survey.n > 0, "no examined adults with positive MEC weights");
+    survey.close();
     write_json(Path::new("data/people.json"), &survey)?;
     let total: u64 = survey.weight.iter().sum();
     println!("fact\tshare_known_weighted\tmean");
@@ -189,6 +228,12 @@ fn append_cycle(cycle: &str, divisor: usize, facts: &[Fact], output: &mut Survey
         }
         output.n += 1;
         output.weight.push(weight.round() as u64);
+        output.medicines.push(
+            person
+                .medicines
+                .and_then(Medicines::names)
+                .map(|names| names.iter().cloned().collect()),
+        );
     }
     Ok(())
 }

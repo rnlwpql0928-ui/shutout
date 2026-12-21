@@ -64,6 +64,25 @@ pub(super) fn compact(text: &str) -> String {
     text.nfkc().filter(|c| !c.is_whitespace()).collect()
 }
 
+/// The names a `takes` atom uses that do not stand in the rule's quotes.
+///
+/// A name must appear in the quoted text, ignoring case and spacing, the same
+/// way a number must come from the quotes.
+fn unquoted_names(expr: &Expression, quotes: &[String]) -> Vec<String> {
+    let quoted = quotes
+        .iter()
+        .map(|quote| compact(&quote.to_lowercase()))
+        .collect::<Vec<_>>();
+    expr.taken_names()
+        .into_iter()
+        .filter(|name| {
+            let wanted = compact(name);
+            !quoted.iter().any(|text| text.contains(&wanted))
+        })
+        .map(|name| format!("takes name '{name}' is absent from the quotes"))
+        .collect()
+}
+
 pub fn check(reading: &Path, text: &Path) -> Result<()> {
     let rules = read_json::<Reading>(reading)?.rules;
     let pages = read_json::<Vec<String>>(text)?
@@ -73,8 +92,31 @@ pub fn check(reading: &Path, text: &Path) -> Result<()> {
     let facts = facts()?;
     let people = People::parse(&fs::read_to_string("data/people.json")?, &facts)
         .map_err(anyhow::Error::msg)?;
+    let findings = findings(&rules, &pages, &facts, &people)?;
+    let failed = findings
+        .iter()
+        .filter(|rule| !rule.failures.is_empty())
+        .count();
+    println!(
+        "{}",
+        serde_json::to_string_pretty(&serde_json::json!({ "failed": failed, "rules": findings }))?
+    );
+    if failed == 0 {
+        Ok(())
+    } else {
+        bail!("{failed} rules failed")
+    }
+}
+
+/// One finding per rule, in order, over already-compacted pages.
+fn findings(
+    rules: &[Rule],
+    pages: &[String],
+    facts: &[shutout_engine::Fact],
+    people: &People,
+) -> Result<Vec<Finding>> {
     let number_lexer = numbers::Lexer::new()?;
-    let findings = rules
+    Ok(rules
         .par_iter()
         .enumerate()
         .map(|(index, rule)| {
@@ -112,7 +154,7 @@ pub fn check(reading: &Path, text: &Path) -> Result<()> {
                 .side()
                 .map_err(|e| findings.failures.push(e.to_string()))
                 .ok();
-            match Expression::parse(&rule.expr, &facts) {
+            match Expression::parse(&rule.expr, facts) {
                 Err(error) => findings.failures.push(error),
                 Ok(expr) => {
                     let numbers = rule
@@ -127,6 +169,12 @@ pub fn check(reading: &Path, text: &Path) -> Result<()> {
                                 .push(format!("{} is absent from the quotes", number.value));
                         }
                     }
+                    let quotes = rule
+                        .quotes
+                        .iter()
+                        .map(|quote| quote.text.clone())
+                        .collect::<Vec<_>>();
+                    findings.failures.extend(unquoted_names(&expr, &quotes));
                     if let Some(side) = side.filter(|_| !people.is_empty()) {
                         let verdict = side.verdict(people.truth(&expr, 0));
                         if (1..people.len())
@@ -141,20 +189,7 @@ pub fn check(reading: &Path, text: &Path) -> Result<()> {
             }
             findings
         })
-        .collect::<Vec<_>>();
-    let failed = findings
-        .iter()
-        .filter(|rule| !rule.failures.is_empty())
-        .count();
-    println!(
-        "{}",
-        serde_json::to_string_pretty(&serde_json::json!({ "failed": failed, "rules": findings }))?
-    );
-    if failed == 0 {
-        Ok(())
-    } else {
-        bail!("{failed} rules failed")
-    }
+        .collect::<Vec<_>>())
 }
 
 #[derive(Serialize)]
@@ -311,4 +346,58 @@ fn overlap(a: &str, b: &str) -> usize {
             .map_or(0, str::len)
     }
     suffix_prefix(a, b).max(suffix_prefix(b, a))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{compact, findings, Quote, Rule};
+    use shutout_engine::{Fact, FactType, People};
+
+    fn facts() -> Vec<Fact> {
+        vec![Fact {
+            name: "age".into(),
+            kind: FactType::Number,
+            role: "body".into(),
+        }]
+    }
+
+    fn people() -> People {
+        let json = r#"{"n":1,"weight":[1],"facts":{"age":[40]}}"#;
+        People::parse(json, &facts()).unwrap()
+    }
+
+    fn rule(expr: &str, quote: &str) -> Rule {
+        Rule {
+            id: Some("r".into()),
+            item: None,
+            side: "refuse".into(),
+            expr: expr.into(),
+            quotes: vec![Quote {
+                text: quote.into(),
+                page: 1,
+            }],
+        }
+    }
+
+    #[test]
+    fn takes_names_must_stand_in_the_quotes() {
+        let pages = vec![compact(
+            "Do not use in people who take metformin or insulin glargine.",
+        )];
+        let good = [rule(
+            r#"takes("Metformin", "insulin glargine")"#,
+            "people who take metformin or insulin glargine",
+        )];
+        let passed = findings(&good, &pages, &facts(), &people()).unwrap();
+        assert!(passed[0].failures.is_empty(), "{:?}", passed[0].failures);
+        let bad = [rule(
+            r#"takes("metformin", "warfarin")"#,
+            "people who take metformin or insulin glargine",
+        )];
+        let failed = findings(&bad, &pages, &facts(), &people()).unwrap();
+        assert_eq!(
+            failed[0].failures,
+            ["takes name 'warfarin' is absent from the quotes"]
+        );
+    }
 }

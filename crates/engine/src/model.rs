@@ -3,6 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 
+use crate::language::{Patient, Prescriptions, Survey, Used, Visitor};
 use crate::{Expression, Truth};
 
 #[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
@@ -93,11 +94,16 @@ struct PeopleInput {
     n: usize,
     weight: Vec<f64>,
     facts: BTreeMap<String, Vec<Value>>,
+    #[serde(default)]
+    drugs: Vec<String>,
+    #[serde(default)]
+    takes: Vec<Option<Vec<u32>>>,
 }
 
 pub struct People {
     pub(crate) columns: Vec<Vec<f64>>,
     pub(crate) weight: Vec<f64>,
+    pub(crate) prescriptions: Prescriptions,
 }
 
 impl People {
@@ -113,6 +119,23 @@ impl People {
         {
             return Err("people: expected one nonnegative whole weight per person".into());
         }
+        if !input.takes.is_empty() && input.takes.len() != input.n {
+            return Err("people: wrong length for takes".into());
+        }
+        let mut seen = BTreeSet::new();
+        if input.drugs.iter().any(|drug| !seen.insert(drug)) {
+            return Err("people: duplicate drug name".into());
+        }
+        if let Some(bad) = input
+            .takes
+            .iter()
+            .flatten()
+            .flatten()
+            .find(|&&index| index as usize >= input.drugs.len())
+        {
+            return Err(format!("people: drug index {bad} is out of range"));
+        }
+        let prescriptions = Prescriptions::new(&input.drugs, input.takes);
         let mut columns = Vec::with_capacity(facts.len());
         for fact in facts {
             let column = if let Some(column) = input.facts.remove(&fact.name) {
@@ -136,6 +159,7 @@ impl People {
         Ok(Self {
             columns,
             weight: input.weight,
+            prescriptions,
         })
     }
 
@@ -156,8 +180,40 @@ impl People {
     }
 
     pub fn truth(&self, expr: &Expression, row: usize) -> Truth {
-        expr.crowd(|fact| self.get(fact, row))
+        let patient = Patient {
+            prescriptions: &self.prescriptions,
+            row,
+        };
+        expr.truth(|fact| self.get(fact, row), &patient)
     }
+
+    pub(crate) fn survey(&self) -> Survey<'_> {
+        Survey {
+            columns: &self.columns,
+            prescriptions: &self.prescriptions,
+            n: self.len(),
+        }
+    }
+}
+
+/// The medicine names a visitor typed in `facts.medicines`.
+fn medicines(facts: &BTreeMap<String, Value>) -> Result<Option<Vec<String>>, String> {
+    let Some(value) = facts.get("medicines").filter(|value| !value.is_null()) else {
+        return Ok(None);
+    };
+    value
+        .as_array()
+        .map(|list| {
+            list.iter()
+                .map(|name| {
+                    name.as_str()
+                        .map(str::to_owned)
+                        .ok_or_else(|| "medicines: expected a list of names".to_owned())
+                })
+                .collect()
+        })
+        .unwrap_or_else(|| Err("medicines: expected a list of names".to_owned()))
+        .map(Some)
 }
 
 fn value(value: &Value, kind: FactType) -> Result<Option<f64>, &'static str> {
@@ -200,7 +256,7 @@ impl Rule {
         if self.unsettled {
             vec![Verdict::Fog; people.len()]
         } else {
-            expr.population(&people.columns, people.len())
+            expr.population(&people.survey())
                 .into_iter()
                 .map(|truth| self.side.verdict(truth))
                 .collect()
@@ -307,12 +363,16 @@ impl Engine {
                 let classified = rules
                     .iter()
                     .map(|rule| {
-                        if rule.expr.uses(|index, under_not| {
-                            let fact = &facts[index];
-                            targets.contains(&fact.name)
-                                || (matches!(rule.side, Side::Admit)
-                                    && !under_not
-                                    && matches!(fact.role.as_str(), "illness" | "drug"))
+                        if rule.expr.uses(|used, under_not| match used {
+                            Used::Fact(index) => {
+                                let fact = &facts[index];
+                                targets.contains(&fact.name)
+                                    || (matches!(rule.side, Side::Admit)
+                                        && !under_not
+                                        && matches!(fact.role.as_str(), "illness" | "drug"))
+                            }
+                            // A `takes` atom is a fact about a drug.
+                            Used::Takes => matches!(rule.side, Side::Admit) && !under_not,
                         }) {
                             Kind::Stage
                         } else {
@@ -352,6 +412,7 @@ impl Engine {
         answers: &BTreeMap<String, bool>,
     ) -> Result<Vec<MeDoor>, String> {
         let rules = self.trial(nct)?;
+        let medicines = medicines(facts)?;
         let values = self
             .facts
             .iter()
@@ -363,17 +424,21 @@ impl Engine {
             })
             .collect::<Result<Vec<_>, _>>()?;
         for name in facts.keys() {
-            if !self.facts.iter().any(|fact| &fact.name == name) {
+            if name != "medicines" && !self.facts.iter().any(|fact| &fact.name == name) {
                 return Err(format!("unknown fact '{name}'"));
             }
         }
+        let visitor = Visitor {
+            answers,
+            medicines: medicines.as_deref(),
+        };
         Ok(rules
             .iter()
             .map(|rule| {
-                let (asks, promises) = rule.expr.questions(answers);
+                let (asks, promises) = rule.expr.questions(&visitor);
                 let truth = rule
                     .expr
-                    .evaluate(|index| values.get(index).copied().flatten(), answers);
+                    .truth(|index| values.get(index).copied().flatten(), &visitor);
                 MeDoor {
                     rule_id: rule.id.clone(),
                     verdict: rule.verdict(truth),

@@ -46,6 +46,17 @@ impl Node {
                 let description = serde_json::to_string(description).map_err(|_| fmt::Error)?;
                 write!(f, "{name}({description})")?;
             }
+            Self::Drugs(names) => {
+                f.write_str("takes(")?;
+                for (index, name) in names.iter().enumerate() {
+                    if index > 0 {
+                        f.write_str(", ")?;
+                    }
+                    let name = serde_json::to_string(name).map_err(|_| fmt::Error)?;
+                    f.write_str(&name)?;
+                }
+                f.write_char(')')?;
+            }
             Self::Not(node) => {
                 f.write_str("not ")?;
                 node.print(f, level)?;
