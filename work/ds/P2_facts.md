@@ -12,6 +12,16 @@ You are working in a full copy of a Rust workspace (the current folder). You own
 | `sodium_mmol_l` | number, mmol/L | `P_BIOPRO.xpt` column `LBXSNASI` |
 | `breathing_stops_in_sleep_3_nights` | yes/no | `P_SLQ.xpt` column `SLQ040`: 2 and 3 true, 0 and 1 false, anything else (7, 9, missing) unknown |
 
+## Second part: unknown medicine codes
+`survey` now writes `drugs` (names) and per-person `takes` (indexes). The NHANES codes `55555` (unknown), `77777` (refused) and `99999` (don't know) currently land in `drugs` as if they were names (158 people have one, 110 have only codes). Fix it so they mean "one medicine whose name is unknown":
+- Do not list the three codes as names. Represent "has at least one unnamed medicine" per person in a way the engine can read (for example one shared entry `?` in `drugs`, documented in SPEC.md under `takes`).
+- `takes(...)` for such a person: true if any named medicine matches; otherwise unknown (not false).
+- The `on_*` facts and `prescription_count` stay exactly as they are today.
+- Tests: a person with only a code, a code plus a matching name (true), a code plus a non-matching name (unknown), and no code (false).
+
+## Third part: quote check on whole words
+In `crates/shutout/src/reading.rs`, the check that every `takes` name stands in the quotes uses substring matching after removing all spaces, so `takes("carbon")` passes on the quote "calcium carbonate". Make it require the name as whole words (letters not continuing on either side) after lower-casing and collapsing runs of spaces; keep a space-free fallback only when the name has no space-free match problem, i.e. accept `insulinglargine` in the quote for the name `insulin glargine` (PDF text can lose spaces) but never a match inside a longer word. Tests: carbon/carbonate fails, metformin in "metformin 500 mg" passes, "insulin glargine" against "insulinglargine" passes.
+
 ## Read first
 - `crates/shutout/src/survey.rs` (file list near line 20, the `P_{file}.xpt` loader), `survey/derive.rs` (how each fact is computed, for example `alt_x_upper_limit`), `survey/xport.rs`.
 - `data/facts.json` entries for the four facts.
