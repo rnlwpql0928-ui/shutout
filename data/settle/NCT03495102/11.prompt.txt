@@ -107,40 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;"
+p. 31: "discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;"
 
 READING 1
-{
-  "item": "28",
+1. {
+  "item": "31",
   "side": "refuse",
-  "expr": "on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin) or ask(\"Have you used any glucose-lowering medication other than metformin (including insulin) in the past 3 months?\") or not promise(\"Avoid using any glucose-lowering medication other than metformin during the screening and lead-in periods\")",
-  "label": "Recent use of other diabetes drugs",
+  "expr": "not promise(\"Continue taking the same metformin dose and formulation without stopping between Visit 1 and Visit 3\")",
+  "label": "Stops or changes metformin dose",
   "topic": "diabetes",
   "quotes": [
     {
-      "text": "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;",
+      "text": "discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;",
       "page": 31
     }
   ]
 }
 
 READING 2
-{
-  "item": "28",
-  "side": "refuse",
-  "expr": "on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or ask(\"Have you used any other glucose-lowering medicine besides metformin in the last 3 months?\")",
-  "label": "Other sugar-lowering drugs",
+1. {
+  "item": "31",
+  "side": "admit",
+  "expr": "promise(\"Keep taking metformin at the same dose and formulation between Visit 1 and Visit 3\")",
+  "label": "No metformin change",
   "topic": "other_drugs",
   "quotes": [
     {
-      "text": "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;",
+      "text": "discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;",
       "page": 31
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

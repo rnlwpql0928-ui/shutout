@@ -1,20 +1,24 @@
+```json
 {
-  "why": "Reading 1 correctly covers both the 3 months before Visit 1 and the interval between Visits 1 and 3, which Reading 2 omits.",
-  "rule": {
-    "item": "29",
-    "side": "refuse",
-    "expr": "on_insulin or on_glp1 or on_dpp4 or on_sulfonylurea or on_glitazone or diabetes_pill_kinds > count(on_metformin, on_sglt2) or ask(\"Have you taken any blood-sugar-lowering medicine other than metformin or an SGLT-2 inhibitor in the past 3 months?\") or not promise(\"avoid taking any blood-sugar-lowering medicine other than metformin or an SGLT-2 inhibitor between Visit 1 and Visit 3\")",
-    "label": "Takes other diabetes medicines",
-    "topic": "diabetes",
-    "quotes": [
-      {
-        "text": "Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria [4] in a period of 3 months prior to Visit 1 and between Visit 1 and Visit 3",
-        "page": 38
-      },
-      {
-        "text": "metformin or metformin plus an SGLT-2i",
-        "page": 35
-      }
-    ]
-  }
+  "why": "Reading 1 is correct because it uses the complete criterion spanning prior to Visit 1 through Visit 3 and incorporates the permitted agents specified in inclusion criterion 4.",
+  "rules": [
+    {
+      "item": "29",
+      "side": "refuse",
+      "expr": "on_insulin or on_glp1 or on_dpp4 or on_sulfonylurea or on_glitazone or diabetes_pill_kinds > count(on_metformin, on_sglt2) or ask(\"Have you taken any blood-sugar-lowering medicine other than metformin or an SGLT-2 inhibitor in the past 3 months?\") or not promise(\"avoid taking any blood-sugar-lowering medicine other than metformin or an SGLT-2 inhibitor between Visit 1 and Visit 3\")",
+      "label": "Takes other diabetes medicines",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria [4] in a period of 3 months prior to Visit 1 and between Visit 1 and Visit 3",
+          "page": 38
+        },
+        {
+          "text": "metformin or metformin plus an SGLT-2i",
+          "page": 35
+        }
+      ]
+    }
+  ]
 }
+```

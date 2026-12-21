@@ -1,1 +1,20 @@
-{"why":"Reading 1 correctly captures the recent-stroke exclusion and its 60-day window; Reading 2 expresses the separate TIA exclusion.","rule":{"item":"6.2.20b","side":"refuse","expr":"stroke_ever and ask(\"Was your stroke in the 60 days before screening?\")","label":"Recent stroke","topic":"stroke","quotes":[{"text":"myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening","page":26}]}}
+```json
+{
+  "why": "The item lists four cardiovascular events as alternatives within the past 60 days, which must be combined into a single refuse rule using or rather than split or partially captured.",
+  "rules": [
+    {
+      "item": "20",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Was your myocardial infarction within the past 60 days prior to screening?\")) or (stroke_ever and ask(\"Was your stroke within the past 60 days prior to screening?\")) or ask(\"Have you been hospitalized for unstable angina within the past 60 days prior to screening?\") or ask(\"Have you had a transient ischaemic attack within the past 60 days prior to screening?\")",
+      "label": "Recent acute cardiovascular event",
+      "topic": "cardiovascular",
+      "quotes": [
+        {
+          "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

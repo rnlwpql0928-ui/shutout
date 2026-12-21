@@ -1,16 +1,20 @@
+```json
 {
-  "why": "The exclusion concerns any history of type 1 diabetes, which must be asked directly because the available proxy can both misclassify other diabetes and miss such histories.",
-  "rule": {
-    "item": "6.2-2a",
-    "side": "refuse",
-    "expr": "ask(\"Have you ever had type 1 diabetes?\")",
-    "label": "History of type 1 diabetes",
-    "topic": "diabetes",
-    "quotes": [
-      {
-        "text": "History of type 1",
-        "page": 25
-      }
-    ]
-  }
+  "why": "Reading 1 fails to exclude individuals who received glucose-lowering agents within the past 90 days but are not currently taking them.",
+  "rules": [
+    {
+      "item": "3",
+      "side": "refuse",
+      "expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")",
+      "label": "Took diabetes medicine recently",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Treatment with glucose-lowering agent(s) within 90 days before screening",
+          "page": 25
+        }
+      ]
+    }
+  ]
 }
+```

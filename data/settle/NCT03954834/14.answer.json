@@ -1,20 +1,20 @@
+```json
 {
-  "why": "The words state a real admission condition requiring the investigator's judgment of motivation and capability plus agreement to maintain the protocol-required diaries.",
-  "rule": {
-    "item": "6d",
-    "side": "admit",
-    "expr": "judge(\"investigator considers patient well motivated and capable of maintaining study diaries\") and promise(\"maintain study diaries as required\")",
-    "label": "Will keep study diaries",
-    "topic": "agreement",
-    "quotes": [
-      {
-        "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
-        "page": 32
-      },
-      {
-        "text": "(d)maintainstudydiaries,asrequiredforthisprotocol",
-        "page": 32
-      }
-    ]
-  }
+  "why": "Reading 2 is correct that this exclusion criterion must be represented, and since history of injectable therapy for type 2 diabetes is not captured by the available facts, it must be an ask rule.",
+  "rules": [
+    {
+      "item": "27",
+      "side": "refuse",
+      "expr": "ask(\"Do you have a history of use of any injectable therapy for T2DM treatment, except for the use of insulin for treatment of gestational diabetes, or short-term use (<= 14 days) for acute conditions such as acute illness, hospitalization, or elective surgery?\")",
+      "label": "History of injectable T2DM therapy",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have a history of use of any injectable therapy for T2DM treatment except for the use of insulin for treatment of gestational diabetes, or short-term use (≤14 days) for acute conditions such as acute illness, hospitalization, or elective surgery",
+          "page": 34
+        }
+      ]
+    }
+  ]
 }
+```

@@ -107,51 +107,52 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "within 3 months prior to randomization:"
-p. 38: "unstable angina,"
-p. 38: "unstable angina"
-p. 38: "within 3 months prior to randomization"
+p. 38: "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years"
+p. 38: "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy"
+p. 38: "other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer"
+p. 38: "for less than 5 years"
 
 READING 1
-{
-  "item": "25c",
+1. {
+  "item": "30",
   "side": "refuse",
-  "expr": "ask(\"Have you had unstable angina within 3 months prior to randomization?\")",
-  "label": "Recent unstable angina",
-  "topic": "heart",
+  "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active, untreated, or in remission for less than 5 years?\") and not ask(\"Was it in situ carcinoma of the cervix or in situ prostate cancer?\")",
+  "label": "Recent or active cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "unstable angina",
+      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy",
       "page": 38
     },
     {
-      "text": "within 3 months prior to randomization",
+      "text": "other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer",
+      "page": 38
+    },
+    {
+      "text": "for less than 5 years",
       "page": 38
     }
   ]
 }
 
 READING 2
-{
-  "item": "25",
+1. {
+  "item": "30",
   "side": "refuse",
-  "expr": "angina and ask(\"Have you had unstable angina within the last 3 months?\")",
-  "label": "Recent unstable angina",
-  "topic": "heart",
+  "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical cancer or in situ prostate cancer?\") and judge(\"The malignancy is clinically significant\"))",
+  "label": "Active or recent cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "within 3 months prior to randomization:",
-      "page": 38
-    },
-    {
-      "text": "unstable angina,",
+      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
       "page": 38
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

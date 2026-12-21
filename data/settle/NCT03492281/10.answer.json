@@ -1,1 +1,30 @@
-{"why":"READING 1 captures the full refusal rule; READING 2 captures only its resting-pulse alternative.","rule":{"item":"15","side":"refuse","expr":"systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100","label":"Blood pressure or pulse too high","topic":"blood_pressure","quotes":[{"text":"100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.","page":47},{"text":"180 mmHg","page":47}]}}
+{
+  "why": "Item 19 is one exclusion rule covering any listed event within 6 months and any listed history without stable medical therapy for at least 3 months.",
+  "rules": [
+    {
+      "item": "19",
+      "side": "refuse",
+      "expr": "(stroke_ever and (ask(\"Was your stroke within 6 months before Screening?\") or not ask(\"Have you been on stable medical therapy for your stroke for at least 3 months before Screening?\"))) or (ask(\"Have you had a transient ischemic attack?\") and (ask(\"Was your transient ischemic attack within 6 months before Screening?\") or not ask(\"Have you been on stable medical therapy for your transient ischemic attack for at least 3 months before Screening?\"))) or (angina and ask(\"Have you had unstable angina?\") and (ask(\"Was your unstable angina within 6 months before Screening?\") or not ask(\"Have you been on stable medical therapy for your unstable angina for at least 3 months before Screening?\"))) or (heart_attack_ever and (ask(\"Was your heart attack within 6 months before Screening?\") or not ask(\"Have you been on stable medical therapy for your heart attack for at least 3 months before Screening?\"))) or (ask(\"Have you had a coronary artery intervention such as coronary artery bypass grafting?\") and (ask(\"Was your coronary artery intervention within 6 months before Screening?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months before Screening?\"))) or (ask(\"Have you had a neurovascular intervention such as carotid artery stenting?\") and (ask(\"Was your neurovascular intervention within 6 months before Screening?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months before Screening?\")))",
+      "label": "Recent or unstable cardiovascular disease",
+      "topic": "cardiovascular",
+      "quotes": [
+        {
+          "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions",
+          "page": 47
+        },
+        {
+          "text": "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+          "page": 47
+        },
+        {
+          "text": "unstable angina, myocardial infarction, coronary artery interventions (e.g., coronary artery bypass grafting",
+          "page": 47
+        },
+        {
+          "text": "within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+          "page": 47
+        }
+      ]
+    }
+  ]
+}

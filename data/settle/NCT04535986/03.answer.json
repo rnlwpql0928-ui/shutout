@@ -1,1 +1,3 @@
-{"why":"The words exclude pregnant females, and READING 1 correctly refuses anyone who is pregnant now.","rule":{"item":"3","side":"refuse","expr":"pregnant","label":"Pregnant now","topic":"pregnancy","quotes":[{"text":"Females are eligible to participate if they are not pregnant","page":56}]}}
+```json
+{"why": "The entry rule is narrower than the known fact 'copd', so it should combine the fact with an ask question.", "rules": [{"item": "1", "side": "refuse", "expr": "copd and ask(\"Have you ever had life-threatening COPD, including ICU admission or needing intubation?\")", "label": "History of life-threatening COPD", "topic": "lungs", "quotes": [{"text": "History of life-threatening COPD including Intensive Care Unit admission and/or requiring intubation.", "page": 57}]}]}
+```

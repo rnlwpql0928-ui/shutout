@@ -1,20 +1,20 @@
+```json
 {
-  "why": "Reading 1 finds a real admission rule but drops the inability qualifiers and the sighted-assistant requirement.",
-  "rule": {
-    "item": "6b",
-    "side": "admit",
-    "expr": "judge(\"in the investigator's opinion, the person is well motivated and capable of learning to self-inject study drugs as required for this protocol\") and promise(\"learn how to self-inject study drugs as required for this protocol\") and (not ask(\"Are you visually impaired and not able to perform the injections?\") or ask(\"Do you have the assistance of a sighted individual trained to inject the study drug?\")) and (not ask(\"Do you have physical limitations that make you not able to perform the injections?\") or ask(\"Do you have the assistance of an individual trained to inject the study drug?\"))",
-    "label": "Learn self-injection with required assistance",
-    "topic": "agreement",
-    "quotes": [
-      {
-        "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
-        "page": 32
-      },
-      {
-        "text": "(b)learnhowtoself-injectstudydrugs,asrequiredforthisprotocol(visuallyimpaired\npersonswhoarenotabletoperformtheinjectionsmusthavetheassistanceofa\nsightedindividualtrainedtoinjectthestudydrug;personswithphysicallimitations\nwhoarenotabletoperformtheinjectionsmusthavetheassistanceofanindividual\ntrainedtoinjectthestudydrug)",
-        "page": 32
-      }
-    ]
-  }
+  "why": "The exclusion applies to any weight-loss medication taken within the specified 3-month window before Visit 1 through Visit 3, which is best captured by directly querying the treatment history and time window.",
+  "rules": [
+    {
+      "item": "28",
+      "side": "refuse",
+      "expr": "ask(\"Have you been treated with prescription drugs that promote weight loss or other weight-loss medications within 3 months prior to Visit 1 or between Visit 1 and Visit 3?\")",
+      "label": "Recent weight-loss drug treatment",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Have been treated with prescription drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Adipex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+          "page": 34
+        }
+      ]
+    }
+  ]
 }
+```

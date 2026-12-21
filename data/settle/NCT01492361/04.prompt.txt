@@ -107,46 +107,61 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 41: "Understanding of the study procedures, willing to adhere to the study schedules, and agreement to participate in the study by giving written informed consent prior to screening."
-p. 41: "Understanding of the study procedures, willing to adhere to the study schedules"
-p. 41: "agreement to participate in the study by giving written informed consent prior to screening"
+p. 41: "Active severe liver disease (evaluated at Visit 1):"
+p. 41: "ALT or AST >3 x ULN,"
+p. 41: "ALT or AST >3 x ULN"
 
 READING 1
-{
-  "item": "7",
-  "side": "admit",
-  "expr": "promise(\"Give written informed consent before screening\") and promise(\"Follow the study schedules\") and ask(\"Do you understand the study procedures?\")",
-  "label": "Understands and consents",
-  "topic": "agreement",
+1. {
+  "item": "3",
+  "side": "refuse",
+  "expr": "alt_x_upper_limit > 3",
+  "label": "ALT too high",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Understanding of the study procedures, willing to adhere to the study schedules",
+      "text": "ALT or AST >3 x ULN",
       "page": 41
-    },
+    }
+  ]
+}
+
+2. {
+  "item": "3",
+  "side": "refuse",
+  "expr": "ast_x_upper_limit > 3",
+  "label": "AST too high",
+  "topic": "liver",
+  "quotes": [
     {
-      "text": "agreement to participate in the study by giving written informed consent prior to screening",
+      "text": "ALT or AST >3 x ULN",
       "page": 41
     }
   ]
 }
 
 READING 2
-{
-  "item": "7",
-  "side": "admit",
-  "expr": "promise(\"understand the study procedures, adhere to study schedules, and give written informed consent\")",
-  "label": "Understand study and sign consent",
-  "topic": "agreement",
+1. {
+  "item": "3c",
+  "side": "refuse",
+  "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+  "label": "Liver enzymes above 3x normal",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Understanding of the study procedures, willing to adhere to the study schedules, and agreement to participate in the study by giving written informed consent prior to screening.",
+      "text": "Active severe liver disease (evaluated at Visit 1):",
+      "page": 41
+    },
+    {
+      "text": "ALT or AST >3 x ULN,",
       "page": 41
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

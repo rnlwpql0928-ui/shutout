@@ -107,65 +107,61 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 56: "Males are eligible to participate if they agree to use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication."
-p. 56: "Females are eligible to participate if they are not pregnant, not breastfeeding, and at least one of the following conditions apply:"
-p. 56: "a) Not a woman of childbearing potential (WOCBP) as defined in Section 11.8."
-p. 56: "b) A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication."
-p. 56: "Not a woman of childbearing potential (WOCBP) as defined in Section 11.8."
-p. 56: "A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication."
+p. 57: "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70."
+p. 57: "Post-albuterol/salbutamol FEV₁ ≥30 % and ≤70% of predicted normal calculated using the National Health and Nutrition Examination Survey III (Hankinson, 1999)."
+p. 57: "Post-albuterol/salbutamol FEV₁ ≥30 % and ≤70% of predicted normal"
 
 READING 1
-{
-  "item": "3",
+1. {
+  "item": "7a",
   "side": "admit",
-  "expr": "(male and promise(\"Use contraception as described in Section 11.8 from Screening through at least 30 days after the last dose\")) or (not male and (past_menopause or ask(\"Are you not a woman of childbearing potential for another reason?\") or promise(\"Follow the contraceptive guidance in Section 11.8 from Screening through at least 30 days after the last dose\")))",
-  "label": "Uses birth control if required",
-  "topic": "pregnancy",
+  "expr": "ask(\"Is your FEV1/FVC ratio below 0.70 both before and after albuterol/salbutamol?\")",
+  "label": "FEV1/FVC ratio below 0.70",
+  "topic": "lungs",
   "quotes": [
     {
-      "text": "Males are eligible to participate if they agree to use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
-      "page": 56
-    },
+      "text": "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70.",
+      "page": 57
+    }
+  ]
+}
+
+2. {
+  "item": "7b",
+  "side": "admit",
+  "expr": "ask(\"Is your post-albuterol/salbutamol FEV1 at least 30% and no more than 70% of predicted normal?\")",
+  "label": "FEV1 30% to 70% predicted",
+  "topic": "lungs",
+  "quotes": [
     {
-      "text": "Females are eligible to participate if they are not pregnant, not breastfeeding, and at least one of the following conditions apply:",
-      "page": 56
-    },
-    {
-      "text": "a) Not a woman of childbearing potential (WOCBP) as defined in Section 11.8.",
-      "page": 56
-    },
-    {
-      "text": "b) A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
-      "page": 56
+      "text": "Post-albuterol/salbutamol FEV₁ ≥30 % and ≤70% of predicted normal calculated using the National Health and Nutrition Examination Survey III (Hankinson, 1999).",
+      "page": 57
     }
   ]
 }
 
 READING 2
-{
-  "item": "3",
+1. {
+  "item": "7",
   "side": "admit",
-  "expr": "not male and not pregnant and not breastfeeding and (not ask(\"Are you a woman of childbearing potential?\") or promise(\"Follow the contraceptive guidance from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.\"))",
-  "label": "Female not pregnant or breastfeeding",
-  "topic": "pregnancy",
+  "expr": "ask(\"Is your pre- and post-albuterol/salbutamol FEV1/FVC ratio less than 0.70?\") and ask(\"Is your post-albuterol/salbutamol FEV1 between 30% and 70% of predicted normal?\")",
+  "label": "COPD lung function range",
+  "topic": "lungs",
   "quotes": [
     {
-      "text": "Females are eligible to participate if they are not pregnant, not breastfeeding, and at least one of the following conditions apply:",
-      "page": 56
+      "text": "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70.",
+      "page": 57
     },
     {
-      "text": "Not a woman of childbearing potential (WOCBP) as defined in Section 11.8.",
-      "page": 56
-    },
-    {
-      "text": "A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
-      "page": 56
+      "text": "Post-albuterol/salbutamol FEV₁ ≥30 % and ≤70% of predicted normal",
+      "page": 57
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

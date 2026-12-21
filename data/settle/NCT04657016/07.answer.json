@@ -1,1 +1,24 @@
-{"why":"READING 2 correctly captures the p. 35 exclusion, with a yes answer triggering refusal and no added conditions.","rule":{"item":"15a","side":"refuse","expr":"ask(\"Is your obesity caused by another endocrine disorder, such as Cushing syndrome?\")","label":"Obesity from endocrine disorder","topic":"other_illness","quotes":[{"text":"Have obesity induced by other endocrinologic disorders (for example, Cushing syndrome)","page":35}]}}
+```json
+{
+  "why": "Heart failure hospitalization within 3 months is narrower than having ever been told of heart failure, so the logic combines the fact with an ask.",
+  "rules": [
+    {
+      "item": "21",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Have you been hospitalized for congestive heart failure within the last 3 months?\")",
+      "label": "Heart failure hospital stay recently",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have any of the following cardiovascular conditions within 3 months prior to Visit 2:",
+          "page": 35
+        },
+        {
+          "text": "hospitalization due to congestive heart failure (CHF)",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

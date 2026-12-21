@@ -182,7 +182,7 @@
     ],
     "kind": "stage",
     "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 0 is absent from the quotes"
+    "open_reason": "the answer holds no list of rules"
   },
   {
     "id": "NCT03315143-05",
@@ -232,8 +232,8 @@
     "id": "NCT03315143-07",
     "item": "E 02",
     "side": "refuse",
-    "expr": "judge(\"In the opinion of the Investigator, antihyperglycemic treatment (if applicable) has not been stable in the 12 weeks prior to Screening or between Screening and Randomization\")",
-    "label": "Unstable antihyperglycemic treatment",
+    "expr": "on_any_diabetes_drug and judge(\"In the investigator's opinion, has the patient's blood sugar treatment not been stable in the 12 weeks before screening or between screening and randomization?\")",
+    "label": "Diabetes treatment not stable",
     "topic": "diabetes",
     "quotes": [
       {
@@ -276,9 +276,9 @@
     "id": "NCT03315143-09",
     "item": "E 04",
     "side": "refuse",
-    "expr": "on_sglt2 or ask(\"Have you taken any SGLT2 inhibitor less than 1 month before the Screening Visit or between Screening and Randomization?\")",
+    "expr": "on_sglt2 or ask(\"Have you taken any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and Randomization?\")",
     "label": "Recent or current SGLT2 use",
-    "topic": "other_drugs",
+    "topic": "diabetes",
     "quotes": [
       {
         "text": "Any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and Randomization",
@@ -344,8 +344,8 @@
     "id": "NCT03315143-13",
     "item": "E 09",
     "side": "refuse",
-    "expr": "ask(\"At the time of Screening, do you have end-stage heart failure requiring an LV assist device, intra-aortic balloon pump (IABP), or any type of mechanical support?\")",
-    "label": "End-stage heart failure requiring support",
+    "expr": "heart_failure and ask(\"Do you require a left ventricular assist device, intra-aortic balloon pump, or any other type of mechanical support at the time of screening?\")",
+    "label": "Heart failure requiring mechanical support",
     "topic": "heart",
     "quotes": [
       {
@@ -412,7 +412,7 @@
     "id": "NCT03315143-17",
     "item": "E 13",
     "side": "refuse",
-    "expr": "ask(\"Other than diuretics, have you taken any serum creatinine-altering drug, including trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, or ketoconazole, within 30 days before Screening?\") or ask(\"Have you taken any serum creatinine-altering drug, including trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, or ketoconazole, between Screening and Randomization?\")",
+    "expr": "ask(\"Other than diuretics within 30 days of Screening, have you taken any serum creatinine-altering drug, including trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, ketoconazole, or any other such drug, within 30 days before Screening or between Screening and Randomization?\")",
     "label": "Recent creatinine-altering drugs",
     "topic": "other_drugs",
     "quotes": [
@@ -456,7 +456,7 @@
     "id": "NCT03315143-19",
     "item": "E 15",
     "side": "refuse",
-    "expr": "ask(\"Have you used systemic glucocorticoids (excluding topical application or inhaled forms) for more than 10 consecutive days within 3 months prior to Screening Visit or for more than 10 consecutive days between Screening and randomization?\")",
+    "expr": "ask(\"Have you used systemic glucocorticoids, excluding topical application or inhaled forms, for more than 10 consecutive days within 3 months prior to Screening Visit?\") or ask(\"Have you used systemic glucocorticoids, excluding topical application or inhaled forms, for more than 10 consecutive days between Screening and randomization?\")",
     "label": "Prolonged systemic glucocorticoid use",
     "topic": "other_drugs",
     "quotes": [
@@ -532,33 +532,17 @@
     "id": "NCT03315143-23",
     "item": "E 18",
     "side": "refuse",
-    "expr": "judge(\"Severe cardiovascular, respiratory, hepatic, neurological, psychiatric, or other major systemic disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult\")",
-    "label": "Severe illness or short life expectancy",
+    "expr": "judge(\"In the investigator's opinion, does the patient have a severe disease or short life expectancy that would make carrying out the protocol or interpreting the study results difficult?\")",
+    "label": "Severe disease, short life",
     "topic": "other_illness",
     "quotes": [
       {
-        "text": "Severe disease or short life expectancy making implementation of the protocol or",
-        "page": 48
-      },
-      {
-        "text": "interpretation of the study results difficult (CV disease",
-        "page": 48
-      },
-      {
-        "text": "respiratory, hepatic, neurological",
-        "page": 48
-      },
-      {
-        "text": "psychiatric",
-        "page": 48
-      },
-      {
-        "text": "other major systemic disease",
+        "text": "Severe disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult (CV disease [including congestive HF New York Heart Association IV], respiratory, hepatic, neurological [including stroke in 3 months prior to Screening], psychiatric, or active malignant tumor [except for non-melanoma skin cancers, which are not exclusionary] or other major systemic disease [including any diseases with evidence of malabsorption or severe anemia])",
         "page": 48
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "third"
   },
   {
     "id": "NCT03315143-24",
@@ -588,26 +572,6 @@
     "id": "NCT03315143-25",
     "item": "E 18",
     "side": "refuse",
-    "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association class IV?\")",
-    "label": "Class IV congestive heart failure",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "including congestive HF New",
-        "page": 48
-      },
-      {
-        "text": "York Heart Association IV",
-        "page": 48
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03315143-26",
-    "item": "E 18",
-    "side": "refuse",
     "expr": "cancer_other_than_skin_ever and ask(\"Do you currently have an active malignant tumor?\")",
     "label": "Active cancer except non-melanoma skin",
     "topic": "cancer",
@@ -625,39 +589,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03315143-27",
-    "item": "E 18",
-    "side": "refuse",
-    "expr": "ask(\"Do you have any disease with evidence of malabsorption?\")",
-    "label": "Disease with malabsorption",
-    "topic": "gut",
-    "quotes": [
-      {
-        "text": "any diseases with evidence of malabsorption",
-        "page": 48
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03315143-28",
-    "item": "E 18",
-    "side": "refuse",
-    "expr": "vague(\"severe anemia\")",
-    "label": "Severe anemia",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "severe anemia",
-        "page": 48
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03315143-29",
+    "id": "NCT03315143-26",
     "item": "E 20",
     "side": "refuse",
     "expr": "ask(\"Are you the Investigator, Sub-investigator, research assistant, pharmacist, study coordinator, other study staff, or a relative of staff directly involved in this protocol?\")",
@@ -677,7 +609,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03315143-30",
+    "id": "NCT03315143-27",
     "item": "E 21",
     "side": "refuse",
     "expr": "ask(\"Does any country-specific regulation (such as commitment to an institution by judicial or administrative order) prevent you from entering the study?\")",
@@ -701,7 +633,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03315143-31",
+    "id": "NCT03315143-28",
     "item": "E 22",
     "side": "refuse",
     "expr": "pregnant or breastfeeding",
@@ -717,26 +649,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03315143-32",
-    "item": "E 22",
-    "side": "refuse",
-    "expr": "breastfeeding",
-    "label": "Breastfeeding",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "or breastfeeding women",
-        "page": 48
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03315143-33",
+    "id": "NCT03315143-29",
     "item": "E 23",
     "side": "refuse",
-    "expr": "not male and not past_menopause and ask(\"Are you a woman of childbearing potential?\") and (not promise(\"Use a highly-effective method of birth control during the study treatment period and the follow-up period\") or not promise(\"Be tested for pregnancy during the study\") or ask(\"Are you unable to be tested for pregnancy during the study?\"))",
+    "expr": "not male and not past_menopause and (not promise(\"Use a highly-effective method of birth control during the study treatment period and follow-up period\") or not promise(\"Be tested for pregnancy during the study\") or ask(\"Are you unable to be tested for pregnancy during the study?\"))",
     "label": "No birth control or pregnancy tests",
     "topic": "pregnancy",
     "quotes": [
@@ -749,23 +665,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03315143-34",
-    "item": "E 24",
-    "side": "refuse",
-    "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
-    "label": "ALT or AST above three ULN",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
-        "page": 48
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03315143-35",
+    "id": "NCT03315143-30",
     "item": "E 24",
     "side": "refuse",
     "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
@@ -785,7 +685,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03315143-36",
+    "id": "NCT03315143-31",
     "item": "E 24",
     "side": "refuse",
     "expr": "bilirubin_x_upper_limit > 1.5 and not ask(\"Do you have Gilbert's syndrome?\")",

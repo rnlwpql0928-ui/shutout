@@ -107,50 +107,62 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 30: "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)"
-p. 30: "patients with NAFLD are eligible for participation in this trial;"
-p. 30: "patients with NAFLD are eligible for participation in this trial"
+p. 31: "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity)"
+p. 31: "at any time in the past"
+p. 31: "or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;"
+p. 31: "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity) or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;"
 
 READING 1
-{
-  "item": "17",
+1. {
+  "item": "27",
   "side": "refuse",
-  "expr": "cirrhosis or (liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
-  "label": "Liver disease other than fatty liver",
-  "topic": "liver",
+  "expr": "on_glp1 or ask(\"Have you ever used any GLP-1 receptor agonist, including investigational agents with GLP-1 RA activity?\")",
+  "label": "Ever used a GLP-1 drug",
+  "topic": "diabetes",
   "quotes": [
     {
-      "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-      "page": 30
+      "text": "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity)",
+      "page": 31
     },
     {
-      "text": "patients with NAFLD are eligible for participation in this trial;",
-      "page": 30
+      "text": "at any time in the past",
+      "page": 31
+    }
+  ]
+}
+
+2. {
+  "item": "27",
+  "side": "refuse",
+  "expr": "(on_insulin or ask(\"Have you ever used insulin?\")) and ask(\"Was any of your insulin use longer than 14 consecutive days or not for an acute condition?\")",
+  "label": "Used insulin in the past",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;",
+      "page": 31
     }
   ]
 }
 
 READING 2
-{
-  "item": "17b",
+1. {
+  "item": "27",
   "side": "refuse",
-  "expr": "(liver_disease_now or cirrhosis) and ask(\"Has a doctor said your liver disease is something other than nonalcoholic fatty liver disease (NAFLD)?\")",
-  "label": "Liver disease other than NAFLD",
-  "topic": "liver",
+  "expr": "ask(\"Have you ever used a GLP-1 receptor agonist or insulin?\") and not ask(\"Was that only short-term insulin, for 14 consecutive days or less, for an acute condition?\")",
+  "label": "Ever used GLP-1 or insulin",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-      "page": 30
-    },
-    {
-      "text": "patients with NAFLD are eligible for participation in this trial",
-      "page": 30
+      "text": "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity) or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;",
+      "page": 31
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

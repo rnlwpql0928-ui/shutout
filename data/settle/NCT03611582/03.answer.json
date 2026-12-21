@@ -1,1 +1,20 @@
-{"why":"The exclusion covers the entire 90-day window, so current use alone misses people who recently stopped treatment.","rule":{"item":"3","side":"refuse","expr":"on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")","label":"Recent glucose-lowering treatment","topic":"diabetes","quotes":[{"text":"Treatment with glucose-lowering agent(s) within 90 days before screening","page":25}]}}
+```json
+{
+  "why": "The single exclusion criterion covering personal or family history of MEN2 or medullary thyroid carcinoma should be kept as one refuse rule rather than split into two.",
+  "rules": [
+    {
+      "item": "19",
+      "side": "refuse",
+      "expr": "ask(\"Do you or a first-degree relative have a history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma?\")",
+      "label": "Family or personal rare thyroid cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

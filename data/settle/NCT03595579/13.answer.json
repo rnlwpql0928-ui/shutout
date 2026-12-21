@@ -1,1 +1,24 @@
-{"why":"The words create a refusal rule covering seizure-risk conditions or investigator-deemed clinically significant metabolic disorders, not necessarily both together.","rule":{"item":"18","side":"refuse","expr":"judge(\"Has any other condition that increases the risk of seizure\") or judge(\"Has clinically significant metabolic disorders as deemed by the investigator, such as clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia\")","label":"Seizure risk or significant metabolic disorders","topic":"opinion","quotes":[{"text":"or any other condition that increases the risk of seizure such","page":23},{"text":"or clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).","page":24}]}}
+```json
+{
+  "why": "The qualification regarding lap band procedures defines what conditions affect absorption and belongs inside a single question rather than as a separate clause that could misclassify patients.",
+  "rules": [
+    {
+      "item": "27",
+      "side": "refuse",
+      "expr": "ask(\"Have you had gastric bypass or any condition that would be expected to affect drug absorption (lap band procedures are acceptable if there is no problem with absorption)?\")",
+      "label": "Gastric bypass or absorption problem",
+      "topic": "gut",
+      "quotes": [
+        {
+          "text": "27. Gastric bypass or any condition that would be expected to affect drug absorption (lap band",
+          "page": 24
+        },
+        {
+          "text": "procedures are acceptable if there is no problem with absorption).",
+          "page": 25
+        }
+      ]
+    }
+  ]
+}
+```

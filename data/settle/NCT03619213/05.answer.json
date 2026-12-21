@@ -1,1 +1,24 @@
-{"why":"Both recent MI and recent revascularization are supported, and Reading 1 correctly encodes the MI branch using the required pre-enrolment window.","rule":{"item":"5.2.6","side":"refuse","expr":"heart_attack_ever and ask(\"Was your heart attack within 12 weeks before enrolment?\")","label":"Heart attack within 12 weeks","topic":"heart","quotes":[{"text":"MI,","page":32},{"text":"within 12 weeks prior to enrolment.","page":32}]}}
+```json
+{
+  "why": "Because heart failure is an available fact and the exclusion criterion is narrower than the fact, the rule must combine heart_failure with an ask clause.",
+  "rules": [
+    {
+      "item": "5.2.13",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Is your heart failure due to known infiltrative cardiomyopathy (such as amyloid, sarcoid, lymphoma, or endomyocardial fibrosis)?\")",
+      "label": "Heart failure from infiltrative cardiomyopathy",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "HF due to any of the following:",
+          "page": 32
+        },
+        {
+          "text": "known infiltrative cardiomyopathy (e.g. amyloid, sarcoid, lymphoma, endomyocardial fibrosis),",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,16 +1,20 @@
+```json
 {
-  "why": "This is a real exclusion, and the ask term covers liver dysfunction and other liver disease not captured by the listed facts.",
-  "rule": {
-    "item": "6",
-    "side": "refuse",
-    "expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
-    "label": "Liver disease or poor liver function",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Liver disease or dysfunction, including:",
-        "page": 41
-      }
-    ]
-  }
+  "why": "Reading 1 correctly captures that metastatic skin cancers are excluded, whereas cancer_other_than_skin_ever in Reading 2 would erroneously allow them.",
+  "rules": [
+    {
+      "item": "7.2-9",
+      "side": "refuse",
+      "expr": "cancer_ever and ask(\"Is the cancer active, or did it require surgery, chemotherapy, or radiation in the past 5 years?\") and not ask(\"Is it nonmetastatic basal or squamous cell carcinoma of the skin or cervical carcinoma in situ?\")",
+      "label": "Active or recent cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Active malignancy, including those requiring surgery, chemotherapy, and/or radiation in the past 5 years.  Nonmetastatic basal or squamous cell carcinoma of the skin and cervical carcinoma in situ are allowed.",
+          "page": 41
+        }
+      ]
+    }
+  ]
 }
+```

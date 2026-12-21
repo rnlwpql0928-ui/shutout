@@ -1,1 +1,37 @@
-{"why":"Both readers found real exclusions, but Reading 1 correctly captures the distinct coronary revascularization clause and its 12-week window.","rule":{"item":"5.2.6","side":"refuse","expr":"ask(\"Have you had coronary revascularization (PCI or CABG) within 12 weeks before enrolment?\")","label":"Recent coronary revascularization","topic":"heart","quotes":[{"text":"coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)),","page":32},{"text":"within 12 weeks prior to enrolment.","page":32}]}}
+```json
+{
+  "why": "Combine the alternative conditions into single rules per instruction 6, including all listed cardiovascular events and the required imaging interval.",
+  "rules": [
+    {
+      "item": "5.2.6",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Was your heart attack within 12 weeks prior to enrolment?\")) or (angina and ask(\"Have you had unstable angina within 12 weeks prior to enrolment?\")) or ask(\"Have you had coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, or valve repair/replacement within 12 weeks prior to enrolment?\")",
+      "label": "Recent cardiovascular event or procedure",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement within 12 weeks prior to enrolment.",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "item": "5.2.6",
+      "side": "refuse",
+      "expr": "(heart_attack_ever or (angina and ask(\"Have you ever had unstable angina?\")) or ask(\"Have you ever had coronary revascularization (PCI or CABG), ablation of atrial flutter/fibrillation, or valve repair/replacement?\")) and not ask(\"Was your qualifying echocardiography and/or cardiac MRI examination performed at least 12 weeks after the event?\")",
+      "label": "Heart scan too soon after event",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement",
+          "page": 32
+        },
+        {
+          "text": "Before enrolment, these patients must have their qualifying echocardiography and/or cardiac MRI examination at least 12 weeks after the event.",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}
+```

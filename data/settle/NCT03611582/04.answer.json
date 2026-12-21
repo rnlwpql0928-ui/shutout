@@ -1,1 +1,24 @@
-{"why":"The words exclude a personal or first-degree-relative history of medullary thyroid carcinoma, which is not captured by any listed fact and therefore requires ask.","rule":{"item":"6.2-19b","side":"refuse","expr":"ask(\"Have you or a first-degree relative (parent, sibling, or child) ever been diagnosed with medullary thyroid carcinoma?\")","label":"Personal or family medullary thyroid cancer","topic":"cancer","quotes":[{"text":"Personal or first degree relative(s) history of","page":26},{"text":"medullary thyroid carcinoma","page":26}]}}
+```json
+{
+  "why": "Reading 1 correctly qualifies the known fact angina with an ask condition because the exclusion is narrower than the fact alone.",
+  "rules": [
+    {
+      "item": "22",
+      "side": "refuse",
+      "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
+      "label": "Hospitalised for unstable angina recently",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "hospitalisation for unstable angina",
+          "page": 26
+        },
+        {
+          "text": "within the past 60 days prior to screening",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

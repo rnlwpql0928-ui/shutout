@@ -107,45 +107,148 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "unexplained elevations in ALT, aspartate aminotransferase (AST), >3x the ULN, or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart."
-p. 31: "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver"
+p. 32: "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:"
+p. 32: "a. Subjects who are unable to communicate or to cooperate with the investigator."
+p. 32: "b. Unable to understand the protocol requirements, instructions and study-related restrictions, the nature, scope, and possible consequences of the study (including subjects whose cooperation is doubtful due to drug abuse or alcohol dependency)."
+p. 32: "c. Unlikely to comply with the protocol requirements, instructions, and study-related restrictions (eg, uncooperative attitude, inability to return for follow-up visits, and improbability of completing the study)."
+p. 32: "d. Have any medical or surgical condition, which in the opinion of the investigator would put the subject at increased risk from participating in the study."
+p. 32: "e. Persons directly involved in the conduct of the study."
 
 READING 1
-{
-  "item": "7",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "ask(\"Do you have any current liver disease that is infectious, neoplastic, or metabolic?\") or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Are these liver test elevations unexplained?\") and ask(\"Were the abnormal liver tests confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
-  "label": "Active liver disease or high tests",
-  "topic": "liver",
+  "expr": "judge(\"According to the investigator, could any condition interfere with the conduct of the study?\") or ask(\"Are you unable to communicate or cooperate with the investigator?\") or ask(\"Are you unable to understand the protocol requirements, instructions, and study-related restrictions, the nature, scope, and possible consequences of the study?\") or ask(\"Are you unlikely to comply with the protocol requirements, instructions, and study-related restrictions?\") or judge(\"In the investigator's opinion, would any medical or surgical condition put you at increased risk from participating in the study?\") or ask(\"Are you directly involved in the conduct of the study?\")",
+  "label": "Investigator says condition interferes",
+  "topic": "opinion",
   "quotes": [
     {
-      "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
-      "page": 31
+      "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+      "page": 32
     },
     {
-      "text": "unexplained elevations in ALT, aspartate aminotransferase (AST), >3x the ULN, or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
-      "page": 31
+      "text": "a. Subjects who are unable to communicate or to cooperate with the investigator.",
+      "page": 32
+    },
+    {
+      "text": "b. Unable to understand the protocol requirements, instructions and study-related restrictions, the nature, scope, and possible consequences of the study (including subjects whose cooperation is doubtful due to drug abuse or alcohol dependency).",
+      "page": 32
+    },
+    {
+      "text": "c. Unlikely to comply with the protocol requirements, instructions, and study-related restrictions (eg, uncooperative attitude, inability to return for follow-up visits, and improbability of completing the study).",
+      "page": 32
+    },
+    {
+      "text": "d. Have any medical or surgical condition, which in the opinion of the investigator would put the subject at increased risk from participating in the study.",
+      "page": 32
+    },
+    {
+      "text": "e. Persons directly involved in the conduct of the study.",
+      "page": 32
     }
   ]
 }
 
 READING 2
-{
-  "item": "7",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "(alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Are your elevated liver blood tests unexplained?\") and ask(\"Were your abnormal liver blood tests confirmed by a repeat abnormal test at least 1 week apart?\")",
-  "label": "High liver enzymes or bilirubin",
-  "topic": "liver",
+  "expr": "judge(\"any condition that could interfere with the conduct of the study\")",
+  "label": "Doctor thinks condition interferes",
+  "topic": "opinion",
   "quotes": [
     {
-      "text": "unexplained elevations in ALT, aspartate aminotransferase (AST), >3x the ULN, or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
-      "page": 31
+      "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+      "page": 32
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "15a",
+  "side": "refuse",
+  "expr": "judge(\"unable to communicate or to cooperate with the investigator\")",
+  "label": "Unable to communicate or cooperate",
+  "topic": "opinion",
+  "quotes": [
+    {
+      "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+      "page": 32
+    },
+    {
+      "text": "a. Subjects who are unable to communicate or to cooperate with the investigator.",
+      "page": 32
+    }
+  ]
+}
+
+3. {
+  "item": "15b",
+  "side": "refuse",
+  "expr": "judge(\"unable to understand the protocol requirements, instructions, study-related restrictions, or the nature, scope, and possible consequences of the study, including doubtful cooperation due to drug abuse or alcohol dependency\")",
+  "label": "Unable to understand study rules",
+  "topic": "opinion",
+  "quotes": [
+    {
+      "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+      "page": 32
+    },
+    {
+      "text": "b. Unable to understand the protocol requirements, instructions and study-related restrictions, the nature, scope, and possible consequences of the study (including subjects whose cooperation is doubtful due to drug abuse or alcohol dependency).",
+      "page": 32
+    }
+  ]
+}
+
+4. {
+  "item": "15c",
+  "side": "refuse",
+  "expr": "judge(\"unlikely to comply with the protocol requirements, instructions, and study-related restrictions\")",
+  "label": "Unlikely to follow study rules",
+  "topic": "opinion",
+  "quotes": [
+    {
+      "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+      "page": 32
+    },
+    {
+      "text": "c. Unlikely to comply with the protocol requirements, instructions, and study-related restrictions (eg, uncooperative attitude, inability to return for follow-up visits, and improbability of completing the study).",
+      "page": 32
+    }
+  ]
+}
+
+5. {
+  "item": "15d",
+  "side": "refuse",
+  "expr": "judge(\"medical or surgical condition that would put the subject at increased risk from participating in the study\")",
+  "label": "Doctor thinks condition adds risk",
+  "topic": "opinion",
+  "quotes": [
+    {
+      "text": "d. Have any medical or surgical condition, which in the opinion of the investigator would put the subject at increased risk from participating in the study.",
+      "page": 32
+    }
+  ]
+}
+
+6. {
+  "item": "15e",
+  "side": "refuse",
+  "expr": "ask(\"Are you directly involved in conducting this study?\")",
+  "label": "Directly involved in running study",
+  "topic": "paperwork",
+  "quotes": [
+    {
+      "text": "e. Persons directly involved in the conduct of the study.",
+      "page": 32
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

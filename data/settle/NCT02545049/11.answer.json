@@ -1,1 +1,1 @@
-{"why":"Reading 1 directly captures the pregnancy exclusion that Reading 2 missed.","rule":{"item":"17","side":"refuse","expr":"pregnant","label":"Pregnant","topic":"pregnancy","quotes":[{"text":"Pregnant","page":34}]}}
+{"why":"“Pregnant” is an exclusion directly captured by the pregnant fact, so Reading 1 is correct.","rules":[{"item":"17","side":"refuse","expr":"pregnant","label":"Pregnant","topic":"pregnancy","quotes":[{"text":"Pregnant","page":34}]}]}

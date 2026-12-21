@@ -1,1 +1,20 @@
-{"why":"Reading 2 captures the 90-day window without adding an unrequired prior angina diagnosis.","rule":{"item":"16","side":"refuse","expr":"ask(\"Did you have unstable angina within 90 days before Visit 1?\")","label":"Recent unstable angina","topic":"heart","quotes":[{"text":"Have had any of the following CV conditions within 90 days prior to Visit 1","page":74},{"text":"unstable angina or","page":74}]}}
+```json
+{
+  "why": "A single exclusion criterion with alternatives should be kept as one rule rather than split into multiple rules.",
+  "rules": [
+    {
+      "item": "19",
+      "side": "refuse",
+      "expr": "ask(\"Do you or a first-degree relative have a history of MTC or MEN2 syndrome?\")",
+      "label": "MTC or MEN2 history",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
+          "page": 74
+        }
+      ]
+    }
+  ]
+}
+```

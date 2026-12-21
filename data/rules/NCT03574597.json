@@ -49,14 +49,34 @@
   },
   {
     "id": "NCT03574597-04",
-    "item": "4a",
+    "item": "4",
     "side": "admit",
-    "expr": "heart_attack_ever",
-    "label": "Prior heart attack",
+    "expr": "heart_attack_ever or stroke_ever or ask(\"Do you have symptomatic peripheral arterial disease with intermittent claudication and resting ankle-brachial index below 0.85, a peripheral arterial revascularization procedure, or an amputation due to atherosclerotic disease?\")",
+    "label": "Has heart or blood vessel disease",
     "topic": "heart",
     "quotes": [
       {
+        "text": "HaveestablishedCVdiseaseasevidencedbyatleastoneofthefollowing:",
+        "page": 26
+      },
+      {
         "text": "a.priormyocardialinfarction",
+        "page": 26
+      },
+      {
+        "text": "b.priorstroke(ischemicorhemorrhagicstroke)",
+        "page": 26
+      },
+      {
+        "text": "c.symptomaticperipheralarterialdisease(PAD),asevidencedbyintermittent",
+        "page": 26
+      },
+      {
+        "text": "claudicationwithankle-brachialindex(ABI)<0.85(atrest),orperipheralarterial",
+        "page": 26
+      },
+      {
+        "text": "revascularizationprocedure,oramputationduetoatheroscleroticdisease",
         "page": 26
       }
     ],
@@ -85,22 +105,6 @@
   },
   {
     "id": "NCT03574597-06",
-    "item": "4b",
-    "side": "refuse",
-    "expr": "stroke_ever",
-    "label": "Prior ischemic or hemorrhagic stroke",
-    "topic": "stroke",
-    "quotes": [
-      {
-        "text": "b.priorstroke(ischemicorhemorrhagicstroke)",
-        "page": 26
-      }
-    ],
-    "kind": "stage",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03574597-07",
     "item": "1",
     "side": "refuse",
     "expr": "stroke_ever and ask(\"Did you have a stroke within the past 60 days?\")",
@@ -120,31 +124,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-08",
-    "item": "4c",
-    "side": "admit",
-    "expr": "ask(\"Have you had intermittent claudication with an ankle-brachial index below 0.85 at rest?\") or ask(\"Have you had a peripheral arterial revascularization procedure?\") or ask(\"Have you had an amputation due to atherosclerotic disease?\")",
-    "label": "Peripheral artery disease",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "c.symptomaticperipheralarterialdisease(PAD),asevidencedbyintermittent",
-        "page": 26
-      },
-      {
-        "text": "claudicationwithankle-brachialindex(ABI)<0.85(atrest),orperipheralarterial",
-        "page": 26
-      },
-      {
-        "text": "revascularizationprocedure,oramputationduetoatheroscleroticdisease",
-        "page": 26
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03574597-09",
+    "id": "NCT03574597-07",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Were you hospitalised for unstable angina pectoris within the past 60 days?\")",
@@ -164,7 +144,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03574597-10",
+    "id": "NCT03574597-08",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Did you have a transient ischaemic attack within the past 60 days?\")",
@@ -184,7 +164,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-11",
+    "id": "NCT03574597-09",
     "item": "2",
     "side": "refuse",
     "expr": "ask(\"Do you have a planned coronary, carotid, or peripheral artery revascularisation?\")",
@@ -200,7 +180,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-12",
+    "id": "NCT03574597-10",
     "item": "3",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Are you presently classified as being in New York Heart Association Class IV heart failure?\")",
@@ -216,7 +196,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-13",
+    "id": "NCT03574597-11",
     "item": "4",
     "side": "refuse",
     "expr": "a1c >= 6.5",
@@ -232,7 +212,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-14",
+    "id": "NCT03574597-12",
     "item": "5",
     "side": "refuse",
     "expr": "diabetes",
@@ -248,7 +228,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-15",
+    "id": "NCT03574597-13",
     "item": "6",
     "side": "refuse",
     "expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering agent within the past 90 days?\")",
@@ -264,7 +244,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-16",
+    "id": "NCT03574597-14",
     "item": "7",
     "side": "refuse",
     "expr": "on_glp1 or ask(\"Have you been treated with any GLP-1 receptor agonist within the past 90 days?\")",
@@ -280,7 +260,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-17",
+    "id": "NCT03574597-15",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Do you have, or have you ever had, chronic pancreatitis?\")",
@@ -296,7 +276,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-18",
+    "id": "NCT03574597-16",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Have you had acute pancreatitis within the past 180 days?\")",
@@ -312,7 +292,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-19",
+    "id": "NCT03574597-17",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you or a first-degree relative have a history of multiple endocrine neoplasia type 2?\")",
@@ -328,7 +308,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-20",
+    "id": "NCT03574597-18",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you or a first-degree relative have a history of medullary thyroid carcinoma?\")",
@@ -352,7 +332,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03574597-21",
+    "id": "NCT03574597-19",
     "item": "11",
     "side": "refuse",
     "expr": "dialysis or ask(\"Do you have end stage renal disease?\")",
@@ -368,7 +348,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-22",
+    "id": "NCT03574597-20",
     "item": "12",
     "side": "refuse",
     "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer, or its treatment, in the past 5 years?\") and not ask(\"Was the cancer a carcinoma in-situ?\")",
@@ -388,7 +368,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-23",
+    "id": "NCT03574597-21",
     "item": "13",
     "side": "refuse",
     "expr": "judge(\"Has a severe psychiatric disorder that could compromise compliance with the protocol\")",
@@ -408,7 +388,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-24",
+    "id": "NCT03574597-22",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Do you have a known or suspected hypersensitivity to the trial product or related products?\")",
@@ -424,7 +404,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-25",
+    "id": "NCT03574597-23",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Have you previously been randomised in this trial?\")",
@@ -440,7 +420,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-26",
+    "id": "NCT03574597-24",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you received any investigational medicinal product within the past 30 days?\")",
@@ -456,7 +436,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-27",
+    "id": "NCT03574597-25",
     "item": "17",
     "side": "refuse",
     "expr": "not male and pregnant",
@@ -472,7 +452,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-28",
+    "id": "NCT03574597-26",
     "item": "17",
     "side": "refuse",
     "expr": "not male and breastfeeding",
@@ -492,11 +472,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03574597-29",
+    "id": "NCT03574597-27",
     "item": "17",
     "side": "refuse",
     "expr": "not male and ask(\"Do you intend to become pregnant?\")",
-    "label": "Female intending to become pregnant",
+    "label": "Intends to become pregnant",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -512,7 +492,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03574597-30",
+    "id": "NCT03574597-28",
     "item": "17",
     "side": "refuse",
     "expr": "not male and not past_menopause and not promise(\"use a highly effective contraceptive method\")",
@@ -534,10 +514,10 @@
     ],
     "kind": "who",
     "settled_by": "open",
-    "open_reason": "the answer's rule is not in reading form"
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03574597-31",
+    "id": "NCT03574597-29",
     "item": "18",
     "side": "refuse",
     "expr": "judge(\"Has any disorder, unwillingness, or inability that might jeopardise safety or compliance with the protocol\")",
@@ -555,29 +535,5 @@
     ],
     "kind": "who",
     "settled_by": "both"
-  },
-  {
-    "id": "NCT03574597-32",
-    "item": "1",
-    "side": "refuse",
-    "expr": "ask(\"Has a myocardial infarction, stroke, hospitalisation for unstable angina pectoris, or transient ischaemic attack occurred, or has a revascularisation been planned, between screening and randomisation?\")",
-    "label": "Heart or stroke event before randomisation",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Noneofthefollowing:myocardialinfarction,stroke,hospitalisationforunstableanginapectoris",
-        "page": 27
-      },
-      {
-        "text": "ortransientischaemicattackhasoccurredandnorevascularisationhasbeenplannedbetween",
-        "page": 27
-      },
-      {
-        "text": "screeningandrandomisation",
-        "page": 27
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
   }
 ]

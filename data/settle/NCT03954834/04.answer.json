@@ -1,1 +1,37 @@
-{"why":"READING 1 is right because the words require the HbA1c range despite diet and exercise treatment, which READING 2 omits.","rule":{"item":"2","side":"admit","expr":"a1c >= 7.0 and a1c <= 9.5 and ask(\"Have you been treating your diabetes with diet and exercise?\")","label":"HbA1c despite diet and exercise","topic":"diabetes","quotes":[{"text":"HaveHbA1c≥7.0%(≥53mmol/mol)to≤9.5%(≤80mmol/mol)despitedietand\nexercisetreatment,asdeterminedbythecentrallaboratoryatVisit1","page":31}]}}
+```json
+{
+  "why": "Inclusion item 5 covers both male and female contraception, menopause, and pregnancy rules as alternatives in a single admission rule.",
+  "rules": [
+    {
+      "item": "5",
+      "side": "admit",
+      "expr": "(not male or promise(\"willing to use reliable contraceptive methods throughout the study and for at least 3 months after last injection\")) and (male or ask(\"Are you not of childbearing potential due to surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation) or congenital anomaly (that is, Mullerian agenesis)?\") or (past_menopause and age >= 45 and ask(\"Have you not taken hormones or oral contraceptives within the last year and had cessation of menses for at least 1 year, or had at least 6 months and less than 12 months of spontaneous amenorrhea with FSH >= 40 mIU/mL and estradiol < 30 pg/mL?\")) or (not pregnant and ask(\"Did you test negative for pregnancy at Visit 1 based on a serum pregnancy test?\") and not breastfeeding and (not ask(\"Are you sexually active?\") or promise(\"agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial and for 30 days thereafter\"))))",
+      "label": "Contraception and pregnancy requirements",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Male patients should be willing to use reliable contraceptive methods throughout the study and for at least 3 months after last injection",
+          "page": 31
+        },
+        {
+          "text": "Female patients not of childbearing potential due to surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation), congenital anomaly (that is, Mullerian agenesis), or menopause",
+          "page": 31
+        },
+        {
+          "text": "Women with an intact uterus are deemed postmenopausal if they are at least 45 years old and",
+          "page": 31
+        },
+        {
+          "text": "have not taken hormones or oral contraceptives within the last year and had cessation of menses for at least 1 year",
+          "page": 31
+        },
+        {
+          "text": "have had at least 6 months and less than 12 months of spontaneous amenorrhea with follicle-stimulating hormone",
+          "page": 31
+        },
+        {
+          "text": "(FSH) and estradiol levels consistent with a postmenopausal state (FSH >= 40 mIU/mL and estradiol < 30 pg/mL).",
+          "page": 32
+        },
+        {
+          "text": "Female patients of childbearing potential (not surgically sterilized and between menarche and 1-

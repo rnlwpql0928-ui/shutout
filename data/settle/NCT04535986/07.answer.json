@@ -1,1 +1,20 @@
-{"why":"READING 1 is real and correctly refuses active COVID-19 at Screening while sparing prior exposure with antibodies alone and no active infection.","rule":{"item":"2","side":"refuse","expr":"ask(\"Do you have a positive COVID-19 test showing an active infection at Screening, rather than only antibodies from a previous exposure?\")","label":"Active COVID-19 infection","topic":"infection","quotes":[{"text":"a positive COVID-19 test result indicating an active infection at Screening.","page":57},{"text":"Patients with COVID-19 antibodies from a previous exposure with no active infection are not excluded.","page":57}]}}
+```json
+{
+  "why": "When the criterion is narrower than an available fact, the fact should be qualified with an ask question.",
+  "rules": [
+    {
+      "item": "8",
+      "side": "refuse",
+      "expr": "cancer_other_than_skin_ever and ask(\"Do you have lung cancer?\")",
+      "label": "Has lung cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "lung cancer",
+          "page": 58
+        }
+      ]
+    }
+  ]
+}
+```

@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 22: "7. If female of childbearing potential, having a negative urine pregnancy test result at Visit 1 and Visit 2, and practicing an adequate method of birth control (e.g. oral or parenteral contraceptives, intrauterine device, double-barrier) and does not plan to become pregnant during the course of the study."
@@ -119,7 +120,7 @@ p. 22: "practicing an adequate method of birth control (e.g. oral or parenteral 
 p. 22: "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions"
 
 READING 1
-{
+1. {
   "item": "7",
   "side": "admit",
   "expr": "(male and promise(\"Use an acceptable method of birth control with female sexual partners during the study\")) or (not male and ((past_menopause and ask(\"Have you been post-menopausal for at least 2 years or had your womb or ovaries removed?\")) or ask(\"Are you surgically sterile?\") or (not pregnant and promise(\"Practice an adequate method of birth control (including at least 1 month prior use and following package instructions if using hormonal contraception or an IUD), or maintain long-term abstinence and use double-barrier contraception if having sexual intercourse, and do not plan to become pregnant during the study\"))))",
@@ -150,7 +151,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "7",
   "side": "admit",
   "expr": "(not ask(\"Are you a female of childbearing potential?\") or (ask(\"Was your urine pregnancy test negative at Visit 1 and Visit 2?\") and promise(\"Practice an adequate method of birth control and do not plan to become pregnant during the study\"))) and (not ask(\"Are you using a hormonal contraceptive or intrauterine device?\") or ask(\"Have you used it for at least 1 month before Screening and followed package insert instructions?\")) and (not male or promise(\"Use an acceptable method of birth control during the study\"))",
@@ -176,6 +177,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

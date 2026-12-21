@@ -1,1 +1,20 @@
-{"why":"The words state a real exclusion for any history of ketosis, which requires an added question because no listed fact captures it.","rule":{"item":"7b","side":"refuse","expr":"ask(\"Have you ever had ketosis?\")","label":"History of ketosis","topic":"diabetes","quotes":[{"text":"history of ketosis","page":36}]}}
+```json
+{
+  "why": "Injectable therapy for type 2 diabetes includes insulin, so on_insulin should be included alongside on_dpp4 and on_glp1.",
+  "rules": [
+    {
+      "item": "11",
+      "side": "refuse",
+      "expr": "on_dpp4 or on_glp1 or on_insulin or ask(\"Have you been treated now or within the last 3 months with a DPP-4 inhibitor, an oral GLP-1 drug, or any injectable therapy for type 2 diabetes?\")",
+      "label": "Recent excluded diabetes medicines",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Current or prior treatment (within 3 months prior to Visit 1) with DPP-4 inhibitors, oral GLP-1R agonist, or any injectable therapy for T2DM",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

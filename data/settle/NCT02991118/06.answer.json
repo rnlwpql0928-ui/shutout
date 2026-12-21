@@ -1,1 +1,60 @@
-{"why":"READING 2 missed a genuine inclusion rule; admission requires HeFH diagnosed by genotyping or by one of the two specified clinical-assessment routes.","rule":{"item":"6a","side":"admit","expr":"ask(\"Have you been diagnosed with HeFH by genotyping, or by clinical assessment showing either Dutch Lipid Clinical Network Criteria with a score >8 points or Simon Broome Register Diagnostic Criteria with Definite HeFH?\")","label":"High CV risk HeFH","topic":"other_illness","quotes":[{"text":"Diagnosis of HeFH.","page":36},{"text":"Diagnosis must be made by either genotyping or by clinical assessment","page":36},{"text":"Dutch Lipid Clinical Network Criteria with a score that is >8 points","page":36},{"text":"Simon Broome Register Diagnostic Criteria","page":36},{"text":"Definite HeFH","page":36}]}}
+{
+  "why": "Reading 2 is closer; Reading 1 omits required conditions, and the rules below tie the PCSK9 washout precisely to the last dose before Screening Visit S1.",
+  "rules": [
+    {
+      "item": "7",
+      "side": "admit",
+      "expr": "judge(\"Is the patient on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, as determined by the investigator?\") and ask(\"Have the lipid-modifying therapy doses and regimens been stable for at least 4 weeks prior to screening, with 6 weeks required for fibrates, and taken at a consistent time each day?\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are the reasons for not using high-intensity statin dosing documented?\"))",
+      "label": "Stable maximally tolerated lipid therapy",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates",
+          "page": 37
+        },
+        {
+          "text": "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented.",
+          "page": 37
+        },
+        {
+          "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy.",
+          "page": 37
+        },
+        {
+          "text": "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day.",
+          "page": 38
+        }
+      ]
+    },
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "takes(\"gemfibrozil\")",
+      "label": "Gemfibrozil use",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "however, gemfibrozil is not allowed as per co-administration instructions defined in the statin label",
+          "page": 37
+        }
+      ]
+    },
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "(ask(\"Are you currently using a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) or (ask(\"Have you discontinued an investigational or commercial PCSK9 inhibitor?\") and ask(\"Was your last dose of that PCSK9 inhibitor less than 4 months prior to Screening Visit S1?\"))",
+      "label": "Unstable or recently stopped PCSK9",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
+          "page": 38
+        },
+        {
+          "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}

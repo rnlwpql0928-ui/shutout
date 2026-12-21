@@ -297,32 +297,6 @@
     },
     {
       "source": "a",
-      "a_index": 17,
-      "b_index": 19,
-      "rule": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "ask(\"Is your obesity caused by another hormone disorder (such as Cushing syndrome) or a diagnosed genetic or syndromic form of obesity?\")",
-        "label": "Hormonal or genetic obesity",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome",
-            "page": 73
-          },
-          {
-            "text": "or diagnosed monogenetic or syndromic forms of obesity, for example, Melanocortin 4",
-            "page": 73
-          },
-          {
-            "text": "Receptor deficiency or Prader Willi Syndrome.",
-            "page": 73
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 18,
       "b_index": 20,
       "rule": {
@@ -637,24 +611,6 @@
     },
     {
       "source": "a",
-      "a_index": 35,
-      "b_index": 37,
-      "rule": {
-        "item": "19",
-        "side": "refuse",
-        "expr": "ask(\"Do you or a first-degree relative have a history of MTC or MEN2 syndrome?\")",
-        "label": "Thyroid cancer or MEN2 history",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
-            "page": 74
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 36,
       "b_index": 39,
       "rule": {
@@ -748,48 +704,6 @@
           },
           {
             "text": "example, hemolytic anemias, sickle cell disease.",
-            "page": 75
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 40,
-      "b_index": 45,
-      "rule": {
-        "item": "24",
-        "side": "refuse",
-        "expr": "ask(\"Have you had active or unstable major depressive disorder or another severe psychiatric disorder (such as schizophrenia, bipolar disorder, or a serious mood or anxiety disorder) within the last 2 years?\") and not judge(\"Has the person's psychiatric condition been stable for the past 2 years and is it expected to remain stable throughout the study?\")",
-        "label": "Recent unstable mental illness",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Have a history of active or unstable major depressive disorder or other severe psychiatric",
-            "page": 75
-          },
-          {
-            "text": "disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety",
-            "page": 75
-          },
-          {
-            "text": "disorder, within the last 2 years.",
-            "page": 75
-          },
-          {
-            "text": "Note: In the investigator’s opinion, individuals whose disease state is considered stable",
-            "page": 75
-          },
-          {
-            "text": "for the past 2 years and expected to remain stable throughout the course of the study may",
-            "page": 75
-          },
-          {
-            "text": "be considered for inclusion if they do not meet exclusion criterion #35 regarding weight",
-            "page": 75
-          },
-          {
-            "text": "gain-promoting concomitant medications.",
             "page": 75
           }
         ]
@@ -1250,482 +1164,648 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.000 of people",
-      "a_index": 1,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "bmi >= 30.0 or (bmi >= 27.0 and (hypertension or high_cholesterol or ask(\"Have you been told you have dyslipidemia (abnormal blood fats)?\") or ask(\"Do you have obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other heart or blood vessel disease?\")))",
-        "label": "High BMI or weight-related illness",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have a BMI",
-            "page": 72
-          },
-          {
-            "text": "≥30.0 kg/m2, or",
-            "page": 72
-          },
-          {
-            "text": "≥27.0 kg/m2 and presence of at least 1 of the following weight-related",
-            "page": 72
-          },
-          {
-            "text": "comorbidities (treated or untreated) at Visit 1:",
-            "page": 72
-          },
-          {
-            "text": "Hypertension",
-            "page": 72
-          },
-          {
-            "text": "Dyslipidemia",
-            "page": 72
-          },
-          {
-            "text": "Obstructive sleep apnea",
-            "page": 72
-          },
-          {
-            "text": "Cardiovascular disease (for example, ischemic cardiovascular disease,",
-            "page": 72
-          },
-          {
-            "text": "New York Heart Association Functional Class I-III heart failure).",
-            "page": 72
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or ask(\"Have you been told by a doctor that you have a lipid disorder such as high triglycerides?\") or ask(\"Have you been told by a doctor that you have obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or (heart_failure and ask(\"Is your heart failure NYHA Functional Class I, II, or III?\")) or ask(\"Do you have any other heart or blood vessel disease, such as ischemic heart disease?\")))",
-        "label": "BMI too low for entry",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have a BMI",
-            "page": 72
-          },
-          {
-            "text": "≥30.0 kg/m2, or",
-            "page": 72
-          },
-          {
-            "text": "≥27.0 kg/m2 and presence of at least 1 of the following weight-related comorbidities (treated or untreated) at Visit 1:",
-            "page": 72
-          },
-          {
-            "text": "Hypertension",
-            "page": 72
-          },
-          {
-            "text": "Dyslipidemia",
-            "page": 72
-          },
-          {
-            "text": "Obstructive sleep apnea",
-            "page": 72
-          },
-          {
-            "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association Functional Class I-III heart failure).",
-            "page": 72
-          }
-        ]
-      }
+      "a_index": [
+        1
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "bmi >= 30.0 or (bmi >= 27.0 and (hypertension or high_cholesterol or ask(\"Have you been told you have dyslipidemia (abnormal blood fats)?\") or ask(\"Do you have obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other heart or blood vessel disease?\")))",
+          "label": "High BMI or weight-related illness",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have a BMI",
+              "page": 72
+            },
+            {
+              "text": "≥30.0 kg/m2, or",
+              "page": 72
+            },
+            {
+              "text": "≥27.0 kg/m2 and presence of at least 1 of the following weight-related",
+              "page": 72
+            },
+            {
+              "text": "comorbidities (treated or untreated) at Visit 1:",
+              "page": 72
+            },
+            {
+              "text": "Hypertension",
+              "page": 72
+            },
+            {
+              "text": "Dyslipidemia",
+              "page": 72
+            },
+            {
+              "text": "Obstructive sleep apnea",
+              "page": 72
+            },
+            {
+              "text": "Cardiovascular disease (for example, ischemic cardiovascular disease,",
+              "page": 72
+            },
+            {
+              "text": "New York Heart Association Functional Class I-III heart failure).",
+              "page": 72
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or ask(\"Have you been told by a doctor that you have a lipid disorder such as high triglycerides?\") or ask(\"Have you been told by a doctor that you have obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or (heart_failure and ask(\"Is your heart failure NYHA Functional Class I, II, or III?\")) or ask(\"Do you have any other heart or blood vessel disease, such as ischemic heart disease?\")))",
+          "label": "BMI too low for entry",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have a BMI",
+              "page": 72
+            },
+            {
+              "text": "≥30.0 kg/m2, or",
+              "page": 72
+            },
+            {
+              "text": "≥27.0 kg/m2 and presence of at least 1 of the following weight-related comorbidities (treated or untreated) at Visit 1:",
+              "page": 72
+            },
+            {
+              "text": "Hypertension",
+              "page": 72
+            },
+            {
+              "text": "Dyslipidemia",
+              "page": 72
+            },
+            {
+              "text": "Obstructive sleep apnea",
+              "page": 72
+            },
+            {
+              "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association Functional Class I-III heart failure).",
+              "page": 72
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "the verdicts differ for 0.492 of people",
-      "a_index": 3,
-      "b_index": 4,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "pregnant or (not male and ask(\"Are you intending to become pregnant?\"))",
-        "label": "Pregnant or planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant,",
-            "page": 72
-          },
-          {
-            "text": "intending to be pregnant",
-            "page": 72
-          }
-        ]
-      },
-      "b": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Are you intending to become pregnant during the study?\")",
-        "label": "Plans to become pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant, intending to be pregnant",
-            "page": 72
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.492 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        3
+      ],
+      "b_index": [
+        3,
+        4
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "pregnant or (not male and ask(\"Are you intending to become pregnant?\"))",
+          "label": "Pregnant or planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant,",
+              "page": 72
+            },
+            {
+              "text": "intending to be pregnant",
+              "page": 72
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant",
+              "page": 72
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Are you intending to become pregnant during the study?\")",
+          "label": "Plans to become pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant, intending to be pregnant",
+              "page": 72
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "the verdicts differ for 0.471 of people",
-      "a_index": 4,
-      "b_index": 5,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "breastfeeding or (not male and ask(\"Are you intending to breastfeed?\"))",
-        "label": "Breastfeeding or planning to",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be",
-            "page": 72
-          },
-          {
-            "text": "breastfeeding, or intending to breastfeed.",
-            "page": 72
-          }
-        ]
-      },
-      "b": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding",
-            "page": 72
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.471 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        4
+      ],
+      "b_index": [
+        5,
+        6
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "breastfeeding or (not male and ask(\"Are you intending to breastfeed?\"))",
+          "label": "Breastfeeding or planning to",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be",
+              "page": 72
+            },
+            {
+              "text": "breastfeeding, or intending to breastfeed.",
+              "page": 72
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding",
+              "page": 72
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Are you intending to breastfeed during the study?\")",
+          "label": "Plans to breastfeed",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "or intending to breastfeed.",
+              "page": 72
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 3,
-      "a": null,
-      "b": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant",
-            "page": 72
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        5
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "4",
+          "side": "admit",
+          "expr": "male or past_menopause or promise(\"Use required birth control during the study\")",
+          "label": "Agree to use birth control",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Contraceptive use by",
+              "page": 72
+            },
+            {
+              "text": "participants should be consistent with local regulations regarding the methods of",
+              "page": 72
+            },
+            {
+              "text": "contraception for those participating in clinical studies. For the contraception",
+              "page": 72
+            },
+            {
+              "text": "requirements of this protocol for WOCBP, see Section 10.4.",
+              "page": 72
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "05",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 6,
-      "a": null,
-      "b": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Are you intending to breastfeed during the study?\")",
-        "label": "Plans to breastfeed",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "or intending to breastfeed.",
-            "page": 72
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        17
+      ],
+      "b_index": [
+        18,
+        19
+      ],
+      "a": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Is your obesity caused by another hormone disorder (such as Cushing syndrome) or a diagnosed genetic or syndromic form of obesity?\")",
+          "label": "Hormonal or genetic obesity",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome",
+              "page": 73
+            },
+            {
+              "text": "or diagnosed monogenetic or syndromic forms of obesity, for example, Melanocortin 4",
+              "page": 73
+            },
+            {
+              "text": "Receptor deficiency or Prader Willi Syndrome.",
+              "page": 73
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Do you have obesity caused by another hormone disorder, such as Cushing syndrome?\")",
+          "label": "Obesity from hormone disorder",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome",
+              "page": 73
+            }
+          ]
+        },
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Have you been diagnosed with a monogenetic or syndromic form of obesity, such as Melanocortin 4 Receptor deficiency or Prader Willi Syndrome?\")",
+          "label": "Genetic obesity syndrome",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "or diagnosed monogenetic or syndromic forms of obesity, for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome.",
+              "page": 73
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 5,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "admit",
-        "expr": "male or past_menopause or promise(\"Use required birth control during the study\")",
-        "label": "Agree to use birth control",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Contraceptive use by",
-            "page": 72
-          },
-          {
-            "text": "participants should be consistent with local regulations regarding the methods of",
-            "page": 72
-          },
-          {
-            "text": "contraception for those participating in clinical studies. For the contraception",
-            "page": 72
-          },
-          {
-            "text": "requirements of this protocol for WOCBP, see Section 10.4.",
-            "page": 72
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.975 of people",
+      "a_index": [
+        25
+      ],
+      "b_index": [
+        27
+      ],
+      "a": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "angina and ask(\"Have you had unstable angina within the past 90 days?\")",
+          "label": "Recent unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have had any of the following CV conditions within 90 days prior to Visit 1",
+              "page": 74
+            },
+            {
+              "text": "unstable angina or",
+              "page": 74
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "ask(\"Did you have unstable angina within 90 days before Visit 1?\")",
+          "label": "Unstable angina recently",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have had any of the following CV conditions within 90 days prior to Visit 1",
+              "page": 74
+            },
+            {
+              "text": "unstable angina or",
+              "page": 74
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 18,
-      "a": null,
-      "b": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "ask(\"Do you have obesity caused by another hormone disorder, such as Cushing syndrome?\")",
-        "label": "Obesity from hormone disorder",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome",
-            "page": 73
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.940 of people",
+      "a_index": [
+        29
+      ],
+      "b_index": [
+        31
+      ],
+      "a": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "(liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic fatty liver disease?\")) or ask(\"Do you have signs and symptoms of a liver disease other than nonalcoholic fatty liver disease?\")",
+          "label": "Other liver disease",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs and",
+              "page": 74
+            },
+            {
+              "text": "symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+              "page": 74
+            },
+            {
+              "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this",
+              "page": 74
+            },
+            {
+              "text": "trial if their ALT level is <3.0x the ULN for the reference range.",
+              "page": 74
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "liver_disease_now and not ask(\"Is your liver condition nonalcoholic fatty liver disease (NAFLD)?\")",
+          "label": "Other liver disease",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+              "page": 74
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "the verdicts differ for 0.975 of people",
-      "a_index": 25,
-      "b_index": 27,
-      "a": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "angina and ask(\"Have you had unstable angina within the past 90 days?\")",
-        "label": "Recent unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have had any of the following CV conditions within 90 days prior to Visit 1",
-            "page": 74
-          },
-          {
-            "text": "unstable angina or",
-            "page": 74
-          }
-        ]
-      },
-      "b": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "ask(\"Did you have unstable angina within 90 days before Visit 1?\")",
-        "label": "Unstable angina recently",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have had any of the following CV conditions within 90 days prior to Visit 1",
-            "page": 74
-          },
-          {
-            "text": "unstable angina or",
-            "page": 74
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        35
+      ],
+      "b_index": [
+        37,
+        38
+      ],
+      "a": [
+        {
+          "item": "19",
+          "side": "refuse",
+          "expr": "ask(\"Do you or a first-degree relative have a history of MTC or MEN2 syndrome?\")",
+          "label": "Thyroid cancer or MEN2 history",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
+              "page": 74
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "19",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a personal history of medullary thyroid cancer (MTC) or MEN2 syndrome?\")",
+          "label": "Had MTC or MEN2",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
+              "page": 74
+            }
+          ]
+        },
+        {
+          "item": "19",
+          "side": "refuse",
+          "expr": "ask(\"Does a parent, child, brother or sister have a history of medullary thyroid cancer (MTC) or MEN2 syndrome?\")",
+          "label": "Family MTC or MEN2",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
+              "page": 74
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "the verdicts differ for 0.940 of people",
-      "a_index": 29,
-      "b_index": 31,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "(liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic fatty liver disease?\")) or ask(\"Do you have signs and symptoms of a liver disease other than nonalcoholic fatty liver disease?\")",
-        "label": "Other liver disease",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs and",
-            "page": 74
-          },
-          {
-            "text": "symptoms of any other liver disease other than nonalcoholic fatty liver disease",
-            "page": 74
-          },
-          {
-            "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this",
-            "page": 74
-          },
-          {
-            "text": "trial if their ALT level is <3.0x the ULN for the reference range.",
-            "page": 74
-          }
-        ]
-      },
-      "b": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "liver_disease_now and not ask(\"Is your liver condition nonalcoholic fatty liver disease (NAFLD)?\")",
-        "label": "Other liver disease",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
-            "page": 74
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule; reading b only: 2 rules no pair used",
+      "a_index": [
+        40,
+        41
+      ],
+      "b_index": [
+        43,
+        44,
+        45
+      ],
+      "a": [
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "ask(\"Have you had active or unstable major depressive disorder or another severe psychiatric disorder (such as schizophrenia, bipolar disorder, or a serious mood or anxiety disorder) within the last 2 years?\") and not judge(\"Has the person's psychiatric condition been stable for the past 2 years and is it expected to remain stable throughout the study?\")",
+          "label": "Recent unstable mental illness",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Have a history of active or unstable major depressive disorder or other severe psychiatric",
+              "page": 75
+            },
+            {
+              "text": "disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety",
+              "page": 75
+            },
+            {
+              "text": "disorder, within the last 2 years.",
+              "page": 75
+            },
+            {
+              "text": "Note: In the investigator’s opinion, individuals whose disease state is considered stable",
+              "page": 75
+            },
+            {
+              "text": "for the past 2 years and expected to remain stable throughout the course of the study may",
+              "page": 75
+            },
+            {
+              "text": "be considered for inclusion if they do not meet exclusion criterion #35 regarding weight",
+              "page": 75
+            },
+            {
+              "text": "gain-promoting concomitant medications.",
+              "page": 75
+            }
+          ]
+        },
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "judge(\"Does the person have any significant mental health disorder that may put them at higher risk of study participation?\")",
+          "label": "Mental health risk per doctor",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "In the investigator’s opinion, have any significant mental health disorder that may put the",
+              "page": 75
+            },
+            {
+              "text": "individual at higher risk of study participation.",
+              "page": 75
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "ask(\"Have you had active or unstable major depressive disorder in the last 2 years?\")",
+          "label": "Recent major depression",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Have a history of active or unstable major depressive disorder",
+              "page": 75
+            },
+            {
+              "text": "within the last 2 years.",
+              "page": 75
+            }
+          ]
+        },
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "ask(\"In the last 2 years, have you had another severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder?\")",
+          "label": "Recent severe psychiatric disorder",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "or other severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder, within the last 2 years.",
+              "page": 75
+            }
+          ]
+        },
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator’s opinion, does the person have any significant mental health disorder that may put them at higher risk of study participation?\") and not judge(\"Has the person’s condition been stable for the past 2 years and is it expected to remain stable throughout the study?\")",
+          "label": "Mental health risk to safety",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "In the investigator’s opinion, have any significant mental health disorder that may put the individual at higher risk of study participation.",
+              "page": 75
+            },
+            {
+              "text": "individuals whose disease state is considered stable for the past 2 years and expected to remain stable throughout the course of the study may be considered for inclusion",
+              "page": 75
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 38,
-      "a": null,
-      "b": {
-        "item": "19",
-        "side": "refuse",
-        "expr": "ask(\"Does a parent, child, brother or sister have a history of medullary thyroid cancer (MTC) or MEN2 syndrome?\")",
-        "label": "Family MTC or MEN2",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
-            "page": 74
-          }
-        ]
-      }
-    },
-    {
-      "nn": "11",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 43,
-      "a": null,
-      "b": {
-        "item": "24",
-        "side": "refuse",
-        "expr": "ask(\"Have you had active or unstable major depressive disorder in the last 2 years?\")",
-        "label": "Recent major depression",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Have a history of active or unstable major depressive disorder",
-            "page": 75
-          },
-          {
-            "text": "within the last 2 years.",
-            "page": 75
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 44,
-      "a": null,
-      "b": {
-        "item": "24",
-        "side": "refuse",
-        "expr": "ask(\"In the last 2 years, have you had another severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder?\")",
-        "label": "Recent severe psychiatric disorder",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "or other severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder, within the last 2 years.",
-            "page": 75
-          }
-        ]
-      }
-    },
-    {
-      "nn": "13",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 41,
-      "b_index": null,
-      "a": {
-        "item": "24",
-        "side": "refuse",
-        "expr": "judge(\"Does the person have any significant mental health disorder that may put them at higher risk of study participation?\")",
-        "label": "Mental health risk per doctor",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "In the investigator’s opinion, have any significant mental health disorder that may put the",
-            "page": 75
-          },
-          {
-            "text": "individual at higher risk of study participation.",
-            "page": 75
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "14",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 55,
-      "b_index": 59,
-      "a": {
-        "item": "37",
-        "side": "refuse",
-        "expr": "ask(\"Are you taking a strong CYP3A inhibitor or inducer, a strong OATP inhibitor, or a sensitive P-gp/BCRP substrate drug with a narrow therapeutic index, without washing it out and being on a stable alternative for at least 2 weeks before Visit 3?\")",
-        "label": "Takes interacting prescription drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or",
-            "page": 76
-          },
-          {
-            "text": "drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index (see",
-            "page": 76
-          },
-          {
-            "text": "Section 10.8.1.4 for more details).",
-            "page": 76
-          },
-          {
-            "text": "Note: To be eligible for screening into this study, these drugs need to be washed out for",
-            "page": 76
-          },
-          {
-            "text": "at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of",
-            "page": 76
-          },
-          {
-            "text": "alternative medications for at least 2 weeks prior to Visit 3.",
-            "page": 76
-          }
-        ]
-      },
-      "b": {
-        "item": "37",
-        "side": "refuse",
-        "expr": "ask(\"Do you take any strong CYP3A inhibitor or inducer, strong OATP inhibitor, or a sensitive P-gp/BCRP substrate drug with a narrow therapeutic index?\") and not promise(\"Stop those drugs at least 2 weeks before Visit 3 and take a stable dose of an alternative medicine for at least 2 weeks before Visit 3\")",
-        "label": "Takes interacting drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index",
-            "page": 76
-          },
-          {
-            "text": "To be eligible for screening into this study, these drugs need to be washed out for at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of alternative medications for at least 2 weeks prior to Visit 3.",
-            "page": 76
-          }
-        ]
-      }
+      "a_index": [
+        55
+      ],
+      "b_index": [
+        59
+      ],
+      "a": [
+        {
+          "item": "37",
+          "side": "refuse",
+          "expr": "ask(\"Are you taking a strong CYP3A inhibitor or inducer, a strong OATP inhibitor, or a sensitive P-gp/BCRP substrate drug with a narrow therapeutic index, without washing it out and being on a stable alternative for at least 2 weeks before Visit 3?\")",
+          "label": "Takes interacting prescription drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or",
+              "page": 76
+            },
+            {
+              "text": "drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index (see",
+              "page": 76
+            },
+            {
+              "text": "Section 10.8.1.4 for more details).",
+              "page": 76
+            },
+            {
+              "text": "Note: To be eligible for screening into this study, these drugs need to be washed out for",
+              "page": 76
+            },
+            {
+              "text": "at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of",
+              "page": 76
+            },
+            {
+              "text": "alternative medications for at least 2 weeks prior to Visit 3.",
+              "page": 76
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "37",
+          "side": "refuse",
+          "expr": "ask(\"Do you take any strong CYP3A inhibitor or inducer, strong OATP inhibitor, or a sensitive P-gp/BCRP substrate drug with a narrow therapeutic index?\") and not promise(\"Stop those drugs at least 2 weeks before Visit 3 and take a stable dose of an alternative medicine for at least 2 weeks before Visit 3\")",
+          "label": "Takes interacting drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index",
+              "page": 76
+            },
+            {
+              "text": "To be eligible for screening into this study, these drugs need to be washed out for at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of alternative medications for at least 2 weeks prior to Visit 3.",
+              "page": 76
+            }
+          ]
+        }
+      ]
     }
   ]
 }

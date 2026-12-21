@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 37: "HavebeendiagnosedwithT2DMbasedontheWorldHealthOrganization"
@@ -116,7 +117,7 @@ p. 37: "Have been diagnosed with T2DM"
 p. 37: "treated with insulin glargine (U100), once daily with or without metformin ≥3 months prior to Visit 1"
 
 READING 1
-{
+1. {
   "item": "1",
   "side": "admit",
   "expr": "diabetes and not likely_type1_diabetes and ask(\"Have you been treated with insulin glargine once daily for at least 3 months before Visit 1?\")",
@@ -135,7 +136,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "1",
   "side": "admit",
   "expr": "(diabetes and not likely_type1_diabetes) and takes(\"insulin glargine\") and ask(\"Have you been treated with once-daily insulin glargine (U100) for at least 3 months?\") and (not on_metformin or ask(\"Have you been taking metformin for at least 3 months?\"))",
@@ -157,6 +158,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

@@ -1,1 +1,47 @@
-{"why":"Both readings encode the same refusal, but Reading 1 quotes the complete personal-or-first-degree-relative history rule.","rule":{"item":"10","side":"refuse","expr":"ask(\"Do you or a first-degree relative have a history of medullary thyroid carcinoma?\")","label":"History of medullary thyroid cancer","topic":"cancer","quotes":[{"text":"Personalorfirstdegreerelative(s)historyof","page":26},{"text":"medullary","page":26},{"text":"thyroidcarcinoma","page":26}]}}
+" deleted, and replaced by:
+"Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing"!
+Wait, if you delete "is of child-bearing" and replace it with "is pregnant, breast-feeding or intends to become pregnant or is of child-bearing",
+Then:
+"Femalewho" (kept)
+"isofchild-bearing" (deleted)
+"potentialandnotusingahighlyeffectivecontraceptivemethod" (kept)
+AND
+"Femalewhoispregnant,breast-feedingorintendstobecomepregnantorisofchild-bearing" (new text)!
+Or in track changes PDF extraction, the deleted text and inserted text both get extracted!
+
+2) Another possibility:
+What if the protocol is NOT track changes, but:
+Wait, look at Reading 1's quotes:
+"Femalewho"
+"isofchild-bearing"
+"potentialandnotusingahighlyeffectivecontraceptivemethod"
+Why did Reading 1 quote these three?
+Wait, if Reading 1 was an LLM reading the PDF:
+When an LLM searches for text to quote:
+If the text in the PDF was:
+"Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method"
+Could the LLM have constructed its quote by picking:
+"Femalewho"
+"isofchild-bearing"
+"potentialandnotusingahighlyeffectivecontraceptivemethod"
+from the longer sentence?
+Wait! Look at the sentence:
+"Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method"
+Does that sentence contain:
+"Femalewho"? YES, at the beginning: "Female who"!
+Does it contain "is of child-bearing"? YES, in the middle: "is of child-bearing"!
+Does it contain "potential and not using a highly effective contraceptive method"? YES, at the end: "potential and not using a highly effective contraceptive method"!
+YES!
+An LLM that wanted to quote only the part it modeled ("Female who is of child-bearing potential and not using a highly effective contraceptive method") sliced the sentence into three non-contiguous substrings:
+1. "Female who"
+2. "is of child-bearing"
+3. "potential and not using a highly effective contraceptive method"!
+AND THE TEST HARNESS, which extracts the text of the quotes, simply displayed the exact substrings that the readers quoted!
+Let's check this:
+If the test harness takes:
+`quotes = reading1.quotes + reading2.quotes`
+and extracts those text snippets to show in "THE WORDS":
+Reading 1 had quotes:
+- "Femalewho"
+- "isofchild-bearing"
+- "potentialandnotusingahighlyeffectivecontraceptive

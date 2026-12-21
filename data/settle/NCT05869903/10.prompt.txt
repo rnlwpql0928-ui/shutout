@@ -107,28 +107,72 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 74: "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome."
+p. 76: "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or"
+p. 76: "drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index (see"
+p. 76: "Section 10.8.1.4 for more details)."
+p. 76: "Note: To be eligible for screening into this study, these drugs need to be washed out for"
+p. 76: "at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of"
+p. 76: "alternative medications for at least 2 weeks prior to Visit 3."
+p. 76: "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index"
+p. 76: "To be eligible for screening into this study, these drugs need to be washed out for at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of alternative medications for at least 2 weeks prior to Visit 3."
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "19",
+1. {
+  "item": "37",
   "side": "refuse",
-  "expr": "ask(\"Does a parent, child, brother or sister have a history of medullary thyroid cancer (MTC) or MEN2 syndrome?\")",
-  "label": "Family MTC or MEN2",
-  "topic": "other_illness",
+  "expr": "ask(\"Are you taking a strong CYP3A inhibitor or inducer, a strong OATP inhibitor, or a sensitive P-gp/BCRP substrate drug with a narrow therapeutic index, without washing it out and being on a stable alternative for at least 2 weeks before Visit 3?\")",
+  "label": "Takes interacting prescription drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.",
-      "page": 74
+      "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or",
+      "page": 76
+    },
+    {
+      "text": "drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index (see",
+      "page": 76
+    },
+    {
+      "text": "Section 10.8.1.4 for more details).",
+      "page": 76
+    },
+    {
+      "text": "Note: To be eligible for screening into this study, these drugs need to be washed out for",
+      "page": 76
+    },
+    {
+      "text": "at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of",
+      "page": 76
+    },
+    {
+      "text": "alternative medications for at least 2 weeks prior to Visit 3.",
+      "page": 76
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "37",
+  "side": "refuse",
+  "expr": "ask(\"Do you take any strong CYP3A inhibitor or inducer, strong OATP inhibitor, or a sensitive P-gp/BCRP substrate drug with a narrow therapeutic index?\") and not promise(\"Stop those drugs at least 2 weeks before Visit 3 and take a stable dose of an alternative medicine for at least 2 weeks before Visit 3\")",
+  "label": "Takes interacting drugs",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index",
+      "page": 76
+    },
+    {
+      "text": "To be eligible for screening into this study, these drugs need to be washed out for at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of alternative medications for at least 2 weeks prior to Visit 3.",
+      "page": 76
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

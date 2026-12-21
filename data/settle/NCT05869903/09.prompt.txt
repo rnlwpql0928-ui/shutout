@@ -107,56 +107,132 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 74: "signs and"
-p. 74: "symptoms of any other liver disease other than nonalcoholic fatty liver disease"
-p. 74: "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this"
-p. 74: "trial if their ALT level is <3.0x the ULN for the reference range."
-p. 74: "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease"
+p. 75: "Have a history of active or unstable major depressive disorder or other severe psychiatric"
+p. 75: "disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety"
+p. 75: "disorder, within the last 2 years."
+p. 75: "Note: In the investigator’s opinion, individuals whose disease state is considered stable"
+p. 75: "for the past 2 years and expected to remain stable throughout the course of the study may"
+p. 75: "be considered for inclusion if they do not meet exclusion criterion #35 regarding weight"
+p. 75: "gain-promoting concomitant medications."
+p. 75: "In the investigator’s opinion, have any significant mental health disorder that may put the"
+p. 75: "individual at higher risk of study participation."
+p. 75: "Have a history of active or unstable major depressive disorder"
+p. 75: "within the last 2 years."
+p. 75: "or other severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder, within the last 2 years."
+p. 75: "In the investigator’s opinion, have any significant mental health disorder that may put the individual at higher risk of study participation."
+p. 75: "individuals whose disease state is considered stable for the past 2 years and expected to remain stable throughout the course of the study may be considered for inclusion"
 
 READING 1
-{
-  "item": "18",
+1. {
+  "item": "24",
   "side": "refuse",
-  "expr": "(liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic fatty liver disease?\")) or ask(\"Do you have signs and symptoms of a liver disease other than nonalcoholic fatty liver disease?\")",
-  "label": "Other liver disease",
-  "topic": "liver",
+  "expr": "ask(\"Have you had active or unstable major depressive disorder or another severe psychiatric disorder (such as schizophrenia, bipolar disorder, or a serious mood or anxiety disorder) within the last 2 years?\") and not judge(\"Has the person's psychiatric condition been stable for the past 2 years and is it expected to remain stable throughout the study?\")",
+  "label": "Recent unstable mental illness",
+  "topic": "mind",
   "quotes": [
     {
-      "text": "signs and",
-      "page": 74
+      "text": "Have a history of active or unstable major depressive disorder or other severe psychiatric",
+      "page": 75
     },
     {
-      "text": "symptoms of any other liver disease other than nonalcoholic fatty liver disease",
-      "page": 74
+      "text": "disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety",
+      "page": 75
     },
     {
-      "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this",
-      "page": 74
+      "text": "disorder, within the last 2 years.",
+      "page": 75
     },
     {
-      "text": "trial if their ALT level is <3.0x the ULN for the reference range.",
-      "page": 74
+      "text": "Note: In the investigator’s opinion, individuals whose disease state is considered stable",
+      "page": 75
+    },
+    {
+      "text": "for the past 2 years and expected to remain stable throughout the course of the study may",
+      "page": 75
+    },
+    {
+      "text": "be considered for inclusion if they do not meet exclusion criterion #35 regarding weight",
+      "page": 75
+    },
+    {
+      "text": "gain-promoting concomitant medications.",
+      "page": 75
+    }
+  ]
+}
+
+2. {
+  "item": "24",
+  "side": "refuse",
+  "expr": "judge(\"Does the person have any significant mental health disorder that may put them at higher risk of study participation?\")",
+  "label": "Mental health risk per doctor",
+  "topic": "mind",
+  "quotes": [
+    {
+      "text": "In the investigator’s opinion, have any significant mental health disorder that may put the",
+      "page": 75
+    },
+    {
+      "text": "individual at higher risk of study participation.",
+      "page": 75
     }
   ]
 }
 
 READING 2
-{
-  "item": "18",
+1. {
+  "item": "24",
   "side": "refuse",
-  "expr": "liver_disease_now and not ask(\"Is your liver condition nonalcoholic fatty liver disease (NAFLD)?\")",
-  "label": "Other liver disease",
-  "topic": "liver",
+  "expr": "ask(\"Have you had active or unstable major depressive disorder in the last 2 years?\")",
+  "label": "Recent major depression",
+  "topic": "mind",
   "quotes": [
     {
-      "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
-      "page": 74
+      "text": "Have a history of active or unstable major depressive disorder",
+      "page": 75
+    },
+    {
+      "text": "within the last 2 years.",
+      "page": 75
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "24",
+  "side": "refuse",
+  "expr": "ask(\"In the last 2 years, have you had another severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder?\")",
+  "label": "Recent severe psychiatric disorder",
+  "topic": "mind",
+  "quotes": [
+    {
+      "text": "or other severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder, within the last 2 years.",
+      "page": 75
+    }
+  ]
+}
+
+3. {
+  "item": "24",
+  "side": "refuse",
+  "expr": "judge(\"In the investigator’s opinion, does the person have any significant mental health disorder that may put them at higher risk of study participation?\") and not judge(\"Has the person’s condition been stable for the past 2 years and is it expected to remain stable throughout the study?\")",
+  "label": "Mental health risk to safety",
+  "topic": "mind",
+  "quotes": [
+    {
+      "text": "In the investigator’s opinion, have any significant mental health disorder that may put the individual at higher risk of study participation.",
+      "page": 75
+    },
+    {
+      "text": "individuals whose disease state is considered stable for the past 2 years and expected to remain stable throughout the course of the study may be considered for inclusion",
+      "page": 75
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

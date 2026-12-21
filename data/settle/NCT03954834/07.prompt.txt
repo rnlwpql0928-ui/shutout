@@ -107,29 +107,99 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "Malepatientsshouldbewillingtousereliablecontraceptivemethodsthroughout
-thestudyandforatleast3monthsafterlastinjection"
+p. 33: "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months
+priortoVisit1:acutemyocardialinfarction,"
+p. 33: "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months
+priortoVisit1:"
+p. 33: "cerebrovascularaccident
+(stroke),"
+p. 33: "orhospitalizationduetocongestiveheartfailure(CHF)"
+p. 33: "Have any of the following cardiovascular (CV) conditions within 2 months prior to Visit 1"
+p. 33: "acute myocardial infarction"
+p. 33: "cerebrovascular accident (stroke)"
+p. 33: "hospitalization due to congestive heart failure (CHF)"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "5",
-  "side": "admit",
-  "expr": "not male or promise(\"use reliable contraceptive methods throughout the study and for at least 3 months after the last injection\")",
-  "label": "Men agree to use contraception",
-  "topic": "agreement",
+1. {
+  "item": "13",
+  "side": "refuse",
+  "expr": "(heart_attack_ever and ask(\"Was your heart attack in the 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke in the 2 months before Visit 1?\")) or ask(\"Were you hospitalised for congestive heart failure in the 2 months before Visit 1?\")",
+  "label": "Recent heart attack, stroke or heart failure",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Malepatientsshouldbewillingtousereliablecontraceptivemethodsthroughout\nthestudyandforatleast3monthsafterlastinjection",
-      "page": 31
+      "text": "Have any of the following cardiovascular (CV) conditions within 2 months prior to Visit 1",
+      "page": 33
+    },
+    {
+      "text": "acute myocardial infarction",
+      "page": 33
+    },
+    {
+      "text": "cerebrovascular accident (stroke)",
+      "page": 33
+    },
+    {
+      "text": "hospitalization due to congestive heart failure (CHF)",
+      "page": 33
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "13",
+  "side": "refuse",
+  "expr": "heart_attack_ever and ask(\"Did you have an acute heart attack within the last 2 months?\")",
+  "label": "Recent heart attack",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:acutemyocardialinfarction,",
+      "page": 33
+    }
+  ]
+}
+
+2. {
+  "item": "13",
+  "side": "refuse",
+  "expr": "stroke_ever and ask(\"Did you have a stroke within the last 2 months?\")",
+  "label": "Recent stroke",
+  "topic": "stroke",
+  "quotes": [
+    {
+      "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:",
+      "page": 33
+    },
+    {
+      "text": "cerebrovascularaccident\n(stroke),",
+      "page": 33
+    }
+  ]
+}
+
+3. {
+  "item": "13",
+  "side": "refuse",
+  "expr": "heart_failure and ask(\"Were you hospitalized for congestive heart failure within the last 2 months?\")",
+  "label": "Recent heart failure hospital stay",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:",
+      "page": 33
+    },
+    {
+      "text": "orhospitalizationduetocongestiveheartfailure(CHF)",
+      "page": 33
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

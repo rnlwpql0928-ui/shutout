@@ -51,13 +51,17 @@
     "id": "NCT03057977-03",
     "item": "3",
     "side": "admit",
-    "expr": "heart_failure and ask(\"Were you diagnosed with chronic heart failure at least 3 months ago?\") and ask(\"Are your heart failure symptoms currently NYHA class II, III, or IV?\")",
+    "expr": "heart_failure and ask(\"Were you diagnosed with heart failure at least 3 months before Visit 1?\") and ask(\"Are you currently in heart failure NYHA class II-IV?\")",
     "label": "Chronic heart failure, NYHA II-IV",
     "topic": "heart",
     "quotes": [
       {
-        "text": "Patients with chronic HF diagnosed for at least 3 months before Visit 1, and currently in HF NYHA class II-IV",
+        "text": "3. Patients with chronic HF diagnosed for at least 3 months before Visit 1, and currently",
         "page": 32
+      },
+      {
+        "text": "in HF NYHA class II-IV",
+        "page": 33
       }
     ],
     "kind": "stage",
@@ -68,8 +72,8 @@
     "id": "NCT03057977-04",
     "item": "4",
     "side": "admit",
-    "expr": "heart_failure and ask(\"Is your left ventricular ejection fraction (LVEF) 40% or less on echocardiography, radionuclide ventriculography, invasive angiography, MRI, or CT, documented in an official report within the past 6 months or at screening?\") and judge(\"Was the LVEF obtained under stable condition?\")",
-    "label": "Ejection fraction 40% or lower",
+    "expr": "heart_failure and ask(\"Is your heart failure chronic?\") and ask(\"Was your LVEF 40% or less per local reading, measured by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT within 6 months before Visit 1 or after study consent, and documented in an official report before randomization?\") and judge(\"Was the LVEF obtained under stable condition, with stable defined at the investigator's discretion?\")",
+    "label": "Chronic heart failure with reduced EF",
     "topic": "heart",
     "quotes": [
       {
@@ -78,6 +82,10 @@
       },
       {
         "text": "A historical LVEF may be used if it was measured within 6 months prior to visit 1 or the LVEF may be measured after study consent has been",
+        "page": 32
+      },
+      {
+        "text": "4. Chronic HF with reduced EF defined as LVEF ≤ 40% per local reading",
         "page": 32
       },
       {
@@ -90,8 +98,7 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the answer's rule is not in reading form"
+    "settled_by": "third"
   },
   {
     "id": "NCT03057977-05",
@@ -285,12 +292,12 @@
     "id": "NCT03057977-15",
     "item": "4",
     "side": "refuse",
-    "expr": "ask(\"Do you have cardiomyopathy caused by an infiltrative disease such as amyloidosis?\")",
-    "label": "Cardiomyopathy from infiltrative disease",
+    "expr": "ask(\"Do you have cardiomyopathy based on an infiltrative disease such as amyloidosis?\") or ask(\"Do you have cardiomyopathy based on an accumulation disease such as haemochromatosis or Fabry disease?\") or ask(\"Do you have cardiomyopathy based on a muscular dystrophy?\") or ask(\"Do you have cardiomyopathy with a reversible cause such as stress cardiomyopathy?\") or ask(\"Do you have hypertrophic obstructive cardiomyopathy?\") or ask(\"Do you have known pericardial constriction?\")",
+    "label": "Specified cardiomyopathy or pericardial constriction",
     "topic": "heart",
     "quotes": [
       {
-        "text": "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis),",
+        "text": "4. Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy or known pericardial constriction",
         "page": 35
       }
     ],
@@ -299,94 +306,6 @@
   },
   {
     "id": "NCT03057977-16",
-    "item": "4",
-    "side": "refuse",
-    "expr": "ask(\"Do you have cardiomyopathy caused by an accumulation disease such as hemochromatosis or Fabry disease?\")",
-    "label": "Cardiomyopathy from accumulation disease",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Cardiomyopathy based on",
-        "page": 35
-      },
-      {
-        "text": "accumulation diseases (e.g. haemochromatosis, Fabry disease),",
-        "page": 35
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03057977-17",
-    "item": "4",
-    "side": "refuse",
-    "expr": "ask(\"Do you have cardiomyopathy caused by a muscular dystrophy?\")",
-    "label": "Cardiomyopathy from muscular dystrophy",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Cardiomyopathy based on",
-        "page": 35
-      },
-      {
-        "text": "muscular dystrophies,",
-        "page": 35
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03057977-18",
-    "item": "4",
-    "side": "refuse",
-    "expr": "ask(\"Do you have cardiomyopathy with reversible causes, such as stress cardiomyopathy?\")",
-    "label": "Reversible cardiomyopathy",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "cardiomyopathy with reversible causes (e.g. stress cardiomyopathy),",
-        "page": 35
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03057977-19",
-    "item": "4",
-    "side": "refuse",
-    "expr": "ask(\"Do you have hypertrophic obstructive cardiomyopathy?\")",
-    "label": "Hypertrophic obstructive cardiomyopathy",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "hypertrophic obstructive cardiomyopathy",
-        "page": 35
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03057977-20",
-    "item": "4",
-    "side": "refuse",
-    "expr": "ask(\"Do you have known pericardial constriction?\")",
-    "label": "Known pericardial constriction",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "known pericardial constriction",
-        "page": 35
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03057977-21",
     "item": "5",
     "side": "refuse",
     "expr": "ask(\"Do you have severe obstructive or regurgitant heart valve disease?\") and judge(\"Is the severe valvular heart disease expected to lead to surgery during the trial?\")",
@@ -402,7 +321,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-22",
+    "id": "NCT03057977-17",
     "item": "6",
     "side": "refuse",
     "expr": "ask(\"Have you had acute decompensated heart failure requiring IV diuretics, IV inotropes, IV vasodilators, or an LVAD within 1 week of discharge before screening or during the screening period?\")",
@@ -418,7 +337,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-23",
+    "id": "NCT03057977-18",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Do you have atrial fibrillation or atrial flutter documented by ECG?\") and resting_pulse > 110",
@@ -434,7 +353,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-24",
+    "id": "NCT03057977-19",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Have you had an untreated ventricular arrhythmia with fainting in the 3 months before Visit 1?\") and not ask(\"Do you have an implanted cardioverter defibrillator (ICD)?\")",
@@ -450,7 +369,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-25",
+    "id": "NCT03057977-20",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Within the past 12 months, were you diagnosed with cardiomyopathy caused by chemotherapy or by pregnancy (peripartum)?\")",
@@ -466,7 +385,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-26",
+    "id": "NCT03057977-21",
     "item": "10",
     "side": "refuse",
     "expr": "(ask(\"Do you have symptomatic bradycardia?\") or ask(\"Do you have second or third degree heart block?\")) and not ask(\"Do you have a pacemaker?\")",
@@ -482,7 +401,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-27",
+    "id": "NCT03057977-22",
     "item": "11",
     "side": "refuse",
     "expr": "systolic_bp >= 180 or (systolic_bp > 150 and systolic_bp < 180 and blood_pressure_drug_kinds < 3)",
@@ -498,7 +417,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-28",
+    "id": "NCT03057977-23",
     "item": "12",
     "side": "refuse",
     "expr": "systolic_bp < 100 or ask(\"Do you have low blood pressure that causes symptoms?\")",
@@ -514,40 +433,23 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-29",
+    "id": "NCT03057977-24",
     "item": "13",
     "side": "refuse",
-    "expr": "(copd or asthma_now or ask(\"Do you have any other chronic lung disease?\")) and (ask(\"Do you require home oxygen for your chronic lung disease?\") or (on_steroid_pills and ask(\"Do you take oral steroids for your chronic lung disease?\")) or ask(\"Have you required oral steroid therapy or hospitalization for a flare-up of your chronic lung disease within the past 12 months?\") or judge(\"Is the chronic pulmonary disease significant?\"))",
-    "label": "Severe chronic lung disease",
+    "expr": "ask(\"Do you have chronic lung disease and need home oxygen or oral steroid therapy?\") or ask(\"Were you hospitalised for a flare-up of chronic lung disease in the last 12 months?\") or judge(\"Does the person have significant chronic pulmonary disease?\") or ask(\"Do you have primary pulmonary arterial hypertension?\")",
+    "label": "Serious lung disease",
     "topic": "lungs",
     "quotes": [
       {
-        "text": "Chronic pulmonary disease requiring home oxygen, oral steroid therapy or hospitalisation for exacerbation within 12 months, or significant chronic pulmonary disease in the opinion of the investigator,",
+        "text": "13. Chronic pulmonary disease requiring home oxygen, oral steroid therapy or hospitalisation for exacerbation within 12 months, or significant chronic pulmonary disease in the opinion of the investigator, or primary pulmonary arterial hypertension",
         "page": 35
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "third"
   },
   {
-    "id": "NCT03057977-30",
-    "item": "13",
-    "side": "refuse",
-    "expr": "ask(\"Do you have primary pulmonary arterial hypertension?\")",
-    "label": "Primary pulmonary arterial hypertension",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "primary pulmonary arterial hypertension",
-        "page": 35
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "The quoted phrase is only a condition name and does not establish an inclusion or exclusion rule."
-  },
-  {
-    "id": "NCT03057977-31",
+    "id": "NCT03057977-25",
     "item": "14",
     "side": "refuse",
     "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or alkaline_phosphatase_x_upper_limit > 3",
@@ -563,7 +465,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-32",
+    "id": "NCT03057977-26",
     "item": "15",
     "side": "refuse",
     "expr": "egfr < 20 or dialysis",
@@ -579,7 +481,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-33",
+    "id": "NCT03057977-27",
     "item": "16",
     "side": "refuse",
     "expr": "hemoglobin < 9",
@@ -595,7 +497,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-34",
+    "id": "NCT03057977-28",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Have you ever had ketoacidosis?\")",
@@ -611,7 +513,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-35",
+    "id": "NCT03057977-29",
     "item": "18",
     "side": "refuse",
     "expr": "(ask(\"Have you had surgery within the past 90 days?\") and judge(\"Was the recent surgery considered major?\")) or (ask(\"Do you have elective surgery scheduled within the next 90 days?\") and judge(\"Is the scheduled elective surgery considered major?\"))",
@@ -627,7 +529,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-36",
+    "id": "NCT03057977-30",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Have you had gastrointestinal surgery or do you have a gastrointestinal disorder?\") and judge(\"Could the gastrointestinal surgery or disorder interfere with absorption of the trial medication?\")",
@@ -643,7 +545,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-37",
+    "id": "NCT03057977-31",
     "item": "20",
     "side": "refuse",
     "expr": "(cancer_other_than_skin_ever and ask(\"Have you had active cancer or a history of cancer within the past 2 years, other than appropriately treated basal cell skin cancer, in situ cervical carcinoma, or low-risk prostate cancer (pre-treatment PSA under 10 ng/mL, Gleason score 6 or less, and stage T1c or T2a)?\")) or ask(\"Do you have a suspected malignancy?\")",
@@ -661,10 +563,10 @@
     ],
     "kind": "who",
     "settled_by": "open",
-    "open_reason": "the answer's rule is not in reading form"
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03057977-38",
+    "id": "NCT03057977-32",
     "item": "21",
     "side": "refuse",
     "expr": "judge(\"Does the person have any disease other than heart failure with a life expectancy of less than 1 year?\")",
@@ -680,7 +582,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-39",
+    "id": "NCT03057977-33",
     "item": "22",
     "side": "refuse",
     "expr": "ask(\"Must you or do you wish to keep taking any restricted medication, or any drug likely to interfere with the safe conduct of the trial?\")",
@@ -696,7 +598,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-40",
+    "id": "NCT03057977-34",
     "item": "23",
     "side": "refuse",
     "expr": "on_sglt2 or ask(\"Have you taken an SGLT-2 inhibitor or combined SGLT-1 and SGLT-2 inhibitor within the past 12 weeks or during the screening period?\")",
@@ -716,7 +618,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-41",
+    "id": "NCT03057977-35",
     "item": "24",
     "side": "refuse",
     "expr": "ask(\"Are you currently enrolled in another investigational drug or device study (other than a purely observational trial), ended one less than 30 days ago, or receiving other investigational treatment?\")",
@@ -732,7 +634,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-42",
+    "id": "NCT03057977-36",
     "item": "25",
     "side": "refuse",
     "expr": "ask(\"Do you have a known allergy or hypersensitivity to the study drug or other SGLT-2 inhibitors?\")",
@@ -748,7 +650,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-43",
+    "id": "NCT03057977-37",
     "item": "26",
     "side": "refuse",
     "expr": "ask(\"Do you have chronic alcohol or drug abuse?\") or judge(\"Is there any condition that makes the person an unreliable trial subject or unlikely to complete the trial?\")",
@@ -761,34 +663,18 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03057977-44",
-    "item": "26",
-    "side": "refuse",
-    "expr": "ask(\"Do you have chronic alcohol or drug abuse?\")",
-    "label": "Chronic alcohol or drug abuse",
-    "topic": "habits",
-    "quotes": [
-      {
-        "text": "Chronic alcohol or drug abuse",
-        "page": 36
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03057977-45",
+    "id": "NCT03057977-38",
     "item": "27",
     "side": "refuse",
-    "expr": "pregnant or breastfeeding or (not male and ask(\"Do you plan to become pregnant while in the trial?\"))",
-    "label": "Pregnant, nursing, or planning pregnancy",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Do you plan to become pregnant while in the trial?\"))",
+    "label": "Women pregnant, nursing, or planning pregnancy",
     "topic": "pregnancy",
     "quotes": [
       {
-        "text": "27. Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
+        "text": "Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
         "page": 36
       }
     ],
@@ -796,7 +682,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03057977-46",
+    "id": "NCT03057977-39",
     "item": "28",
     "side": "refuse",
     "expr": "judge(\"Does the person have any other clinical condition that would jeopardize their safety while participating in this trial or prevent them from adhering to the trial protocol?\")",
@@ -812,7 +698,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03057977-47",
+    "id": "NCT03057977-40",
     "item": "29",
     "side": "refuse",
     "expr": "ask(\"Did you have an implantable cardioverter defibrillator (ICD) or cardiac resynchronization therapy (CRT) implanted within 3 months before Visit 1?\") or ask(\"Is there an intent to implant an ICD or CRT within 3 months of Visit 1?\")",

@@ -107,28 +107,52 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 39: "Haveacuteorchronichepatitis"
+p. 40: "Arereceivingchronic(>2weeksor14days)systemicglucocorticoidtherapy"
+p. 40: "(excludingtopical,intraocular,intranasal,orinhaledpreparations)orhave"
+p. 40: "receivedsuchtherapywithin1monthofVisit1orbetweenVisits1and3"
+p. 40: "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1 or between Visits 1 and 3"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "18",
+1. {
+  "item": "31",
   "side": "refuse",
-  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\")",
-  "label": "Acute or chronic hepatitis",
-  "topic": "liver",
+  "expr": "on_steroid_pills and ask(\"Have you taken systemic glucocorticoid pills for more than 2 weeks or 14 days, or within 1 month before Visit 1 or between Visits 1 and 3?\")",
+  "label": "Steroid pills too long",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Haveacuteorchronichepatitis",
-      "page": 39
+      "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1 or between Visits 1 and 3",
+      "page": 40
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "31",
+  "side": "refuse",
+  "expr": "(on_steroid_pills and ask(\"Have you been taking oral steroids for more than 2 weeks (14 days)?\")) or ask(\"Are you receiving, or have you received within the past month or before randomization, systemic steroid therapy for more than 14 days (other than skin, eye, nose, or inhaled steroids)?\")",
+  "label": "Recent long-term systemic steroid use",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Arereceivingchronic(>2weeksor14days)systemicglucocorticoidtherapy",
+      "page": 40
+    },
+    {
+      "text": "(excludingtopical,intraocular,intranasal,orinhaledpreparations)orhave",
+      "page": 40
+    },
+    {
+      "text": "receivedsuchtherapywithin1monthofVisit1orbetweenVisits1and3",
+      "page": 40
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

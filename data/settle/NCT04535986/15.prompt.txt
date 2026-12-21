@@ -107,40 +107,57 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 58: "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure."
+p. 59: "Use of an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer"
+p. 59: "participation in a study treatment-free follow-up phase of a clinical study within 30 days prior to Screening."
+p. 59: "Use of an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer, and/or participation in a study treatment-free follow-up phase of a clinical study within 30 days prior to Screening."
 
 READING 1
-{
-  "item": "10",
+1. {
+  "item": "22",
   "side": "refuse",
-  "expr": "ask(\"Have you been diagnosed with New York Heart Association Class III or Class IV heart failure?\")",
-  "label": "Severe heart failure",
-  "topic": "heart",
+  "expr": "ask(\"Have you used an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer, or participated in a study treatment-free follow-up phase within 30 days prior to Screening?\")",
+  "label": "Recent experimental drug",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure.",
-      "page": 58
+      "text": "Use of an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer, and/or participation in a study treatment-free follow-up phase of a clinical study within 30 days prior to Screening.",
+      "page": 59
     }
   ]
 }
 
 READING 2
-{
-  "item": "10",
+1. {
+  "item": "22",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Is your heart failure New York Heart Association Class III or Class IV?\")",
-  "label": "Severe heart failure (Class III/IV)",
-  "topic": "heart",
+  "expr": "ask(\"Have you used an experimental drug within the past 30 days or 5 half-lives, whichever is longer?\")",
+  "label": "Recent experimental drug use",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure.",
-      "page": 58
+      "text": "Use of an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer",
+      "page": 59
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "22",
+  "side": "refuse",
+  "expr": "ask(\"Have you participated in a treatment-free follow-up phase of a clinical study within the past 30 days?\")",
+  "label": "Recent clinical study follow-up",
+  "topic": "paperwork",
+  "quotes": [
+    {
+      "text": "participation in a study treatment-free follow-up phase of a clinical study within 30 days prior to Screening.",
+      "page": 59
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

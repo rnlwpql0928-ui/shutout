@@ -1,1 +1,20 @@
-{"why":"Reading 1 identifies a valid contraception exclusion, but current nonuse must be asked without adding menopause or substituting a promise of future use.","rule":{"item":"30d","side":"refuse","expr":"not male and ask(\"Are you of child-bearing potential?\") and not ask(\"Are you using a highly effective contraceptive method?\")","label":"Not using effective birth control","topic":"pregnancy","quotes":[{"text":"Female who is","page":27},{"text":"is of child-bearing potential and not using a highly effective contraceptive method","page":27}]}}
+```json
+{
+  "why": "Item 30 contains multiple alternative criteria joined by 'or' that must be combined into a single refuse rule.",
+  "rules": [
+    {
+      "item": "30",
+      "side": "refuse",
+      "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and ask(\"Are you of child-bearing potential?\") and not promise(\"Use a highly effective contraceptive method\")))",
+      "label": "Pregnant breastfeeding or lacking contraception",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+          "page": 27
+        }
+      ]
+    }
+  ]
+}
+```

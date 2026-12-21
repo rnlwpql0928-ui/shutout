@@ -107,28 +107,47 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 7: "Clinically significant risk of suicide or harm to self or others."
+p. 8: "Having received any prohibited medications, supplements or herbal products"
+p. 8: "including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs. Lithium must be tapered and followed by a 1-week washout."
+p. 8: "Having received any prohibited medications, supplements or herbal products including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs."
 
 READING 1
-{
-  "item": "8",
+1. {
+  "item": "13",
   "side": "refuse",
-  "expr": "judge(\"Clinically significant risk of harm to self or others\")",
-  "label": "Risk of harming self or others",
-  "topic": "mind",
+  "expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you received any prohibited medication, supplement, or herbal product (including an antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, or antidepressant augmentation agent) within 1 week or 5 half-lives before Visit 2, MAOIs within 2 weeks before Visit 2, or lithium without taper and a 1-week washout?\") or (ask(\"Have you received T3 within 4 weeks before Visit 2?\") and not ask(\"Was the T3 taken as treatment for a thyroid condition?\"))",
+  "label": "Recent prohibited psychiatric or herbal drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Clinically significant risk of suicide or harm to self or others.",
-      "page": 7
+      "text": "Having received any prohibited medications, supplements or herbal products",
+      "page": 8
+    },
+    {
+      "text": "including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs. Lithium must be tapered and followed by a 1-week washout.",
+      "page": 8
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "13",
+  "side": "refuse",
+  "expr": "ask(\"Have you received any prohibited medication, supplement, or herbal product within the required washout before Visit 2?\")",
+  "label": "Prohibited drugs before visit",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Having received any prohibited medications, supplements or herbal products including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+      "page": 8
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

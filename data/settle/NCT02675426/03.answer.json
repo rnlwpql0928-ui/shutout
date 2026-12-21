@@ -1,1 +1,18 @@
-{"why":"READING 1 has the right refusal direction but misses some listed-drug users, while READING 2 also omits the steroid dose cap and stable-condition requirement.","rule":{"item":"5","side":"refuse","expr":"ask(\"Are you taking NSAIDs, acetaminophen, or inhaled corticosteroids without a stable dose for at least 4 weeks before the first dose of study drug, or for a medical condition that is not stable?\") or (on_steroid_pills and ask(\"Is your oral corticosteroid dose above 10 mg prednisone equivalent, not stable for at least 4 weeks before the first dose of study drug, or for a medical condition that is not stable?\"))","label":"Disallowed pain or steroid use","topic":"other_drugs","quotes":[{"text":"Stable dose of NSAIDs, acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.","page":40}]}}
+{
+  "why": "This is a conditional permission: nonusers are not refused, while users must meet the oral corticosteroid dose limit, stable-condition requirement, and four-week stable-dose requirement.",
+  "rules": [
+    {
+      "item": "5",
+      "side": "refuse",
+      "expr": "ask(\"Are you taking NSAIDs, acetaminophen, oral corticosteroids, or inhaled corticosteroids?\") and (ask(\"Do you take oral corticosteroids at a dose above 10 mg prednisone equivalent?\") or ask(\"Have any of these medicines not been at a stable dose for at least 4 weeks before the first dose of study drug?\") or ask(\"Are any of these medicines taken for a medical condition that is not stable?\"))",
+      "label": "Disallowed pain or steroid treatment",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Stable dose of NSAIDs, acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
+          "page": 40
+        }
+      ]
+    }
+  ]
+}

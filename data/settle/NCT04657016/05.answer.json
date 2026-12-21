@@ -1,1 +1,20 @@
-{"why":"The readers cite different exclusions; Reading 1 excludes only type 1 or type 2 diabetes, so the broader diabetes fact needs a type-specific check.","rule":{"item":"6","side":"refuse","expr":"diabetes and ask(\"Do you have type 1 or type 2 diabetes mellitus?\")","label":"Type 1 or type 2 diabetes","topic":"diabetes","quotes":[{"text":"Have Type 1 diabetes mellitus (T1DM) or T2DM","page":34}]}}
+```json
+{
+  "why": "The criterion is a single exclusion item with alternatives joined by 'or', so it belongs in one rule rather than split into separate items.",
+  "rules": [
+    {
+      "item": "15",
+      "side": "refuse",
+      "expr": "ask(\"Is your obesity caused by another endocrine disorder (such as Cushing syndrome) or a diagnosed genetic or syndromic form of obesity (such as Melanocortin 4 Receptor deficiency or Prader-Willi syndrome)?\")",
+      "label": "Hormonal or genetic cause of obesity",
+      "topic": "weight",
+      "quotes": [
+        {
+          "text": "Have obesity induced by other endocrinologic disorders (for example, Cushing syndrome) or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 127: "Chronic HF with preserved EF defined as LVEF > 40 % per local reading (obtained by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT), and no prior measurement of LVEF ≤ 40% under stable conditionsb."
@@ -114,7 +115,7 @@ p. 127: "In the Investigator’s opinion"
 p. 127: "Chronic HF with preserved EF defined as LVEF > 40 % per local reading (obtained by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT), and no prior measurement of LVEF ≤ 40% under stable conditions"
 
 READING 1
-{
+1. {
   "item": "4",
   "side": "admit",
   "expr": "heart_failure and ask(\"Is your left ventricular ejection fraction (LVEF) greater than 40%?\") and not (ask(\"Have you ever had an LVEF measurement of 40% or less?\") and judge(\"Any prior LVEF measurement of 40% or less occurred under stable conditions\"))",
@@ -133,7 +134,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "4",
   "side": "admit",
   "expr": "ask(\"Was your LVEF greater than 40% on a local reading?\") and not ask(\"Has any earlier LVEF measurement under stable conditions been 40% or less?\")",
@@ -147,6 +148,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

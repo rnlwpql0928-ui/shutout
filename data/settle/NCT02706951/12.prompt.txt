@@ -107,28 +107,77 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 42: "recurrent or disseminated (even a single episode) herpes zoster"
+p. 42: "History of gastrointestinal perforation (other than appendicitis or penetrating injury)"
+p. 42: "History of"
+p. 42: "diverticulitis"
+p. 42: "significantly increased risk for GI perforation per investigator judgment."
+p. 42: "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis or significantly increased risk for GI perforation per investigator judgment."
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "8",
+1. {
+  "item": "14",
   "side": "refuse",
-  "expr": "ask(\"Have you ever had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
-  "label": "Recurrent or widespread shingles",
-  "topic": "infection",
+  "expr": "ask(\"Have you ever had a gastrointestinal perforation not caused by appendicitis or a penetrating injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"Does the investigator judge that you have a significantly increased risk for gastrointestinal perforation?\")",
+  "label": "Gut perforation risk",
+  "topic": "gut",
   "quotes": [
     {
-      "text": "recurrent or disseminated (even a single episode) herpes zoster",
+      "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis or significantly increased risk for GI perforation per investigator judgment.",
       "page": 42
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "14",
+  "side": "refuse",
+  "expr": "ask(\"Have you ever had a gastrointestinal perforation other than from appendicitis or a penetrating injury?\")",
+  "label": "Past stomach or bowel perforation",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury)",
+      "page": 42
+    }
+  ]
+}
+
+2. {
+  "item": "14",
+  "side": "refuse",
+  "expr": "ask(\"Have you ever had diverticulitis?\")",
+  "label": "History of diverticulitis",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "History of",
+      "page": 42
+    },
+    {
+      "text": "diverticulitis",
+      "page": 42
+    }
+  ]
+}
+
+3. {
+  "item": "14",
+  "side": "refuse",
+  "expr": "judge(\"Significantly increased risk for GI perforation per investigator judgment\")",
+  "label": "High risk of bowel perforation",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "significantly increased risk for GI perforation per investigator judgment.",
+      "page": 42
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

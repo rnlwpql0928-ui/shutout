@@ -1,1 +1,20 @@
-{"why":"The words are a real inclusion rule requiring the investigator’s judgment of motivation and capability plus agreement to the specified monitoring.","rule":{"item":"6a","side":"admit","expr":"judge(\"in the investigator's opinion, the person is well motivated and capable of performing finger-stick BG monitoring\") and promise(\"perform finger-stick BG monitoring, including scheduled BG profiles with up to 7 measurements in 1 day\")","label":"Capable and willing glucose monitoring","topic":"agreement","quotes":[{"text":"Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto","page":32},{"text":"(a)performfinger-stickBGmonitoring,includingscheduledBGprofileswithupto7\nmeasurementsin1day","page":32}]}}
+```json
+{
+  "why": "Reading 1 correctly captures the exclusion criterion for prior injectable diabetes therapy, which Reading 2 missed.",
+  "rules": [
+    {
+      "item": "27",
+      "side": "refuse",
+      "expr": "(on_insulin or on_glp1 or ask(\"Have you ever used any injectable therapy for type 2 diabetes?\")) and not ask(\"Was your only injectable diabetes therapy insulin for gestational diabetes or short-term use (14 days or less) for an acute illness, hospitalization, or elective surgery?\")",
+      "label": "Ever used injectable diabetes drugs",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "HaveahistoryofuseofanyinjectabletherapyforT2DMtreatmentexcept\nfortheuseofinsulinfortreatmentofgestationaldiabetes,orshort-termuse\n(14days)foracuteconditionssuchasacuteillness,hospitalization,or\nelectivesurgery",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
+```

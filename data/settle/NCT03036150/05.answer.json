@@ -1,1 +1,32 @@
-{"why":"Refusal is right, but the rule also covers recent PCI and valvular procedures and any listed procedure planned after randomisation.","rule":{"item":"8","side":"refuse","expr":"ask(\"Have you had coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks before enrolment?\") or ask(\"Is percutaneous coronary intervention (PCI), coronary artery bypass grafting (CABG), or valvular repair/replacement planned for you after randomisation?\")","label":"Recent or planned heart procedures","topic":"heart","quotes":[{"text":"Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation","page":30}]}}
+percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation"
+Reading 1 took Criterion 8 and made FOUR rules out of it!
+Rule 1: PCI within 12 weeks
+Rule 2: CABG within 12 weeks
+Rule 3: Valvular repair/replacement within 12 weeks
+Rule 4: Planned after randomisation.
+Reading 1 split ONE numbered item into FOUR rules!
+Rule 6 says:
+"One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it."
+Reading 1 violated this directly by making 4 rules instead of 1 rule!
+
+Now, what about the `expr` of this 1 rule?
+Should the `expr` have `or` connecting the alternatives?
+Yes:
+`expr`: `ask(...) or ask(...)`!
+Wait, why `ask(...) or ask(...)` instead of one big `ask(...)`?
+Because:
+1. "is one rule with `or` inside it" explicitly tells us to use `or` inside the rule's expression!
+2. If it were just one big `ask(...)`, there is no `or` inside the expression—the expression is just a single atom `ask(...)`!
+3. Even more, separating past history from future planned procedures makes each question clean and crisp:
+`ask("Have you had coronary revascularization (PCI or CABG) or valvular repair/replacement within 12 weeks prior to enrolment?") or ask("Are you planned to undergo coronary revascularization or valvular repair/replacement after randomisation?")`
+
+Wait, could it be 3 asks or 4 asks joined by `or`?
+What if we look at Reading 1's questions joined by `or`:
+`ask("Have you had a percutaneous coronary intervention (PCI) within 12 weeks prior to enrolment?") or ask("Have you had coronary artery bypass grafting (CABG) within 12 weeks prior to enrolment?") or ask("Have you had heart valve repair or replacement within 12 weeks prior to enrolment?") or ask("Are you planned to undergo coronary revascularization or heart valve repair or replacement after randomisation?")`
+Wait, let's compare:
+Why would someone split PCI and CABG into two separate asks?
+In the text:
+"Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation"
+Notice the text says:
+"Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement"
+"PCI or CABG" is inside

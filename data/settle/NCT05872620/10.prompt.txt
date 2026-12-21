@@ -107,46 +107,51 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 48: "Have an eGFR <15 mL/min/1.73 m2"
-p. 48: "or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country."
-p. 48: "Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology cystatin-C equation, as determined by central laboratory at Visit 1 or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country."
+p. 50: "Have any condition, unwillingness, or inability, not covered by any of the other exclusion"
+p. 50: "2A8C4A80  F7827 8= C74 8=E4BC860C>ARB >?8=8>=  <867C 94>?0A38I4 C74 ?0AC828?0=CRB B054CH  5>A"
+p. 50: "example, hypersensitivity or contraindication) or compliance with the protocol (for example, recreational drug use or alcohol abuse)."
 
 READING 1
-{
-  "item": "17",
+1. {
+  "item": "32",
   "side": "refuse",
-  "expr": "egfr < 15 or ask(\"Does your eGFR level forbid you from taking your current oral diabetes medicine according to its label in your country?\")",
-  "label": "Kidneys too weak",
-  "topic": "kidney",
+  "expr": "judge(\"In the investigator's judgment, does any other condition, unwillingness or inability put your safety or your compliance with the protocol at risk?\")",
+  "label": "Anything putting safety at risk",
+  "topic": "opinion",
   "quotes": [
     {
-      "text": "Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology cystatin-C equation, as determined by central laboratory at Visit 1 or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
-      "page": 48
+      "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
+      "page": 50
     }
   ]
 }
 
 READING 2
-{
-  "item": "17",
+1. {
+  "item": "32",
   "side": "refuse",
-  "expr": "egfr < 15 or (on_any_diabetes_drug and ask(\"Is your eGFR too low to take your current oral diabetes medicine according to its prescribing label?\"))",
-  "label": "Kidney function too low",
-  "topic": "kidney",
+  "expr": "judge(\"In the investigator's opinion, does the person have any other condition, unwillingness, or inability that might jeopardize their safety or compliance with the protocol?\")",
+  "label": "Doctor sees safety or compliance risk",
+  "topic": "opinion",
   "quotes": [
     {
-      "text": "Have an eGFR <15 mL/min/1.73 m2",
-      "page": 48
+      "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
+      "page": 50
     },
     {
-      "text": "or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
-      "page": 48
+      "text": "2A8C4A80  F7827 8= C74 8=E4BC860C>ARB >?8=8>=  <867C 94>?0A38I4 C74 ?0AC828?0=CRB B054CH  5>A",
+      "page": 50
+    },
+    {
+      "text": "example, hypersensitivity or contraindication) or compliance with the protocol (for example, recreational drug use or alcohol abuse).",
+      "page": 50
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

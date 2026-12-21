@@ -1,1 +1,20 @@
-{"why":"The words exclude acute or chronic hepatitis, and the question covers forms beyond the available hepatitis B and C facts.","rule":{"item":"18","side":"refuse","expr":"hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\")","label":"Acute or chronic hepatitis","topic":"liver","quotes":[{"text":"Haveacuteorchronichepatitis","page":39}]}}
+```json
+{
+  "why": "Systemic glucocorticoid therapy includes non-oral routes (such as injections) and prior use within 1 month of Visit 1 or between Visits 1 and 3, so conditioning solely on current oral steroid pills improperly admits eligible exclusions.",
+  "rules": [
+    {
+      "item": "31",
+      "side": "refuse",
+      "expr": "ask(\"Are you receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, or inhaled preparations) or have you received such therapy within 1 month of Visit 1 or between Visits 1 and 3?\")",
+      "label": "Chronic or recent systemic glucocorticoids",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1 or between Visits 1 and 3",
+          "page": 40
+        }
+      ]
+    }
+  ]
+}
+```

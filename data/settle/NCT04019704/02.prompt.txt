@@ -107,15 +107,18 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
+p. 6: "is not currently pregnant"
+p. 6: "is not currently pregnant or breastfeeding"
 p. 6: "If female and of childbearing potential, has a negative urine pregnancy test result at Visit 1 and Visit 2, is practicing at least two adequate methods of birth control (i.e., oral or parenteral contraceptives, intrauterine device, condoms, spermicides), and is not currently pregnant or breastfeeding nor plans to become pregnant during the course of the study."
 p. 6: "Long-term abstinence is acceptable when it is in line with the subjects preferred and usual lifestyle."
 p. 6: "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed."
 p. 7: "Female subjects may be enrolled without a negative urine pregnancy test if they are surgically sterile or at least 2 years post-menopausal."
 
 READING 1
-{
+1. {
   "item": "7",
   "side": "admit",
   "expr": "not ask(\"Are you female of childbearing potential?\") or (not pregnant and not breastfeeding and (ask(\"Are you surgically sterile or at least 2 years post-menopausal?\") or ask(\"Did you have a negative urine pregnancy test at Visit 1 and Visit 2?\")) and promise(\"I will practice at least two adequate methods of birth control, or long-term abstinence consistent with my preferred and usual lifestyle, and I do not plan to become pregnant during the study\") and promise(\"If I use a hormonal contraceptive or intrauterine device, I have used it for at least 1 month before Screening and will follow its package insert instructions\"))",
@@ -142,7 +145,35 @@ READING 1
 }
 
 READING 2
-{
+1. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "pregnant",
+  "label": "Currently pregnant",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "is not currently pregnant",
+      "page": 6
+    }
+  ]
+}
+
+2. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "breastfeeding",
+  "label": "Currently breastfeeding",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "is not currently pregnant or breastfeeding",
+      "page": 6
+    }
+  ]
+}
+
+3. {
   "item": "7",
   "side": "admit",
   "expr": "male or (past_menopause and ask(\"Have you been post-menopausal for at least 2 years?\")) or ask(\"Are you surgically sterile?\") or (ask(\"Do you have a negative urine pregnancy test result at Visit 1 and Visit 2?\") and promise(\"Practice at least two adequate methods of birth control (or long-term abstinence in line with preferred and usual lifestyle) and not plan to become pregnant during the study\"))",
@@ -164,6 +195,20 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+4. {
+  "item": "7b",
+  "side": "admit",
+  "expr": "male or not ask(\"Are you using a hormonal contraceptive or intrauterine device?\") or (ask(\"Have you been using your hormonal contraceptive or intrauterine device for at least 1 month before Screening?\") and promise(\"Follow the hormonal contraceptive or intrauterine device package insert instructions, including additional protection if doses might be missed\"))",
+  "label": "Hormonal birth control for 1+ month",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.",
+      "page": 6
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

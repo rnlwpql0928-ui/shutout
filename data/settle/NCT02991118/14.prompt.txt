@@ -107,45 +107,67 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)"
-p. 38: "unstable angina leading to hospitalization"
+p. 39: "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)"
+p. 39: "Also, if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled."
+p. 39: "Positive serology for hepatitis B surface antigen (HBsAg)"
+p. 39: "hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)"
+p. 39: "if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled."
 
 READING 1
-{
-  "item": "4",
+1. {
+  "item": "8",
   "side": "refuse",
-  "expr": "angina and ask(\"Have you had unstable angina leading to hospitalization within the last 3 months?\")",
-  "label": "Recent hospital stay for unstable angina",
-  "topic": "heart",
+  "expr": "hepatitis_b_now or hepatitis_c_now",
+  "label": "Hepatitis B or C infection",
+  "topic": "infection",
   "quotes": [
     {
-      "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
-      "page": 38
+      "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)",
+      "page": 39
     },
     {
-      "text": "unstable angina leading to hospitalization",
-      "page": 38
+      "text": "Also, if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled.",
+      "page": 39
     }
   ]
 }
 
 READING 2
-{
-  "item": "4b",
+1. {
+  "item": "8a",
   "side": "refuse",
-  "expr": "ask(\"Did you have unstable angina leading to hospitalization within 3 months before screening, or between screening and randomization?\")",
-  "label": "Recent unstable angina",
-  "topic": "heart",
+  "expr": "hepatitis_b_now",
+  "label": "Hepatitis B positive",
+  "topic": "infection",
   "quotes": [
     {
-      "text": "unstable angina leading to hospitalization",
-      "page": 38
+      "text": "Positive serology for hepatitis B surface antigen (HBsAg)",
+      "page": 39
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "8b",
+  "side": "refuse",
+  "expr": "hepatitis_c_now",
+  "label": "Hepatitis C positive",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)",
+      "page": 39
+    },
+    {
+      "text": "if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled.",
+      "page": 39
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

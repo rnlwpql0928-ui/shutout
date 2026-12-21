@@ -1,1 +1,18 @@
-{"why":"The exclusion is real, but READING 2 omits pregnancy and consideration of pregnancy during the stated window.","rule":{"item":"E7b","side":"refuse","expr":"not male and (pregnant or breastfeeding or ask(\"considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug\"))","label":"Pregnancy breastfeeding or planned pregnancy","topic":"pregnancy","quotes":[{"text":"Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.","page":47}]}}
+{
+  "why": "The three conditions are alternatives in one exclusion item and must form one refuse rule, preserving both single-episode qualifiers.",
+  "rules": [
+    {
+      "item": "9",
+      "side": "refuse",
+      "expr": "ask(\"Have you had recurrent herpes zoster, or disseminated herpes zoster even in a single episode?\") or ask(\"Have you had disseminated herpes simplex even in a single episode?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\")",
+      "label": "Herpes zoster, simplex or HIV",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "recurrent or disseminated (even a single episode) herpes zoster, disseminated (even a single episode) herpes simplex, or known history of human immunodeficiency virus (HIV).",
+          "page": 47
+        }
+      ]
+    }
+  ]
+}

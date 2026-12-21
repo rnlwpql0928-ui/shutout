@@ -1,0 +1,20 @@
+```json
+{
+  "why": "A history of NYHA Class IV heart failure narrows the heart failure fact, so the logic must combine the fact with an ask covering past history.",
+  "rules": [
+    {
+      "item": "14",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Have you ever had New York Heart Association Class IV congestive heart failure?\")",
+      "label": "Severe Class IV heart failure",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have a history of New York Heart Association Functional Classification IV CHF",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,24 @@
-{"why":"The diagnoses themselves define the exclusion, with acute treatment limiting only nonproliferative retinopathy; Reading 1 adds an unnecessary diabetic_eye_disease gate that could admit someone the words exclude.","rule":{"item":"12","side":"refuse","expr":"ask(\"Have you ever been told you had proliferative diabetic retinopathy or diabetic maculopathy, or nonproliferative diabetic retinopathy that requires acute treatment?\")","label":"Severe diabetic eye disease","topic":"diabetes","quotes":[{"text":"Have a history of proliferative diabetic retinopathy or diabetic maculopathy","page":36},{"text":"nonproliferative diabetic retinopathy that requires acute treatment","page":36}]}}
+```json
+{
+  "why": "The entry criteria specify severe forms of diabetic eye disease, which is narrower than the fact diabetic_eye_disease, so the rule must combine the fact with an ask question.",
+  "rules": [
+    {
+      "item": "12",
+      "side": "refuse",
+      "expr": "diabetic_eye_disease and ask(\"Have you had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
+      "label": "Severe diabetic eye disease",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have a history of proliferative diabetic retinopathy or diabetic maculopathy",
+          "page": 36
+        },
+        {
+          "text": "nonproliferative diabetic retinopathy that requires acute treatment",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,40 @@
-{"why":"Reading 2 correctly requires the Visit 1 serum test, conditional contraception, and no breastfeeding for females of childbearing potential, while Reading 1 admits them without those safeguards.","rule":{"item":"6b","side":"admit","expr":"male or (not ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1 year after menopause)?\") or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1 year after menopause)?\") and ask(\"Did your serum pregnancy test at Visit 1 test negative?\") and (not ask(\"Are you sexually active?\") or promise(\"I will use 2 forms of effective contraception during the trial and for 30 days afterward, with at least 1 highly effective form.\")) and not breastfeeding))","label":"Female pregnancy and contraception","topic":"pregnancy","quotes":[{"text":"Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization(hysterectomyorbilateraloophorectomyortuballigation),congenitalanomaly(thatis,Mullerianagenesis),ormenopause","page":33},{"text":"Femalepatientsofchildbearingpotential(notsurgicallysterilizedandbetweenmenarcheand1-yearpostmenopausal)must","page":34},{"text":"testnegativeforpregnancyatVisit1basedonaserumpregnancytest","page":34},{"text":"ifsexuallyactive,agreetouse2formsofeffectivecontraception,whereatleast1formishighlyeffectiveforthedurationofthetrialandfor30daysthereafter","page":34},{"text":"notbebreastfeeding","page":34}]}}
+both ovaries, tubal ligation, or a congenital anomaly such as Mullerian agenesis?") or ...`
+Wait, what was Reading 1 missing?
+Reading 1 had:
+`... or promise("If sexually active, use 2 forms of effective contraception, at least 1 highly effective, during the trial and for 30 days after")`
+And Reading 1 put `pregnant` and `breastfeeding` into rules 1 and 2!
+AND Reading 1 completely missed:
+"test negative for pregnancy at Visit 1 based on a serum pregnancy test"!
+
+Wait! Can we combine the correct parts of Reading 1 and Reading 2 into the ONE correct rule?
+Let's see:
+What is the rule?
+Item: "6"
+Side: "admit"
+Label: "Female pregnancy and contraception" (or "Contraception and pregnancy requirements" or "Female reproductive and contraception criteria") - at most six plain words.
+Topic: "pregnancy"
+
+Now, what should the `expr` be?
+Let's carefully construct `expr` according to the rules:
+1. Male patients:
+`male`
+If male, admitted: `male or ...`
+
+2. Female patients not of childbearing potential:
+When is a female patient not of childbearing potential?
+Either:
+a) Menopause:
+How does the protocol define postmenopausal for women with an intact uterus?
+"Women with an intact uterus are deemed postmenopausal if they are at least 45 years old and have not taken hormones or oral contraceptives within the last year and had cessation of menses for at least 1 year [or] have had at least 6 months and less than 12 months of spontaneous amenorrhea with follicle-stimulating hormone (FSH) and estradiol levels consistent with a postmenopausal state (FSH >= 40 mIU/mL and estradiol < 30 pg/mL)."
+Using facts:
+`past_menopause and age >= 45 and ask("Have you had at least 1 year without periods and without hormones or oral contraceptives, or at least 6 months and less than 12 months of spontaneous amenorrhea with postmenopausal FSH and estradiol levels (FSH >= 40 mIU/mL and estradiol < 30 pg/mL)?")`
+Wait, what if she doesn't have an intact uterus (i.e. hysterectomy)?
+That's surgical sterilization!
+b) Surgical sterilization or congenital anomaly:
+"surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation), congenital anomaly (that is, Mullerian agenesis)"
+In logic:
+`ask("Are you unable to have children due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (Mullerian agenesis)?")`
+(or similar wording matching the text).
+
+Wait! Can both (a) and (b) be combined or kept as `or`?
+`(past_men

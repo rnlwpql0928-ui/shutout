@@ -1,1 +1,20 @@
-{"why":"The words are a real exclusion for incomplete recovery from surgery at screening, and no listed fact covers it, so an ask-based refusal is correct.","rule":{"item":"9","side":"refuse","expr":"ask(\"At screening, have you not fully recovered from surgery?\")","label":"Not fully recovered from surgery","topic":"other_illness","quotes":[{"text":"lack of full recovery from surgery at Screening","page":58}]}}
+```json
+{
+  "why": "The text is a single exclusion criterion with an illustrative list of examples, so it should not be divided into separate rules.",
+  "rules": [
+    {
+      "item": "11",
+      "side": "refuse",
+      "expr": "judge(\"Does the Investigator believe your chronic uncontrolled disease is clinically significant?\")",
+      "label": "Significant uncontrolled disease",
+      "topic": "opinion",
+      "quotes": [
+        {
+          "text": "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism, neurological, hepatic, gastrointestinal, renal, hematological, urological, immunological, psychiatric, or ophthalmic diseases that the Investigator believes are clinically significant.",
+          "page": 58
+        }
+      ]
+    }
+  ]
+}
+```

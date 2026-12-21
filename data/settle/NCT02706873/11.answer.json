@@ -1,16 +1,1 @@
-{
-  "why": "HBV and HCV are examples within the broader infection rule, and the Investigator's unsuitability assessment is required for every case.",
-  "rule": {
-    "item": "E9a",
-    "side": "refuse",
-    "expr": "(hepatitis_b_now or hepatitis_c_now or ask(\"Do you have another active or recurrent viral infection?\")) and judge(\"based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study\")",
-    "label": "Unsuitable active or recurrent viral infection",
-    "topic": "infection",
-    "quotes": [
-      {
-        "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV)",
-        "page": 47
-      }
-    ]
-  }
-}
+{"why":"The words form one exclusion item with three alternatives, so Reading 2's combined refusal rule is correct.","rules":[{"item":"15","side":"refuse","expr":"ask(\"Have you ever had a gastrointestinal perforation other than from appendicitis or penetrating injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"significantly increased risk for GI perforation\")","label":"Gut perforation or diverticulitis","topic":"gut","quotes":[{"text":"History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis, or significantly increased risk for GI perforation per investigator judgment.","page":48}]}]}

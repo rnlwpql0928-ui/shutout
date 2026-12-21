@@ -134,7 +134,8 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "why in one short sentence"
   },
   {
     "id": "NCT03552757-09",
@@ -215,7 +216,7 @@
     ],
     "kind": "who",
     "settled_by": "open",
-    "open_reason": "the answer's rule is not in reading form"
+    "open_reason": "the answer holds no list of rules"
   },
   {
     "id": "NCT03552757-14",
@@ -443,26 +444,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03552757-28",
-    "item": "19",
-    "side": "refuse",
-    "expr": "ask(\"Do you or any first-degree relative have a history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma?\")",
-    "label": "MEN2 or medullary thyroid carcinoma",
-    "topic": "cancer",
-    "quotes": [
-      {
-        "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma",
-        "page": 29
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03552757-29",
+    "id": "NCT03552757-28",
     "item": "20",
     "side": "refuse",
     "expr": "cancer_ever and ask(\"Has any cancer other than basal or squamous cell skin cancer or any carcinoma in-situ been within the past 5 years before screening?\")",
@@ -478,7 +463,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03552757-30",
+    "id": "NCT03552757-29",
     "item": "21",
     "side": "refuse",
     "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 60 days?\")",
@@ -502,7 +487,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-31",
+    "id": "NCT03552757-30",
     "item": "21",
     "side": "refuse",
     "expr": "stroke_ever and ask(\"Was your stroke within the past 60 days?\")",
@@ -526,6 +511,30 @@
     "settled_by": "both"
   },
   {
+    "id": "NCT03552757-31",
+    "item": "21",
+    "side": "refuse",
+    "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
+    "label": "Recent unstable angina hospital stay",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Any of the following:",
+        "page": 29
+      },
+      {
+        "text": "hospitalisation for unstable angina",
+        "page": 29
+      },
+      {
+        "text": "within the past 60 days prior to screening",
+        "page": 29
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
     "id": "NCT03552757-32",
     "item": "21",
     "side": "refuse",
@@ -547,30 +556,10 @@
   },
   {
     "id": "NCT03552757-33",
-    "item": "21",
-    "side": "refuse",
-    "expr": "ask(\"Were you hospitalised for unstable angina within the past 60 days prior to screening?\")",
-    "label": "Recent unstable angina hospitalisation",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "hospitalisation for unstable angina",
-        "page": 29
-      },
-      {
-        "text": "within the past 60 days prior to screening",
-        "page": 29
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03552757-34",
     "item": "22",
     "side": "refuse",
-    "expr": "ask(\"Are you presently in New York Heart Association Class IV?\")",
-    "label": "Present NYHA class IV",
+    "expr": "heart_failure and ask(\"Are you presently classified as New York Heart Association (NYHA) Class IV?\")",
+    "label": "Severe heart failure (NYHA IV)",
     "topic": "heart",
     "quotes": [
       {
@@ -582,7 +571,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03552757-35",
+    "id": "NCT03552757-34",
     "item": "23",
     "side": "refuse",
     "expr": "ask(\"Do you have surgery scheduled during the trial?\") and not judge(\"the scheduled surgery is a minor surgical procedure\")",
@@ -598,15 +587,15 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-36",
+    "id": "NCT03552757-35",
     "item": "24",
     "side": "refuse",
-    "expr": "ask(\"Do you have known or suspected abuse of alcohol?\")",
-    "label": "Alcohol abuse",
+    "expr": "ask(\"Do you have known or suspected abuse of alcohol or recreational drugs?\")",
+    "label": "Alcohol or drug abuse",
     "topic": "habits",
     "quotes": [
       {
-        "text": "Known or suspected abuse of alcohol",
+        "text": "Known or suspected abuse of alcohol or recreational drugs",
         "page": 29
       }
     ],
@@ -614,27 +603,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03552757-37",
-    "item": "24",
-    "side": "refuse",
-    "expr": "ask(\"Do you have known or suspected abuse of recreational drugs?\")",
-    "label": "Recreational drug abuse",
-    "topic": "habits",
-    "quotes": [
-      {
-        "text": "Known or suspected abuse of",
-        "page": 29
-      },
-      {
-        "text": "recreational drugs",
-        "page": 29
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03552757-38",
+    "id": "NCT03552757-36",
     "item": "25",
     "side": "refuse",
     "expr": "ask(\"Do you have known or suspected hypersensitivity to the trial product or related products?\")",
@@ -650,7 +619,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-39",
+    "id": "NCT03552757-37",
     "item": "26",
     "side": "refuse",
     "expr": "ask(\"Have you previously signed informed consent to participate in this trial?\")",
@@ -666,7 +635,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-40",
+    "id": "NCT03552757-38",
     "item": "27",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another clinical trial within the past 90 days?\")",
@@ -682,7 +651,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-41",
+    "id": "NCT03552757-39",
     "item": "28",
     "side": "refuse",
     "expr": "ask(\"Is anyone else from your household participating in any [NAME] trial?\")",
@@ -698,7 +667,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-42",
+    "id": "NCT03552757-40",
     "item": "29",
     "side": "refuse",
     "expr": "not male and pregnant",
@@ -714,7 +683,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-43",
+    "id": "NCT03552757-41",
     "item": "29",
     "side": "refuse",
     "expr": "not male and breastfeeding",
@@ -734,7 +703,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-44",
+    "id": "NCT03552757-42",
     "item": "29",
     "side": "refuse",
     "expr": "not male and ask(\"Do you intend to become pregnant?\")",
@@ -754,11 +723,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03552757-45",
+    "id": "NCT03552757-43",
     "item": "29",
     "side": "refuse",
-    "expr": "not male and ask(\"Are you of child-bearing potential?\") and not ask(\"Are you using a highly effective contraceptive method?\")",
-    "label": "Childbearing potential without effective contraception",
+    "expr": "not male and not past_menopause and not ask(\"Are you using a highly effective contraceptive method?\")",
+    "label": "Not using effective birth control",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -774,7 +743,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03552757-46",
+    "id": "NCT03552757-44",
     "item": "30",
     "side": "refuse",
     "expr": "judge(\"any other disorder, unwillingness, or inability that might jeopardise safety or compliance with the protocol\")",

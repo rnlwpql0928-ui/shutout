@@ -107,28 +107,57 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 23: "18. History of seizure disorder;"
+p. 24: "19. Female subjects who meet either of the following criteria:"
+p. 24: "b. Sexually active females who are less than 2 years postmenopausal, and are either not surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy), or not practicing a reliable method of contraception that will continue throughout the duration of the study."
+p. 24: "Females using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Visit 1 and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed."
+p. 24: "Long-term abstinence is acceptable as long as patients agree to use double-barrier contraception if they decide to have sexual intercourse."
+p. 24: "Sexually active females who are less than 2 years postmenopausal, and are either not surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy), or not practicing a reliable method of contraception that will continue throughout the duration of the study."
 
 READING 1
-{
-  "item": "18",
+1. {
+  "item": "19b",
   "side": "refuse",
-  "expr": "ask(\"Do you have a history of a seizure disorder?\")",
-  "label": "History of seizure disorder",
-  "topic": "other_illness",
+  "expr": "not male and not (past_menopause and ask(\"Have you been postmenopausal for at least 2 years?\")) and not ask(\"Are you surgically sterile (tubal ligation, bilateral oophorectomy, or hysterectomy)?\") and not promise(\"Practice a reliable method of contraception throughout the study (including at least 1 month prior use and following package instructions if using hormonal contraception or an IUD), or maintain long-term abstinence and use double-barrier contraception if having sexual intercourse\")",
+  "label": "Not using reliable birth control",
+  "topic": "pregnancy",
   "quotes": [
     {
-      "text": "18. History of seizure disorder;",
-      "page": 23
+      "text": "19. Female subjects who meet either of the following criteria:",
+      "page": 24
+    },
+    {
+      "text": "b. Sexually active females who are less than 2 years postmenopausal, and are either not surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy), or not practicing a reliable method of contraception that will continue throughout the duration of the study.",
+      "page": 24
+    },
+    {
+      "text": "Females using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Visit 1 and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.",
+      "page": 24
+    },
+    {
+      "text": "Long-term abstinence is acceptable as long as patients agree to use double-barrier contraception if they decide to have sexual intercourse.",
+      "page": 24
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "19b",
+  "side": "refuse",
+  "expr": "ask(\"Are you a sexually active female less than 2 years postmenopausal, not surgically sterile, and not practicing a reliable method of contraception throughout the study?\")",
+  "label": "No reliable contraception",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Sexually active females who are less than 2 years postmenopausal, and are either not surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy), or not practicing a reliable method of contraception that will continue throughout the duration of the study.",
+      "page": 24
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

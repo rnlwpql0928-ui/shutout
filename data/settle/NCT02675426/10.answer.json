@@ -1,1 +1,50 @@
-{"why":"The excerpt gives a known history of HIV as an exclusion, and the ask correctly captures that unlisted fact in the refuse direction.","rule":{"item":"8","side":"refuse","expr":"ask(\"Do you have a known history of HIV?\")","label":"History of HIV infection","topic":"infection","quotes":[{"text":"or known history of human immunodeficiency virus (HIV).","page":42}]}}
+{
+  "why": "Item 20 is one disjunctive exclusion rule, but MDRD GFR and the per-µL counts require questions because the available facts use a different GFR formula or units.",
+  "rules": [
+    {
+      "item": "20",
+      "side": "refuse",
+      "expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or ask(\"Is your estimated glomerular filtration rate by the simplified 4-variable MDRD formula < 40 mL/min/1.73 m2?\") or ask(\"Is your total white blood cell count < 2,500/µL?\") or ask(\"Is your absolute neutrophil count < 1,500/µL?\") or ask(\"Is your platelet count < 100,000/µL?\") or ask(\"Is your absolute lymphocyte count < 850/µL?\") or hemoglobin < 10",
+      "label": "Abnormal screening laboratory values",
+      "topic": "laboratory",
+      "quotes": [
+        {
+          "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+          "page": 44
+        },
+        {
+          "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
+          "page": 44
+        },
+        {
+          "text": "Serum alanine transaminase (ALT) > 2 × ULN;",
+          "page": 44
+        },
+        {
+          "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
+          "page": 44
+        },
+        {
+          "text": "Total white blood cell (WBC) count < 2,500/µL;",
+          "page": 44
+        },
+        {
+          "text": "Absolute neutrophil count (ANC) < 1,500/µL;",
+          "page": 44
+        },
+        {
+          "text": "Platelet count < 100,000/µL;",
+          "page": 44
+        },
+        {
+          "text": "Absolute lymphocyte count < 850/µL;",
+          "page": 44
+        },
+        {
+          "text": "Hemoglobin < 10 g/dL.",
+          "page": 44
+        }
+      ]
+    }
+  ]
+}

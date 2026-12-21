@@ -20,7 +20,7 @@
     "item": "2",
     "side": "admit",
     "expr": "age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")",
-    "label": "Outpatients aged 18 to 65",
+    "label": "Outpatient aged 18 to 65",
     "topic": "age",
     "quotes": [
       {
@@ -123,8 +123,8 @@
     "id": "NCT03595579-08",
     "item": "7",
     "side": "admit",
-    "expr": "((not male and (not ask(\"Are you a female of childbearing potential?\") or ((ask(\"Was your urine pregnancy test negative at Visit 1 and Visit 2?\") or ask(\"Are you surgically sterile?\") or ask(\"Are you at least 2 years post-menopausal?\")) and (ask(\"Are you practicing an adequate method of birth control?\") or (ask(\"Are you practicing long-term abstinence?\") and promise(\"Use double-barrier contraception if you decide to have sexual intercourse\"))) and promise(\"Do not plan to become pregnant during the study\"))) and (not ask(\"Are you using a hormonal contraceptive or intrauterine device?\") or (ask(\"Have you been using it for at least 1 month before Screening?\") and promise(\"Follow that product's package insert instructions including additional protection at times when hormonal contraceptive doses might be missed\"))))) or (male and promise(\"Use an acceptable method of birth control with female sexual partners during the study\"))",
-    "label": "Pregnancy testing and birth control",
+    "expr": "(male and promise(\"Use an acceptable method of birth control with female sexual partners during the study\")) or (not male and ((past_menopause and ask(\"Have you been post-menopausal for at least 2 years or had your womb or ovaries removed?\")) or ask(\"Are you surgically sterile?\") or (not pregnant and promise(\"Practice an adequate method of birth control (including at least 1 month prior use and following package instructions if using hormonal contraception or an IUD), or maintain long-term abstinence and use double-barrier contraception if having sexual intercourse, and do not plan to become pregnant during the study\"))))",
+    "label": "Not pregnant and uses birth control",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -395,22 +395,6 @@
     "id": "NCT03595579-22",
     "item": "8",
     "side": "refuse",
-    "expr": "judge(\"Clinically significant risk of suicide or harm to self or others\")",
-    "label": "Clinically significant suicide or harm risk",
-    "topic": "mind",
-    "quotes": [
-      {
-        "text": "8. Clinically significant risk of suicide or harm to self or others.",
-        "page": 22
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03595579-23",
-    "item": "8",
-    "side": "refuse",
     "expr": "judge(\"Is there a clinically significant risk of suicide or harm to self or others?\") or judge(\"In the investigator's judgment, may the subject be a significant suicide risk?\") or ask(\"Have you attempted suicide within the current depressive episode?\") or ask(\"Was your MADRS Item 10 score 5 or more at Visit 1 or Visit 2?\")",
     "label": "Suicide risk",
     "topic": "mind",
@@ -433,50 +417,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03595579-24",
-    "item": "8b",
-    "side": "refuse",
-    "expr": "ask(\"Have you attempted suicide within your current depressive episode?\")",
-    "label": "Suicide attempt during current episode",
-    "topic": "mind",
-    "quotes": [
-      {
-        "text": "Risk of suicide is determined by meeting any of the following criteria:",
-        "page": 22
-      },
-      {
-        "text": "b) The subject has attempted suicide within the current depressive episode.",
-        "page": 23
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-25",
-    "item": "8c",
-    "side": "refuse",
-    "expr": "ask(\"Is your MADRS Item 10 score 5 or higher at Visit 1 or Visit 2?\")",
-    "label": "High suicide score on test",
-    "topic": "mind",
-    "quotes": [
-      {
-        "text": "Risk of suicide is determined by meeting any of the following criteria:",
-        "page": 22
-      },
-      {
-        "text": "c) MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
-        "page": 23
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03595579-26",
+    "id": "NCT03595579-23",
     "item": "9",
     "side": "refuse",
     "expr": "takes(\"fluoxetine\", \"paroxetine\", \"quinidine\") or ask(\"Do you use any other drug that is a strong inhibitor of CYP2D6?\")",
@@ -492,11 +436,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-27",
+    "id": "NCT03595579-24",
     "item": "10",
     "side": "refuse",
-    "expr": "takes(\"clopidogrel\") or takes(\"ticlopidene\") or takes(\"prasugrel\") or takes(\"ritonavir\") or takes(\"lopinavir\") or takes(\"efavirenz\") or ask(\"Do you use any other drug that is an inhibitor or inducer of CYP2B6?\")",
-    "label": "CYP2B6 inhibitor or inducer use",
+    "expr": "takes(\"clopidogrel\", \"ticlopidene\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you use any other drug that is an inhibitor or inducer of CYP2B6?\")",
+    "label": "CYP2B6 inhibitors or inducers",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -508,7 +452,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-28",
+    "id": "NCT03595579-25",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Do you currently take a monoamine oxidase inhibitor, or did you take one within 14 days before Visit 1?\") or takes(\"linezolid\") or ask(\"Did you take linezolid or intravenous methylene blue within 14 days before Visit 1?\")",
@@ -524,7 +468,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-29",
+    "id": "NCT03595579-26",
     "item": "12",
     "side": "refuse",
     "expr": "on_opioid or takes(\"codeine\", \"oxycodone\", \"morphine\") or ask(\"Have you used any opioid within 14 days before Visit 1?\")",
@@ -540,7 +484,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-30",
+    "id": "NCT03595579-27",
     "item": "13",
     "side": "refuse",
     "expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you taken any prohibited medication, supplement, or herbal product (including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, antidepressant augmentation agent, T3 not for a thyroid condition, MAOI, or lithium) within the required washout period prior to Visit 2?\")",
@@ -561,10 +505,11 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03595579-31",
+    "id": "NCT03595579-28",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Have you had electroconvulsive therapy, vagus nerve stimulation, transcranial magnetic stimulation, or any experimental central nervous system treatment during your current episode or in the 6 months before Visit 1?\")",
@@ -580,7 +525,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-32",
+    "id": "NCT03595579-29",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Do you require concomitant treatment during the study with any prohibited medication, supplement, herbal product, or drug with psychotropic activity?\") and not (takes(\"eszopiclone\", \"zolpidem\", \"zopiclone\", \"zaleplon\") and ask(\"Is that the only prohibited or psychotropic medication you require, used consistently for insomnia for 4 weeks prior to enrollment at doses not exceeding the maximum labeled amounts?\"))",
@@ -604,7 +549,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-33",
+    "id": "NCT03595579-30",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you started or stopped psychotherapy for depression within 3 months of Visit 1, or do you plan to start, stop, or change it during the study (not counting weekly or less frequent counseling that is not aimed at treating depression)?\")",
@@ -624,7 +569,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-34",
+    "id": "NCT03595579-31",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Have you had ongoing phototherapy, or started or stopped phototherapy, within 1 month of Visit 1?\")",
@@ -640,89 +585,24 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-35",
+    "id": "NCT03595579-32",
     "item": "18",
     "side": "refuse",
-    "expr": "ask(\"Do you have a history of a seizure disorder?\")",
-    "label": "History of seizure disorder",
+    "expr": "ask(\"Do you have a history of seizure disorder?\") or ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\") or stroke_ever or ask(\"Do you have another condition that increases the risk of seizure, such as significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, or neuroleptic malignant syndrome/serotonin syndrome?\") or judge(\"Has clinically significant, as deemed by the investigator, metabolic disorders that increase the risk of seizure (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia)\")",
+    "label": "History or risk of seizures",
     "topic": "other_illness",
     "quotes": [
       {
-        "text": "18. History of seizure disorder;",
-        "page": 23
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03595579-36",
-    "item": "18",
-    "side": "refuse",
-    "expr": "ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\")",
-    "label": "Sudden alcohol or drug withdrawal",
-    "topic": "habits",
-    "quotes": [
-      {
-        "text": "undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs;",
-        "page": 23
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03595579-37",
-    "item": "18",
-    "side": "refuse",
-    "expr": "stroke_ever or ask(\"any other condition that increases the risk of seizure\")",
-    "label": "Condition increasing seizure risk",
-    "topic": "seizure risk",
-    "quotes": [
-      {
-        "text": "or any other condition that increases the risk of seizure such",
+        "text": "History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure",
         "page": 23
       },
       {
         "text": "as stroke,",
         "page": 24
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03595579-38",
-    "item": "18",
-    "side": "refuse",
-    "expr": "ask(\"Do you have another condition that increases the risk of seizure, such as a significant head injury, central nervous system tumor or infection, arteriovenous malformation, or neuroleptic malignant or serotonin syndrome?\")",
-    "label": "Brain condition raising seizure risk",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "or any other condition that increases the risk of seizure such",
-        "page": 23
       },
       {
         "text": "significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome,",
         "page": 24
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 2 absent on page 24 and the next page"
-  },
-  {
-    "id": "NCT03595579-39",
-    "item": "18",
-    "side": "refuse",
-    "expr": "judge(\"Has any other condition that increases the risk of seizure\") or judge(\"Has clinically significant metabolic disorders as deemed by the investigator, such as clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia\")",
-    "label": "Seizure risk or significant metabolic disorders",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "or any other condition that increases the risk of seizure such",
-        "page": 23
       },
       {
         "text": "or clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
@@ -733,7 +613,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-40",
+    "id": "NCT03595579-33",
     "item": "19a",
     "side": "refuse",
     "expr": "not male and (pregnant or breastfeeding or ask(\"Are you planning to become pregnant or breastfeed during the study?\"))",
@@ -753,15 +633,19 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-41",
+    "id": "NCT03595579-34",
     "item": "19b",
     "side": "refuse",
-    "expr": "not male and ask(\"Are you sexually active and less than 2 years postmenopausal?\") and (not ask(\"Are you surgically sterile (tubal ligation, bilateral oophorectomy, or hysterectomy)?\") or not (ask(\"Are you practicing a reliable method of contraception or long-term abstinence, with any hormonal contraceptive or intrauterine device used for at least 1 month before Visit 1?\") and promise(\"If using contraception, continue that reliable method throughout the study and follow any applicable product package insert instructions, including additional protection when hormonal contraceptive doses might be missed; if relying on long-term abstinence, use double-barrier contraception if you decide to have sexual intercourse\")))",
-    "label": "Postmenopausal without sterility or contraception",
+    "expr": "not male and not (past_menopause and ask(\"Have you been postmenopausal for at least 2 years?\")) and not ask(\"Are you surgically sterile (tubal ligation, bilateral oophorectomy, or hysterectomy)?\") and not promise(\"Practice a reliable method of contraception throughout the study (including at least 1 month prior use and following package instructions if using hormonal contraception or an IUD), or maintain long-term abstinence and use double-barrier contraception if having sexual intercourse\")",
+    "label": "Not using reliable birth control",
     "topic": "pregnancy",
     "quotes": [
       {
-        "text": "Sexually active females who are less than 2 years postmenopausal, and are either not surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy), or not practicing a reliable method of contraception that will continue throughout the duration of the study.",
+        "text": "19. Female subjects who meet either of the following criteria:",
+        "page": 24
+      },
+      {
+        "text": "b. Sexually active females who are less than 2 years postmenopausal, and are either not surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy), or not practicing a reliable method of contraception that will continue throughout the duration of the study.",
         "page": 24
       },
       {
@@ -777,7 +661,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-42",
+    "id": "NCT03595579-35",
     "item": "20",
     "side": "refuse",
     "expr": "ask(\"Did you have a positive serum ethanol test or urine drug screen for any prohibited medication, cocaine, marijuana, PCP, or opioid at Visit 1?\") or judge(\"Positive urine drug screen at Visit 1 for another agent being abused\")",
@@ -793,7 +677,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-43",
+    "id": "NCT03595579-36",
     "item": "21",
     "side": "refuse",
     "expr": "judge(\"Has a current or recent medical, psychiatric, or social condition (including any clinically significant organ-system disease or unstable or progressive chronic disease) likely to interfere with the study, confound results, or endanger well-being\")",
@@ -813,10 +697,10 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-44",
+    "id": "NCT03595579-37",
     "item": "22",
     "side": "refuse",
-    "expr": "(systolic_bp >= 150 or diastolic_bp >= 95) and ask(\"Were these BP measurements taken while you were resting and sitting?\") and not ask(\"Did you subsequently have acceptable BP values on reassessment at least 30 minutes apart?\")",
+    "expr": "(systolic_bp >= 150 or diastolic_bp >= 95) and not ask(\"Were your BP values acceptable on reassessment at least 30 minutes apart?\")",
     "label": "Blood pressure too high",
     "topic": "blood_pressure",
     "quotes": [
@@ -833,7 +717,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-45",
+    "id": "NCT03595579-38",
     "item": "23",
     "side": "refuse",
     "expr": "thyroid_problem_now and ask(\"Is your thyroid problem hypothyroidism or hyperthyroidism?\") and not ask(\"Is it stabilized on appropriate medication with no dosage change for at least 1 month before Visit 1 and serum TSH above 0.75 times the lower limit of normal and below 1.25 times the upper limit of normal?\")",
@@ -849,7 +733,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-46",
+    "id": "NCT03595579-39",
     "item": "24",
     "side": "refuse",
     "expr": "ask(\"Do you have a history of allergy or hypersensitivity to bupropion, dextromethorphan, opiate drugs (such as codeine), or any other ingredient in the study drug?\")",
@@ -865,7 +749,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-47",
+    "id": "NCT03595579-40",
     "item": "25",
     "side": "refuse",
     "expr": "ask(\"Do you have a history of intolerance to bupropion or dextromethorphan?\")",
@@ -881,7 +765,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-48",
+    "id": "NCT03595579-41",
     "item": "26",
     "side": "refuse",
     "expr": "ask(\"Have you received dextromethorphan with quinidine within the past four weeks?\")",
@@ -897,10 +781,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-49",
+    "id": "NCT03595579-42",
     "item": "27",
     "side": "refuse",
-    "expr": "ask(\"Have you had gastric bypass surgery or any other condition expected to affect drug absorption (lap band procedures are allowed if there is no absorption problem)?\")",
+    "expr": "ask(\"Have you had gastric bypass or any condition that would be expected to affect drug absorption (lap band procedures are acceptable if there is no problem with absorption)?\")",
     "label": "Gastric bypass or absorption problem",
     "topic": "gut",
     "quotes": [
@@ -917,7 +801,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-50",
+    "id": "NCT03595579-43",
     "item": "28",
     "side": "refuse",
     "expr": "ask(\"Do you have narrow-angle glaucoma without a patent iridectomy?\")",
@@ -933,7 +817,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-51",
+    "id": "NCT03595579-44",
     "item": "29",
     "side": "refuse",
     "expr": "ask(\"Do you have a known HIV infection?\")",
@@ -949,7 +833,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-52",
+    "id": "NCT03595579-45",
     "item": "30",
     "side": "refuse",
     "expr": "(hepatitis_b_now or hepatitis_c_now) and judge(\"Has clinically significant signs of active hepatitis B and/or C infection\")",
@@ -965,15 +849,15 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-53",
+    "id": "NCT03595579-46",
     "item": "31",
     "side": "refuse",
-    "expr": "bilirubin_x_upper_limit > 2.0 or ast_x_upper_limit > 2.0 or alt_x_upper_limit > 2.0 or alkaline_phosphatase_x_upper_limit > 2.0 or ask(\"Is any other screening liver enzyme test result greater than 2.0 times the upper limit of normal?\")",
-    "label": "Liver blood tests too high",
+    "expr": "alt_x_upper_limit > 2.0 or ast_x_upper_limit > 2.0 or bilirubin_x_upper_limit > 2.0",
+    "label": "Liver enzymes too high",
     "topic": "liver",
     "quotes": [
       {
-        "text": "31. Screening liver enzyme test (e.g., bilirubin, aspartate aminotransferase and/or alanine aminotransferase) results > 2.0 x ULN.",
+        "text": "Screening liver enzyme test (e.g., bilirubin, aspartate aminotransferase and/or alanine aminotransferase) results > 2.0 x ULN.",
         "page": 25
       }
     ],
@@ -981,7 +865,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03595579-54",
+    "id": "NCT03595579-47",
     "item": "32",
     "side": "refuse",
     "expr": "judge(\"Has any clinically significant abnormality on the screening laboratory tests\")",
@@ -997,7 +881,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-55",
+    "id": "NCT03595579-48",
     "item": "33",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with any investigational drug within 30 days of Visit 1?\")",
@@ -1013,7 +897,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-56",
+    "id": "NCT03595579-49",
     "item": "34",
     "side": "refuse",
     "expr": "ask(\"Are you currently hospitalized or residing in an in-patient facility, or will you be during the study?\")",
@@ -1029,7 +913,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03595579-57",
+    "id": "NCT03595579-50",
     "item": "35",
     "side": "refuse",
     "expr": "ask(\"Are you unable or unlikely to comply with the study protocol?\") or judge(\"Is the subject unsuitable for the study for another reason, such as known poor medication compliance or significant psychosocial instability?\")",

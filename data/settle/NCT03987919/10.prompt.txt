@@ -107,51 +107,52 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthsprior"
-p. 35: "toVisit1:"
-p. 35: "hospitalizationduetocongestiveheartfailure(CHF)"
-p. 35: "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthspriortoVisit1:acutemyocardialinfarction,cerebrovascularaccident(stroke),orhospitalizationduetocongestiveheartfailure(CHF)"
+p. 36: "Haveahistoryofanactiveoruntreatedmalignancyorareinremissionfroma"
+p. 36: "clinicallysignificantmalignancy(otherthanbasalorsquamouscellskincancer,"
+p. 36: "insitucarcinomasofthecervix,orinsituprostatecancer)forlessthan5years"
+p. 36: "Haveahistoryofanactiveoruntreatedmalignancyorareinremissionfromaclinicallysignificantmalignancy(otherthanbasalorsquamouscellskincancer,insitucarcinomasofthecervix,orinsituprostatecancer)forlessthan5years"
 
 READING 1
-{
-  "item": "15",
+1. {
+  "item": "25",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Were you hospitalized for congestive heart failure within the last 2 months?\")",
-  "label": "Recent heart failure hospital stay",
-  "topic": "heart",
+  "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"Was that malignancy clinically significant?\"))",
+  "label": "Active or recent cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthsprior",
-      "page": 35
+      "text": "Haveahistoryofanactiveoruntreatedmalignancyorareinremissionfroma",
+      "page": 36
     },
     {
-      "text": "toVisit1:",
-      "page": 35
+      "text": "clinicallysignificantmalignancy(otherthanbasalorsquamouscellskincancer,",
+      "page": 36
     },
     {
-      "text": "hospitalizationduetocongestiveheartfailure(CHF)",
-      "page": 35
+      "text": "insitucarcinomasofthecervix,orinsituprostatecancer)forlessthan5years",
+      "page": 36
     }
   ]
 }
 
 READING 2
-{
-  "item": "15a",
+1. {
+  "item": "25",
   "side": "refuse",
-  "expr": "heart_attack_ever and ask(\"Was your acute myocardial infarction within 2 months before Visit 1?\")",
-  "label": "Heart attack within 2 months",
-  "topic": "heart",
+  "expr": "cancer_other_than_skin_ever and not ask(\"Was your only cancer an in situ carcinoma of the cervix or an in situ prostate cancer?\") and ask(\"Is your cancer active or untreated, or has it been in remission for less than 5 years?\")",
+  "label": "Recent or active cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthspriortoVisit1:acutemyocardialinfarction,cerebrovascularaccident(stroke),orhospitalizationduetocongestiveheartfailure(CHF)",
-      "page": 35
+      "text": "Haveahistoryofanactiveoruntreatedmalignancyorareinremissionfromaclinicallysignificantmalignancy(otherthanbasalorsquamouscellskincancer,insitucarcinomasofthecervix,orinsituprostatecancer)forlessthan5years",
+      "page": 36
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

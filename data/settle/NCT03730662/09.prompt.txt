@@ -107,28 +107,42 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 37: "Have acute or chronic hepatitis"
+p. 38: "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1"
+p. 38: "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)"
 
 READING 1
-{
-  "item": "18",
+1. {
+  "item": "32",
   "side": "refuse",
-  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis?\")",
-  "label": "Has acute or chronic hepatitis",
-  "topic": "liver",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any weight-loss medicines, including over-the-counter weight-loss products, in the last 3 months?\")",
+  "label": "Recent weight-loss medicines",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have acute or chronic hepatitis",
-      "page": 37
+      "text": "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1",
+      "page": 38
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "32",
+  "side": "refuse",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"Have you taken any other medicine to lose weight, including over-the-counter products, within 3 months before Visit 1?\")",
+  "label": "Weight loss medicine recently",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+      "page": 38
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

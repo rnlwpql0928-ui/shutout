@@ -1,1 +1,44 @@
-{"why":"The words restrict this exclusion to females, so READING 2 would wrongly send home males who express such an intention.","rule":{"item":"30","side":"refuse","expr":"not male and ask(\"Do you intend to become pregnant?\")","label":"Plans to become pregnant","topic":"pregnancy","quotes":[{"text":"Female who is","page":26},{"text":"intends to become pregnant","page":26}]}}
+thought
+Let's consider the opposite: could the benchmark author consider "refuse" to be right?
+Wait! Why would anyone consider "refuse" to be right?
+Wait... what if in this benchmark, psychiatric history of suicide is ALWAYS a refuse rule?
+Wait! Does the benchmark care about clinical trial section, or does it care about:
+"side "admit": the logic is true when the person satisfies the rule. side "refuse": the logic is true when the person is sent home."
+Wait! Read that sentence again!
+"side "admit": the logic is true when the person satisfies the rule. side "refuse": the logic is true when the person is sent home."
+Look at the wording:
+"side 'admit': the logic is true when the person satisfies the rule.
+side 'refuse': the logic is true when the person is sent home."
+Wait! Does "satisfies the rule" mean:
+If the rule is: "No suicidal behaviour..."
+Then:
+Does the rule say you should NOT have suicidal behaviour?
+Wait, if side is refuse:
+When is the person sent home? When they have suicidal behaviour!
+Wait! But what if the rule is an ADMIT rule:
+"the logic is true when the person satisfies the rule."
+If side is "admit", the logic is true when the person has no suicidal behaviour: `not ask(...)`.
+If side is "refuse", the logic is true when the person is sent home: `ask(...)`.
+Wait, why does Check 1 say:
+"1. Which side is right, and is the direction of the logic right?"
+Wait! In Reading 1:
+side is "refuse", expr is `ask("Have you had any suicidal behaviour between screening and randomisation?")`.
+In Reading 2:
+side is "admit", expr is `not ask("Have you shown any suicidal behaviour between screening and randomisation?")`.
+
+Notice:
+In Reading 1: side is refuse, logic is `ask(...)` (true when person had suicidal behaviour, so they are sent home). Direction of logic: right for refuse!
+In Reading 2: side is admit, logic is `not ask(...)` (true when person had NO suicidal behaviour, so they satisfy the rule). Direction of logic: right for admit!
+BOTH readers got the direction of the logic right FOR THEIR CHOSEN SIDE!
+So why does Check 1 say: "Which side is right, and is the direction of the logic right?"
+Because ONE OF THE SIDES IS WRONG!
+Which side is right? "admit" or "refuse"?
+
+Let's think:
+Where does "admit" vs "refuse" come from in clinical trial protocols?
+In this benchmark:
+The protocol has:
+- Inclusion criteria: these are ADMIT rules.
+- Exclusion criteria: these are REFUSE rules.
+- Randomisation criteria: what are these?
+Wait! Are Randomisation

@@ -1,1 +1,20 @@
-{"why":"Reading 2 preserves the five-year window and the narrow skin-cancer exception, while Reading 1 misses non-exempt skin cancers.","rule":{"item":"20","side":"refuse","expr":"cancer_ever and not ask(\"Was it an adequately treated basal cell or squamous cell skin cancer?\") and ask(\"Is the cancer present now, or was it diagnosed within 5 years before screening?\")","label":"Current or recent malignancy","topic":"cancer","quotes":[{"text":"Has a concurrent malignancy or history of any malignancy within 5 years prior to screening, except for adequately treated basal cell or squamous cell skin cancer.","page":31}]}}
+```json
+{
+  "why": "Reading 1 correctly uses cancer_other_than_skin_ever to reflect the exemption for non-melanoma skin cancer and accurately asks about concurrent or 5-year history.",
+  "rules": [
+    {
+      "item": "20",
+      "side": "refuse",
+      "expr": "cancer_other_than_skin_ever and ask(\"Do you currently have this cancer or have you had it within the past 5 years?\")",
+      "label": "Cancer within past 5 years",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to screening, except for adequately treated basal cell or squamous cell skin cancer.",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}
+```

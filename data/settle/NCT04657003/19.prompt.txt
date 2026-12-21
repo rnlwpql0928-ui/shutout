@@ -107,40 +107,106 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "Have NYHA Functional Classification class IV CHF"
+p. 39: "Have a current or history of (within 3 months prior to randomization) treatment with medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers"
+p. 39: "imipramine"
+p. 39: "amitriptyline"
+p. 39: "mirtazapine"
+p. 39: "paroxetine"
+p. 39: "phenelzine"
+p. 39: "chlorpromazine"
+p. 39: "thioridazine"
+p. 39: "clozapine"
+p. 39: "olanzapine"
+p. 39: "valproic acid (and its derivatives), or"
+p. 39: "lithium"
+p. 39: "Note: Selective serotonin reuptake inhibitors (SSRIs) other than paroxetine are permitted. Antihyperglycemic medications (for example, sulfonylureas, thiazolidinediones) for the management of T2DM are permitted."
+p. 39: "Examples:"
 
 READING 1
-{
-  "item": "26",
+1. {
+  "item": "37",
   "side": "refuse",
-  "expr": "ask(\"Do you have NYHA Functional Classification class IV congestive heart failure?\")",
-  "label": "Class IV heart failure",
-  "topic": "heart",
+  "expr": "ask(\"Have you taken within 3 months prior to randomization any medication that may cause significant weight gain, such as a tricyclic antidepressant, atypical antipsychotic, or mood stabilizer, including imipramine, amitriptyline, mirtazapine, paroxetine, phenelzine, chlorpromazine, thioridazine, clozapine, olanzapine, valproic acid, or lithium?\")",
+  "label": "Weight-gain medication",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have NYHA Functional Classification class IV CHF",
-      "page": 38
+      "text": "Have a current or history of (within 3 months prior to randomization) treatment with medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers",
+      "page": 39
+    },
+    {
+      "text": "Examples:",
+      "page": 39
     }
   ]
 }
 
 READING 2
-{
-  "item": "26",
+1. {
+  "item": "37",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Do you have NYHA Class IV congestive heart failure?\")",
-  "label": "Severe Class IV heart failure",
-  "topic": "heart",
+  "expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"Are you taking, or have you taken within the last 3 months, any other medicine that may cause significant weight gain, such as tricyclic antidepressants, atypical antipsychotics, mood stabilizers, or valproic acid derivatives (not counting SSRIs other than paroxetine or diabetes medicines)?\")",
+  "label": "Takes medicines causing weight gain",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have NYHA Functional Classification class IV CHF",
-      "page": 38
+      "text": "Have a current or history of (within 3 months prior to randomization) treatment with medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers",
+      "page": 39
+    },
+    {
+      "text": "imipramine",
+      "page": 39
+    },
+    {
+      "text": "amitriptyline",
+      "page": 39
+    },
+    {
+      "text": "mirtazapine",
+      "page": 39
+    },
+    {
+      "text": "paroxetine",
+      "page": 39
+    },
+    {
+      "text": "phenelzine",
+      "page": 39
+    },
+    {
+      "text": "chlorpromazine",
+      "page": 39
+    },
+    {
+      "text": "thioridazine",
+      "page": 39
+    },
+    {
+      "text": "clozapine",
+      "page": 39
+    },
+    {
+      "text": "olanzapine",
+      "page": 39
+    },
+    {
+      "text": "valproic acid (and its derivatives), or",
+      "page": 39
+    },
+    {
+      "text": "lithium",
+      "page": 39
+    },
+    {
+      "text": "Note: Selective serotonin reuptake inhibitors (SSRIs) other than paroxetine are permitted. Antihyperglycemic medications (for example, sulfonylureas, thiazolidinediones) for the management of T2DM are permitted.",
+      "page": 39
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

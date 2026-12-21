@@ -107,68 +107,29 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 30: "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study. Exemptions from this criterion:"
-p. 30: "a. Women >2 years postmenopausal (defined as 1 year or longer since last menstrual period) AND more than 55 years of age."
-p. 30: "b. Postmenopausal women (as defined above) and less than 55 years of age with a negative pregnancy test within 24 hours of randomization."
-p. 30: "c. Women who are surgically sterilized at least 3 months prior to enrollment."
-p. 30: "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study."
+p. 31: "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:"
 
 READING 1
-{
-  "item": "10",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "not male and not (past_menopause and ask(\"Have you been postmenopausal for more than 2 years (1 year or longer since your last menstrual period)?\") and age > 55) and not (past_menopause and ask(\"Has it been 1 year or longer since your last menstrual period?\") and age < 55 and ask(\"Have you had a negative pregnancy test within 24 hours of randomization?\")) and not ask(\"Were you surgically sterilized at least 3 months ago?\") and not promise(\"Use at least two methods of highly effective contraception for the entire duration of the study\")",
-  "label": "Won't use two birth control methods",
-  "topic": "pregnancy",
+  "expr": "judge(\"Has any condition that could interfere with the conduct of the study\")",
+  "label": "Condition interfering with study conduct",
+  "topic": "opinion",
   "quotes": [
     {
-      "text": "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study. Exemptions from this criterion:",
-      "page": 30
-    },
-    {
-      "text": "a. Women >2 years postmenopausal (defined as 1 year or longer since last menstrual period) AND more than 55 years of age.",
-      "page": 30
-    },
-    {
-      "text": "b. Postmenopausal women (as defined above) and less than 55 years of age with a negative pregnancy test within 24 hours of randomization.",
-      "page": 30
-    },
-    {
-      "text": "c. Women who are surgically sterilized at least 3 months prior to enrollment.",
-      "page": 30
+      "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+      "page": 31
     }
   ]
 }
 
 READING 2
-{
-  "item": "4.3.10",
-  "side": "refuse",
-  "expr": "pregnant or breastfeeding or (not male and not ((age > 55 and past_menopause and ask(\"Have you been postmenopausal for more than 2 years?\")) or (past_menopause and age < 55 and ask(\"Did you have a negative pregnancy test within 24 hours of randomization?\")) or ask(\"Were you surgically sterilized at least 3 months before enrollment?\")) and ask(\"Are you of childbearing potential?\") and not promise(\"to use at least two methods of highly effective contraception (failure rate less than 1% per year) for the entire study\"))",
-  "label": "Pregnant, nursing, or no birth control",
-  "topic": "pregnancy",
-  "quotes": [
-    {
-      "text": "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study.",
-      "page": 30
-    },
-    {
-      "text": "a. Women >2 years postmenopausal (defined as 1 year or longer since last menstrual period) AND more than 55 years of age.",
-      "page": 30
-    },
-    {
-      "text": "b. Postmenopausal women (as defined above) and less than 55 years of age with a negative pregnancy test within 24 hours of randomization.",
-      "page": 30
-    },
-    {
-      "text": "c. Women who are surgically sterilized at least 3 months prior to enrollment.",
-      "page": 30
-    }
-  ]
-}
+This reader wrote no rule that overlaps these words.
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

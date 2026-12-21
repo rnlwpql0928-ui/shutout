@@ -1,1 +1,20 @@
-{"why":"The words require both therapy-free windows for admission; Reading 1 states this directly, while Reading 2 is its equivalent refusal-form negation.","rule":{"item":"6","side":"admit","expr":"ask(\"Have you been off intravenous heart failure therapy, including intravenous diuretics, for at least 12 hours before enrolment and 24 hours before randomisation?\")","label":"Off IV heart failure therapy","topic":"other_drugs","quotes":[{"text":"patients must be off intravenous heart failure therapy (including diuretics) for at least 12 hours prior to enrolment and 24 hours prior to randomisation.","page":31}]}}
+```json
+{
+  "why": "The criterion is an inclusion requirement stating what patients must be, so it belongs on the admit side rather than being converted into a refuse rule.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "admit",
+      "expr": "ask(\"Have you been off intravenous heart failure therapy, including intravenous diuretics, for at least 12 hours before enrolment and 24 hours before randomisation?\")",
+      "label": "Off IV heart failure therapy",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "patients must be off intravenous heart failure therapy (including diuretics) for at least 12 hours prior to enrolment and 24 hours prior to randomisation.",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}
+```

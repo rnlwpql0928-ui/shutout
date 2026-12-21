@@ -993,475 +993,529 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "the verdicts differ for 0.503 of people",
-      "a_index": 5,
-      "b_index": 5,
-      "a": {
-        "item": "6a",
-        "side": "refuse",
-        "expr": "not male and (pregnant or breastfeeding or ask(\"Are you intending to become pregnant or intending to breastfeed?\"))",
-        "label": "Pregnant, breastfeeding, or planning to",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
-            "page": 46
-          }
-        ]
-      },
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
-            "page": 46
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.503 of people; reading b only: 3 rules no pair used",
+      "a_index": [
+        5
+      ],
+      "b_index": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "a": [
+        {
+          "item": "6a",
+          "side": "refuse",
+          "expr": "not male and (pregnant or breastfeeding or ask(\"Are you intending to become pregnant or intending to breastfeed?\"))",
+          "label": "Pregnant, breastfeeding, or planning to",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+              "page": 46
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Are you intending to become pregnant during the study?\")",
+          "label": "Intends pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Are you intending to breastfeed during the study?\")",
+          "label": "Intends breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+              "page": 46
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 6,
-      "a": null,
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
-            "page": 46
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        6
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "6b",
+          "side": "admit",
+          "expr": "male or past_menopause or promise(\"Use contraception consistent with protocol and local requirements\")",
+          "label": "Agrees to use birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Contraceptive use by participants should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies. For the contraception requirements of this protocol for WOCBP, see Section 10.4.",
+              "page": 46
+            },
+            {
+              "text": "No male contraception is required except in compliance with specific local government study requirements.",
+              "page": 46
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "03",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 7,
-      "a": null,
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "ask(\"Are you intending to become pregnant during the study?\")",
-        "label": "Intends pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
-            "page": 46
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.893 of people",
+      "a_index": [
+        9
+      ],
+      "b_index": [
+        12
+      ],
+      "a": [
+        {
+          "item": "9a",
+          "side": "refuse",
+          "expr": "likely_type1_diabetes or (diabetes and ask(\"Do you have any type of diabetes other than type 2 diabetes?\"))",
+          "label": "Type 1 or other diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have T1D",
+              "page": 47
+            },
+            {
+              "text": "or any other types of diabetes except T2D.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
+          "label": "Ketoacidosis or hyperosmolar coma",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 8,
-      "a": null,
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "ask(\"Are you intending to breastfeed during the study?\")",
-        "label": "Intends breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
-            "page": 46
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.999 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        10
+      ],
+      "b_index": [
+        11,
+        13
+      ],
+      "a": [
+        {
+          "item": "9b",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
+          "label": "Past ketoacidosis or diabetic coma",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "history of ketoacidosis or hyperosmolar state/coma",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "likely_type1_diabetes",
+          "label": "Type 1 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Do you have any type of diabetes other than type 2?\")",
+          "label": "Other type of diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 6,
-      "b_index": null,
-      "a": {
-        "item": "6b",
-        "side": "admit",
-        "expr": "male or past_menopause or promise(\"Use contraception consistent with protocol and local requirements\")",
-        "label": "Agrees to use birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Contraceptive use by participants should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies. For the contraception requirements of this protocol for WOCBP, see Section 10.4.",
-            "page": 46
-          },
-          {
-            "text": "No male contraception is required except in compliance with specific local government study requirements.",
-            "page": 46
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.977 of people",
+      "a_index": [
+        12
+      ],
+      "b_index": [
+        15
+      ],
+      "a": [
+        {
+          "item": "11",
+          "side": "refuse",
+          "expr": "diabetic_eye_disease and ask(\"Are you currently receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
+          "label": "Treated diabetic eye disease",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "11",
+          "side": "refuse",
+          "expr": "ask(\"Are you receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
+          "label": "Eye treatment for diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema (for example, laser photocoagulation or intravitreal injections of anti-vascular endothelial growth factor inhibitors).",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the verdicts differ for 0.893 of people",
-      "a_index": 9,
-      "b_index": 12,
-      "a": {
-        "item": "9a",
-        "side": "refuse",
-        "expr": "likely_type1_diabetes or (diabetes and ask(\"Do you have any type of diabetes other than type 2 diabetes?\"))",
-        "label": "Type 1 or other diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have T1D",
-            "page": 47
-          },
-          {
-            "text": "or any other types of diabetes except T2D.",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
-        "label": "Ketoacidosis or hyperosmolar coma",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.832 of people",
+      "a_index": [
+        18
+      ],
+      "b_index": [
+        21
+      ],
+      "a": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "egfr < 15 or (on_any_diabetes_drug and ask(\"Is your eGFR too low to take your current oral diabetes medicine according to its prescribing label?\"))",
+          "label": "Kidney function too low",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Have an eGFR <15 mL/min/1.73 m2",
+              "page": 48
+            },
+            {
+              "text": "or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "egfr < 15 or ask(\"Does your eGFR level forbid you from taking your current oral diabetes medicine according to its label in your country?\")",
+          "label": "Kidneys too weak",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology cystatin-C equation, as determined by central laboratory at Visit 1 or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "the verdicts differ for 0.999 of people",
-      "a_index": 10,
-      "b_index": 11,
-      "a": {
-        "item": "9b",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
-        "label": "Past ketoacidosis or diabetic coma",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "history of ketoacidosis or hyperosmolar state/coma",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "likely_type1_diabetes",
-        "label": "Type 1 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.975 of people",
+      "a_index": [
+        25
+      ],
+      "b_index": [
+        28
+      ],
+      "a": [
+        {
+          "item": "20d",
+          "side": "refuse",
+          "expr": "angina and ask(\"Have you had unstable angina within the past 90 days?\")",
+          "label": "Unstable angina in past 90 days",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
+              "page": 48
+            },
+            {
+              "text": "Unstable angina, or",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ask(\"Have you had unstable angina in the 90 days before Visit 1?\")",
+          "label": "Recent unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Unstable angina, or",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 13,
-      "a": null,
-      "b": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Do you have any type of diabetes other than type 2?\")",
-        "label": "Other type of diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": [
+        27
+      ],
+      "b_index": [
+        30
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Do you have New York Heart Association functional classification IV congestive heart failure?\")",
+          "label": "Severe Class IV heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have New York Heart Association functional classification IV congestive heart failure.",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "ask(\"Has a doctor said you have NYHA class IV heart failure?\")",
+          "label": "NYHA class IV heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have New York Heart Association functional classification IV congestive heart failure.",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "the verdicts differ for 0.977 of people",
-      "a_index": 12,
-      "b_index": 15,
-      "a": {
-        "item": "11",
-        "side": "refuse",
-        "expr": "diabetic_eye_disease and ask(\"Are you currently receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
-        "label": "Treated diabetic eye disease",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "11",
-        "side": "refuse",
-        "expr": "ask(\"Are you receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
-        "label": "Eye treatment for diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema (for example, laser photocoagulation or intravitreal injections of anti-vascular endothelial growth factor inhibitors).",
-            "page": 47
-          }
-        ]
-      }
+      "why": "reading a failed check: quote 1 absent on page 50 and the next page",
+      "a_index": [
+        45
+      ],
+      "b_index": [
+        48
+      ],
+      "a": [
+        {
+          "item": "31b",
+          "side": "refuse",
+          "expr": "ask(\"Have you answered yes to any suicide-related behavior on the Suicidal Behavior portion of the C-SSRS within the past month?\")",
+          "label": "Recent suicidal behavior on C-SSRS",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "0E4 0=BF4A43 PH4BQ C> 0=H >5 C74 BD82834-A4;0C43 1470E8>AB >= C74 PSuicidal B470E8>AQ",
+              "page": 50
+            },
+            {
+              "text": "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
+              "page": 50
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "31",
+          "side": "refuse",
+          "expr": "ask(\"In the past month, did you answer yes to any part of the Suicidal Behavior section of the C-SSRS?\")",
+          "label": "Recent suicidal behaviour",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
+              "page": 50
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "the verdicts differ for 0.832 of people",
-      "a_index": 18,
-      "b_index": 21,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "egfr < 15 or (on_any_diabetes_drug and ask(\"Is your eGFR too low to take your current oral diabetes medicine according to its prescribing label?\"))",
-        "label": "Kidney function too low",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Have an eGFR <15 mL/min/1.73 m2",
-            "page": 48
-          },
-          {
-            "text": "or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "egfr < 15 or ask(\"Does your eGFR level forbid you from taking your current oral diabetes medicine according to its label in your country?\")",
-        "label": "Kidneys too weak",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology cystatin-C equation, as determined by central laboratory at Visit 1 or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
-            "page": 48
-          }
-        ]
-      }
+      "why": "reading a failed check: quote 2 absent on page 50 and the next page",
+      "a_index": [
+        46
+      ],
+      "b_index": [
+        49
+      ],
+      "a": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator's opinion, does the person have any other condition, unwillingness, or inability that might jeopardize their safety or compliance with the protocol?\")",
+          "label": "Doctor sees safety or compliance risk",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
+              "page": 50
+            },
+            {
+              "text": "2A8C4A80  F7827 8= C74 8=E4BC860C>ARB >?8=8>=  <867C 94>?0A38I4 C74 ?0AC828?0=CRB B054CH  5>A",
+              "page": 50
+            },
+            {
+              "text": "example, hypersensitivity or contraindication) or compliance with the protocol (for example, recreational drug use or alcohol abuse).",
+              "page": 50
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator's judgment, does any other condition, unwillingness or inability put your safety or your compliance with the protocol at risk?\")",
+          "label": "Anything putting safety at risk",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
+              "page": 50
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "the verdicts differ for 0.975 of people",
-      "a_index": 25,
-      "b_index": 28,
-      "a": {
-        "item": "20d",
-        "side": "refuse",
-        "expr": "angina and ask(\"Have you had unstable angina within the past 90 days?\")",
-        "label": "Unstable angina in past 90 days",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
-            "page": 48
-          },
-          {
-            "text": "Unstable angina, or",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ask(\"Have you had unstable angina in the 90 days before Visit 1?\")",
-        "label": "Recent unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Unstable angina, or",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "the verdicts differ for 0.973 of people",
-      "a_index": 27,
-      "b_index": 30,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Do you have New York Heart Association functional classification IV congestive heart failure?\")",
-        "label": "Severe Class IV heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have New York Heart Association functional classification IV congestive heart failure.",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "ask(\"Has a doctor said you have NYHA class IV heart failure?\")",
-        "label": "NYHA class IV heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have New York Heart Association functional classification IV congestive heart failure.",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "13",
-      "why": "reading a failed check: quote 1 absent on page 50 and the next page",
-      "a_index": 45,
-      "b_index": 48,
-      "a": {
-        "item": "31b",
-        "side": "refuse",
-        "expr": "ask(\"Have you answered yes to any suicide-related behavior on the Suicidal Behavior portion of the C-SSRS within the past month?\")",
-        "label": "Recent suicidal behavior on C-SSRS",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "0E4 0=BF4A43 PH4BQ C> 0=H >5 C74 BD82834-A4;0C43 1470E8>AB >= C74 PSuicidal B470E8>AQ",
-            "page": 50
-          },
-          {
-            "text": "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
-            "page": 50
-          }
-        ]
-      },
-      "b": {
-        "item": "31",
-        "side": "refuse",
-        "expr": "ask(\"In the past month, did you answer yes to any part of the Suicidal Behavior section of the C-SSRS?\")",
-        "label": "Recent suicidal behaviour",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
-            "page": 50
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
-      "why": "reading a failed check: quote 2 absent on page 50 and the next page",
-      "a_index": 46,
-      "b_index": 49,
-      "a": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "judge(\"In the investigator's opinion, does the person have any other condition, unwillingness, or inability that might jeopardize their safety or compliance with the protocol?\")",
-        "label": "Doctor sees safety or compliance risk",
-        "topic": "opinion",
-        "quotes": [
-          {
-            "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
-            "page": 50
-          },
-          {
-            "text": "2A8C4A80  F7827 8= C74 8=E4BC860C>ARB >?8=8>=  <867C 94>?0A38I4 C74 ?0AC828?0=CRB B054CH  5>A",
-            "page": 50
-          },
-          {
-            "text": "example, hypersensitivity or contraindication) or compliance with the protocol (for example, recreational drug use or alcohol abuse).",
-            "page": 50
-          }
-        ]
-      },
-      "b": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "judge(\"In the investigator's judgment, does any other condition, unwillingness or inability put your safety or your compliance with the protocol at risk?\")",
-        "label": "Anything putting safety at risk",
-        "topic": "opinion",
-        "quotes": [
-          {
-            "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
-            "page": 50
-          }
-        ]
-      }
-    },
-    {
-      "nn": "15",
-      "why": "reading a failed check: quote 2 absent on page 50 and the next page",
-      "a_index": 51,
-      "b_index": 53,
-      "a": {
-        "item": "36b",
-        "side": "refuse",
-        "expr": "(on_insulin or ask(\"Have you used insulin therapy within the past 90 days?\")) and not ask(\"Was your insulin use only for gestational diabetes or acute, temporary use such as for acute illness, hospitalization, or elective surgery?\")",
-        "label": "Insulin use in past 90 days",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes or acute, temporary use of",
-            "page": 50
-          },
-          {
-            "text": "8=BD;8=  K   30HB   5>A 4G0<?;4  5>A 02DC4 8;;=4BB  7>B?8C0;8I0C8>=  4;42C8E4 BDA64AH.",
-            "page": 50
-          }
-        ]
-      },
-      "b": {
-        "item": "36",
-        "side": "refuse",
-        "expr": "ask(\"Have you taken any prohibited glucose-lowering medicine within 90 days of Visit 1, or had insulin therapy within 90 days before Visit 1, other than for gestational diabetes?\")",
-        "label": "Recent prohibited diabetes drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1, or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes",
-            "page": 50
-          }
-        ]
-      }
-    },
-    {
-      "nn": "16",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 50,
-      "b_index": null,
-      "a": {
-        "item": "36a",
-        "side": "refuse",
-        "expr": "ask(\"Have you taken any prohibited glucose-lowering medications within the past 90 days?\")",
-        "label": "Recent prohibited diabetes medicines",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1,",
-            "page": 50
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a failed check: quote 2 absent on page 50 and the next page; reading a only: the other reader found no such rule",
+      "a_index": [
+        50,
+        51
+      ],
+      "b_index": [
+        53
+      ],
+      "a": [
+        {
+          "item": "36a",
+          "side": "refuse",
+          "expr": "ask(\"Have you taken any prohibited glucose-lowering medications within the past 90 days?\")",
+          "label": "Recent prohibited diabetes medicines",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1,",
+              "page": 50
+            }
+          ]
+        },
+        {
+          "item": "36b",
+          "side": "refuse",
+          "expr": "(on_insulin or ask(\"Have you used insulin therapy within the past 90 days?\")) and not ask(\"Was your insulin use only for gestational diabetes or acute, temporary use such as for acute illness, hospitalization, or elective surgery?\")",
+          "label": "Insulin use in past 90 days",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes or acute, temporary use of",
+              "page": 50
+            },
+            {
+              "text": "8=BD;8=  K   30HB   5>A 4G0<?;4  5>A 02DC4 8;;=4BB  7>B?8C0;8I0C8>=  4;42C8E4 BDA64AH.",
+              "page": 50
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "36",
+          "side": "refuse",
+          "expr": "ask(\"Have you taken any prohibited glucose-lowering medicine within 90 days of Visit 1, or had insulin therapy within 90 days before Visit 1, other than for gestational diabetes?\")",
+          "label": "Recent prohibited diabetes drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1, or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes",
+              "page": 50
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -405,28 +405,6 @@
     },
     {
       "source": "b",
-      "a_index": 29,
-      "b_index": 26,
-      "rule": {
-        "item": "15a",
-        "side": "refuse",
-        "expr": "ask(\"Are you unable to communicate or cooperate with the investigator?\")",
-        "label": "Cannot communicate or cooperate",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
-            "page": 31
-          },
-          {
-            "text": "Subjects who are unable to communicate or to cooperate with the investigator.",
-            "page": 31
-          }
-        ]
-      }
-    },
-    {
-      "source": "b",
       "a_index": 30,
       "b_index": 27,
       "rule": {
@@ -527,235 +505,305 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "the verdicts differ for 0.973 of people",
-      "a_index": 12,
-      "b_index": 12,
-      "a": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Is your heart failure New York Heart Association (NYHA) class IV?\")",
-        "label": "Severe class IV heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "New York Heart Association (NYHA) class IV heart failure",
-            "page": 30
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Do you have NYHA class IV heart failure?\") or ask(\"Was your last known left ventricular ejection fraction less than 25%?\")",
-        "label": "Severe heart failure or weak pump",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "New York Heart Association (NYHA) class IV heart failure or last known left ventricular ejection fraction <25%.",
-            "page": 30
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.973 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        12,
+        13
+      ],
+      "b_index": [
+        12
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Is your heart failure New York Heart Association (NYHA) class IV?\")",
+          "label": "Severe class IV heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "New York Heart Association (NYHA) class IV heart failure",
+              "page": 30
+            }
+          ]
+        },
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Was your last known left ventricular ejection fraction below 25%?\")",
+          "label": "Very weak heart pumping",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "last known left ventricular ejection fraction <25%.",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Do you have NYHA class IV heart failure?\") or ask(\"Was your last known left ventricular ejection fraction less than 25%?\")",
+          "label": "Severe heart failure or weak pump",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "New York Heart Association (NYHA) class IV heart failure or last known left ventricular ejection fraction <25%.",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 13,
-      "b_index": null,
-      "a": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Was your last known left ventricular ejection fraction below 25%?\")",
-        "label": "Very weak heart pumping",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "last known left ventricular ejection fraction <25%.",
-            "page": 30
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a failed check: 1 is absent from the quotes; reading b failed check: 1 is absent from the quotes",
+      "a_index": [
+        16
+      ],
+      "b_index": [
+        15
+      ],
+      "a": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
+          "label": "Severe uncontrolled high blood pressure",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
+          "label": "Blood pressure very high",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading a failed check: 1 is absent from the quotes; reading b failed check: 1 is absent from the quotes",
-      "a_index": 16,
-      "b_index": 15,
-      "a": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
-        "label": "Severe uncontrolled high blood pressure",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
-            "page": 30
-          }
-        ]
-      },
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
-        "label": "Blood pressure very high",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
-            "page": 30
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.021 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        17,
+        18
+      ],
+      "b_index": [
+        16
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known current infectious, neoplastic, or metabolic liver disease?\")",
+          "label": "Active liver disease",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
+              "page": 30
+            }
+          ]
+        },
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "(alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is this liver lab elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\")",
+          "label": "High liver enzymes or bilirubin",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "unexplained elevations in alanine aminotransferase (ALT), aspartate aminotransferase (AST), >3x the upper limit of normal (ULN), or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "liver_disease_now or hepatitis_b_now or hepatitis_c_now or (alt_x_upper_limit > 3 and ask(\"Was the high ALT confirmed by a repeat abnormal measurement at least 1 week later?\")) or (ast_x_upper_limit > 3 and ask(\"Was the high AST confirmed by a repeat abnormal measurement at least 1 week later?\")) or (bilirubin_x_upper_limit > 2 and ask(\"Was the high bilirubin confirmed by a repeat abnormal measurement at least 1 week later?\"))",
+          "label": "Active liver disease",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
+              "page": 30
+            },
+            {
+              "text": "unexplained elevations in alanine aminotransferase (ALT)",
+              "page": 30
+            },
+            {
+              "text": ">3x the upper limit of normal (ULN)",
+              "page": 30
+            },
+            {
+              "text": "total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "the verdicts differ for 0.021 of people",
-      "a_index": 17,
-      "b_index": 16,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known current infectious, neoplastic, or metabolic liver disease?\")",
-        "label": "Active liver disease",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
-            "page": 30
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "liver_disease_now or hepatitis_b_now or hepatitis_c_now or (alt_x_upper_limit > 3 and ask(\"Was the high ALT confirmed by a repeat abnormal measurement at least 1 week later?\")) or (ast_x_upper_limit > 3 and ask(\"Was the high AST confirmed by a repeat abnormal measurement at least 1 week later?\")) or (bilirubin_x_upper_limit > 2 and ask(\"Was the high bilirubin confirmed by a repeat abnormal measurement at least 1 week later?\"))",
-        "label": "Active liver disease",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
-            "page": 30
-          },
-          {
-            "text": "unexplained elevations in alanine aminotransferase (ALT)",
-            "page": 30
-          },
-          {
-            "text": ">3x the upper limit of normal (ULN)",
-            "page": 30
-          },
-          {
-            "text": "total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
-            "page": 30
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.054 of people",
+      "a_index": [
+        21
+      ],
+      "b_index": [
+        20
+      ],
+      "a": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "not male and pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Females who are pregnant",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Females who are pregnant or nursing",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 18,
-      "b_index": null,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "(alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is this liver lab elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\")",
-        "label": "High liver enzymes or bilirubin",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "unexplained elevations in alanine aminotransferase (ALT), aspartate aminotransferase (AST), >3x the upper limit of normal (ULN), or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
-            "page": 30
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.054 of people",
+      "a_index": [
+        22
+      ],
+      "b_index": [
+        19
+      ],
+      "a": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "not male and breastfeeding",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Females who are pregnant or nursing",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Females who are pregnant or nursing",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the verdicts differ for 0.054 of people",
-      "a_index": 21,
-      "b_index": 20,
-      "a": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "not male and pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Females who are pregnant",
-            "page": 30
-          }
-        ]
-      },
-      "b": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Females who are pregnant or nursing",
-            "page": 30
-          }
-        ]
-      }
-    },
-    {
-      "nn": "07",
-      "why": "the verdicts differ for 0.054 of people",
-      "a_index": 22,
-      "b_index": 19,
-      "a": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "not male and breastfeeding",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Females who are pregnant or nursing",
-            "page": 30
-          }
-        ]
-      },
-      "b": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Females who are pregnant or nursing",
-            "page": 30
-          }
-        ]
-      }
-    },
-    {
-      "nn": "08",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 28,
-      "b_index": null,
-      "a": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "judge(\"any condition that could interfere with the conduct of the study\")",
-        "label": "Condition interfering with study conduct",
-        "topic": "opinion",
-        "quotes": [
-          {
-            "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        28,
+        29
+      ],
+      "b_index": [
+        26
+      ],
+      "a": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "judge(\"any condition that could interfere with the conduct of the study\")",
+          "label": "Condition interfering with study conduct",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "15a",
+          "side": "refuse",
+          "expr": "judge(\"unable to communicate or cooperate with the investigator\")",
+          "label": "Unable to communicate or cooperate",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+              "page": 31
+            },
+            {
+              "text": "Subjects who are unable to communicate or to cooperate with the investigator.",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "15a",
+          "side": "refuse",
+          "expr": "ask(\"Are you unable to communicate or cooperate with the investigator?\")",
+          "label": "Cannot communicate or cooperate",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
+              "page": 31
+            },
+            {
+              "text": "Subjects who are unable to communicate or to cooperate with the investigator.",
+              "page": 31
+            }
+          ]
+        }
+      ]
     }
   ]
 }

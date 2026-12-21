@@ -107,41 +107,46 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 47: "history of ketoacidosis or hyperosmolar state/coma"
-p. 47: "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D."
+p. 48: "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:"
+p. 48: "Unstable angina, or"
 
 READING 1
-{
-  "item": "9b",
+1. {
+  "item": "20d",
   "side": "refuse",
-  "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
-  "label": "Past ketoacidosis or diabetic coma",
-  "topic": "diabetes",
+  "expr": "angina and ask(\"Have you had unstable angina within the past 90 days?\")",
+  "label": "Unstable angina in past 90 days",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "history of ketoacidosis or hyperosmolar state/coma",
-      "page": 47
+      "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
+      "page": 48
+    },
+    {
+      "text": "Unstable angina, or",
+      "page": 48
     }
   ]
 }
 
 READING 2
-{
-  "item": "9",
+1. {
+  "item": "20",
   "side": "refuse",
-  "expr": "likely_type1_diabetes",
-  "label": "Type 1 diabetes",
-  "topic": "diabetes",
+  "expr": "ask(\"Have you had unstable angina in the 90 days before Visit 1?\")",
+  "label": "Recent unstable angina",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
-      "page": 47
+      "text": "Unstable angina, or",
+      "page": 48
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

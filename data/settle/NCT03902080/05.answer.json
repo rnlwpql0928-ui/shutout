@@ -1,1 +1,32 @@
-{"why":"The quoted rule is real and directly excludes a resting pulse above 100 beats/min.","rule":{"item":"24","side":"refuse","expr":"resting_pulse > 100","label":"Resting pulse over 100 beats/min","topic":"heart","quotes":[{"text":"has a resting heart rate (by pulse) > 100 beats per minute.","page":31}]}}
+who is not let in by the words?
+4. Are exceptions, time windows, "and" and "or" as in the words?
+5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule."
+
+Look at check 6 again very carefully:
+"6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule."
+Why is check 6 phrased this way?
+"One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it."
+Notice: "One numbered item"!
+If an item in the protocol is item 25, and it has parts (a, b, c), it is "One numbered item", so its item identifier is "25", NOT "25b"!
+Wait, if it were "25", why does check 6 say:
+"One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule."
+Wait! If check 6 says "One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it",
+could it be that Reading 1 named it "25b" because Reading 1 made part b its own rule, whereas the item number is 25?
+Wait, but if 25 had alternatives, then where is part a?
+Part a is NOT in the words given to us!
+Wait, what if part a and part b are NOT alternatives, but separate items in the protocol?
+Wait, what if item 25 IS the item number?
+Let's look at Reading 2:
+Reading 2 has:
+`"item": "25"`
+Reading 1 has:
+`"item": "25b"`
+
+Wait, let's look at other differences:
+Look at Reading 2's expr:
+`blood_pressure_drug_kinds > 0 and not ask("Have you been on stable doses of your blood pressure medicines for at least 3 months?")`
+Look at Reading 1's expr:
+`blood_pressure_drug_kinds >= 1 and not ask("Have you been on stable doses of your blood pressure medicines for at least 3 months before screening?")`
+
+Look at check

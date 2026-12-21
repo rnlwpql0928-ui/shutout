@@ -1,1 +1,24 @@
-{"why":"Intending to breastfeed is an exclusion distinct from current breastfeeding, so an affirmative answer correctly triggers refusal.","rule":{"item":"4","side":"refuse","expr":"ask(\"Are you intending to breastfeed during the study?\")","label":"Plans to breastfeed","topic":"pregnancy","quotes":[{"text":"or intending to breastfeed.","page":72}]}}
+```json
+{
+  "why": "Alternative exclusion conditions within a single numbered item must be combined into one refuse rule using 'or'.",
+  "rules": [
+    {
+      "item": "12",
+      "side": "refuse",
+      "expr": "ask(\"Do you have obesity induced by other endocrinologic disorders, for example Cushing syndrome?\") or ask(\"Have you been diagnosed with monogenetic or syndromic forms of obesity, for example Melanocortin 4 Receptor deficiency or Prader Willi Syndrome?\")",
+      "label": "Secondary or syndromic obesity",
+      "topic": "weight",
+      "quotes": [
+        {
+          "text": "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome",
+          "page": 73
+        },
+        {
+          "text": "or diagnosed monogenetic or syndromic forms of obesity, for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome.",
+          "page": 73
+        }
+      ]
+    }
+  ]
+}
+```

@@ -107,28 +107,79 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 51: "Have obesity induced by other endocrinologic disorders (for example, Cushing Syndrome)"
+p. 52: "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease"
+p. 52: "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range"
+p. 52: "alanine aminotransferase (ALT) level >3.0X the upper limit of normal (ULN) for the reference range"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "15a",
+1. {
+  "item": "23",
   "side": "refuse",
-  "expr": "ask(\"Is your obesity caused by another hormone disorder, such as Cushing syndrome?\")",
-  "label": "Obesity from hormone disorder",
-  "topic": "other_illness",
+  "expr": "(liver_disease_now and not ask(\"Is your liver disease only nonalcoholic fatty liver disease?\")) or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+  "label": "Other liver disease symptoms",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Have obesity induced by other endocrinologic disorders (for example, Cushing Syndrome)",
-      "page": 51
+      "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+      "page": 52
+    },
+    {
+      "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range",
+      "page": 52
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "23",
+  "side": "refuse",
+  "expr": "alt_x_upper_limit > 3.0",
+  "label": "ALT liver enzyme too high",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "alanine aminotransferase (ALT) level >3.0X the upper limit of normal (ULN) for the reference range",
+      "page": 52
+    }
+  ]
+}
+
+READING 2
+1. {
+  "item": "23b",
+  "side": "refuse",
+  "expr": "ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+  "label": "Other liver disease signs",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+      "page": 52
+    }
+  ]
+}
+
+2. {
+  "item": "23c",
+  "side": "refuse",
+  "expr": "alt_x_upper_limit > 3.0",
+  "label": "Liver enzyme ALT too high",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "alanine aminotransferase (ALT) level >3.0X the upper limit of normal (ULN) for the reference range",
+      "page": 52
+    },
+    {
+      "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range",
+      "page": 52
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

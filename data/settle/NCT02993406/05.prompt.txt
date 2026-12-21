@@ -107,43 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 39: "Documented history of CVD (ie, secondary prevention)"
-p. 39: "Coronary artery disease, defined by:"
-p. 39: "Symptomatic peripheral arterial disease (PAD), defined by"
-p. 40: "Cerebrovascular atherosclerotic disease defined by:"
+p. 40: "Renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome, including estimated glomerular filtration rate (eGFR; using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73 m2 at Week -5 (Visit S1)."
 
 READING 1
-{
-  "item": "7.1-7a",
-  "side": "admit",
-  "expr": "ask(\"Do you have documented coronary artery disease, symptomatic peripheral arterial disease, or cerebrovascular atherosclerotic disease as defined by the study?\")",
-  "label": "Documented heart or vessel disease",
-  "topic": "heart",
+1. {
+  "item": "7.2-2",
+  "side": "refuse",
+  "expr": "ask(\"Have you been diagnosed with nephritic or nephrotic syndrome?\") or ask(\"Has your eGFR using the MDRD formula been below 30 mL/min/1.73 m2?\")",
+  "label": "Kidney disease or low eGFR",
+  "topic": "kidney",
   "quotes": [
     {
-      "text": "Documented history of CVD (ie, secondary prevention)",
-      "page": 39
-    },
-    {
-      "text": "Coronary artery disease, defined by:",
-      "page": 39
-    },
-    {
-      "text": "Symptomatic peripheral arterial disease (PAD), defined by",
-      "page": 39
-    },
-    {
-      "text": "Cerebrovascular atherosclerotic disease defined by:",
+      "text": "Renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome, including estimated glomerular filtration rate (eGFR; using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73 m2 at Week -5 (Visit S1).",
       "page": 40
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "2",
+  "side": "refuse",
+  "expr": "egfr < 30 or ask(\"Do you have renal dysfunction, nephritic syndrome, or nephrotic syndrome?\")",
+  "label": "Weak kidneys or kidney disease",
+  "topic": "kidney",
+  "quotes": [
+    {
+      "text": "Renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome, including estimated glomerular filtration rate (eGFR; using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73 m2 at Week -5 (Visit S1).",
+      "page": 40
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

@@ -1,1 +1,20 @@
-{"why":"Only men with partners of childbearing potential who refuse reliable contraception for the stated period are sent home.","rule":{"item":"4a","side":"refuse","expr":"male and ask(\"Do you have a partner of childbearing potential?\") and not promise(\"Use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection\")","label":"Male unwilling to use contraception","topic":"pregnancy","quotes":[{"text":"Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection","page":34}]}}
+```json
+{
+  "why": "The criterion is phrased as an inclusion requirement ('should be willing to'), so side is admit rather than refuse.",
+  "rules": [
+    {
+      "item": "4a",
+      "side": "admit",
+      "expr": "not male or not ask(\"Do you have a partner of childbearing potential?\") or promise(\"use reliable contraceptive methods throughout the study and for 4 months after the last injection\")",
+      "label": "male partner contraception requirement",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
+```

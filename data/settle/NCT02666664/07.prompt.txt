@@ -107,41 +107,168 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "Note: Also excluded are renally impaired patients receiving an average daily dose of simvastatin 40 mg with eGFR below <45 mL/min/1.73 m2."
-p. 35: "renally impaired patients receiving an average daily dose of simvastatin 40 mg with eGFR below <45 mL/min/1.73 m2"
+p. 35: "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI,"
+p. 35: "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)"
+p. 35: "unstable angina leading to hospitalization,"
+p. 35: "uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening),"
+p. 35: "CABG, PCI,"
+p. 35: "carotid surgery or stenting,"
+p. 35: "endovascular procedure or surgical intervention for peripheral vascular disease"
+p. 35: "cerebrovascular accident, transient ischemic attack (TIA),"
+p. 35: "plans to undergo a major surgical or interventional procedure (eg, PCI, CABG, carotid or peripheral revascularization)."
+p. 35: "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI, unstable angina leading to hospitalization"
+p. 35: "CABG, PCI, carotid surgery or stenting, cerebrovascular accident, transient ischemic attack (TIA)"
+p. 35: "plans to undergo a major surgical or interventional procedure"
 
 READING 1
-{
-  "item": "2",
+1. {
+  "item": "6",
   "side": "refuse",
-  "expr": "egfr<45 and takes(\"simvastatin\",\"simvastatin\")",
-  "label": "Weak kidneys plus simvastatin 40 mg",
-  "topic": "kidney",
+  "expr": "ask(\"In the 3 months before screening (or between screening and randomization), have you had a heart attack, unstable angina leading to hospitalization, uncontrolled symptomatic arrhythmia (or an arrhythmia medicine started or dose changed), CABG, PCI, carotid surgery or stenting, stroke, TIA, a procedure for peripheral vascular disease, or do you plan a major surgical or interventional procedure?\")",
+  "label": "Recent heart or stroke event",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "renally impaired patients receiving an average daily dose of simvastatin 40 mg with eGFR below <45 mL/min/1.73 m2",
+      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI, unstable angina leading to hospitalization",
+      "page": 35
+    },
+    {
+      "text": "CABG, PCI, carotid surgery or stenting, cerebrovascular accident, transient ischemic attack (TIA)",
+      "page": 35
+    },
+    {
+      "text": "plans to undergo a major surgical or interventional procedure",
       "page": 35
     }
   ]
 }
 
 READING 2
-{
-  "item": "7.2.2",
+1. {
+  "item": "7.2.6",
   "side": "refuse",
-  "expr": "egfr < 45 and takes(\"simvastatin\") and ask(\"Do you take an average daily dose of 40 mg of simvastatin?\")",
-  "label": "Simvastatin 40 mg with weak kidneys",
-  "topic": "kidney",
+  "expr": "heart_attack_ever and ask(\"Have you had a heart attack within the last 3 months?\")",
+  "label": "Heart attack in last 3 months",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Note: Also excluded are renally impaired patients receiving an average daily dose of simvastatin 40 mg with eGFR below <45 mL/min/1.73 m2.",
+      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI,",
       "page": 35
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "7.2.6",
+  "side": "refuse",
+  "expr": "angina and ask(\"Have you had unstable angina leading to hospitalization within the last 3 months?\")",
+  "label": "Hospitalized for unstable angina recently",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)",
+      "page": 35
+    },
+    {
+      "text": "unstable angina leading to hospitalization,",
+      "page": 35
+    }
+  ]
+}
+
+3. {
+  "item": "7.2.6",
+  "side": "refuse",
+  "expr": "ask(\"Have you had an uncontrolled, symptomatic cardiac arrhythmia within the last 3 months, or started or changed the dose of an arrhythmia medication within the last 3 months?\")",
+  "label": "Recent unstable heart rhythm problem",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)",
+      "page": 35
+    },
+    {
+      "text": "uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening),",
+      "page": 35
+    }
+  ]
+}
+
+4. {
+  "item": "7.2.6",
+  "side": "refuse",
+  "expr": "ask(\"Have you had heart bypass surgery (CABG) or a coronary stent or angioplasty (PCI) within the last 3 months?\")",
+  "label": "Heart bypass or stent recently",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)",
+      "page": 35
+    },
+    {
+      "text": "CABG, PCI,",
+      "page": 35
+    }
+  ]
+}
+
+5. {
+  "item": "7.2.6",
+  "side": "refuse",
+  "expr": "ask(\"Have you had carotid surgery or stenting, or an endovascular or surgical procedure for peripheral vascular disease, within the last 3 months?\")",
+  "label": "Recent carotid or leg vessel surgery",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)",
+      "page": 35
+    },
+    {
+      "text": "carotid surgery or stenting,",
+      "page": 35
+    },
+    {
+      "text": "endovascular procedure or surgical intervention for peripheral vascular disease",
+      "page": 35
+    }
+  ]
+}
+
+6. {
+  "item": "7.2.6",
+  "side": "refuse",
+  "expr": "(stroke_ever and ask(\"Have you had a stroke within the last 3 months?\")) or ask(\"Have you had a transient ischemic attack (TIA) within the last 3 months?\")",
+  "label": "Stroke or mini-stroke in 3 months",
+  "topic": "stroke",
+  "quotes": [
+    {
+      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)",
+      "page": 35
+    },
+    {
+      "text": "cerebrovascular accident, transient ischemic attack (TIA),",
+      "page": 35
+    }
+  ]
+}
+
+7. {
+  "item": "7.2.6",
+  "side": "refuse",
+  "expr": "ask(\"Do you plan to undergo a major surgical or interventional procedure such as PCI, CABG, or carotid or peripheral revascularization?\")",
+  "label": "Plans for major surgery or procedure",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "plans to undergo a major surgical or interventional procedure (eg, PCI, CABG, carotid or peripheral revascularization).",
+      "page": 35
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

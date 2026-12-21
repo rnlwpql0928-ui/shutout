@@ -1,1 +1,32 @@
-{"why":"A negative serum pregnancy test at Visit 1 is required, so a currently pregnant patient does not satisfy this condition.","rule":{"item":"6","side":"refuse","expr":"pregnant","label":"Currently pregnant","topic":"pregnancy","quotes":[{"text":"Femalepatientsofchildbearingpotential(notsurgicallysterilizedand","page":34},{"text":"testnegativeforpregnancyatVisit1basedonaserumpregnancy","page":34},{"text":"test","page":34}]}}
+```json
+{
+  "why": "Alternatives within exclusion item 11 belong together in a single rule, and the available diabetic_eye_disease fact is narrowed with ask.",
+  "rules": [
+    {
+      "item": "11",
+      "side": "refuse",
+      "expr": "diabetic_eye_disease and ask(\"Have you ever had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
+      "label": "Severe diabetic eye disease",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Haveahistoryofanyofthefollowing:",
+          "page": 34
+        },
+        {
+          "text": "proliferativediabeticretinopathy,",
+          "page": 34
+        },
+        {
+          "text": "diabeticmaculopathy,",
+          "page": 34
+        },
+        {
+          "text": "nonproliferativediabeticretinopathythatrequiresacutetreatment(adilated",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

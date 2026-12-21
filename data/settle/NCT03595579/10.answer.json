@@ -1,1 +1,24 @@
-{"why":"Reading 1 covers the complete refusal rule, but metabolic disorders require investigator-deemed clinical significance.","rule":{"item":"18","side":"refuse","expr":"ask(\"Do you have a history of seizure disorder?\") or ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs?\") or ask(\"Do you have a non-metabolic condition that increases the risk of seizure, such as stroke, significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome or serotonin syndrome?\") or (ask(\"Do you have a metabolic disorder?\") and judge(\"Is the metabolic disorder clinically significant, as deemed by the investigator?\"))","label":"Seizure disorder or risk","topic":"other_illness","quotes":[{"text":"History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure","page":23},{"text":"such as stroke, significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome, or clinically significant, as deemed by the investigator, metabolic disorders","page":24}]}}
+```json
+{
+  "why": "Patients with elevated blood pressure can still enter if reassessment at least 30 minutes apart shows acceptable values, so an exception via ask is required.",
+  "rules": [
+    {
+      "item": "22",
+      "side": "refuse",
+      "expr": "(systolic_bp >= 150 or diastolic_bp >= 95) and not ask(\"Were your BP values acceptable on reassessment at least 30 minutes apart?\")",
+      "label": "Blood pressure too high",
+      "topic": "blood_pressure",
+      "quotes": [
+        {
+          "text": "Hypertension defined as resting, sitting systolic blood pressure (BP) ≥150 mm Hg or diastolic blood pressure ≥ 95 mm Hg.",
+          "page": 24
+        },
+        {
+          "text": "Patients with high BP (as defined above) may be accepted in the study if they subsequently have acceptable BP values on reassessment at least 30 minutes apart.",
+          "page": 24
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,24 @@
-{"why":"Present NYHA class IV alone triggers exclusion; adding a separate heart_failure condition could wrongly let someone in.","rule":{"item":"6.2-23","side":"refuse","expr":"ask(\"Are you presently classified as being in New York Heart Association (NYHA) Class IV?\")","label":"Present NYHA class IV","topic":"heart","quotes":[{"text":"Subject presently classified as being in New York Heart Association (NYHA) Class IV","page":26}]}}
+```json
+{
+  "why": "The exclusion applies specifically to females intending to become pregnant.",
+  "rules": [
+    {
+      "item": "30",
+      "side": "refuse",
+      "expr": "not male and ask(\"Do you intend to become pregnant?\")",
+      "label": "Plans to become pregnant",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female who is",
+          "page": 26
+        },
+        {
+          "text": "intends to become pregnant",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

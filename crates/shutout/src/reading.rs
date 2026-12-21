@@ -159,6 +159,81 @@ pub fn check(reading: &Path, text: &Path) -> Result<()> {
     }
 }
 
+/// The C1 control characters a PDF puts in the text where a symbol-font sign
+/// belongs: U+0095 stands for "≥" and U+0094 for "≤".
+fn control(character: char) -> bool {
+    matches!(character, '\u{80}'..='\u{9f}')
+}
+
+/// The signs a reader may type where the PDF holds an unreadable symbol.
+const SIGNS: &[char] = &['•', '≥', '≤', '·', '◦', '▪', '‣', '⁃'];
+
+/// Placeholder used when normalizing unreadable PDF symbol-font bytes so a
+/// comparison sign in the quote ("≥90%") can only match an unreadable symbol
+/// at the exact same position on the page, never "<90%" or "90%".
+const UNREADABLE_SLOT: char = '\u{FFFD}';
+
+/// One page with every unreadable C1 symbol-font byte replaced by a placeholder.
+fn mask_unreadable(page: &str) -> String {
+    page.chars()
+        .map(|character| {
+            if control(character) || SIGNS.contains(&character) {
+                UNREADABLE_SLOT
+            } else {
+                character
+            }
+        })
+        .collect()
+}
+
+/// A quote with every sign a reader may have typed where the PDF held a C1
+/// control character replaced by the same placeholder.
+fn mask_signs(quote: &str) -> String {
+    quote
+        .chars()
+        .map(|sign| {
+            if SIGNS.contains(&sign) {
+                UNREADABLE_SLOT
+            } else {
+                sign
+            }
+        })
+        .collect()
+}
+
+/// One page with every unreadable C1 symbol-font byte removed (for readers who
+/// copy around an invisible C1 byte without substituting a sign).
+fn drop_control(page: &str) -> String {
+    page.chars()
+        .filter(|character| !control(*character))
+        .collect()
+}
+
+/// True when the target page or the page after it actually holds a C1 control
+/// character (so a symbol-font substitution is plausible).
+fn has_control_on(pages: &[String], page: usize) -> bool {
+    page.checked_sub(1)
+        .and_then(|index| pages.get(index))
+        .is_some_and(|text| {
+            text.chars().any(control)
+                || pages
+                    .get(page)
+                    .is_some_and(|next| next.chars().any(control))
+        })
+}
+
+/// True when the compacted quote stands on that page or the page after it.
+fn stands_on(pages: &[String], page: usize, wanted: &str) -> bool {
+    if wanted.is_empty() {
+        return false;
+    }
+    page.checked_sub(1)
+        .and_then(|index| pages.get(index))
+        .is_some_and(|text| {
+            text.contains(wanted) || pages.get(page).is_some_and(|next| next.contains(wanted))
+        })
+}
+
 /// One finding per rule, in order, over already-compacted pages.
 pub(crate) fn findings(
     rules: &[Rule],
@@ -167,6 +242,16 @@ pub(crate) fn findings(
     people: &People,
 ) -> Result<Vec<Finding>> {
     let number_lexer = numbers::Lexer::new()?;
+    // The second try needs normalized copies of pages only when some quote
+    // misses the exact check.
+    let need_fallback = rules
+        .iter()
+        .flat_map(|rule| rule.quotes.iter())
+        .any(|quote| !stands_on(pages, quote.page, &compact(&quote.text)));
+    let masked: Option<Vec<String>> =
+        need_fallback.then(|| pages.iter().map(|page| mask_unreadable(page)).collect());
+    let stripped: Option<Vec<String>> =
+        need_fallback.then(|| pages.iter().map(|page| drop_control(page)).collect());
     Ok(rules
         .par_iter()
         .enumerate()
@@ -182,24 +267,32 @@ pub(crate) fn findings(
             }
             for (index, quote) in rule.quotes.iter().enumerate() {
                 let wanted = compact(&quote.text);
-                let found = quote
-                    .page
-                    .checked_sub(1)
-                    .and_then(|p| pages.get(p))
-                    .is_some_and(|page| {
-                        !wanted.is_empty()
-                            && (page.contains(&wanted)
-                                || pages
-                                    .get(quote.page)
-                                    .is_some_and(|next| next.contains(&wanted)))
-                    });
-                if !found {
-                    findings.failures.push(format!(
-                        "quote {} absent on page {} and the next page",
-                        index + 1,
-                        quote.page
-                    ));
+                if stands_on(pages, quote.page, &wanted) {
+                    continue;
                 }
+                // A symbol font may store "≥" as a C1 control character, which
+                // no reader can copy letter for letter: only when the source
+                // page actually holds a C1 control byte, allow either a 1:1
+                // sign↔C1 match or copying around the invisible C1 byte.
+                if has_control_on(pages, quote.page)
+                    && (masked
+                        .as_ref()
+                        .is_some_and(|p| stands_on(p, quote.page, &mask_signs(&wanted)))
+                        || stripped
+                            .as_ref()
+                            .is_some_and(|p| stands_on(p, quote.page, &wanted)))
+                {
+                    findings.warnings.push(format!(
+                        "quote {} matched after removing unreadable symbols",
+                        index + 1
+                    ));
+                    continue;
+                }
+                findings.failures.push(format!(
+                    "quote {} absent on page {} and the next page",
+                    index + 1,
+                    quote.page
+                ));
             }
             let side = rule
                 .side()
@@ -384,7 +477,9 @@ pub(crate) fn matches(a: &[Rule], b: &[Rule]) -> Vec<(usize, usize)> {
     result
 }
 
-fn overlap(a: &str, b: &str) -> usize {
+/// The number of bytes two compacted quotes share when one holds the other or
+/// when the end of one is the start of the other.
+pub(crate) fn overlap(a: &str, b: &str) -> usize {
     if a.contains(b) {
         return b.len();
     }
@@ -515,5 +610,107 @@ mod tests {
             failed[0].failures,
             ["takes name 'insulin glargine' is absent from the quotes"]
         );
+    }
+
+    /// ENHANCE-2, page 53: the sign "≥" is stored as the C1 character U+0095.
+    fn enhance_2() -> Vec<String> {
+        vec![compact(
+            "4. Smoking History: with a history of cigarette\nsmoking \u{95}10 pack years at Screening",
+        )]
+    }
+
+    /// True when a finding carries the warning of the second try.
+    fn symbol_warning(finding: &super::Finding) -> bool {
+        finding
+            .warnings
+            .iter()
+            .any(|warning| warning.contains("matched after removing unreadable symbols"))
+    }
+
+    #[test]
+    fn a_quote_with_a_typed_sign_passes_on_the_second_try_with_a_warning() {
+        for quote in [
+            "smoking \u{2022}10 pack years at Screening",
+            "smoking ≥10 pack years at Screening",
+            "smoking 10 pack years at Screening",
+        ] {
+            let rules = [rule(
+                r#"ask("Have you smoked at least 10 pack years?")"#,
+                quote,
+            )];
+            let found = findings(&rules, &enhance_2(), &facts(), &people()).unwrap();
+            assert!(
+                found[0].failures.is_empty(),
+                "{quote}: {:?}",
+                found[0].failures
+            );
+            assert!(
+                found[0]
+                    .warnings
+                    .iter()
+                    .any(|warning| warning == "quote 1 matched after removing unreadable symbols"),
+                "{quote}: {:?}",
+                found[0].warnings
+            );
+            assert!(symbol_warning(&found[0]), "{quote}");
+        }
+    }
+
+    #[test]
+    fn a_quote_whose_letters_or_digits_differ_still_fails() {
+        for quote in [
+            "smoking \u{2022}20 pack years at Screening",
+            "smoking \u{2022}10 pack year at Screening",
+        ] {
+            let rules = [rule(
+                r#"ask("Have you smoked at least 10 pack years?")"#,
+                quote,
+            )];
+            let found = findings(&rules, &enhance_2(), &facts(), &people()).unwrap();
+            assert_eq!(
+                found[0].failures,
+                ["quote 1 absent on page 1 and the next page"],
+                "{quote}"
+            );
+            assert!(!symbol_warning(&found[0]), "{quote}");
+        }
+    }
+
+    #[test]
+    fn a_page_without_c1_characters_behaves_as_before() {
+        let pages = vec![compact("Have a body mass index (BMI) >= 30 kg/m2")];
+        let good = [rule(
+            r#"ask("Is your BMI 30 or higher?")"#,
+            "Have a body mass index (BMI) >= 30 kg/m2",
+        )];
+        let found = findings(&good, &pages, &facts(), &people()).unwrap();
+        assert!(found[0].failures.is_empty(), "{:?}", found[0].failures);
+        assert!(!symbol_warning(&found[0]), "{:?}", found[0].warnings);
+        // The second try never hides a quote whose letters differ.
+        let bad = [rule(
+            r#"ask("Is your BMI 30 or higher?")"#,
+            "Have a body mass index (BMI) > 30 kg/m2",
+        )];
+        let found = findings(&bad, &pages, &facts(), &people()).unwrap();
+        assert_eq!(
+            found[0].failures,
+            ["quote 1 absent on page 1 and the next page"]
+        );
+        assert!(!symbol_warning(&found[0]), "{:?}", found[0].warnings);
+    }
+
+    #[test]
+    fn a_quote_with_flipped_sign_never_passes_without_c1_control() {
+        for page_text in ["eGFR < 90 mL/min", "eGFR 90 mL/min"] {
+            let pages = vec![compact(page_text)];
+            let bad = [rule(r#"ask("Is eGFR at least 90?")"#, "eGFR ≥ 90 mL/min")];
+            let found = findings(&bad, &pages, &facts(), &people()).unwrap();
+            assert_eq!(
+                found[0].failures,
+                ["quote 1 absent on page 1 and the next page"],
+                "page_text={page_text}"
+            );
+            assert!(!symbol_warning(&found[0]), "page_text={page_text}");
+        }
     }
 }

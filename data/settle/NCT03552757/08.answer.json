@@ -1,1 +1,20 @@
-{"why":"This is an exclusion for known or suspected alcohol abuse, which requires an ask rather than an invented drinking threshold.","rule":{"item":"24","side":"refuse","expr":"ask(\"Do you have known or suspected abuse of alcohol?\")","label":"Alcohol abuse","topic":"habits","quotes":[{"text":"Known or suspected abuse of alcohol","page":29}]}}
+```json
+{
+  "why": "Alternatives within a single numbered item must remain in one rule rather than being split into separate rules.",
+  "rules": [
+    {
+      "item": "24",
+      "side": "refuse",
+      "expr": "ask(\"Do you have known or suspected abuse of alcohol or recreational drugs?\")",
+      "label": "Alcohol or drug abuse",
+      "topic": "habits",
+      "quotes": [
+        {
+          "text": "Known or suspected abuse of alcohol or recreational drugs",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,16 +1,1 @@
-{
-  "why": "Both readings identify real exclusions, and READING 1 correctly uses ask for a recent TIA because no listed fact covers it.",
-  "rule": {
-    "item": "22",
-    "side": "refuse",
-    "expr": "ask(\"Did you have a transient ischaemic attack (TIA) in the past 60 days?\")",
-    "label": "Mini-stroke in last 60 days",
-    "topic": "stroke",
-    "quotes": [
-      {
-        "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-        "page": 27
-      }
-    ]
-  }
-}
+{"why":"Both readings are incomplete; item 22 is one refusal rule with four alternatives, all within 60 days before screening.","rules":[{"item":"22","side":"refuse","expr":"(heart_attack_ever and ask(\"Was your myocardial infarction within the past 60 days prior to screening?\")) or (stroke_ever and ask(\"Was your stroke within the past 60 days prior to screening?\")) or ask(\"Were you hospitalised for unstable angina within the past 60 days prior to screening?\") or ask(\"Did you have a transient ischaemic attack within the past 60 days prior to screening?\")","label":"Recent cardiovascular or cerebrovascular events","topic":"recent cardiovascular events","quotes":[{"text":"Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening","page":27}]}]}

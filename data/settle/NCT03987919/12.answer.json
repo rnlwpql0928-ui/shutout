@@ -1,1 +1,20 @@
-{"why":"The words exclude either eGFR below 45 or eGFR below the local metformin-discontinuation threshold, so READING 1 is complete and correctly refuses.","rule":{"item":"18","side":"refuse","expr":"egfr < 45 or ask(\"Is your eGFR lower than the country-specific threshold for discontinuing metformin therapy per the local label?\")","label":"Kidneys too weak","topic":"kidney","quotes":[{"text":"Haveanestimatedglomerularfiltrationrate<45mL/min/1.73m2(orlowerthanthecountry-specificthresholdfordiscontinuingmetformintherapyperlocallabel)","page":35}]}}
+```json
+{
+  "why": "Excluding investigator site personnel and their immediate families is an ethics and conflict-of-interest criterion classified under 'other', which Reading 1 captures faithfully.",
+  "rules": [
+    {
+      "item": "34",
+      "side": "refuse",
+      "expr": "ask(\"Are you an investigator site staff member directly affiliated with this study, or an immediate family member (spouse, parent, child, or sibling, biological or legally adopted) of such a person?\")",
+      "label": "Site staff or family",
+      "topic": "other",
+      "quotes": [
+        {
+          "text": "Areinvestigatorsitepersonneldirectlyaffiliatedwiththisstudyand/ortheimmediatefamilies.Immediatefamilyisdefinedasaspouse,parent,child,orsibling,whetherbiologicalorlegallyadopted",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

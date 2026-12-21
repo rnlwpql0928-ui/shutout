@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 39: "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:"
@@ -148,7 +149,7 @@ p. 40: "Retinopathy"
 p. 40: "Micro- or macroalbuminuria"
 
 READING 1
-{
+1. {
   "item": "3",
   "side": "admit",
   "expr": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
@@ -251,7 +252,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "3",
   "side": "admit",
   "expr": "(age >= 45 and (coronary_disease or heart_attack_ever or stroke_ever or ask(\"Have you ever been hospitalised for unstable chest pain or a heart attack with ECG changes or positive blood markers?\") or ask(\"Do you have narrowed carotid arteries, or have you had carotid surgery or stenting?\") or ask(\"Do you have narrowed leg arteries with pain on walking, or have you had leg artery surgery or stenting?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking within 3 months before Visit 1?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Has your high-sensitivity C-reactive protein been above 3.0 mg/L?\") or ask(\"Has your creatinine clearance been measured above 30 and below 60 mL/min?\") or diabetic_eye_disease or ask(\"Has a urine test shown microalbuminuria or macroalbuminuria on at least two successive occasions?\") or ask(\"Is your ankle-brachial index below 0.9 without leg pain on walking?\")))",
@@ -333,6 +334,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

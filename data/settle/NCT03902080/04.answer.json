@@ -1,16 +1,20 @@
+```json
 {
-  "why": "The full exclusion also refuses a resting pulse over 100, which Reading 1 omits.",
-  "rule": {
-    "item": "24",
-    "side": "refuse",
-    "expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
-    "label": "Blood pressure or pulse too high",
-    "topic": "blood_pressure",
-    "quotes": [
-      {
-        "text": "Has uncontrolled hypertension (systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
-        "page": 31
-      }
-    ]
-  }
+  "why": "One numbered item whose parts are alternatives connected by 'or' must remain a single rule with 'or' inside it.",
+  "rules": [
+    {
+      "item": "24",
+      "side": "refuse",
+      "expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
+      "label": "Blood pressure or pulse too high",
+      "topic": "blood_pressure",
+      "quotes": [
+        {
+          "text": "Has uncontrolled hypertension (systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
+          "page": 31
+        }
+      ]
+    }
+  ]
 }
+```

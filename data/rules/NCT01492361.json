@@ -146,7 +146,7 @@
     ],
     "kind": "stage",
     "settled_by": "open",
-    "open_reason": "no answer was written for this item"
+    "open_reason": "the third reader's rule failed check: 0 is absent from the quotes"
   },
   {
     "id": "NCT01492361-04",
@@ -212,8 +212,8 @@
     "id": "NCT01492361-07",
     "item": "5",
     "side": "admit",
-    "expr": "male or ask(\"Before signing the informed consent form, had you had a hysterectomy, tubal ligation or bilateral oophorectomy?\") or ask(\"Has it been at least 1 year since your last menstrual period, or do you have a follicle-stimulating hormone level in a menopausal range?\") or ask(\"Was your urine pregnancy test negative before randomization?\")",
-    "label": "Pregnancy test if childbearing potential",
+    "expr": "male or ask(\"Did you have a hysterectomy, tubal ligation or bilateral oophorectomy before signing the informed consent form?\") or ask(\"Has it been at least 1 year since your last menstrual period, or is your follicle-stimulating hormone (FSH) level in a menopausal range?\") or ask(\"Was your urine pregnancy test negative before randomization?\")",
+    "label": "Negative urine pregnancy test",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -240,12 +240,16 @@
     "id": "NCT01492361-08",
     "item": "6",
     "side": "admit",
-    "expr": "male or ask(\"Have you had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form?\") or ask(\"Has it been at least 1 year since your last menstrual period, or is your FSH level in a menopausal range?\") or ask(\"Are your sexual partners surgically sterile or are you abstinent?\") or promise(\"Use an effective method of avoiding pregnancy from screening to the end of the study\")",
-    "label": "Agree to avoid pregnancy",
+    "expr": "male or ask(\"Did you have a hysterectomy, tubal ligation or bilateral oophorectomy before signing the informed consent form?\") or ask(\"Has it been at least 1 year since your last menstrual period, or is your follicle-stimulating hormone (FSH) level in a menopausal range?\") or promise(\"Use an effective method of avoiding pregnancy from screening to the end of the study\") or ask(\"Is/are your sexual partner(s) surgically sterile?\") or ask(\"Are you abstinent?\")",
+    "label": "Pregnancy prevention agreement",
     "topic": "pregnancy",
     "quotes": [
       {
         "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
+        "page": 41
+      },
+      {
+        "text": "Women are not considered to be of childbearing potential if they meet one of the following criteria",
         "page": 41
       },
       {
@@ -264,16 +268,12 @@
     "id": "NCT01492361-09",
     "item": "7",
     "side": "admit",
-    "expr": "promise(\"Give written informed consent before screening\") and promise(\"Follow the study schedules\") and ask(\"Do you understand the study procedures?\")",
-    "label": "Understands and consents",
+    "expr": "ask(\"Do you understand the study procedures?\") and promise(\"Adhere to the study schedules\") and promise(\"Participate in the study by giving written informed consent prior to screening\")",
+    "label": "Understanding, consent, and schedule adherence",
     "topic": "agreement",
     "quotes": [
       {
-        "text": "Understanding of the study procedures, willing to adhere to the study schedules",
-        "page": 41
-      },
-      {
-        "text": "agreement to participate in the study by giving written informed consent prior to screening",
+        "text": "Understanding of the study procedures, willing to adhere to the study schedules, and agreement to participate in the study by giving written informed consent prior to screening.",
         "page": 41
       }
     ],
@@ -389,7 +389,7 @@
     "item": "3d",
     "side": "refuse",
     "expr": "bilirubin_x_upper_limit > 2 and ask(\"Do you have biliary obstruction?\")",
-    "label": "Biliary obstruction with high bilirubin",
+    "label": "Blocked bile duct with high bilirubin",
     "topic": "liver",
     "quotes": [
       {
@@ -406,22 +406,6 @@
   },
   {
     "id": "NCT01492361-17",
-    "item": "3",
-    "side": "refuse",
-    "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
-    "label": "ALT or AST too high",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "ALT or AST >3 x ULN",
-        "page": 41
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT01492361-18",
     "item": "4",
     "side": "refuse",
     "expr": "a1c > 10.0",
@@ -437,7 +421,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-19",
+    "id": "NCT01492361-18",
     "item": "5",
     "side": "refuse",
     "expr": "systolic_bp >= 200 or diastolic_bp >= 100",
@@ -453,7 +437,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-20",
+    "id": "NCT01492361-19",
     "item": "6",
     "side": "refuse",
     "expr": "ask(\"Do you have a planned coronary intervention such as a stent or heart bypass?\") or ask(\"Do you have any planned non-cardiac major surgery?\")",
@@ -469,11 +453,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-21",
+    "id": "NCT01492361-20",
     "item": "7",
     "side": "refuse",
-    "expr": "ask(\"Have you been diagnosed with familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
-    "label": "Rare inherited lipid disorder",
+    "expr": "ask(\"Have you been diagnosed with familial lipoprotein lipase deficiency (Fredrickson Type I)?\") or ask(\"Have you been diagnosed with apolipoprotein C-II deficiency?\") or ask(\"Have you been diagnosed with familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
+    "label": "Rare inherited lipid disorders",
     "topic": "other_illness",
     "quotes": [
       {
@@ -482,42 +466,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT01492361-22",
-    "item": "7",
-    "side": "refuse",
-    "expr": "ask(\"Do you have apolipoprotein C-II deficiency?\")",
-    "label": "Apolipoprotein C-II deficiency",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "apolipoprotein C-II deficiency",
-        "page": 42
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT01492361-23",
-    "item": "7",
-    "side": "refuse",
-    "expr": "ask(\"Do you have familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
-    "label": "Familial dysbetalipoproteinemia",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "familial dysbetalipoproteinemia (Fredrickson Type III)",
-        "page": 42
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT01492361-24",
+    "id": "NCT01492361-21",
     "item": "8a",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another clinical trial involving an investigational agent within the past 90 days?\")",
@@ -533,7 +485,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-25",
+    "id": "NCT01492361-22",
     "item": "8b",
     "side": "admit",
     "expr": "promise(\"not participate in any other investigational medication or medical device trial while participating in this study\")",
@@ -549,7 +501,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT01492361-26",
+    "id": "NCT01492361-23",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Are you intolerant or allergic to statin therapy?\")",
@@ -565,7 +517,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-27",
+    "id": "NCT01492361-24",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Have you ever had acute or chronic pancreatitis?\")",
@@ -581,7 +533,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-28",
+    "id": "NCT01492361-25",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Do you have a known allergy or hypersensitivity to fish oil products?\")",
@@ -597,7 +549,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-29",
+    "id": "NCT01492361-26",
     "item": "12a",
     "side": "refuse",
     "expr": "(takes(\"niacin\") and ask(\"Is your niacin dose above 200 mg/day?\")) or ask(\"Have you used niacin over 200 mg/day or fibrates in the last 28 days, or do you plan to use them during the study?\")",
@@ -613,7 +565,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-30",
+    "id": "NCT01492361-27",
     "item": "12b",
     "side": "refuse",
     "expr": "ask(\"Do you take or plan to take prescription omega-3 fatty acid medications (containing EPA and/or DHA) during the study, or are you unable to complete a 28-day washout if used in the last 28 days?\")",
@@ -633,7 +585,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-31",
+    "id": "NCT01492361-28",
     "item": "12c",
     "side": "refuse",
     "expr": "ask(\"Do you use or plan to use dietary supplements containing omega-3 fatty acids (such as flaxseed, fish, krill, or algal oils) during the study, or are you unable to complete a 28-day washout if taking over 300 mg/day of EPA and DHA in the last 28 days?\")",
@@ -653,7 +605,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-32",
+    "id": "NCT01492361-29",
     "item": "12d",
     "side": "refuse",
     "expr": "ask(\"Do you use or plan to use bile acid sequestrants during the study, or are you unable to complete a 7-day washout if used within the last 7 days?\")",
@@ -673,11 +625,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-33",
-    "item": "13a",
+    "id": "NCT01492361-30",
+    "item": "13",
     "side": "refuse",
-    "expr": "(takes(\"tamoxifen\") or on_thyroid_hormone or on_steroid_pills or blood_pressure_drug_kinds > 0 or ask(\"Do you take estrogens, progestins, injected systemic corticosteroids, or HIV-protease inhibitors?\")) and ask(\"Has your dose of any of these medications changed within the last 28 days?\")",
-    "label": "Unstable dose of certain medicines",
+    "expr": "(takes(\"tamoxifen\") or on_thyroid_hormone or on_steroid_pills or blood_pressure_drug_kinds > 0 or ask(\"Do you take estrogens, progestins, systemic corticosteroids other than oral pills, or HIV-protease inhibitors?\")) and ask(\"Had any of these treatments that you take failed to be stable for at least 28 days before the qualifying TG and LDL-C measurements during screening?\")",
+    "label": "Unstable treatment before lipid measurements",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -694,28 +646,7 @@
     "open_reason": "the third reader's rule failed check: 0 is absent from the quotes"
   },
   {
-    "id": "NCT01492361-34",
-    "item": "13",
-    "side": "refuse",
-    "expr": "ask(\"Has your antihypertensive dose changed within 28 days before your lipid measurements?\")",
-    "label": "Unstable blood pressure medicine",
-    "topic": "other_drugs",
-    "quotes": [
-      {
-        "text": "antihypertensive that have not been stable for ≥28 days prior",
-        "page": 42
-      },
-      {
-        "text": "to the qualifying lipid measurements (TG and LDL-C) during screening",
-        "page": 43
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer's rule is not in reading form"
-  },
-  {
-    "id": "NCT01492361-35",
+    "id": "NCT01492361-31",
     "item": "13b",
     "side": "refuse",
     "expr": "takes(\"cyclophosphamide\") or ask(\"Do you use or plan to use cyclophosphamide or systemic retinoids during the study, or have you used them within the last 28 days without a 28-day washout?\")",
@@ -735,7 +666,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-36",
+    "id": "NCT01492361-32",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Have you been diagnosed with AIDS (not just HIV positive without AIDS)?\")",
@@ -751,7 +682,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-37",
+    "id": "NCT01492361-33",
     "item": "15",
     "side": "refuse",
     "expr": "dialysis or ask(\"Is your creatinine clearance (CrCL) under 30 mL/min?\")",
@@ -767,7 +698,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-38",
+    "id": "NCT01492361-34",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Do you have an unexplained creatine kinase level above 10 times the upper limit of normal, or elevated creatine kinase due to a known muscle disease?\")",
@@ -783,7 +714,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-39",
+    "id": "NCT01492361-35",
     "item": "17",
     "side": "refuse",
     "expr": "judge(\"condition or therapy might pose a risk to the patient or make participation not in the patient's best interest\")",
@@ -799,23 +730,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT01492361-40",
-    "item": "18",
-    "side": "refuse",
-    "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\")",
-    "label": "Recent drug or alcohol abuse",
-    "topic": "habits",
-    "quotes": [
-      {
-        "text": "Drug or alcohol abuse within the past 6 months",
-        "page": 43
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT01492361-41",
+    "id": "NCT01492361-36",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\") and ask(\"Are you unable or unwilling to abstain from drug abuse and excessive alcohol consumption (on average more than 2 units of alcohol per day) during the study?\")",
@@ -832,27 +747,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "third"
   },
   {
-    "id": "NCT01492361-42",
-    "item": "18",
-    "side": "refuse",
-    "expr": "ask(\"Do you drink on average more than 2 units of alcohol per day?\")",
-    "label": "Drinks too much alcohol",
-    "topic": "habits",
-    "quotes": [
-      {
-        "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
-        "page": 43
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "The sentence defines excessive alcohol consumption but does not state that it affects eligibility."
-  },
-  {
-    "id": "NCT01492361-43",
+    "id": "NCT01492361-37",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Do you have a mental or psychological impairment, or any other reason to expect difficulty complying with the study or understanding its goal and risks?\")",

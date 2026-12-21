@@ -107,40 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 30: "Subjects must be willing and able to give informed consent before initiation of any study-related procedures and willing to comply with all required study procedures."
+p. 31: "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy."
 
 READING 1
-{
-  "item": "9",
-  "side": "admit",
-  "expr": "promise(\"give informed consent before any study-related procedures\") and promise(\"comply with all required study procedures\")",
-  "label": "Consent and follow study procedures",
-  "topic": "agreement",
+1. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
+  "label": "Very high blood pressure despite drugs",
+  "topic": "blood_pressure",
   "quotes": [
     {
-      "text": "Subjects must be willing and able to give informed consent before initiation of any study-related procedures and willing to comply with all required study procedures.",
-      "page": 30
+      "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
+      "page": 31
     }
   ]
 }
 
 READING 2
-{
-  "item": "9",
-  "side": "admit",
-  "expr": "ask(\"Are you able to give informed consent?\") and promise(\"I will give informed consent before any study-related procedures\") and promise(\"I will comply with all required study procedures\")",
-  "label": "Consent and comply with study",
-  "topic": "agreement",
+1. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "systolic_bp > 180 or diastolic_bp > 110",
+  "label": "Blood pressure over 180/110",
+  "topic": "blood_pressure",
   "quotes": [
     {
-      "text": "Subjects must be willing and able to give informed consent before initiation of any study-related procedures and willing to comply with all required study procedures.",
-      "page": 30
+      "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
+      "page": 31
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

@@ -1,1 +1,88 @@
-{"why":"READING 2 is closer, but both add unsupported restrictions; the corrected rule preserves the open-ended list, exact treatment windows, and the CKD and active-cancer exceptions.","rule":{"item":"4","side":"admit","expr":"age >= 60 or bmi > 25 or (smoked_ever and ask(\"Have you smoked cigarettes within the past 30 days?\")) or ask(\"Do you have an immunosuppressive disease, such as bone marrow or organ transplantation or a primary immune deficiency?\") or ask(\"Have you received corticosteroids equivalent to prednisone at least 20 mg daily for at least 14 consecutive days within 30 days prior to study entry?\") or ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within 90 days prior to study entry?\") or ask(\"Do you have HIV infection with a CD4 cell count below 200 mm3 and a viral load below 400 copies/mL?\") or copd or (asthma_now and ask(\"Does your asthma require daily prescribed therapy?\")) or ask(\"Do you have a chronic lung disease other than asthma?\") or hypertension or heart_attack_ever or stroke_ever or heart_failure or (angina and ask(\"Have you been prescribed nitroglycerin for angina?\")) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy, or aortic bypass?\") or diabetes or (ask(\"Do you have chronic kidney disease?\") and not ask(\"Are you currently receiving dialysis?\") and not ask(\"Have you had a known eGFR below 45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula?\")) or ask(\"Do you have sickle cell disease?\") or ask(\"Do you have a neurodevelopmental disorder, such as cerebral palsy or Down’s syndrome, or another condition that confers medical complexity, such as a genetic or metabolic syndrome or a severe congenital anomaly?\") or (cancer_ever and ask(\"Do you have an active cancer other than localized skin cancer?\") and not ask(\"Is treatment for that cancer a prohibited medication that must be administered or continued during the trial period?\")) or ask(\"Do you have medical-related technological dependence, such as CPAP not related to COVID-19?\") or vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")","label":"High risk for severe COVID-19","topic":"other_illness","quotes":[{"text":"Has at least 1 characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19 including:","page":33},{"text":"≥60 years of age;","page":33},{"text":"BMI >25;","page":33},{"text":"Current smoker (cigarette smoking within the past 30 days) and history of at least 100 lifetime cigarettes;","page":33},{"text":"Immunosuppressive disease (eg, bone marrow or organ transplantation or primary immune deficiencies) OR prolonged use of immune-weakening medications:","page":33},{"text":"Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry.","page":33},{"text":"Has received treatment with biologics (eg, infliximab, ustekinumab), immunomodulators (eg, methotrexate, 6MP, azathioprine) or cancer chemotherapy within 90 days prior to study entry.","page":33},{"text":"HIV infection with CD4 cell count <200 mm3 and a viral load less than 400 copies/mL","page":33},{"text":"Chronic lung disease (if asthma, requires daily prescribed therapy);","page":33},{"text":"Known diagnosis of hypertension;","page":33},{"text":"CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass;","page":33},{"text":"Type 1 or Type 2 diabetes mellitus;","page":33},{"text":"CKD provided the participant does not meet Exclusion Criterion 5;","page":33},{"text":"Sickle cell disease;","page":33},{"text":"Neurodevelopmental disorders (eg, cerebral palsy, Down’s syndrome) or other conditions that confer medical complexity (eg, genetic or metabolic syndromes and severe congenital anomalies);","page":34},{"text":"Active cancer, other than localized skin cancer, including those requiring treatment as long as the treatment is not among the prohibited medications that must be administered/continued during the trial period;","page":34},{"text":"Medical-related technological dependence (eg, CPAP [not related to COVID-19]).","page":34},{"text":"Receiving dialysis or have known moderate to severe renal impairment [ie, eGFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula].","page":34}]}}
+```json
+{
+  "why": "Reading 2 is correct because Reading 1 wrongly requires current medication use for past corticosteroid and immunosuppressant exposures, misses other chronic lung diseases, and omits the 6-month window for renal impairment.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "admit",
+      "expr": "age >= 60 or bmi > 25 or ((smoker_now or ask(\"Have you smoked cigarettes within the past 30 days?\")) and smoked_ever) or ask(\"Do you have an immunosuppressive disease, such as bone marrow or organ transplantation or primary immune deficiency?\") or ask(\"Have you received corticosteroids equivalent to at least 20 mg of prednisone daily for at least 14 consecutive days within the past 30 days?\") or on_immune_suppressant or takes(\"infliximab\", \"ustekinumab\", \"methotrexate\", \"azathioprine\") or ask(\"Have you received biologics, immunomodulators, or cancer chemotherapy within the past 90 days?\") or ask(\"Do you have HIV infection with a CD4 cell count below 200/mm3 and a viral load below 400 copies/mL?\") or copd or (asthma_now and ask(\"Do you take daily prescribed therapy for your asthma?\")) or ask(\"Do you have another chronic lung disease?\") or hypertension or heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you been prescribed nitroglycerin for angina?\"))) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy, or aortic bypass?\") or diabetes or (ask(\"Do you have chronic kidney disease?\") and not (dialysis or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within the past 6 months?\"))) or ask(\"Do you have sickle cell disease?\") or ask(\"Do you have a neurodevelopmental disorder or another condition that confers medical complexity?\") or (cancer_other_than_skin_ever and ask(\"Is your cancer active (other than localized skin cancer), and not requiring prohibited medication during the trial?\")) or ask(\"Do you have medical-related technological dependence, such as CPAP not related to COVID-19?\") or vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
+      "label": "High risk for severe COVID-19",
+      "topic": "other_illness",
+      "quotes": [
+        {
+          "text": "Has at least 1 characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19 including:",
+          "page": 33
+        },
+        {
+          "text": "≥60 years of age;",
+          "page": 33
+        },
+        {
+          "text": "BMI >25;",
+          "page": 33
+        },
+        {
+          "text": "Current smoker (cigarette smoking within the past 30 days) and history of at least 100 lifetime cigarettes;",
+          "page": 33
+        },
+        {
+          "text": "Immunosuppressive disease (eg, bone marrow or organ transplantation or primary immune deficiencies) OR prolonged use of immune-weakening medications:",
+          "page": 33
+        },
+        {
+          "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry.",
+          "page": 33
+        },
+        {
+          "text": "Has received treatment with biologics (eg, infliximab, ustekinumab), immunomodulators (eg, methotrexate, 6MP, azathioprine) or cancer chemotherapy within 90 days prior to study entry.",
+          "page": 33
+        },
+        {
+          "text": "HIV infection with CD4 cell count <200 mm3 and a viral load less than 400 copies/mL",
+          "page": 33
+        },
+        {
+          "text": "Chronic lung disease (if asthma, requires daily prescribed therapy);",
+          "page": 33
+        },
+        {
+          "text": "Known diagnosis of hypertension;",
+          "page": 33
+        },
+        {
+          "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass;",
+          "page": 33
+        },
+        {
+          "text": "Type 1 or Type 2 diabetes mellitus;",
+          "page": 33
+        },
+        {
+          "text": "CKD provided the participant does not meet Exclusion Criterion 5;",
+          "page": 33
+        },
+        {
+          "text": "Sickle cell disease;",
+          "page": 33
+        },
+        {
+          "text": "Neurodevelopmental disorders (eg, cerebral palsy, Down’s syndrome) or other conditions that confer medical complexity (eg, genetic or metabolic syndromes and severe congenital anomalies);",
+          "page": 34
+        },
+        {
+          "text": "Active cancer, other than localized skin cancer, including those requiring treatment as long as the treatment is not among the prohibited medications that must be administered/continued during the trial period;",
+          "page": 34
+        },
+        {
+          "text": "Medical-related technological dependence (eg, CPAP [not related to COVID-19]).",
+          "page": 34
+        },
+        {
+          "text": "Receiving dialysis or have known moderate to severe renal impairment [ie, eGFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula].",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
+```

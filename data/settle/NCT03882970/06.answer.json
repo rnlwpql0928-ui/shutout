@@ -1,1 +1,24 @@
-{"why":"This is a real exclusion, and Reading 1 correctly requires both a known gastric emptying abnormality and a judgment that it is clinically significant.","rule":{"item":"15a","side":"refuse","expr":"ask(\"Do you have a known stomach emptying problem, such as severe diabetic gastroparesis or gastric outlet obstruction?\") and judge(\"gastric emptying abnormality is clinically significant\")","label":"Serious stomach emptying problem","topic":"gut","quotes":[{"text":"Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)","page":37}]}}
+```json
+{
+  "why": "Reading 1 correctly qualifies the known heart failure fact with ask for the recent hospitalization and includes the quote containing the 2-month time limit.",
+  "rules": [
+    {
+      "item": "16c",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Were you hospitalized due to heart failure within the past 2 months?\")",
+      "label": "Recent heart failure hospital stay",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "within 2 months prior to Visit 1:",
+          "page": 37
+        },
+        {
+          "text": "hospitalization due to congestive heart failure (CHF)",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

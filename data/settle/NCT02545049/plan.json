@@ -265,24 +265,6 @@
     },
     {
       "source": "a",
-      "a_index": 19,
-      "b_index": 20,
-      "rule": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a transplanted kidney in place?\") or ask(\"Do you have a kidney transplant scheduled within the next 12 months?\")",
-        "label": "Has or plans a kidney transplant",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Renal allograft in place or a scheduled kidney transplant within the next 12 months from the Run-in Visit",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 20,
       "b_index": 21,
       "rule": {
@@ -448,366 +430,462 @@
     {
       "nn": "01",
       "why": "reading b failed check: quote 2 absent on page 32 and the next page; quote 5 absent on page 32 and the next page; the verdicts differ for 0.042 of people",
-      "a_index": 4,
-      "b_index": 4,
-      "a": {
-        "item": "5",
-        "side": "admit",
-        "expr": "(urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90) or (urine_albumin_ratio >= 300 and egfr >= 60)",
-        "label": "Diabetic kidney disease lab results",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Subjects with a clinical diagnosis of DKD based on either of the following criteria at the Run-in and Screening Visit:",
-            "page": 32
-          },
-          {
-            "text": "Persistent high albuminuria defined as UACR of  30 mg/g ( 3.4 mg/mmol) but < 300 mg/g (< 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR  25 but ≤ 90 mL/min/1.73 m2 (CKD-EPI)",
-            "page": 32
-          },
-          {
-            "text": "Persistent very high albuminuria defined as UACR of ≥300 mg/g (≥33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR ≥60 mL/min/1.73 m2 (CKD-EPI)",
-            "page": 32
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "admit",
-        "expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")))",
-        "label": "Diabetic kidney disease",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Subjects with a clinical diagnosis of DKD based on either of the following criteria at the Run-in and Screening Visit",
-            "page": 32
-          },
-          {
-            "text": "UACR of  30 mg/g",
-            "page": 32
-          },
-          {
-            "text": "but < 300 mg/g",
-            "page": 32
-          },
-          {
-            "text": "in 2 out of 3 first morning void samples",
-            "page": 32
-          },
-          {
-            "text": "eGFR  25 but ≤ 90 mL/min/1.73 m2",
-            "page": 32
-          },
-          {
-            "text": "Persistent very high albuminuria defined as UACR of ≥300 mg/g",
-            "page": 32
-          },
-          {
-            "text": "eGFR ≥60 mL/min/1.73 m2",
-            "page": 32
-          }
-        ]
-      }
+      "a_index": [
+        4
+      ],
+      "b_index": [
+        4
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "(urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90) or (urine_albumin_ratio >= 300 and egfr >= 60)",
+          "label": "Diabetic kidney disease lab results",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Subjects with a clinical diagnosis of DKD based on either of the following criteria at the Run-in and Screening Visit:",
+              "page": 32
+            },
+            {
+              "text": "Persistent high albuminuria defined as UACR of  30 mg/g ( 3.4 mg/mmol) but < 300 mg/g (< 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR  25 but ≤ 90 mL/min/1.73 m2 (CKD-EPI)",
+              "page": 32
+            },
+            {
+              "text": "Persistent very high albuminuria defined as UACR of ≥300 mg/g (≥33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR ≥60 mL/min/1.73 m2 (CKD-EPI)",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")))",
+          "label": "Diabetic kidney disease",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Subjects with a clinical diagnosis of DKD based on either of the following criteria at the Run-in and Screening Visit",
+              "page": 32
+            },
+            {
+              "text": "UACR of  30 mg/g",
+              "page": 32
+            },
+            {
+              "text": "but < 300 mg/g",
+              "page": 32
+            },
+            {
+              "text": "in 2 out of 3 first morning void samples",
+              "page": 32
+            },
+            {
+              "text": "eGFR  25 but ≤ 90 mL/min/1.73 m2",
+              "page": 32
+            },
+            {
+              "text": "Persistent very high albuminuria defined as UACR of ≥300 mg/g",
+              "page": 32
+            },
+            {
+              "text": "eGFR ≥60 mL/min/1.73 m2",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 7,
-      "b_index": 7,
-      "a": {
-        "item": "8",
-        "side": "admit",
-        "expr": "promise(\"Understand and follow study-related instructions\")",
-        "label": "Understand and follow study instructions",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Ability to understand and follow study-related instructions.",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "admit",
-        "expr": "ask(\"Are you able to understand and follow study-related instructions?\")",
-        "label": "Can follow instructions",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Ability to understand and follow study-related instructions.",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        7
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "admit",
+          "expr": "promise(\"Understand and follow study-related instructions\")",
+          "label": "Understand and follow study instructions",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Ability to understand and follow study-related instructions.",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "admit",
+          "expr": "ask(\"Are you able to understand and follow study-related instructions?\")",
+          "label": "Can follow instructions",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Ability to understand and follow study-related instructions.",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 11,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
-        "label": "Blood pressure too high",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) 170 mmHg or mean sitting diastolic blood pressure (DBP) 110 mmHg at the Run-in Visit or mean sitting SBP 160 mmHg or mean sitting DBP 100 mmHg at the Screening Visit",
-            "page": 33
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        11
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+          "label": "Blood pressure too high",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) 170 mmHg or mean sitting diastolic blood pressure (DBP) 110 mmHg at the Run-in Visit or mean sitting SBP 160 mmHg or mean sitting DBP 100 mmHg at the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 14,
-      "b_index": 17,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Did you have a stroke in the last 30 days?\")",
-        "label": "Stroke in last 30 days",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Stroke,",
-            "page": 33
-          },
-          {
-            "text": "in the last 30 days prior to the Screening Visit",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "ask(\"Were you hospitalized for worsening heart failure in the last 30 days before the Screening Visit?\")",
-        "label": "Recent heart failure hospitalization",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        14
+      ],
+      "b_index": [
+        17
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Did you have a stroke in the last 30 days?\")",
+          "label": "Stroke in last 30 days",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Stroke,",
+              "page": 33
+            },
+            {
+              "text": "in the last 30 days prior to the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Were you hospitalized for worsening heart failure in the last 30 days before the Screening Visit?\")",
+          "label": "Recent heart failure hospitalization",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
       "why": "the verdicts differ for 0.932 of people",
-      "a_index": 16,
-      "b_index": 16,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "(heart_attack_ever or coronary_disease or angina) and ask(\"Did you have an acute coronary syndrome in the last 30 days?\")",
-        "label": "Recent acute coronary syndrome",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "acute coronary syndrome,",
-            "page": 33
-          },
-          {
-            "text": "in the last 30 days prior to the Screening Visit",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "ask(\"Did you have acute coronary syndrome in the last 30 days before the Screening Visit?\")",
-        "label": "Recent acute coronary syndrome",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        16
+      ],
+      "b_index": [
+        16
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "(heart_attack_ever or coronary_disease or angina) and ask(\"Did you have an acute coronary syndrome in the last 30 days?\")",
+          "label": "Recent acute coronary syndrome",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "acute coronary syndrome,",
+              "page": 33
+            },
+            {
+              "text": "in the last 30 days prior to the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Did you have acute coronary syndrome in the last 30 days before the Screening Visit?\")",
+          "label": "Recent acute coronary syndrome",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
       "why": "the verdicts differ for 0.052 of people",
-      "a_index": 17,
-      "b_index": 14,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Were you hospitalized for worsening heart failure in the last 30 days?\")",
-        "label": "Hospitalized for heart failure recently",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Was your stroke in the last 30 days before the Screening Visit?\")",
-        "label": "Recent stroke",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        17
+      ],
+      "b_index": [
+        14
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Were you hospitalized for worsening heart failure in the last 30 days?\")",
+          "label": "Hospitalized for heart failure recently",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Was your stroke in the last 30 days before the Screening Visit?\")",
+          "label": "Recent stroke",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 19,
-      "a": null,
-      "b": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a renal allograft in place?\")",
-        "label": "Kidney transplant in place",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Renal allograft in place",
-            "page": 33
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        19
+      ],
+      "b_index": [
+        19,
+        20
+      ],
+      "a": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a transplanted kidney in place?\") or ask(\"Do you have a kidney transplant scheduled within the next 12 months?\")",
+          "label": "Has or plans a kidney transplant",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Renal allograft in place or a scheduled kidney transplant within the next 12 months from the Run-in Visit",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a renal allograft in place?\")",
+          "label": "Kidney transplant in place",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Renal allograft in place",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a scheduled kidney transplant within the next 12 months from the Run-in Visit?\")",
+          "label": "Kidney transplant scheduled",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "a scheduled kidney transplant within the next 12 months from the Run-in Visit",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
       "why": "the verdicts differ for 0.938 of people",
-      "a_index": 22,
-      "b_index": 23,
-      "a": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "(liver_disease_now or cirrhosis) and ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
-        "label": "Severe liver failure",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Hepatic insufficiency classified as Child-Pugh C (see Section 16.2).",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
-        "label": "Severe liver insufficiency",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Hepatic insufficiency classified as Child-Pugh C",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        22
+      ],
+      "b_index": [
+        23
+      ],
+      "a": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "(liver_disease_now or cirrhosis) and ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
+          "label": "Severe liver failure",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Hepatic insufficiency classified as Child-Pugh C (see Section 16.2).",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
+          "label": "Severe liver insufficiency",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Hepatic insufficiency classified as Child-Pugh C",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 11,
-      "a": null,
-      "b": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
-        "label": "Blood pressure too high",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) ≥170 mmHg or mean sitting diastolic blood pressure (DBP) ≥110 mmHg at the Run-in Visit or mean sitting SBP ≥160 mmHg or mean sitting DBP ≥100 mmHg at the Screening Visit",
-            "page": 33
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        11
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
+          "label": "Blood pressure too high",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) ≥170 mmHg or mean sitting diastolic blood pressure (DBP) ≥110 mmHg at the Run-in Visit or mean sitting SBP ≥160 mmHg or mean sitting DBP ≥100 mmHg at the Screening Visit",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "the verdicts differ for 0.734 of people",
-      "a_index": 27,
-      "b_index": 30,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding or (not male and not past_menopause and ask(\"Do you intend to become pregnant during the study?\"))",
-        "label": "Pregnant, breastfeeding, or planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant or breast-feeding or intention to become pregnant during the study",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "ask(\"Do you intend to become pregnant during the study?\")",
-        "label": "Plans pregnancy during study",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "intention to become pregnant during the study",
-            "page": 34
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.734 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        27
+      ],
+      "b_index": [
+        29,
+        30
+      ],
+      "a": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding or (not male and not past_menopause and ask(\"Do you intend to become pregnant during the study?\"))",
+          "label": "Pregnant, breastfeeding, or planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant or breast-feeding or intention to become pregnant during the study",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "breast-feeding",
+              "page": 34
+            }
+          ]
+        },
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "ask(\"Do you intend to become pregnant during the study?\")",
+          "label": "Plans pregnancy during study",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "intention to become pregnant during the study",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 28,
-      "a": null,
-      "b": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant",
-            "page": 34
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 29,
-      "a": null,
-      "b": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "breast-feeding",
-            "page": 34
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        28
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant",
+              "page": 34
+            }
+          ]
+        }
+      ]
     }
   ]
 }

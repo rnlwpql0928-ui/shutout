@@ -1,1 +1,20 @@
-{"why":"The words require signs or symptoms of liver disease other than NAFLD, whereas READING 2 also refuses people with non-NAFLD diagnoses who have no such manifestations.","rule":{"item":"23b","side":"refuse","expr":"ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")","label":"Other liver disease signs","topic":"liver","quotes":[{"text":"signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)","page":36}]}}
+```json
+{
+  "why": "Active or untreated malignancy applies to any cancer, while the remission exception specifies clinically significant malignancies and excludes certain skin and in situ cancers.",
+  "rules": [
+    {
+      "item": "26",
+      "side": "refuse",
+      "expr": "(cancer_ever and ask(\"Do you have an active or untreated malignancy?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ carcinoma of the cervix, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
+      "label": "Active or recent serious cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

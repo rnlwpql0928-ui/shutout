@@ -107,34 +107,42 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 32: "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand
-betweenmenarcheand1-yearpostmenopausal)must"
-p. 32: "notbebreastfeeding"
+p. 34: "UseofanyOAMduringthe3monthsprecedingtoVisit1"
+p. 34: "Use of any OAM during the 3 months preceding to Visit 1"
 
 READING 1
-{
-  "item": "5",
+1. {
+  "item": "26",
   "side": "refuse",
-  "expr": "breastfeeding",
-  "label": "Currently breastfeeding",
-  "topic": "pregnancy",
+  "expr": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+  "label": "Used diabetes pills recently",
+  "topic": "diabetes",
   "quotes": [
     {
-      "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
-      "page": 32
-    },
-    {
-      "text": "notbebreastfeeding",
-      "page": 32
+      "text": "UseofanyOAMduringthe3monthsprecedingtoVisit1",
+      "page": 34
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "26",
+  "side": "refuse",
+  "expr": "ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+  "label": "Recent oral diabetes medicine",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "Use of any OAM during the 3 months preceding to Visit 1",
+      "page": 34
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

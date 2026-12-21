@@ -1,1 +1,37 @@
-{"why":"Obesity induced by another endocrinologic disorder is an exclusion, so an affirmative answer correctly means refusal.","rule":{"item":"15a","side":"refuse","expr":"ask(\"Is your obesity caused by another hormone disorder, such as Cushing syndrome?\")","label":"Obesity from hormone disorder","topic":"other_illness","quotes":[{"text":"Have obesity induced by other endocrinologic disorders (for example, Cushing Syndrome)","page":51}]}}
+```json
+{
+  "why": "The protocol excludes participants for signs and symptoms of liver disease other than NAFLD, which is narrower than having a diagnosed liver condition, so a direct question is required rather than liver_disease_now.",
+  "rules": [
+    {
+      "item": "23b",
+      "side": "refuse",
+      "expr": "ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+      "label": "Other liver disease signs",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+          "page": 52
+        }
+      ]
+    },
+    {
+      "item": "23c",
+      "side": "refuse",
+      "expr": "alt_x_upper_limit > 3.0",
+      "label": "Liver enzyme ALT too high",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "alanine aminotransferase (ALT) level >3.0X the upper limit of normal (ULN) for the reference range",
+          "page": 52
+        },
+        {
+          "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range",
+          "page": 52
+        }
+      ]
+    }
+  ]
+}
+```

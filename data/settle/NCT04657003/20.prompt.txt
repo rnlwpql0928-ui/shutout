@@ -107,28 +107,101 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "Have acute or chronic hepatitis"
+p. 39: "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss"
+p. 39: "Saxenda (liraglutide 3.0 mg)"
+p. 39: "Xenical®/Alli® (orlistat)"
+p. 40: "Meridia® (sibutramine)"
+p. 40: "Acutrim® (phenylpropanolamine)"
+p. 40: "Sanorex® (mazindol)"
+p. 40: "Apidex® (phentermine)"
+p. 40: "BELVIQ® (lorcaserin)"
+p. 40: "Bontril® (phendimetrazine)"
+p. 40: "Qsymia™ (phentermine/topiramate combination)"
+p. 40: "Contrave® (naltrexone/bupropion)"
+p. 40: "Note: Antihyperglycemic medications for the management of T2DM (for example, sodium-glucose cotransporter [SGLT]-2 inhibitors) are permitted."
+p. 40: "Antihyperglycemic medications for the management of T2DM (for example, sodium-glucose cotransporter [SGLT]-2 inhibitors) are permitted."
 
 READING 1
-{
-  "item": "27a",
+1. {
+  "item": "38",
   "side": "refuse",
-  "expr": "ask(\"Do you have acute or chronic hepatitis?\")",
-  "label": "Acute or chronic hepatitis",
-  "topic": "liver",
+  "expr": "ask(\"Have you taken within 3 months prior to randomization any prescribed, over-the-counter, or alternative remedy that promotes weight loss, other than antihyperglycemic medicines for T2DM, including liraglutide, orlistat, sibutramine, phenylpropanolamine, mazindol, phentermine, lorcaserin, phendimetrazine, phentermine/topiramate, or naltrexone/bupropion?\")",
+  "label": "Weight-loss medicine",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have acute or chronic hepatitis",
-      "page": 38
+      "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+      "page": 39
+    },
+    {
+      "text": "Antihyperglycemic medications for the management of T2DM (for example, sodium-glucose cotransporter [SGLT]-2 inhibitors) are permitted.",
+      "page": 40
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "38",
+  "side": "refuse",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription, over-the-counter, or alternative medicine or remedy for weight loss (not counting type 2 diabetes medicines like SGLT-2 inhibitors) within the last 3 months?\")",
+  "label": "Recent weight-loss medicines or remedies",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+      "page": 39
+    },
+    {
+      "text": "Saxenda (liraglutide 3.0 mg)",
+      "page": 39
+    },
+    {
+      "text": "Xenical®/Alli® (orlistat)",
+      "page": 39
+    },
+    {
+      "text": "Meridia® (sibutramine)",
+      "page": 40
+    },
+    {
+      "text": "Acutrim® (phenylpropanolamine)",
+      "page": 40
+    },
+    {
+      "text": "Sanorex® (mazindol)",
+      "page": 40
+    },
+    {
+      "text": "Apidex® (phentermine)",
+      "page": 40
+    },
+    {
+      "text": "BELVIQ® (lorcaserin)",
+      "page": 40
+    },
+    {
+      "text": "Bontril® (phendimetrazine)",
+      "page": 40
+    },
+    {
+      "text": "Qsymia™ (phentermine/topiramate combination)",
+      "page": 40
+    },
+    {
+      "text": "Contrave® (naltrexone/bupropion)",
+      "page": 40
+    },
+    {
+      "text": "Note: Antihyperglycemic medications for the management of T2DM (for example, sodium-glucose cotransporter [SGLT]-2 inhibitors) are permitted.",
+      "page": 40
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

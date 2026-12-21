@@ -1,1 +1,18 @@
-{"why":"The words require three stable doses during PCSK9 inhibitor use and at least four months since the last dose after discontinuation, so READING 2 correctly identifies refusals.","rule":{"item":"7","side":"refuse","expr":"(ask(\"Are you currently using a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of your PCSK9 inhibitor?\")) or ask(\"Did you discontinue an investigational or commercial PCSK9 inhibitor less than 4 months ago?\")","label":"Unstable or recently stopped PCSK9 drug","topic":"other_drugs","quotes":[{"text":"In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.","page":38},{"text":"Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.","page":38}]}}
+{
+  "why": "Reading 2 has the right direction: patients with either device may be considered only when the Investigator deems them stable for the previous 3 months.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "refuse",
+      "expr": "(ask(\"Do you have an implantable pacemaker?\") or ask(\"Do you have an automatic implantable cardioverter defibrillator?\")) and not judge(\"Investigator deems the patient stable for the previous 3 months\")",
+      "label": "Cardiac device without required stability",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Patients with implantable pacemakers or automatic implantable cardioverter defibrillators may be considered if deemed by the Investigator to be stable for the previous 3 months.",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}

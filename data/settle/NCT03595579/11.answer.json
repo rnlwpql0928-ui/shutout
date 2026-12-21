@@ -1,1 +1,20 @@
-{"why":"READING 1 correctly identifies a real exclusion and uses ask because abrupt discontinuation is not among the available facts.","rule":{"item":"18","side":"refuse","expr":"ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\")","label":"Sudden alcohol or drug withdrawal","topic":"habits","quotes":[{"text":"undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs;","page":23}]}}
+```json
+{
+  "why": "Reading 1 is correct because hyperthyroidism is treated with antithyroid drugs rather than thyroid hormone (making Reading 2's on_thyroid_hormone inappropriately restrictive), and it properly builds on the known fact thyroid_problem_now.",
+  "rules": [
+    {
+      "item": "23",
+      "side": "refuse",
+      "expr": "thyroid_problem_now and ask(\"Is your thyroid problem hypothyroidism or hyperthyroidism?\") and not ask(\"Is it stabilized on appropriate medication with no dosage change for at least 1 month before Visit 1 and serum TSH above 0.75 times the lower limit of normal and below 1.25 times the upper limit of normal?\")",
+      "label": "Uncontrolled thyroid problem",
+      "topic": "other_illness",
+      "quotes": [
+        {
+          "text": "23. Hypo- or hyperthyroidism, unless stabilized on appropriate pharmacotherapy with no change in dosage for at least 1 month before Visit 1 (Serum TSH must be > 0.75 × the LLN and < 1.25 × ULN).",
+          "page": 24
+        }
+      ]
+    }
+  ]
+}
+```

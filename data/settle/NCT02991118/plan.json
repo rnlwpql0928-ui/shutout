@@ -73,24 +73,6 @@
     },
     {
       "source": "a",
-      "a_index": 13,
-      "b_index": 13,
-      "rule": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
-        "label": "Recent heart attack",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI",
-            "page": 38
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 15,
       "b_index": 15,
       "rule": {
@@ -334,24 +316,6 @@
         "quotes": [
           {
             "text": "History within the last 2 years of drug, alcohol, amphetamine and derivatives, or cocaine abuse. Patients with amphetamine derivatives prescribed by and under the care of a health care practitioner can be enrolled after evaluation by the Investigator.",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 35,
-      "b_index": 36,
-      "rule": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a blood donation, blood transfusion, clinical study with multiple blood draws, major trauma, or surgery within the last 30 days?\")",
-        "label": "Recent blood loss, trauma, or surgery",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Blood donation, blood transfusion for any reason, participation in a clinical study with multiple blood draws, major trauma, or surgery with or without blood loss within 30 days prior to randomization",
             "page": 39
           }
         ]
@@ -707,927 +671,1039 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 0,
-      "b_index": null,
-      "a": {
-        "item": "7.1",
-        "side": "admit",
-        "expr": "high_cholesterol or ask(\"Has a doctor told you that you have hyperlipidemia?\")",
-        "label": "Has high blood lipids",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Each patient with hyperlipidemia must meet the following criteria to be randomized in this study:",
-            "page": 36
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        0
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "7.1",
+          "side": "admit",
+          "expr": "high_cholesterol or ask(\"Has a doctor told you that you have hyperlipidemia?\")",
+          "label": "Has high blood lipids",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Each patient with hyperlipidemia must meet the following criteria to be randomized in this study:",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 2,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "age >= 18",
-        "label": "At least 18 years old",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Age ≥18 years or legal age of majority based on regional law, whichever is greater at Week -5 (Visit S1)",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "age >= 18 and ask(\"Are you at least the legal age of majority in your region?\")",
-        "label": "At least 18 or legal majority",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Age ≥18 years or legal age of majority based on regional law, whichever is greater at Week -5 (Visit S1)",
-            "page": 36
-          }
-        ]
-      }
+      "a_index": [
+        2
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "age >= 18",
+          "label": "At least 18 years old",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Age ≥18 years or legal age of majority based on regional law, whichever is greater at Week -5 (Visit S1)",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "age >= 18 and ask(\"Are you at least the legal age of majority in your region?\")",
+          "label": "At least 18 or legal majority",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Age ≥18 years or legal age of majority based on regional law, whichever is greater at Week -5 (Visit S1)",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the two sides differ",
-      "a_index": 3,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding",
-        "label": "Pregnant or breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Men and nonpregnant, nonlactating women.",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "male or (not pregnant and not breastfeeding)",
-        "label": "Man or not pregnant or nursing",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Men and nonpregnant, nonlactating women.",
-            "page": 36
-          }
-        ]
-      }
+      "a_index": [
+        3
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding",
+          "label": "Pregnant or breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Men and nonpregnant, nonlactating women.",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "male or (not pregnant and not breastfeeding)",
+          "label": "Man or not pregnant or nursing",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Men and nonpregnant, nonlactating women.",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.459 of people",
-      "a_index": 5,
-      "b_index": 4,
-      "a": {
-        "item": "5",
-        "side": "admit",
-        "expr": "ldl >= 100",
-        "label": "Fasting LDL at least 100",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Fasting LDL-C (minimum of 10 hours) value at Week -5 (Visit S1) ≥100 mg/dL (2.6 mmol/L) and fasting LDL-C value at Week -1 (Visit S3) ≥70 mg/dL (1.8 mmol/L).",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "admit",
-        "expr": "ask(\"Was your fasting LDL-C at Week -5 (Visit S1) at least 100 mg/dL?\") and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
-        "label": "Fasting LDL not high enough",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Fasting LDL-C (minimum of 10 hours) value at Week -5 (Visit S1) ≥100 mg/dL",
-            "page": 36
-          },
-          {
-            "text": "fasting LDL-C value at Week -1 (Visit S3) ≥70 mg/dL",
-            "page": 36
-          }
-        ]
-      }
+      "a_index": [
+        5
+      ],
+      "b_index": [
+        4
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "ldl >= 100",
+          "label": "Fasting LDL at least 100",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Fasting LDL-C (minimum of 10 hours) value at Week -5 (Visit S1) ≥100 mg/dL (2.6 mmol/L) and fasting LDL-C value at Week -1 (Visit S3) ≥70 mg/dL (1.8 mmol/L).",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "ask(\"Was your fasting LDL-C at Week -5 (Visit S1) at least 100 mg/dL?\") and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
+          "label": "Fasting LDL not high enough",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Fasting LDL-C (minimum of 10 hours) value at Week -5 (Visit S1) ≥100 mg/dL",
+              "page": 36
+            },
+            {
+              "text": "fasting LDL-C value at Week -1 (Visit S3) ≥70 mg/dL",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the verdicts differ for 0.035 of people",
-      "a_index": 6,
-      "b_index": 8,
-      "a": {
-        "item": "6",
-        "side": "admit",
-        "expr": "ask(\"Have you been diagnosed with heterozygous familial hypercholesterolemia (HeFH) by genotyping, WHO/Dutch Lipid Clinical Network Criteria score >8 points, or Simon Broome Definite HeFH criteria?\") or heart_attack_ever or (angina and ask(\"Have you had unstable angina?\")) or ask(\"Have you had a coronary revascularization procedure such as PCI or CABG?\") or (coronary_disease and ask(\"Was your coronary heart disease diagnosed by invasive or non-invasive testing such as coronary angiography, stress test, stress echocardiography, or nuclear imaging?\") and judge(\"clinically significant CHD\")) or ask(\"Do you have symptomatic peripheral arterial disease with claudication or resting limb ischemia and ankle brachial index <0.9, or angiogram showing ≥50% stenosis, or peripheral arterial revascularization or lower extremity amputation due to peripheral vascular disease more than 90 days ago?\") or (stroke_ever and ask(\"Was your stroke an ischemic stroke occurring more than 90 days ago?\")) or ask(\"Have you had carotid endarterectomy, carotid stenting, or more than 70% carotid artery stenosis on ultrasound or angiogram more than 90 days ago?\")",
-        "label": "High heart or vessel disease risk",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have high CV risk that is defined as either:",
-            "page": 36
-          },
-          {
-            "text": "Diagnosis of HeFH. Diagnosis must be made by either genotyping or by clinical assessment using either the World Health Organization (WHO) criteria/Dutch Lipid Clinical Network Criteria with a score that is >8 points (see Appendix 4) or the Simon Broome Register Diagnostic Criteria with an assessment of ‘Definite HeFH’ (see Appendix 5).",
-            "page": 36
-          },
-          {
-            "text": "Have ASCVD (with established CHD or CHD risk equivalents)",
-            "page": 37
-          },
-          {
-            "text": "Documented history of CHD (includes 1 or more of the following): − Acute MI − Silent MI − Unstable angina − Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery) − Clinically significant CHD diagnosed by invasive or non-invasive testing (such as coronary angiography, stress test using treadmill, stress echocardiography or nuclear imaging)",
-            "page": 37
-          },
-          {
-            "text": "Symptomatic peripheral arterial disease (PAD) defined as ○ Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab or ○ Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis or ○ Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1 or ○ Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
-            "page": 37
-          },
-          {
-            "text": "Cerebrovascular atherosclerotic disease defined by: ○ ischemic stroke occurring greater than 90 days prior to Visit S1 or ○ Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.",
-            "page": 37
-          },
-          {
-            "text": "Note: Patients with T2DM are allowed in this study; however, for this study T2DM is not considered a CHD risk equivalent",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "6d",
-        "side": "admit",
-        "expr": "ask(\"Did you have an ischemic stroke more than 90 days before Visit S1?\") or ask(\"Did you have carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery more than 90 days before Visit S1?\")",
-        "label": "High CV risk: carotid or stroke",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Cerebrovascular atherosclerotic disease defined by:",
-            "page": 37
-          },
-          {
-            "text": "ischemic stroke occurring greater than 90 days prior to Visit S1",
-            "page": 37
-          },
-          {
-            "text": "Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.",
-            "page": 37
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.035 of people; reading b only: 3 rules no pair used",
+      "a_index": [
+        6
+      ],
+      "b_index": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "a": [
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "ask(\"Have you been diagnosed with heterozygous familial hypercholesterolemia (HeFH) by genotyping, WHO/Dutch Lipid Clinical Network Criteria score >8 points, or Simon Broome Definite HeFH criteria?\") or heart_attack_ever or (angina and ask(\"Have you had unstable angina?\")) or ask(\"Have you had a coronary revascularization procedure such as PCI or CABG?\") or (coronary_disease and ask(\"Was your coronary heart disease diagnosed by invasive or non-invasive testing such as coronary angiography, stress test, stress echocardiography, or nuclear imaging?\") and judge(\"clinically significant CHD\")) or ask(\"Do you have symptomatic peripheral arterial disease with claudication or resting limb ischemia and ankle brachial index <0.9, or angiogram showing ≥50% stenosis, or peripheral arterial revascularization or lower extremity amputation due to peripheral vascular disease more than 90 days ago?\") or (stroke_ever and ask(\"Was your stroke an ischemic stroke occurring more than 90 days ago?\")) or ask(\"Have you had carotid endarterectomy, carotid stenting, or more than 70% carotid artery stenosis on ultrasound or angiogram more than 90 days ago?\")",
+          "label": "High heart or vessel disease risk",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have high CV risk that is defined as either:",
+              "page": 36
+            },
+            {
+              "text": "Diagnosis of HeFH. Diagnosis must be made by either genotyping or by clinical assessment using either the World Health Organization (WHO) criteria/Dutch Lipid Clinical Network Criteria with a score that is >8 points (see Appendix 4) or the Simon Broome Register Diagnostic Criteria with an assessment of ‘Definite HeFH’ (see Appendix 5).",
+              "page": 36
+            },
+            {
+              "text": "Have ASCVD (with established CHD or CHD risk equivalents)",
+              "page": 37
+            },
+            {
+              "text": "Documented history of CHD (includes 1 or more of the following): − Acute MI − Silent MI − Unstable angina − Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery) − Clinically significant CHD diagnosed by invasive or non-invasive testing (such as coronary angiography, stress test using treadmill, stress echocardiography or nuclear imaging)",
+              "page": 37
+            },
+            {
+              "text": "Symptomatic peripheral arterial disease (PAD) defined as ○ Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab or ○ Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis or ○ Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1 or ○ Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
+              "page": 37
+            },
+            {
+              "text": "Cerebrovascular atherosclerotic disease defined by: ○ ischemic stroke occurring greater than 90 days prior to Visit S1 or ○ Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.",
+              "page": 37
+            },
+            {
+              "text": "Note: Patients with T2DM are allowed in this study; however, for this study T2DM is not considered a CHD risk equivalent",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6a",
+          "side": "admit",
+          "expr": "ask(\"Have you been diagnosed with HeFH by genotyping or by clinical assessment using WHO/Dutch Lipid Clinical Network criteria with a score >8 points or Simon Broome criteria with an assessment of Definite HeFH?\")",
+          "label": "High CV risk: HeFH",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Diagnosis of HeFH.",
+              "page": 36
+            },
+            {
+              "text": "Diagnosis must be made by either genotyping or by clinical assessment",
+              "page": 36
+            },
+            {
+              "text": "Dutch Lipid Clinical Network Criteria with a score that is >8 points",
+              "page": 36
+            },
+            {
+              "text": "Simon Broome Register Diagnostic Criteria",
+              "page": 36
+            },
+            {
+              "text": "Definite HeFH",
+              "page": 36
+            }
+          ]
+        },
+        {
+          "item": "6b",
+          "side": "admit",
+          "expr": "heart_attack_ever or angina or ask(\"Have you had a coronary revascularization procedure (eg, PCI or CABG)?\") or ask(\"Have you been diagnosed with clinically significant CHD by invasive or non-invasive testing?\")",
+          "label": "High CV risk: CHD",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Documented history of CHD (includes 1 or more of the following):",
+              "page": 37
+            },
+            {
+              "text": "Acute MI",
+              "page": 37
+            },
+            {
+              "text": "Silent MI",
+              "page": 37
+            },
+            {
+              "text": "Unstable angina",
+              "page": 37
+            },
+            {
+              "text": "Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery)",
+              "page": 37
+            },
+            {
+              "text": "Clinically significant CHD diagnosed by invasive or non-invasive testing",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "6c",
+          "side": "admit",
+          "expr": "ask(\"Do you have peripheral vascular disease with symptoms of claudication or resting limb ischemia and an ankle brachial index <0.9?\") or ask(\"Has an angiogram (including CTA) shown ≥50% stenosis?\") or ask(\"Did you have peripheral arterial revascularization more than 90 days before Visit S1?\") or ask(\"Did you have a lower extremity amputation due to peripheral vascular disease more than 90 days before Visit S1?\")",
+          "label": "High CV risk: peripheral artery",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Symptomatic peripheral arterial disease (PAD) defined as",
+              "page": 37
+            },
+            {
+              "text": "Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab",
+              "page": 37
+            },
+            {
+              "text": "Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis",
+              "page": 37
+            },
+            {
+              "text": "Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1",
+              "page": 37
+            },
+            {
+              "text": "Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "6d",
+          "side": "admit",
+          "expr": "ask(\"Did you have an ischemic stroke more than 90 days before Visit S1?\") or ask(\"Did you have carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery more than 90 days before Visit S1?\")",
+          "label": "High CV risk: carotid or stroke",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Cerebrovascular atherosclerotic disease defined by:",
+              "page": 37
+            },
+            {
+              "text": "ischemic stroke occurring greater than 90 days prior to Visit S1",
+              "page": 37
+            },
+            {
+              "text": "Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 5,
-      "a": null,
-      "b": {
-        "item": "6a",
-        "side": "admit",
-        "expr": "ask(\"Have you been diagnosed with HeFH by genotyping or by clinical assessment using WHO/Dutch Lipid Clinical Network criteria with a score >8 points or Simon Broome criteria with an assessment of Definite HeFH?\")",
-        "label": "High CV risk: HeFH",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Diagnosis of HeFH.",
-            "page": 36
-          },
-          {
-            "text": "Diagnosis must be made by either genotyping or by clinical assessment",
-            "page": 36
-          },
-          {
-            "text": "Dutch Lipid Clinical Network Criteria with a score that is >8 points",
-            "page": 36
-          },
-          {
-            "text": "Simon Broome Register Diagnostic Criteria",
-            "page": 36
-          },
-          {
-            "text": "Definite HeFH",
-            "page": 36
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.003 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        7,
+        8,
+        9
+      ],
+      "b_index": [
+        9
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "judge(\"on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin alone or in combination with other lipid-lowering therapies\") and ask(\"Have your lipid-modifying therapy doses and regimens been stable for at least 4 weeks (6 weeks for fibrates) and taken at a consistent time each day?\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are your reasons for not using high-intensity statin dosing documented?\"))",
+          "label": "Stable on best tolerated cholesterol drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates",
+              "page": 37
+            },
+            {
+              "text": "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented.",
+              "page": 37
+            },
+            {
+              "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy.",
+              "page": 37
+            },
+            {
+              "text": "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day.",
+              "page": 38
+            }
+          ]
+        },
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "takes(\"gemfibrozil\")",
+          "label": "Takes gemfibrozil",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "however, gemfibrozil is not allowed as per co-administration instructions defined in the statin label",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "(ask(\"Are you currently using a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of your PCSK9 inhibitor?\")) or ask(\"Did you discontinue an investigational or commercial PCSK9 inhibitor less than 4 months ago?\")",
+          "label": "Unstable or recently stopped PCSK9 drug",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
+              "page": 38
+            },
+            {
+              "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "judge(\"Is the patient on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin, at stable doses and regimens for at least 4 weeks prior to screening?\") and not takes(\"gemfibrozil\") and not (ask(\"Are you taking a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) and not (ask(\"Have you stopped taking an investigational or commercial PCSK9 inhibitor?\") and ask(\"Was your last dose less than 4 months before Screening Visit S1?\"))",
+          "label": "On maximal lipid-lowering therapy",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening",
+              "page": 37
+            },
+            {
+              "text": "gemfibrozil is not allowed",
+              "page": 37
+            },
+            {
+              "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment",
+              "page": 37
+            },
+            {
+              "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
+              "page": 38
+            },
+            {
+              "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 6,
-      "a": null,
-      "b": {
-        "item": "6b",
-        "side": "admit",
-        "expr": "heart_attack_ever or angina or ask(\"Have you had a coronary revascularization procedure (eg, PCI or CABG)?\") or ask(\"Have you been diagnosed with clinically significant CHD by invasive or non-invasive testing?\")",
-        "label": "High CV risk: CHD",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Documented history of CHD (includes 1 or more of the following):",
-            "page": 37
-          },
-          {
-            "text": "Acute MI",
-            "page": 37
-          },
-          {
-            "text": "Silent MI",
-            "page": 37
-          },
-          {
-            "text": "Unstable angina",
-            "page": 37
-          },
-          {
-            "text": "Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery)",
-            "page": 37
-          },
-          {
-            "text": "Clinically significant CHD diagnosed by invasive or non-invasive testing",
-            "page": 37
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.939 of people",
+      "a_index": [
+        10
+      ],
+      "b_index": [
+        10
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "triglycerides >= 500",
+          "label": "Triglycerides 500 or higher",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Total fasting (minimum of 10 hours) triglyceride ≥500 mg/dL (5.6 mmol/L) at Week -5 (Visit S1)",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "ask(\"Was your total fasting triglyceride at Week -5 (Visit S1) at least 500 mg/dL?\")",
+          "label": "Fasting triglycerides too high",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Total fasting (minimum of 10 hours) triglyceride ≥500 mg/dL (5.6 mmol/L) at Week -5 (Visit S1)",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 7,
-      "a": null,
-      "b": {
-        "item": "6c",
-        "side": "admit",
-        "expr": "ask(\"Do you have peripheral vascular disease with symptoms of claudication or resting limb ischemia and an ankle brachial index <0.9?\") or ask(\"Has an angiogram (including CTA) shown ≥50% stenosis?\") or ask(\"Did you have peripheral arterial revascularization more than 90 days before Visit S1?\") or ask(\"Did you have a lower extremity amputation due to peripheral vascular disease more than 90 days before Visit S1?\")",
-        "label": "High CV risk: peripheral artery",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Symptomatic peripheral arterial disease (PAD) defined as",
-            "page": 37
-          },
-          {
-            "text": "Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab",
-            "page": 37
-          },
-          {
-            "text": "Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis",
-            "page": 37
-          },
-          {
-            "text": "Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1",
-            "page": 37
-          },
-          {
-            "text": "Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
-            "page": 37
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.000 of people",
+      "a_index": [
+        11
+      ],
+      "b_index": [
+        11
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "egfr < 30 or dialysis or ask(\"Do you have renal dysfunction, nephritic syndrome, or a history of nephritis?\")",
+          "label": "Kidney disease or very low eGFR",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Renal dysfunction or nephritic syndrome or a history of nephritis, including estimated glomerular filtration rate (eGFR) (using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73m2 at Week -5 (Visit S1)",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "egfr < 30 or ask(\"Have you been told you have renal dysfunction, nephritic syndrome, or a history of nephritis?\")",
+          "label": "Kidney disease or low eGFR",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Renal dysfunction or nephritic syndrome or a history of nephritis",
+              "page": 38
+            },
+            {
+              "text": "<30 mL/min/1.73m2 at Week -5 (Visit S1)",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "the verdicts differ for 0.003 of people",
-      "a_index": 7,
-      "b_index": 9,
-      "a": {
-        "item": "7",
-        "side": "admit",
-        "expr": "judge(\"on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin alone or in combination with other lipid-lowering therapies\") and ask(\"Have your lipid-modifying therapy doses and regimens been stable for at least 4 weeks (6 weeks for fibrates) and taken at a consistent time each day?\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are your reasons for not using high-intensity statin dosing documented?\"))",
-        "label": "Stable on best tolerated cholesterol drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates",
-            "page": 37
-          },
-          {
-            "text": "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented.",
-            "page": 37
-          },
-          {
-            "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy.",
-            "page": 37
-          },
-          {
-            "text": "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day.",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "judge(\"Is the patient on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin, at stable doses and regimens for at least 4 weeks prior to screening?\") and not takes(\"gemfibrozil\") and not (ask(\"Are you taking a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) and not (ask(\"Have you stopped taking an investigational or commercial PCSK9 inhibitor?\") and ask(\"Was your last dose less than 4 months before Screening Visit S1?\"))",
-        "label": "On maximal lipid-lowering therapy",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening",
-            "page": 37
-          },
-          {
-            "text": "gemfibrozil is not allowed",
-            "page": 37
-          },
-          {
-            "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment",
-            "page": 37
-          },
-          {
-            "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
-            "page": 38
-          },
-          {
-            "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
-            "page": 38
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        13,
+        16
+      ],
+      "b_index": [
+        13
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
+          "label": "Recent heart attack",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI",
+              "page": 38
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Have you had CABG or PCI within the last 3 months?\")",
+          "label": "Recent heart bypass or stent",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
+              "page": 38
+            },
+            {
+              "text": "CABG, PCI",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4a",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack within 3 months before screening, or between screening and randomization?\")",
+          "label": "Recent heart attack",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 8,
-      "b_index": null,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "takes(\"gemfibrozil\")",
-        "label": "Takes gemfibrozil",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "however, gemfibrozil is not allowed as per co-administration instructions defined in the statin label",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.975 of people",
+      "a_index": [
+        14
+      ],
+      "b_index": [
+        14
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "angina and ask(\"Have you had unstable angina leading to hospitalization within the last 3 months?\")",
+          "label": "Recent hospital stay for unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
+              "page": 38
+            },
+            {
+              "text": "unstable angina leading to hospitalization",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4b",
+          "side": "refuse",
+          "expr": "ask(\"Did you have unstable angina leading to hospitalization within 3 months before screening, or between screening and randomization?\")",
+          "label": "Recent unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "unstable angina leading to hospitalization",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 9,
-      "b_index": null,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "(ask(\"Are you currently using a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of your PCSK9 inhibitor?\")) or ask(\"Did you discontinue an investigational or commercial PCSK9 inhibitor less than 4 months ago?\")",
-        "label": "Unstable or recently stopped PCSK9 drug",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
-            "page": 38
-          },
-          {
-            "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
-            "page": 38
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        21
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have an implantable pacemaker or automatic implantable cardioverter defibrillator?\") and not judge(\"pacemaker or automatic implantable cardioverter defibrillator stable for the previous 3 months\")",
+          "label": "Unstable pacemaker or defibrillator",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Patients with implantable pacemakers or automatic implantable cardioverter defibrillators may be considered if deemed by the Investigator to be stable for the previous 3 months.",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "12",
-      "why": "the verdicts differ for 0.939 of people",
-      "a_index": 10,
-      "b_index": 10,
-      "a": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "triglycerides >= 500",
-        "label": "Triglycerides 500 or higher",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Total fasting (minimum of 10 hours) triglyceride ≥500 mg/dL (5.6 mmol/L) at Week -5 (Visit S1)",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "ask(\"Was your total fasting triglyceride at Week -5 (Visit S1) at least 500 mg/dL?\")",
-        "label": "Fasting triglycerides too high",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Total fasting (minimum of 10 hours) triglyceride ≥500 mg/dL (5.6 mmol/L) at Week -5 (Visit S1)",
-            "page": 38
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.032 of people",
+      "a_index": [
+        22
+      ],
+      "b_index": [
+        20
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+          "label": "Blood pressure too high",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes",
+              "page": 38
+            },
+            {
+              "text": "If the systolic or the diastolic values continue to meet or exceed the threshold, the patient may not continue screening.",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "systolic_bp >= 160 and diastolic_bp >= 100",
+          "label": "Blood pressure too high",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "13",
-      "why": "the verdicts differ for 0.000 of people",
-      "a_index": 11,
-      "b_index": 11,
-      "a": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "egfr < 30 or dialysis or ask(\"Do you have renal dysfunction, nephritic syndrome, or a history of nephritis?\")",
-        "label": "Kidney disease or very low eGFR",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Renal dysfunction or nephritic syndrome or a history of nephritis, including estimated glomerular filtration rate (eGFR) (using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73m2 at Week -5 (Visit S1)",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "egfr < 30 or ask(\"Have you been told you have renal dysfunction, nephritic syndrome, or a history of nephritis?\")",
-        "label": "Kidney disease or low eGFR",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Renal dysfunction or nephritic syndrome or a history of nephritis",
-            "page": 38
-          },
-          {
-            "text": "<30 mL/min/1.73m2 at Week -5 (Visit S1)",
-            "page": 38
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        25
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
+          "label": "Liver disease or dysfunction",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Liver disease or dysfunction",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "14",
-      "why": "the verdicts differ for 0.975 of people",
-      "a_index": 14,
-      "b_index": 14,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "angina and ask(\"Have you had unstable angina leading to hospitalization within the last 3 months?\")",
-        "label": "Recent hospital stay for unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
-            "page": 38
-          },
-          {
-            "text": "unstable angina leading to hospitalization",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "4b",
-        "side": "refuse",
-        "expr": "ask(\"Did you have unstable angina leading to hospitalization within 3 months before screening, or between screening and randomization?\")",
-        "label": "Recent unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "unstable angina leading to hospitalization",
-            "page": 38
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.932 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        26
+      ],
+      "b_index": [
+        23,
+        24
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now",
+          "label": "Hepatitis B or C infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)",
+              "page": 39
+            },
+            {
+              "text": "Also, if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled.",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8a",
+          "side": "refuse",
+          "expr": "hepatitis_b_now",
+          "label": "Hepatitis B positive",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "Positive serology for hepatitis B surface antigen (HBsAg)",
+              "page": 39
+            }
+          ]
+        },
+        {
+          "item": "8b",
+          "side": "refuse",
+          "expr": "hepatitis_c_now",
+          "label": "Hepatitis C positive",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)",
+              "page": 39
+            },
+            {
+              "text": "if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled.",
+              "page": 39
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "15",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 16,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Have you had CABG or PCI within the last 3 months?\")",
-        "label": "Recent heart bypass or stent",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
-            "page": 38
-          },
-          {
-            "text": "CABG, PCI",
-            "page": 38
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.020 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        27,
+        28
+      ],
+      "b_index": [
+        25
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2",
+          "label": "Liver enzymes ALT or AST high",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Alanine aminotransferase (ALT), aspartate aminotransferase (AST) ≥2 × ULN",
+              "page": 39
+            }
+          ]
+        },
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "bilirubin_x_upper_limit >= 1.2 and not ask(\"Is your elevated bilirubin consistent with Gilbert's disease or do you have a history of Gilbert's disease?\")",
+          "label": "High bilirubin not from Gilbert's",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "total bilirubin (TB) ≥1.2 × ULN at Week -5 (Visit S1). If TB ≥1.2 × ULN, a reflex indirect (unconjugated) bilirubin will be obtained and if consistent with Gilbert’s disease or if the patient has a history of Gilbert’s Disease, the patient may be enrolled in the study.",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8c",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or (bilirubin_x_upper_limit >= 1.2 and not ask(\"Is your indirect (unconjugated) bilirubin consistent with Gilbert's disease, or do you have a history of Gilbert's disease?\"))",
+          "label": "Liver enzymes or bilirubin high",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Alanine aminotransferase (ALT), aspartate aminotransferase (AST) ≥2 × ULN, and/or total bilirubin (TB) ≥1.2 × ULN at Week -5 (Visit S1).",
+              "page": 39
+            },
+            {
+              "text": "If TB ≥1.2 × ULN, a reflex indirect (unconjugated) bilirubin will be obtained and if consistent with Gilbert’s disease or if the patient has a history of Gilbert’s Disease, the patient may be enrolled in the study.",
+              "page": 39
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "16",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 21,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you have an implantable pacemaker or automatic implantable cardioverter defibrillator?\") and not judge(\"pacemaker or automatic implantable cardioverter defibrillator stable for the previous 3 months\")",
-        "label": "Unstable pacemaker or defibrillator",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Patients with implantable pacemakers or automatic implantable cardioverter defibrillators may be considered if deemed by the Investigator to be stable for the previous 3 months.",
-            "page": 38
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b only: 4 rules no pair used",
+      "a_index": [
+        35
+      ],
+      "b_index": [
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "a": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a blood donation, blood transfusion, clinical study with multiple blood draws, major trauma, or surgery within the last 30 days?\")",
+          "label": "Recent blood loss, trauma, or surgery",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Blood donation, blood transfusion for any reason, participation in a clinical study with multiple blood draws, major trauma, or surgery with or without blood loss within 30 days prior to randomization",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "14a",
+          "side": "refuse",
+          "expr": "ask(\"Did you donate blood within 30 days prior to randomization?\")",
+          "label": "Recent blood donation",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Blood donation",
+              "page": 39
+            },
+            {
+              "text": "within 30 days prior to randomization",
+              "page": 39
+            }
+          ]
+        },
+        {
+          "item": "14b",
+          "side": "refuse",
+          "expr": "ask(\"Did you have a blood transfusion for any reason within 30 days prior to randomization?\")",
+          "label": "Recent blood transfusion",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "blood transfusion for any reason",
+              "page": 39
+            },
+            {
+              "text": "within 30 days prior to randomization",
+              "page": 39
+            }
+          ]
+        },
+        {
+          "item": "14c",
+          "side": "refuse",
+          "expr": "ask(\"Did you participate in a clinical study with multiple blood draws within 30 days prior to randomization?\")",
+          "label": "Recent study with blood draws",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "participation in a clinical study with multiple blood draws",
+              "page": 39
+            },
+            {
+              "text": "within 30 days prior to randomization",
+              "page": 39
+            }
+          ]
+        },
+        {
+          "item": "14d",
+          "side": "refuse",
+          "expr": "ask(\"Did you have major trauma within 30 days prior to randomization?\")",
+          "label": "Recent major trauma",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "major trauma",
+              "page": 39
+            },
+            {
+              "text": "within 30 days prior to randomization",
+              "page": 39
+            }
+          ]
+        },
+        {
+          "item": "14e",
+          "side": "refuse",
+          "expr": "ask(\"Did you have surgery with or without blood loss within 30 days prior to randomization?\")",
+          "label": "Recent surgery",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "surgery with or without blood loss within 30 days prior to randomization",
+              "page": 39
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "17",
-      "why": "the verdicts differ for 0.032 of people",
-      "a_index": 22,
-      "b_index": 20,
-      "a": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
-        "label": "Blood pressure too high",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes",
-            "page": 38
-          },
-          {
-            "text": "If the systolic or the diastolic values continue to meet or exceed the threshold, the patient may not continue screening.",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "systolic_bp >= 160 and diastolic_bp >= 100",
-        "label": "Blood pressure too high",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg",
-            "page": 38
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.982 of people",
+      "a_index": [
+        38
+      ],
+      "b_index": [
+        39
+      ],
+      "a": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "(on_steroid_pills and ask(\"Have you been on your oral corticosteroid for less than 4 weeks, or do you plan to change the dose during the study?\")) or ask(\"Have you recently started or changed a systemic corticosteroid (other than a stable dose for at least 4 weeks or topical steroids), or do you plan to start or change one during the study?\")",
+          "label": "New or changing steroid dose",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Use of any of the following drugs or a plan to use these drugs during the study;",
+              "page": 40
+            },
+            {
+              "text": "New or planned dose changes of systemic corticosteroids. Stable doses (≥4 weeks before Visit S1) and topical steroids allowed.",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "17a",
+          "side": "refuse",
+          "expr": "on_steroid_pills and (not ask(\"Have you been on a stable dose of systemic corticosteroids for at least 4 weeks before Visit S1?\") or ask(\"Do you plan a new dose or dose change of systemic corticosteroids during the study?\"))",
+          "label": "Steroid dose new or changing",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "New or planned dose changes of systemic corticosteroids.  Stable doses (≥4 weeks before Visit S1) and topical steroids allowed.",
+              "page": 40
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "18",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 25,
-      "b_index": null,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
-        "label": "Liver disease or dysfunction",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Liver disease or dysfunction",
-            "page": 39
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "19",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 23,
-      "a": null,
-      "b": {
-        "item": "8a",
-        "side": "refuse",
-        "expr": "hepatitis_b_now",
-        "label": "Hepatitis B positive",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "Positive serology for hepatitis B surface antigen (HBsAg)",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "nn": "20",
-      "why": "the verdicts differ for 0.932 of people",
-      "a_index": 26,
-      "b_index": 24,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now",
-        "label": "Hepatitis B or C infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)",
-            "page": 39
-          },
-          {
-            "text": "Also, if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled.",
-            "page": 39
-          }
-        ]
-      },
-      "b": {
-        "item": "8b",
-        "side": "refuse",
-        "expr": "hepatitis_c_now",
-        "label": "Hepatitis C positive",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)",
-            "page": 39
-          },
-          {
-            "text": "if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled.",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "nn": "21",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 27,
-      "b_index": null,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2",
-        "label": "Liver enzymes ALT or AST high",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Alanine aminotransferase (ALT), aspartate aminotransferase (AST) ≥2 × ULN",
-            "page": 39
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "22",
-      "why": "the verdicts differ for 0.020 of people",
-      "a_index": 28,
-      "b_index": 25,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "bilirubin_x_upper_limit >= 1.2 and not ask(\"Is your elevated bilirubin consistent with Gilbert's disease or do you have a history of Gilbert's disease?\")",
-        "label": "High bilirubin not from Gilbert's",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "total bilirubin (TB) ≥1.2 × ULN at Week -5 (Visit S1). If TB ≥1.2 × ULN, a reflex indirect (unconjugated) bilirubin will be obtained and if consistent with Gilbert’s disease or if the patient has a history of Gilbert’s Disease, the patient may be enrolled in the study.",
-            "page": 39
-          }
-        ]
-      },
-      "b": {
-        "item": "8c",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or (bilirubin_x_upper_limit >= 1.2 and not ask(\"Is your indirect (unconjugated) bilirubin consistent with Gilbert's disease, or do you have a history of Gilbert's disease?\"))",
-        "label": "Liver enzymes or bilirubin high",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Alanine aminotransferase (ALT), aspartate aminotransferase (AST) ≥2 × ULN, and/or total bilirubin (TB) ≥1.2 × ULN at Week -5 (Visit S1).",
-            "page": 39
-          },
-          {
-            "text": "If TB ≥1.2 × ULN, a reflex indirect (unconjugated) bilirubin will be obtained and if consistent with Gilbert’s disease or if the patient has a history of Gilbert’s Disease, the patient may be enrolled in the study.",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "nn": "23",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 32,
-      "a": null,
-      "b": {
-        "item": "14a",
-        "side": "refuse",
-        "expr": "ask(\"Did you donate blood within 30 days prior to randomization?\")",
-        "label": "Recent blood donation",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Blood donation",
-            "page": 39
-          },
-          {
-            "text": "within 30 days prior to randomization",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "nn": "24",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 33,
-      "a": null,
-      "b": {
-        "item": "14b",
-        "side": "refuse",
-        "expr": "ask(\"Did you have a blood transfusion for any reason within 30 days prior to randomization?\")",
-        "label": "Recent blood transfusion",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "blood transfusion for any reason",
-            "page": 39
-          },
-          {
-            "text": "within 30 days prior to randomization",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "nn": "25",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 34,
-      "a": null,
-      "b": {
-        "item": "14c",
-        "side": "refuse",
-        "expr": "ask(\"Did you participate in a clinical study with multiple blood draws within 30 days prior to randomization?\")",
-        "label": "Recent study with blood draws",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "participation in a clinical study with multiple blood draws",
-            "page": 39
-          },
-          {
-            "text": "within 30 days prior to randomization",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "nn": "26",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 35,
-      "a": null,
-      "b": {
-        "item": "14d",
-        "side": "refuse",
-        "expr": "ask(\"Did you have major trauma within 30 days prior to randomization?\")",
-        "label": "Recent major trauma",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "major trauma",
-            "page": 39
-          },
-          {
-            "text": "within 30 days prior to randomization",
-            "page": 39
-          }
-        ]
-      }
-    },
-    {
-      "nn": "27",
-      "why": "the verdicts differ for 0.982 of people",
-      "a_index": 38,
-      "b_index": 39,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "(on_steroid_pills and ask(\"Have you been on your oral corticosteroid for less than 4 weeks, or do you plan to change the dose during the study?\")) or ask(\"Have you recently started or changed a systemic corticosteroid (other than a stable dose for at least 4 weeks or topical steroids), or do you plan to start or change one during the study?\")",
-        "label": "New or changing steroid dose",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Use of any of the following drugs or a plan to use these drugs during the study;",
-            "page": 40
-          },
-          {
-            "text": "New or planned dose changes of systemic corticosteroids. Stable doses (≥4 weeks before Visit S1) and topical steroids allowed.",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "17a",
-        "side": "refuse",
-        "expr": "on_steroid_pills and (not ask(\"Have you been on a stable dose of systemic corticosteroids for at least 4 weeks before Visit S1?\") or ask(\"Do you plan a new dose or dose change of systemic corticosteroids during the study?\"))",
-        "label": "Steroid dose new or changing",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "New or planned dose changes of systemic corticosteroids.  Stable doses (≥4 weeks before Visit S1) and topical steroids allowed.",
-            "page": 40
-          }
-        ]
-      }
-    },
-    {
-      "nn": "28",
-      "why": "the verdicts differ for 0.503 of people",
-      "a_index": 53,
-      "b_index": 54,
-      "a": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding or (not male and ask(\"Do you intend to become pregnant within 30 days after the last dose of study drug?\"))",
-        "label": "Pregnant, breastfeeding, or planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "23a",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
-            "page": 40
-          }
-        ]
-      }
-    },
-    {
-      "nn": "29",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 55,
-      "a": null,
-      "b": {
-        "item": "23b",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
-            "page": 40
-          }
-        ]
-      }
-    },
-    {
-      "nn": "30",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 56,
-      "a": null,
-      "b": {
-        "item": "23c",
-        "side": "refuse",
-        "expr": "ask(\"Do you intend to become pregnant within 30 days after the last dose of study drug?\")",
-        "label": "Plans pregnancy soon",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
-            "page": 40
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.503 of people; reading b only: 2 rules no pair used",
+      "a_index": [
+        53
+      ],
+      "b_index": [
+        54,
+        55,
+        56
+      ],
+      "a": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding or (not male and ask(\"Do you intend to become pregnant within 30 days after the last dose of study drug?\"))",
+          "label": "Pregnant, breastfeeding, or planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "23a",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
+              "page": 40
+            }
+          ]
+        },
+        {
+          "item": "23b",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
+              "page": 40
+            }
+          ]
+        },
+        {
+          "item": "23c",
+          "side": "refuse",
+          "expr": "ask(\"Do you intend to become pregnant within 30 days after the last dose of study drug?\")",
+          "label": "Plans pregnancy soon",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
+              "page": 40
+            }
+          ]
+        }
+      ]
     }
   ]
 }

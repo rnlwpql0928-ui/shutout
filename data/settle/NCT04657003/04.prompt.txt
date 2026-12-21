@@ -107,33 +107,60 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:"
-p. 35: "not be breastfeeding"
+p. 36: "Have type 1 diabetes mellitus (T1DM)"
+p. 36: "or any other types of diabetes except T2DM"
 
 READING 1
-{
-  "item": "5b",
+1. {
+  "item": "7",
   "side": "refuse",
-  "expr": "not male and breastfeeding and not ask(\"Are you surgically sterilized or at least 1 year past menopause?\")",
-  "label": "Currently breastfeeding",
-  "topic": "pregnancy",
+  "expr": "likely_type1_diabetes or ask(\"Do you have any type of diabetes other than type 2 diabetes?\")",
+  "label": "Type 1 or other diabetes type",
+  "topic": "diabetes",
   "quotes": [
     {
-      "text": "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
-      "page": 35
+      "text": "Have type 1 diabetes mellitus (T1DM)",
+      "page": 36
     },
     {
-      "text": "not be breastfeeding",
-      "page": 35
+      "text": "or any other types of diabetes except T2DM",
+      "page": 36
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "7a",
+  "side": "refuse",
+  "expr": "likely_type1_diabetes",
+  "label": "Type 1 diabetes",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "Have type 1 diabetes mellitus (T1DM)",
+      "page": 36
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "7d",
+  "side": "refuse",
+  "expr": "ask(\"Do you have any type of diabetes other than type 2 diabetes?\")",
+  "label": "Other type of diabetes",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "or any other types of diabetes except T2DM",
+      "page": 36
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

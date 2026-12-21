@@ -1,1 +1,38 @@
-{"why":"Reading 2 correctly keeps the admit direction and covers the allowed therapies, required prior failure, dose and combination limits, and the MTX–leflunomide prohibition.","rule":{"item":"3","side":"admit","expr":"(takes(\"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") or (on_immune_suppressant and ask(\"Are you taking MTX?\"))) and not (takes(\"leflunomide\") and on_immune_suppressant and ask(\"Are you taking MTX?\")) and ask(\"Have you been receiving allowed csDMARD therapy for at least 3 months, on a stable allowed dose of up to two csDMARDs for at least 4 weeks?\") and ask(\"Have you failed treatment with MTX, sulfasalazine, or leflunomide?\")","label":"Tried and takes standard RA drugs","topic":"other_drugs","quotes":[{"text":"Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug.","page":39},{"text":"Subjects must have failed at least one of the following:  MTX, sulfasalazine, or leflunomide.","page":39},{"text":"Subjects with inadequate response to hydroxychloroquine and/or chloroquine can only be included if they have also failed MTX, sulfasalazine, or leflunomide.","page":39},{"text":"The following csDMARDs are allowed (stable dose for ≥ 4 weeks prior to the first dose of study drug):  oral or parenteral MTX (15 to 25 mg/week; or","page":39},{"text":"≥ 10 mg/week in subjects who are intolerant of MTX at doses ≥ 15 mg/week), sulfasalazine (≤ 3000 mg/day), hydroxychloroquine (≤ 400 mg/day), chloroquine (≤ 250 mg/day), and leflunomide (≤ 20 mg/day).","page":40},{"text":"A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide.","page":40}]}}
+{
+  "why": "Reading 1 is directionally right; the rule needs drug-specific tests and all dose limits, not Reading 2's overbroad immune-suppressant proxy.",
+  "rules": [
+    {
+      "item": "3",
+      "side": "admit",
+      "expr": "(takes(\"methotrexate\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"leflunomide\")) and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks prior to the first dose of study drug?\") and ask(\"Have you failed at least one of MTX, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Is your background csDMARD regimen limited to no more than two drugs, using only these allowed drugs and doses: oral or parenteral MTX at 15 to 25 mg/week, or at least 10 mg/week if you are intolerant of MTX at doses of at least 15 mg/week; sulfasalazine at no more than 3000 mg/day; hydroxychloroquine at no more than 400 mg/day; chloroquine at no more than 250 mg/day; and leflunomide at no more than 20 mg/day?\")",
+      "label": "Stable csDMARD therapy and prior failure",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug.",
+          "page": 39
+        },
+        {
+          "text": "Subjects must have failed at least one of the following:  MTX, sulfasalazine, or leflunomide.",
+          "page": 39
+        },
+        {
+          "text": "Subjects with inadequate response to hydroxychloroquine and/or chloroquine can only be included if they have also failed MTX, sulfasalazine, or leflunomide.",
+          "page": 39
+        },
+        {
+          "text": "The following csDMARDs are allowed (stable dose for ≥ 4 weeks prior to the first dose of study drug):  oral or parenteral MTX (15 to 25 mg/week; or",
+          "page": 39
+        },
+        {
+          "text": "≥ 10 mg/week in subjects who are intolerant of MTX at doses ≥ 15 mg/week), sulfasalazine (≤ 3000 mg/day), hydroxychloroquine (≤ 400 mg/day), chloroquine (≤ 250 mg/day), and leflunomide (≤ 20 mg/day).",
+          "page": 40
+        },
+        {
+          "text": "A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide.",
+          "page": 40
+        }
+      ]
+    }
+  ]
+}

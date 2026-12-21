@@ -213,22 +213,6 @@
   },
   {
     "id": "NCT03397121-14",
-    "item": "3",
-    "side": "refuse",
-    "expr": "ask(\"Was your last known left ventricular ejection fraction below 25%?\")",
-    "label": "Very weak heart pumping",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "last known left ventricular ejection fraction <25%.",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03397121-15",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you had a cardiac arrhythmia in the past 3 months that is not controlled by medication or ablation?\")",
@@ -244,7 +228,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-16",
+    "id": "NCT03397121-15",
     "item": "5",
     "side": "refuse",
     "expr": "(heart_attack_ever and ask(\"Was your heart attack within 3 months before randomization?\")) or (stroke_ever and ask(\"Was your stroke within 3 months before randomization?\")) or ask(\"Did you have any other major adverse cardiovascular event within 3 months before randomization?\")",
@@ -260,7 +244,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-17",
+    "id": "NCT03397121-16",
     "item": "6",
     "side": "refuse",
     "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
@@ -277,11 +261,11 @@
     "open_reason": "the third reader's rule failed check: 1 is absent from the quotes"
   },
   {
-    "id": "NCT03397121-18",
+    "id": "NCT03397121-17",
     "item": "7",
     "side": "refuse",
-    "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known current infectious, neoplastic, or metabolic pathology of the liver?\") or (alt_x_upper_limit > 3 and ask(\"Is the ALT elevation unexplained?\")) or (bilirubin_x_upper_limit > 2 and ask(\"Was the abnormal bilirubin confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
-    "label": "Active liver disease",
+    "expr": "(hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known current infectious, neoplastic, or metabolic pathology of the liver?\")) or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is any qualifying ALT, AST, or bilirubin elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
+    "label": "Active liver disease or abnormal labs",
     "topic": "liver",
     "quotes": [
       {
@@ -289,15 +273,7 @@
         "page": 30
       },
       {
-        "text": "unexplained elevations in alanine aminotransferase (ALT)",
-        "page": 30
-      },
-      {
-        "text": ">3x the upper limit of normal (ULN)",
-        "page": 30
-      },
-      {
-        "text": "total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
+        "text": "unexplained elevations in alanine aminotransferase (ALT), aspartate aminotransferase (AST), >3x the upper limit of normal (ULN), or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
         "page": 30
       }
     ],
@@ -305,24 +281,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03397121-19",
-    "item": "7",
-    "side": "refuse",
-    "expr": "(alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is this liver lab elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\")",
-    "label": "High liver enzymes or bilirubin",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "unexplained elevations in alanine aminotransferase (ALT), aspartate aminotransferase (AST), >3x the upper limit of normal (ULN), or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: no quotes; invalid side ''; and 1 more"
-  },
-  {
-    "id": "NCT03397121-20",
+    "id": "NCT03397121-18",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Do you have a severe non-cardiovascular disease that risks reducing your life expectancy to less than 2 years?\")",
@@ -338,7 +297,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-21",
+    "id": "NCT03397121-19",
     "item": "9",
     "side": "refuse",
     "expr": "cancer_ever and ask(\"Did your cancer require surgery (other than local or wide-local excision), radiation therapy, or systemic therapy in the past 3 years?\")",
@@ -354,23 +313,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-22",
-    "item": "10",
-    "side": "refuse",
-    "expr": "not male and pregnant",
-    "label": "Pregnant females",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Females who are pregnant",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03397121-23",
+    "id": "NCT03397121-20",
     "item": "10",
     "side": "refuse",
     "expr": "not male and (pregnant or breastfeeding)",
@@ -386,7 +329,27 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03397121-24",
+    "id": "NCT03397121-21",
+    "item": "10",
+    "side": "refuse",
+    "expr": "not male and (pregnant or breastfeeding)",
+    "label": "Pregnant or nursing females",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Females who are pregnant",
+        "page": 30
+      },
+      {
+        "text": "Females who are pregnant or nursing",
+        "page": 30
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03397121-22",
     "item": "10",
     "side": "refuse",
     "expr": "not male and not ((past_menopause and age > 55 and ask(\"Have you been postmenopausal (1 year or longer since your last menstrual period) for more than 2 years?\")) or (past_menopause and age < 55 and ask(\"Has it been 1 year or longer since your last menstrual period?\") and ask(\"Have you had a negative pregnancy test within 24 hours of randomization?\")) or ask(\"Were you surgically sterilized at least 3 months ago?\")) and not promise(\"use at least two methods of highly effective contraception (failure rate less than 1% per year) for the entire duration of the study\")",
@@ -418,7 +381,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-25",
+    "id": "NCT03397121-23",
     "item": "11",
     "side": "refuse",
     "expr": "male and not promise(\"use an acceptable method of birth control (condom with spermicide) during the entire study period\")",
@@ -434,7 +397,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-26",
+    "id": "NCT03397121-24",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Have you had a known history of alcohol or drug abuse within the last 5 years?\")",
@@ -450,7 +413,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-27",
+    "id": "NCT03397121-25",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with any other investigational product or device within 30 days or five half-lives of screening, whichever is longer?\")",
@@ -466,7 +429,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-28",
+    "id": "NCT03397121-26",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Do you plan to use any other investigational products or devices during the study?\")",
@@ -482,10 +445,10 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-29",
+    "id": "NCT03397121-27",
     "item": "15",
     "side": "refuse",
-    "expr": "judge(\"any condition that according to the investigator could interfere with the conduct of the study\")",
+    "expr": "judge(\"any condition that could interfere with the conduct of the study\")",
     "label": "Condition interfering with study conduct",
     "topic": "opinion",
     "quotes": [
@@ -498,12 +461,12 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03397121-30",
+    "id": "NCT03397121-28",
     "item": "15a",
     "side": "refuse",
-    "expr": "ask(\"Are you unable to communicate or cooperate with the investigator?\")",
-    "label": "Cannot communicate or cooperate",
-    "topic": "mind",
+    "expr": "judge(\"unable to communicate or cooperate with the investigator\")",
+    "label": "Unable to communicate or cooperate",
+    "topic": "opinion",
     "quotes": [
       {
         "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
@@ -515,10 +478,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "third"
   },
   {
-    "id": "NCT03397121-31",
+    "id": "NCT03397121-29",
     "item": "15c",
     "side": "refuse",
     "expr": "judge(\"unlikely to comply with the protocol requirements, instructions, and study-related restrictions\")",
@@ -538,7 +501,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-32",
+    "id": "NCT03397121-30",
     "item": "15b",
     "side": "refuse",
     "expr": "ask(\"Are you unable to understand the protocol requirements, instructions and study-related restrictions, the nature, scope, and possible consequences of the study?\") or ask(\"Is your cooperation doubtful because of drug abuse or alcohol dependency?\")",
@@ -558,7 +521,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-33",
+    "id": "NCT03397121-31",
     "item": "15d",
     "side": "refuse",
     "expr": "ask(\"Do you have any medical or surgical condition?\") and judge(\"In the investigator's opinion, would it put you at increased risk from participating in the study?\")",
@@ -574,7 +537,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-34",
+    "id": "NCT03397121-32",
     "item": "15e",
     "side": "refuse",
     "expr": "ask(\"Are you directly involved in the conduct of this study?\")",
@@ -590,7 +553,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03397121-35",
+    "id": "NCT03397121-33",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with a monoclonal antibody directed toward PCSK9 within the last 90 days?\")",

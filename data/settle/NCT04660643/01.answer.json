@@ -1,1 +1,44 @@
-{"why":"Reading 2 correctly asks about dyslipidemia treatment, but hypertension also needs its treatment-or-blood-pressure qualifier and the prior-diagnosis wording must be preserved.","rule":{"item":"1","side":"admit","expr":"bmi >= 30 or (bmi >= 27 and (ask(\"Are you treated for hypertension?\") or systolic_bp >= 130 or diastolic_bp >= 80 or ask(\"Are you treated for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50) or ask(\"Have you been diagnosed with obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Have you been diagnosed with any other cardiovascular disease?\")))","label":"BMI plus qualifying comorbidity","topic":"weight","quotes":[{"text":"Have a BMI of:","page":33},{"text":"≥30 kg/m2 or","page":33},{"text":"≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities:","page":33},{"text":"Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg","page":33},{"text":"Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women","page":33},{"text":"Obstructive sleep apnea","page":33},{"text":"Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)","page":33}]}}
+```json
+{
+  "why": "A prior diagnosis of high cholesterol is not enough on its own because dyslipidemia must be treated or meet the lab thresholds, so high_cholesterol cannot be used without confirming treatment.",
+  "rules": [
+    {
+      "item": "1",
+      "side": "admit",
+      "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or systolic_bp >= 130 or diastolic_bp >= 80 or on_statin or ask(\"Are you treated for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50) or ask(\"Have you been diagnosed with obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Have you been diagnosed with any other cardiovascular disease?\")))",
+      "label": "High BMI or weight-related illness",
+      "topic": "weight",
+      "quotes": [
+        {
+          "text": "Have a BMI of:",
+          "page": 33
+        },
+        {
+          "text": "≥30 kg/m2 or",
+          "page": 33
+        },
+        {
+          "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities:",
+          "page": 33
+        },
+        {
+          "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
+          "page": 33
+        },
+        {
+          "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
+          "page": 33
+        },
+        {
+          "text": "Obstructive sleep apnea",
+          "page": 33
+        },
+        {
+          "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

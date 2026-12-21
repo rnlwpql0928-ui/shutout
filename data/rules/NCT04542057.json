@@ -58,25 +58,9 @@
   {
     "id": "NCT04542057-04",
     "item": "3",
-    "side": "refuse",
-    "expr": "pregnant",
-    "label": "Currently pregnant",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Females are eligible to participate if they are not pregnant,",
-        "page": 53
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-05",
-    "item": "3",
     "side": "admit",
-    "expr": "not pregnant and not breastfeeding and (ask(\"not a woman of childbearing potential\") or promise(\"follow the contraceptive guidance\"))",
-    "label": "Female pregnancy and contraception eligibility",
+    "expr": "male or (not pregnant and not breastfeeding and (past_menopause or promise(\"follow the contraceptive guidance\")))",
+    "label": "Female eligibility and contraception guidance",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -96,7 +80,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-06",
+    "id": "NCT04542057-05",
     "item": "4",
     "side": "admit",
     "expr": "(smoker_now or smoked_ever) and ask(\"Do you have a cigarette smoking history of at least 10 pack-years, not counting pipes or cigars?\")",
@@ -113,11 +97,10 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 53 and the next page"
+    "settled_by": "third"
   },
   {
-    "id": "NCT04542057-07",
+    "id": "NCT04542057-06",
     "item": "5",
     "side": "admit",
     "expr": "copd and ask(\"Do you have symptoms compatible with COPD?\")",
@@ -133,7 +116,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-08",
+    "id": "NCT04542057-07",
     "item": "6",
     "side": "admit",
     "expr": "ask(\"Is your score 2 or higher on the Modified Medical Research Council (mMRC) Dyspnea Scale?\")",
@@ -147,10 +130,10 @@
     ],
     "kind": "who",
     "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 53 and the next page"
+    "open_reason": "The character before 2 is corrupted into a bullet point, leaving the intended comparison uncertain."
   },
   {
-    "id": "NCT04542057-09",
+    "id": "NCT04542057-08",
     "item": "4",
     "side": "admit",
     "expr": "(smoker_now or smoked_ever) and ask(\"Have you smoked at least 10 pack years?\")",
@@ -163,15 +146,14 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 53 and the next page"
+    "settled_by": "third"
   },
   {
-    "id": "NCT04542057-10",
+    "id": "NCT04542057-09",
     "item": "6",
     "side": "admit",
-    "expr": "ask(\"Is your mMRC Dyspnea Scale score at least 2?\")",
-    "label": "Breathlessness score 2",
+    "expr": "ask(\"Is your score on the Modified Medical Research Council (mMRC) Dyspnea Scale 2?\")",
+    "label": "mMRC dyspnea score of 2",
     "topic": "lungs",
     "quotes": [
       {
@@ -180,28 +162,30 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 53 and the next page"
+    "settled_by": "third"
   },
   {
-    "id": "NCT04542057-11",
-    "item": "7a",
+    "id": "NCT04542057-10",
+    "item": "7",
     "side": "admit",
-    "expr": "ask(\"Is your FEV1/FVC ratio below 0.70 both before and after albuterol/salbutamol?\")",
-    "label": "FEV1/FVC ratio below 0.70",
+    "expr": "ask(\"Is your pre- and post-albuterol/salbutamol FEV1/FVC ratio <0.70?\") and ask(\"Is your post-albuterol/salbutamol FEV1 30% to 70% of predicted normal?\")",
+    "label": "COPD severity on spirometry",
     "topic": "lungs",
     "quotes": [
       {
-        "text": "Pre- and Post-albuterol/salbutamol FEV1/FVC ratio of <0.70.",
+        "text": "Pre- and Post-albuterol/salbutamol FEV1/FVC ratio of <0.70",
+        "page": 54
+      },
+      {
+        "text": "Post-albuterol/salbutamol FEV1 30 % and 70% of predicted normal",
         "page": 54
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 2 absent on page 54 and the next page"
+    "settled_by": "both"
   },
   {
-    "id": "NCT04542057-12",
+    "id": "NCT04542057-11",
     "item": "8",
     "side": "admit",
     "expr": "ask(\"Are you taking no COPD maintenance or background therapy?\") or (ask(\"Have you regularly used stable maintenance therapy with either a LAMA or a LABA for at least 2 months?\") and promise(\"continue taking your current permitted LAMA or LABA medication for the duration of the study\"))",
@@ -221,11 +205,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-13",
+    "id": "NCT04542057-12",
     "item": "9",
     "side": "admit",
-    "expr": "ask(\"Are you capable of withholding SABAs for 4 hours prior to initiation of any spirometry?\") and (ask(\"Are you taking no maintenance LAMA or LABA therapy?\") or ask(\"Are you capable of withholding your maintenance LAMA or LABA prior to initiation of any spirometry for 24 hours if it is taken twice daily and for 48 hours if it is taken once daily?\"))",
-    "label": "Can withhold inhalers before spirometry",
+    "expr": "ask(\"Are you able to withhold short-acting beta-agonists (SABAs) for 4 hours before spirometry?\") and (ask(\"Are you taking no maintenance LAMA or LABA therapy?\") or ask(\"Are you able to withhold twice-daily maintenance LAMA or LABA for 24 hours, or once-daily for 48 hours, before spirometry?\"))",
+    "label": "Can pause inhalers before testing",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -241,7 +225,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-14",
+    "id": "NCT04542057-13",
     "item": "10",
     "side": "admit",
     "expr": "ask(\"Are you able to use the study nebulizer correctly?\") and promise(\"comply with all study restrictions and procedures\")",
@@ -257,7 +241,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-15",
+    "id": "NCT04542057-14",
     "item": "11",
     "side": "admit",
     "expr": "ask(\"Are you able to perform acceptable spirometry?\")",
@@ -273,7 +257,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-16",
+    "id": "NCT04542057-15",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Have you ever had life-threatening COPD, including ICU admission or needing intubation?\")",
@@ -289,29 +273,17 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-17",
+    "id": "NCT04542057-16",
     "item": "2",
     "side": "refuse",
-    "expr": "ask(\"Have you been hospitalized for COPD, pneumonia, or COVID-19 in the past 12 weeks?\")",
-    "label": "Recent lung or COVID hospital stay",
-    "topic": "lungs",
+    "expr": "ask(\"Have you been hospitalized for COPD, pneumonia, or COVID-19 in the 12 weeks prior to screening?\") or ask(\"Do you have a positive COVID-19 test result indicating an active infection at screening?\")",
+    "label": "Recent hospitalization or active COVID",
+    "topic": "infection",
     "quotes": [
       {
         "text": "Hospitalizations for COPD, pneumonia, or Corona Virus Disease 2019 (COVID-19) in the 12 weeks prior to Screening",
         "page": 54
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT04542057-18",
-    "item": "2",
-    "side": "refuse",
-    "expr": "ask(\"Do you have a positive COVID-19 test indicating an active infection (not just antibodies from past exposure)?\")",
-    "label": "Active COVID-19 infection",
-    "topic": "infection",
-    "quotes": [
+      },
       {
         "text": "a positive COVID-19 test result indicating an active infection at Screening. Patients with COVID-19 antibodies from a previous exposure with no active infection are not excluded.",
         "page": 54
@@ -321,7 +293,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-19",
+    "id": "NCT04542057-17",
     "item": "3",
     "side": "refuse",
     "expr": "ask(\"Have you had a COPD exacerbation requiring oral or injected steroids within the past 3 months?\")",
@@ -337,7 +309,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-20",
+    "id": "NCT04542057-18",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you had lung resection or lung reduction surgery within the past year?\")",
@@ -353,7 +325,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-21",
+    "id": "NCT04542057-19",
     "item": "6",
     "side": "refuse",
     "expr": "ask(\"Are you receiving pulmonary rehabilitation?\") and not (ask(\"Has your pulmonary rehabilitation been in a stable maintenance phase for at least 4 weeks?\") and promise(\"keep your pulmonary rehabilitation stable during the study\"))",
@@ -369,11 +341,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-22",
+    "id": "NCT04542057-20",
     "item": "5",
     "side": "refuse",
-    "expr": "ask(\"Are you prescribed oxygen therapy for more than 12 hours per day?\")",
-    "label": "Oxygen over 12 hours daily",
+    "expr": "ask(\"Do you use oxygen therapy prescribed for greater than 12 hours per day?\")",
+    "label": "Long-term oxygen therapy",
     "topic": "lungs",
     "quotes": [
       {
@@ -386,11 +358,11 @@
     "open_reason": "the third reader's rule failed check: quote 1 absent on page 54 and the next page"
   },
   {
-    "id": "NCT04542057-23",
+    "id": "NCT04542057-21",
     "item": "7b",
     "side": "admit",
     "expr": "ask(\"Is your post-albuterol/salbutamol FEV1 between 30% and 70% of predicted normal?\")",
-    "label": "Post-inhaler FEV1 30% to 70%",
+    "label": "post-inhaler FEV1 30% to 70%",
     "topic": "lungs",
     "quotes": [
       {
@@ -403,7 +375,7 @@
     "open_reason": "the third reader's rule failed check: quote 1 absent on page 54 and the next page"
   },
   {
-    "id": "NCT04542057-24",
+    "id": "NCT04542057-22",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Have you had a lower respiratory tract infection within the past 6 weeks?\")",
@@ -419,19 +391,19 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-25",
+    "id": "NCT04542057-23",
     "item": "8",
     "side": "refuse",
-    "expr": "ask(\"Do you have any other active lung or respiratory disorder?\")",
-    "label": "Other active lung disease",
+    "expr": "asthma_now or ask(\"Do you have active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung disease, unstable sleep apnea, alpha-1 antitrypsin deficiency, cor pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or another active pulmonary disease?\")",
+    "label": "Other lung disease",
     "topic": "lungs",
     "quotes": [
       {
-        "text": "Other respiratory disorders including, but not limited to,",
+        "text": "a current diagnosis of asthma, active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung diseases, unstable sleep apnea",
         "page": 55
       },
       {
-        "text": "or other active pulmonary diseases.",
+        "text": "known alpha-1 antitrypsin deficiency, core pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or other active pulmonary diseases",
         "page": 55
       }
     ],
@@ -439,169 +411,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-26",
-    "item": "8",
-    "side": "refuse",
-    "expr": "asthma_now",
-    "label": "Current asthma diagnosis",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "a current diagnosis of asthma,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-27",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have active tuberculosis?\")",
-    "label": "Active tuberculosis",
-    "topic": "infection",
-    "quotes": [
-      {
-        "text": "active tuberculosis,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-28",
-    "item": "8",
-    "side": "refuse",
-    "expr": "cancer_other_than_skin_ever and ask(\"Do you have lung cancer?\")",
-    "label": "Has lung cancer",
-    "topic": "cancer",
-    "quotes": [
-      {
-        "text": "lung cancer,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "The isolated fragment \"lung cancer,\" provides no entry-rule context, direction, or timing, so the dispute cannot be settled."
-  },
-  {
-    "id": "NCT04542057-29",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have sarcoidosis?\")",
-    "label": "Has sarcoidosis",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "sarcoidosis,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "The isolated fragment \"sarcoidosis,\" does not establish an entry rule or whether it requires refusal."
-  },
-  {
-    "id": "NCT04542057-30",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have lung fibrosis or an interstitial lung disease?\")",
-    "label": "Lung fibrosis or interstitial disease",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "lung fibrosis, interstitial lung diseases,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-31",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have unstable sleep apnea?\")",
-    "label": "Unstable sleep apnea",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "unstable sleep apnea,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-32",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have known alpha-1 antitrypsin deficiency?\")",
-    "label": "Alpha-1 antitrypsin deficiency",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "known alpha-1 antitrypsin deficiency,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-33",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have cor pulmonale?\")",
-    "label": "Has cor pulmonale",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "core pulmonale,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-34",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have pulmonary hypertension?\") and judge(\"pulmonary hypertension is clinically significant\")",
-    "label": "Serious high lung blood pressure",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "clinically significant pulmonary hypertension,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-35",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have bronchiectasis?\") and judge(\"bronchiectasis is clinically significant\")",
-    "label": "Clinically significant bronchiectasis",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "clinically significant bronchiectasis,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-36",
+    "id": "NCT04542057-24",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Have you had major surgery requiring general anesthesia in the past 6 weeks?\") or ask(\"Are you still not fully recovered from a prior surgery?\") or ask(\"Do you have surgery planned before the end of the study?\")",
@@ -617,73 +427,25 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-37",
+    "id": "NCT04542057-25",
     "item": "10",
     "side": "refuse",
-    "expr": "(heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other historical or current heart or blood vessel disease?\")) and judge(\"in the Investigator's opinion, the disease would put the patient's safety at risk through participation or could affect the efficacy or safety analysis if it were to exacerbate during the study\")",
-    "label": "Other serious heart or vessel disease",
+    "expr": "judge(\"Historical or current evidence of clinically significant cardiovascular disease defined as any disease that in the opinion of the Investigator would put the safety of the patient at risk through participation or which could affect the efficacy or safety analysis if the disease/condition were to exacerbate during the study\") or ((heart_attack_ever or angina) and ask(\"Was your myocardial infarction or unstable angina within 6 months prior to Screening?\")) or ask(\"Have you had an unstable or life-threatening cardiac arrhythmia requiring intervention within 3 months prior to Screening?\") or (heart_failure and ask(\"Is your heart failure New York Heart Association Class III or Class IV?\"))",
+    "label": "Clinically significant cardiovascular disease",
     "topic": "heart",
     "quotes": [
       {
         "text": "Historical or current evidence of clinically significant cardiovascular disease defined as any disease that in the opinion of the Investigator would put the safety of the patient at risk through participation or which could affect the efficacy or safety analysis if the disease/condition were to exacerbate during the study,",
         "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-38",
-    "item": "10",
-    "side": "refuse",
-    "expr": "judge(\"Does the Investigator consider your cardiovascular disease clinically significant?\") or ((heart_attack_ever or angina) and ask(\"Was your myocardial infarction or unstable angina within 6 months prior to Screening?\")) or ask(\"Have you had unstable or life-threatening cardiac arrhythmia requiring intervention within 3 months prior to Screening?\") or (heart_failure and ask(\"Is your heart failure New York Heart Association Class III or IV?\"))",
-    "label": "Significant heart disease",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Historical or current evidence of clinically significant cardiovascular disease",
-        "page": 55
       },
-      {
-        "text": "Myocardial infarction or unstable angina within 6 months prior to Screening",
-        "page": 55
-      },
-      {
-        "text": "Unstable or life-threatening cardiac arrhythmia requiring intervention within 3 months prior to Screening",
-        "page": 55
-      },
-      {
-        "text": "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT04542057-39",
-    "item": "10",
-    "side": "refuse",
-    "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")) or (angina and ask(\"Have you had unstable angina within the past 6 months?\"))",
-    "label": "Recent heart attack or unstable angina",
-    "topic": "heart",
-    "quotes": [
       {
         "text": "Myocardial infarction or unstable angina within 6 months prior to Screening.",
         "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-40",
-    "item": "10",
-    "side": "refuse",
-    "expr": "heart_failure and ask(\"Is your heart failure NYHA Class III or Class IV?\")",
-    "label": "Class III or IV heart failure",
-    "topic": "heart",
-    "quotes": [
+      },
+      {
+        "text": "Unstable or life-threatening cardiac arrhythmia requiring intervention within 3 months prior to Screening.",
+        "page": 55
+      },
       {
         "text": "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure.",
         "page": 55
@@ -693,7 +455,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-41",
+    "id": "NCT04542057-26",
     "item": "11",
     "side": "refuse",
     "expr": "((thyroid_problem_now and ask(\"Do you have active hyperthyroidism?\")) or ask(\"Do you have any chronic uncontrolled disease such as endocrine, neurological, liver, digestive, kidney, blood, urinary, immune, psychiatric, eye, or other disease?\")) and judge(\"the Investigator believes the disease is clinically significant\")",
@@ -709,27 +471,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-42",
-    "item": "12",
-    "side": "refuse",
-    "expr": "cirrhosis",
-    "label": "Has liver cirrhosis",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Unstable liver disease defined by the presence of",
-        "page": 55
-      },
-      {
-        "text": "cirrhosis,",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-43",
+    "id": "NCT04542057-27",
     "item": "12",
     "side": "refuse",
     "expr": "cirrhosis or ask(\"Do you have ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices, persistent jaundice, or known biliary abnormalities other than Gilbert's syndrome or asymptomatic gallstones?\")",
@@ -749,31 +491,19 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-44",
-    "item": "12",
-    "side": "refuse",
-    "expr": "ask(\"Do you have known biliary abnormalities other than Gilbert's syndrome or asymptomatic gallstones?\")",
-    "label": "Known biliary abnormalities",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones).",
-        "page": 55
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04542057-45",
+    "id": "NCT04542057-28",
     "item": "13",
     "side": "refuse",
-    "expr": "cancer_ever and ask(\"Within the past 5 years, have you had any malignancy, treated or untreated, other than localized basal or squamous cell carcinoma of the skin?\")",
+    "expr": "cancer_ever and ask(\"Was the malignancy treated or untreated within the past 5 years?\") and not ask(\"Was it localized basal or squamous cell carcinoma of the skin?\")",
     "label": "Cancer within 5 years",
     "topic": "cancer",
     "quotes": [
       {
-        "text": "History of or current malignancy of any organ system, treated or untreated within the past 5 years, except for localized basal or squamous cell carcinoma of the skin.",
+        "text": "History of or current malignancy of any organ system, treated or untreated within the past 5 years",
+        "page": 55
+      },
+      {
+        "text": "except for localized basal or squamous cell carcinoma of the skin",
         "page": 55
       }
     ],
@@ -781,7 +511,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04542057-46",
+    "id": "NCT04542057-29",
     "item": "14",
     "side": "refuse",
     "expr": "judge(\"clinically significant findings on physical examination at Screening\")",
@@ -797,7 +527,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-47",
+    "id": "NCT04542057-30",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Are you using any prohibited medication within the time intervals defined in Section 6.7.3?\")",
@@ -813,7 +543,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-48",
+    "id": "NCT04542057-31",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Do you currently have, or have you had within the past 5 years, drug or alcohol abuse?\")",
@@ -829,7 +559,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-49",
+    "id": "NCT04542057-32",
     "item": "17",
     "side": "refuse",
     "expr": "egfr < 30",
@@ -845,7 +575,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-50",
+    "id": "NCT04542057-33",
     "item": "19",
     "side": "refuse",
     "expr": "judge(\"any other abnormal hematology, biochemistry, or viral serology is clinically significantly abnormal\")",
@@ -861,7 +591,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-51",
+    "id": "NCT04542057-34",
     "item": "20",
     "side": "refuse",
     "expr": "ask(\"Does your chest X-ray (or CT scan within the past 12 months) show abnormalities not attributable to COPD?\") and judge(\"chest imaging abnormalities are clinically significant\")",
@@ -881,7 +611,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-52",
+    "id": "NCT04542057-35",
     "item": "21",
     "side": "refuse",
     "expr": "ask(\"Was your Screening 12-lead ECG significantly abnormal as defined in Section 11.4?\")",
@@ -897,7 +627,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-53",
+    "id": "NCT04542057-36",
     "item": "22",
     "side": "refuse",
     "expr": "ask(\"Have you used an experimental drug within the past 30 days or 5 half-lives, whichever is longer?\") or ask(\"Have you participated in a treatment-free follow-up phase of a clinical trial within the past 30 days?\")",
@@ -913,7 +643,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-54",
+    "id": "NCT04542057-37",
     "item": "23",
     "side": "refuse",
     "expr": "ask(\"Have you used an experimental medical device or been in the follow-up phase of an experimental medical device trial within the past 30 days?\")",
@@ -929,7 +659,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-55",
+    "id": "NCT04542057-38",
     "item": "24",
     "side": "refuse",
     "expr": "ask(\"Are you intolerant or hypersensitive to albuterol/salbutamol, the study drug (RPL554), or any of its ingredients?\")",
@@ -945,7 +675,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-56",
+    "id": "NCT04542057-39",
     "item": "25",
     "side": "refuse",
     "expr": "ask(\"Have you previously received blinded nebulized study medication in an RPL554 study?\")",
@@ -961,7 +691,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-57",
+    "id": "NCT04542057-40",
     "item": "26",
     "side": "refuse",
     "expr": "ask(\"Are you affiliated with or employed by the investigator or study site, or a family member of someone who is?\")",
@@ -977,7 +707,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-58",
+    "id": "NCT04542057-41",
     "item": "27",
     "side": "refuse",
     "expr": "judge(\"patient is unable to read, understand, or complete questionnaires\")",
@@ -993,7 +723,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-59",
+    "id": "NCT04542057-42",
     "item": "28",
     "side": "refuse",
     "expr": "ask(\"Do you have a history of significant non-compliance in previous clinical studies or with prescribed medications?\") or judge(\"known history of significant non-compliance in previous investigational studies or with prescribed medications\")",
@@ -1009,7 +739,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-60",
+    "id": "NCT04542057-43",
     "item": "29",
     "side": "refuse",
     "expr": "judge(\"any other reason makes the patient unsuitable to participate\")",
@@ -1025,7 +755,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04542057-61",
+    "id": "NCT04542057-44",
     "item": "18",
     "side": "refuse",
     "expr": "alt_x_upper_limit >= 2 or alkaline_phosphatase_x_upper_limit > 1.5 or (bilirubin_x_upper_limit > 1.5 and not ask(\"Is this an isolated bilirubin elevation that is fractionated with direct bilirubin below 35%?\"))",
@@ -1038,7 +768,6 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 56 and the next page"
+    "settled_by": "both"
   }
 ]

@@ -1,1 +1,40 @@
-{"why":"Item 4c has three alternative qualifying histories, while Reading 2 encodes the broader parent item 4.","rule":{"item":"4c","side":"admit","expr":"ask(\"Have you had intermittent claudication with an ankle-brachial index below 0.85 at rest?\") or ask(\"Have you had a peripheral arterial revascularization procedure?\") or ask(\"Have you had an amputation due to atherosclerotic disease?\")","label":"Peripheral artery disease","topic":"heart","quotes":[{"text":"c.symptomaticperipheralarterialdisease(PAD),asevidencedbyintermittent","page":26},{"text":"claudicationwithankle-brachialindex(ABI)<0.85(atrest),orperipheralarterial","page":26},{"text":"revascularizationprocedure,oramputationduetoatheroscleroticdisease","page":26}]}}
+```json
+{
+  "why": "Alternatives in an eligibility item must be combined into a single rule with 'or' rather than separated into multiple admit rules.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "admit",
+      "expr": "heart_attack_ever or stroke_ever or ask(\"Do you have symptomatic peripheral arterial disease with intermittent claudication and resting ankle-brachial index below 0.85, a peripheral arterial revascularization procedure, or an amputation due to atherosclerotic disease?\")",
+      "label": "Has heart or blood vessel disease",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "HaveestablishedCVdiseaseasevidencedbyatleastoneofthefollowing:",
+          "page": 26
+        },
+        {
+          "text": "a.priormyocardialinfarction",
+          "page": 26
+        },
+        {
+          "text": "b.priorstroke(ischemicorhemorrhagicstroke)",
+          "page": 26
+        },
+        {
+          "text": "c.symptomaticperipheralarterialdisease(PAD),asevidencedbyintermittent",
+          "page": 26
+        },
+        {
+          "text": "claudicationwithankle-brachialindex(ABI)<0.85(atrest),orperipheralarterial",
+          "page": 26
+        },
+        {
+          "text": "revascularizationprocedure,oramputationduetoatheroscleroticdisease",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

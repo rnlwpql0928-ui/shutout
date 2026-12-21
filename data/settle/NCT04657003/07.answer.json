@@ -1,1 +1,32 @@
-{"why":"Reading 1 covers T1DM and all other non-T2DM types without Reading 2's proxy, which could wrongly refuse someone with insulin-treated T2DM.","rule":{"item":"7d","side":"refuse","expr":"ask(\"Do you have any type of diabetes other than type 2 diabetes?\")","label":"Other type of diabetes","topic":"diabetes","quotes":[{"text":"or any other types of diabetes except T2DM","page":36}]}}
+```json
+{
+  "why": "The alternatives under one exclusion criterion must be combined into a single rule, and because the criterion is narrower than the diabetic eye disease fact, ask is added to that fact.",
+  "rules": [
+    {
+      "item": "10",
+      "side": "refuse",
+      "expr": "diabetic_eye_disease and ask(\"Have you ever had proliferative diabetic retinopathy, diabetic macular edema, or nonproliferative diabetic retinopathy that requires acute treatment?\")",
+      "label": "Serious diabetic eye disease",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have history of:",
+          "page": 36
+        },
+        {
+          "text": "proliferative diabetic retinopathy OR",
+          "page": 36
+        },
+        {
+          "text": "diabetic macular edema OR",
+          "page": 36
+        },
+        {
+          "text": "nonproliferative diabetic retinopathy that requires acute treatment.",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

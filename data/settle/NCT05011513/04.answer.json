@@ -1,1 +1,20 @@
-{"why":"Reading 2 is right: the words require treatment within 90 days, while Reading 1 can refuse current users without establishing that time window.","rule":{"item":"2","side":"refuse","expr":"ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within 90 days prior to study entry?\")","label":"Recent immune-weakening treatment","topic":"other_drugs","quotes":[{"text":"Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry","page":38}]}}
+```json
+{
+  "why": "Reading 2 accurately captures the 90-day time window with ask, avoiding invalid syntax and over-exclusion.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "refuse",
+      "expr": "ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within 90 days prior to study entry?\")",
+      "label": "Recent immune-weakening drug or chemo",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

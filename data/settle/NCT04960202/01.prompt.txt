@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 33: "Has at least 1 characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19 including:"
@@ -129,7 +130,7 @@ p. 34: "Medical-related technological dependence (eg, CPAP [not related to COVID
 p. 34: "Receiving dialysis or have known moderate to severe renal impairment [ie, eGFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula]."
 
 READING 1
-{
+1. {
   "item": "4",
   "side": "admit",
   "expr": "age >= 60 or bmi > 25 or (smoker_now and smoked_ever and ask(\"Have you smoked cigarettes within the past 30 days?\")) or ask(\"Do you have an immunosuppressive disease such as bone marrow or organ transplantation or a primary immune deficiency?\") or (on_steroid_pills and ask(\"Have you taken corticosteroids equivalent to prednisone 20 mg daily or more for at least 14 consecutive days within 30 days before study entry?\")) or ((on_immune_suppressant or ask(\"Have you received cancer chemotherapy within 90 days before study entry?\")) and ask(\"Have you received biologics, immunomodulators or cancer chemotherapy within 90 days before study entry?\")) or ask(\"Do you have HIV infection with a CD4 cell count below 200 and a viral load below 400 copies/mL?\") or copd or (asthma_now and ask(\"Do you use daily prescribed therapy for your asthma?\")) or hypertension or heart_attack_ever or stroke_ever or heart_failure or (angina and ask(\"Do you take prescribed nitroglycerin for angina?\")) or ask(\"Have you had a TIA, CABG, PCI, carotid endarterectomy, or aortic bypass?\") or diabetes or (ask(\"Do you have chronic kidney disease?\") and not dialysis and egfr >= 45) or ask(\"Do you have sickle cell disease?\") or ask(\"Do you have a neurodevelopmental disorder or another condition that confers medical complexity?\") or (cancer_other_than_skin_ever and ask(\"Is that cancer active or being treated now?\")) or ask(\"Do you depend on a medical device such as CPAP, not related to COVID-19?\")",
@@ -200,7 +201,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "4",
   "side": "admit",
   "expr": "age >= 60 or bmi > 25 or ((smoker_now or ask(\"Have you smoked cigarettes within the past 30 days?\")) and smoked_ever) or ask(\"Do you have an immunosuppressive disease, such as bone marrow or organ transplantation or primary immune deficiency?\") or ask(\"Have you received corticosteroids equivalent to at least 20 mg of prednisone daily for at least 14 consecutive days within the past 30 days?\") or on_immune_suppressant or takes(\"infliximab\", \"ustekinumab\", \"methotrexate\", \"azathioprine\") or ask(\"Have you received biologics, immunomodulators, or cancer chemotherapy within the past 90 days?\") or ask(\"Do you have HIV infection with a CD4 cell count below 200/mm3 and a viral load below 400 copies/mL?\") or copd or (asthma_now and ask(\"Do you take daily prescribed therapy for your asthma?\")) or ask(\"Do you have another chronic lung disease?\") or hypertension or heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you been prescribed nitroglycerin for angina?\"))) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy, or aortic bypass?\") or diabetes or (ask(\"Do you have chronic kidney disease?\") and not (dialysis or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within the past 6 months?\"))) or ask(\"Do you have sickle cell disease?\") or ask(\"Do you have a neurodevelopmental disorder or another condition that confers medical complexity?\") or (cancer_other_than_skin_ever and ask(\"Is your cancer active (other than localized skin cancer), and not requiring prohibited medication during the trial?\")) or ask(\"Do you have medical-related technological dependence, such as CPAP not related to COVID-19?\") or vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
@@ -282,6 +283,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

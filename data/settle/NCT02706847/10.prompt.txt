@@ -107,28 +107,146 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 41: "currently enrolled in another clinical study."
+p. 41: "including hepatitis B virus (HBV)"
+p. 41: "Active HBV and HCV are defined as:"
+p. 41: "hepatitis C virus (HCV)"
+p. 41: "recurrent or disseminated (even a single episode) herpes zoster,"
+p. 41: "disseminated (even a single episode) herpes simplex,"
+p. 41: "known history of human immunodeficiency virus (HIV)."
+p. 41: "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study,"
+p. 41: "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV), recurrent or disseminated (even a single episode) herpes zoster, disseminated (even a single episode) herpes simplex, or known history of human immunodeficiency virus (HIV)."
+p. 42: "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;"
+p. 42: "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab)."
+p. 42: "hepatitis B surface antigen (HBs Ag) positive (+)"
+p. 42: "HCV ribonucleic acid (RNA) detectable"
 
 READING 1
-{
-  "item": "4",
+1. {
+  "item": "7",
   "side": "refuse",
-  "expr": "ask(\"Are you currently enrolled in another clinical study?\")",
-  "label": "In another clinical trial",
-  "topic": "paperwork",
+  "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with detectable HBV DNA on a PCR test?\")",
+  "label": "Active hepatitis B infection",
+  "topic": "infection",
   "quotes": [
     {
-      "text": "currently enrolled in another clinical study.",
+      "text": "including hepatitis B virus (HBV)",
+      "page": 41
+    },
+    {
+      "text": "Active HBV and HCV are defined as:",
+      "page": 41
+    },
+    {
+      "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
+      "page": 42
+    }
+  ]
+}
+
+2. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "hepatitis_c_now",
+  "label": "Active hepatitis C infection",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "hepatitis C virus (HCV)",
+      "page": 41
+    },
+    {
+      "text": "Active HBV and HCV are defined as:",
+      "page": 41
+    },
+    {
+      "text": "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab).",
+      "page": 42
+    }
+  ]
+}
+
+3. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "ask(\"Have you ever had recurrent herpes zoster (shingles) or even a single episode of disseminated shingles?\")",
+  "label": "Recurrent or widespread shingles",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "recurrent or disseminated (even a single episode) herpes zoster,",
+      "page": 41
+    }
+  ]
+}
+
+4. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "ask(\"Have you ever had even a single episode of disseminated herpes simplex?\")",
+  "label": "Widespread herpes simplex infection",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "disseminated (even a single episode) herpes simplex,",
+      "page": 41
+    }
+  ]
+}
+
+5. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "ask(\"Do you have a known history of HIV?\")",
+  "label": "History of HIV infection",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "known history of human immunodeficiency virus (HIV).",
+      "page": 41
+    }
+  ]
+}
+
+6. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "ask(\"Do you have any active or recurrent viral infection?\") and judge(\"based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study\")",
+  "label": "Unsuitable active viral infection",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study,",
       "page": 41
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or ask(\"Have you had recurrent or disseminated herpes zoster, even a single episode?\") or ask(\"Have you had disseminated herpes simplex, even a single episode?\") or judge(\"Does the Investigator's clinical assessment find an active or recurrent viral infection that makes you an unsuitable candidate for the study?\")",
+  "label": "Active or recurrent viral infection",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV), recurrent or disseminated (even a single episode) herpes zoster, disseminated (even a single episode) herpes simplex, or known history of human immunodeficiency virus (HIV).",
+      "page": 41
+    },
+    {
+      "text": "hepatitis B surface antigen (HBs Ag) positive (+)",
+      "page": 42
+    },
+    {
+      "text": "HCV ribonucleic acid (RNA) detectable",
+      "page": 42
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

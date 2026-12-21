@@ -107,71 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 29: "women of childbearing potential participating must test negative for pregnancy as indicated by negative serum pregnancy test at screening (Visit 1) followed by a negative urine pregnancy test within 24 hours prior to exposure (Visit 3)."
-p. 29: "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis;"
-p. 29: "A woman ≥50 years of age with an intact uterus, not on hormone therapy who has had either"
-p. 29: "A woman 55 or older not on hormone therapy, who has had at least 6 months of spontaneous amenorrhea;"
-p. 29: "women not of childbearing potential may participate and include those who are:"
-p. 29: "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis; or"
-p. 29: "postmenopausal – defined as either"
-p. 30: "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy."
+p. 31: "have active or untreated malignancy, or have been in remission from clinically significant malignancy (other than basal cell or squamous cell skin cancer) for less than 5 years;"
 
 READING 1
-{
-  "item": "8a",
-  "side": "admit",
-  "expr": "male or (past_menopause and age >= 50 and ask(\"Do you have an intact uterus, are not on hormone therapy, and have had no periods for at least 1 year, or at least 6 months with FSH > 40 mIU/mL?\")) or (past_menopause and age >= 55 and ask(\"Have you had at least 6 months without periods off hormone therapy, or a diagnosis of menopause before starting hormone replacement therapy?\")) or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly such as Müllerian agenesis?\") or (not pregnant and promise(\"Take a serum pregnancy test at screening and a urine pregnancy test within 24 hours before first dose\"))",
-  "label": "Negative pregnancy tests before starting",
-  "topic": "pregnancy",
+1. {
+  "item": "23",
+  "side": "refuse",
+  "expr": "(cancer_ever and ask(\"Do you currently have active or untreated cancer?\")) or (cancer_other_than_skin_ever and judge(\"Was the cancer clinically significant?\") and ask(\"Have you been in remission from that cancer for less than 5 years?\"))",
+  "label": "Active cancer or recent remission",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "women of childbearing potential participating must test negative for pregnancy as indicated by negative serum pregnancy test at screening (Visit 1) followed by a negative urine pregnancy test within 24 hours prior to exposure (Visit 3).",
-      "page": 29
-    },
-    {
-      "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis;",
-      "page": 29
-    },
-    {
-      "text": "A woman ≥50 years of age with an intact uterus, not on hormone therapy who has had either",
-      "page": 29
-    },
-    {
-      "text": "A woman 55 or older not on hormone therapy, who has had at least 6 months of spontaneous amenorrhea;",
-      "page": 29
-    },
-    {
-      "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy.",
-      "page": 30
+      "text": "have active or untreated malignancy, or have been in remission from clinically significant malignancy (other than basal cell or squamous cell skin cancer) for less than 5 years;",
+      "page": 31
     }
   ]
 }
 
 READING 2
-{
-  "item": "9",
-  "side": "admit",
-  "expr": "male or past_menopause or ask(\"Are you infertile due to surgical sterilization, such as hysterectomy, bilateral oophorectomy or tubal ligation, or a congenital anomaly such as Müllerian agenesis?\")",
-  "label": "Not able to have children",
-  "topic": "pregnancy",
+1. {
+  "item": "23",
+  "side": "refuse",
+  "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active or untreated, or has it been in remission for less than 5 years?\")",
+  "label": "Active or recent cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "women not of childbearing potential may participate and include those who are:",
-      "page": 29
-    },
-    {
-      "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis; or",
-      "page": 29
-    },
-    {
-      "text": "postmenopausal – defined as either",
-      "page": 29
+      "text": "have active or untreated malignancy, or have been in remission from clinically significant malignancy (other than basal cell or squamous cell skin cancer) for less than 5 years;",
+      "page": 31
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

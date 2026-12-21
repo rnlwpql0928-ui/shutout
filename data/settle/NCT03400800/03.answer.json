@@ -1,1 +1,30 @@
-{"why":"READING 2 correctly captures the exclusion for pregnancy or nursing (breastfeeding).","rule":{"item":"10","side":"refuse","expr":"pregnant or breastfeeding","label":"Pregnant or breastfeeding","topic":"pregnancy","quotes":[{"text":"Females who are pregnant or nursing","page":30}]}}
+{
+  "why": "Reading 1 is closer and refusal is the correct direction, but both postmenopausal exemptions must enforce the one-year menstrual-period definition within this single rule.",
+  "rules": [
+    {
+      "item": "4.3.10",
+      "side": "refuse",
+      "expr": "pregnant or breastfeeding or (not male and ask(\"Are you of childbearing potential?\") and not promise(\"to use at least two methods of highly effective contraception (failure rate less than 1% per year) for the entire duration of the study\") and not ((past_menopause and ask(\"Have you been postmenopausal for more than 2 years?\") and ask(\"Has it been 1 year or longer since your last menstrual period?\") and age > 55) or (past_menopause and ask(\"Has it been 1 year or longer since your last menstrual period?\") and age < 55 and ask(\"Did you have a negative pregnancy test within 24 hours of randomization?\")) or ask(\"Were you surgically sterilized at least 3 months before enrollment?\")))",
+      "label": "Pregnancy, nursing, or contraception refusal",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study. Exemptions from this criterion:",
+          "page": 30
+        },
+        {
+          "text": "a. Women >2 years postmenopausal (defined as 1 year or longer since last menstrual period) AND more than 55 years of age.",
+          "page": 30
+        },
+        {
+          "text": "b. Postmenopausal women (as defined above) and less than 55 years of age with a negative pregnancy test within 24 hours of randomization.",
+          "page": 30
+        },
+        {
+          "text": "c. Women who are surgically sterilized at least 3 months prior to enrollment.",
+          "page": 30
+        }
+      ]
+    }
+  ]
+}

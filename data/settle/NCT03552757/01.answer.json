@@ -1,1 +1,28 @@
-{"why":"Reading 1 is closer, but its multi-drug branch must require at least two agents so unstable monotherapy cannot bypass the stability requirement.","rule":{"item":"6","side":"admit","expr":"(not on_any_diabetes_drug and ask(\"Are you treating your diabetes with diet and exercise alone?\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) == 1 and diabetes_pill_kinds == 1 and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"stable treatment\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) >= 2 and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and diabetes_pill_kinds == count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"according to local label\"))","label":"Allowed diabetes treatment","topic":"diabetes","quotes":[{"text":"Subject treated with either:","page":27},{"text":"o diet and exercise alone or stable treatment with metformin, SU, SGLT2i, glitazone as single agent therapy or","page":28},{"text":"o up to 3 OADs (metformin, SU, SGLT2i or glitazone) according to local label","page":28}]}}
+```json
+{
+  "why": "Reading 1 adheres strictly to the words without inventing a lower bound of two oral agents, and it properly ensures no unapproved diabetes medications such as insulin or GLP-1 agonists are taken.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "admit",
+      "expr": "(not on_any_diabetes_drug and ask(\"Are you treating your diabetes with diet and exercise alone?\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) == 1 and diabetes_pill_kinds == 1 and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"stable treatment\")) or ((on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone) and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and diabetes_pill_kinds == count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"according to local label\"))",
+      "label": "Allowed diabetes treatment",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Subject treated with either:",
+          "page": 27
+        },
+        {
+          "text": "o diet and exercise alone or stable treatment with metformin, SU, SGLT2i, glitazone as single agent therapy or",
+          "page": 28
+        },
+        {
+          "text": "o up to 3 OADs (metformin, SU, SGLT2i or glitazone) according to local label",
+          "page": 28
+        }
+      ]
+    }
+  ]
+}
+```

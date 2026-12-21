@@ -1,1 +1,20 @@
-{"why":"Reading 2 directly captures the exclusion without Reading 1's additional heart_failure requirement, which could miss someone with Class IV CHF.","rule":{"item":"22","side":"refuse","expr":"ask(\"Do you have NYHA Functional Classification Class IV congestive heart failure?\")","label":"Class IV congestive heart failure","topic":"heart","quotes":[{"text":"Have NYHA Functional Classification Class IV CHF","page":35}]}}
+```json
+{
+  "why": "A single exclusion criterion with alternatives belongs in a single refuse rule rather than split into sub-items.",
+  "rules": [
+    {
+      "item": "25",
+      "side": "refuse",
+      "expr": "ask(\"Do you or anyone in your family have a history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia (MEN) syndrome type 2?\")",
+      "label": "Personal or family MTC or MEN2",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Have a family or personal history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia (MEN) syndrome type 2",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

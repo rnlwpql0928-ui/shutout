@@ -1,1 +1,20 @@
-{"why":"Reading 1 correctly refuses females for any of the four disqualifying conditions, while Reading 2 wrongly admits those who are breastfeeding or intend pregnancy or breastfeeding.","rule":{"item":"6a","side":"refuse","expr":"not male and (pregnant or breastfeeding or ask(\"Are you intending to become pregnant or intending to breastfeed?\"))","label":"Pregnant, breastfeeding, or planning to","topic":"pregnancy","quotes":[{"text":"Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.","page":46}]}}
+```json
+{
+  "why": "The exclusion criteria combines alternatives with 'or' for female participants into a single refuse rule.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "refuse",
+      "expr": "not male and (pregnant or breastfeeding or ask(\"Are you intending to become pregnant or intending to breastfeed?\"))",
+      "label": "Pregnant, breastfeeding, or planning to",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+          "page": 46
+        }
+      ]
+    }
+  ]
+}
+```

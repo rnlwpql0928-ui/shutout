@@ -1,1 +1,28 @@
-{"why":"Reading 1 is correct because it covers all three conditions within two months, while Reading 2 omits infarction and stroke and adds an unnecessary heart-failure condition.","rule":{"item":"16","side":"refuse","expr":"(heart_attack_ever and ask(\"Was your heart attack within 2 months prior to Visit 1?\")) or (stroke_ever and ask(\"Was your stroke within 2 months prior to Visit 1?\")) or ask(\"Were you hospitalized for congestive heart failure within 2 months prior to Visit 1?\")","label":"Recent infarction, stroke, or CHF hospitalization","topic":"heart","quotes":[{"text":"Have any of the following cardiovascular (CV) conditions within 2 months prior to Visit 1: acute myocardial infarction, or cerebrovascular accident (stroke) or hospitalization due to congestive heart failure (CHF)","page":39}]}}
+```json
+{
+  "why": "Alternative exclusion criteria within a single numbered item must be combined into one refuse rule with or.",
+  "rules": [
+    {
+      "item": "18",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and not ask(\"Is your liver disease nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have acute or chronic hepatitis, or signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)?\") or alt_x_upper_limit > 3.0",
+      "label": "Liver disease or high ALT",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Have acute or chronic hepatitis, signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+          "page": 39
+        },
+        {
+          "text": "alanine aminotransferase (ALT) level >3.0 times the upper limit of the reference range",
+          "page": 39
+        },
+        {
+          "text": "patients with NAFLD are eligible for participation in this trial only if their ALT level is ≤3.0 times the upper limit of normal (ULN)",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

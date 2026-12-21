@@ -1,1 +1,20 @@
-{"why":"Reading 1 quotes a distinct type 2 diabetes rule, and type 2 status cannot be inferred merely from not matching the likely type 1 proxy.","rule":{"item":"6.2-2b","side":"refuse","expr":"diabetes and ask(\"Has a doctor told you that you have type 2 diabetes mellitus?\")","label":"Type 2 diabetes","topic":"diabetes","quotes":[{"text":"type 2 diabetes mellitus","page":25}]}}
+```json
+{
+  "why": "Alternatives within a single exclusion criterion should not be split into separate rules, and the fact diabetes covers both type 1 and type 2 diabetes.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "refuse",
+      "expr": "diabetes",
+      "label": "Has type 1 or 2 diabetes",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "History of type 1 or type 2 diabetes mellitus",
+          "page": 25
+        }
+      ]
+    }
+  ]
+}
+```

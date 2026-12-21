@@ -1,1 +1,28 @@
-{"why":"Prior ischemic or hemorrhagic stroke is an exclusion, so the rule must refuse rather than admit people with stroke_ever.","rule":{"item":"4b","side":"refuse","expr":"stroke_ever","label":"Prior ischemic or hemorrhagic stroke","topic":"stroke","quotes":[{"text":"b.priorstroke(ischemicorhemorrhagicstroke)","page":26}]}}
+```json
+{
+  "why": "Reading 2 is correct because its quotes include the personal or first-degree relative history requirement, which Reading 1 omitted.",
+  "rules": [
+    {
+      "item": "10",
+      "side": "refuse",
+      "expr": "ask(\"Do you or a first-degree relative have a history of medullary thyroid carcinoma?\")",
+      "label": "History of medullary thyroid cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Personalorfirstdegreerelative(s)historyof",
+          "page": 26
+        },
+        {
+          "text": "medullary",
+          "page": 26
+        },
+        {
+          "text": "thyroidcarcinoma",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

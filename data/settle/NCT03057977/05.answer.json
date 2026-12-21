@@ -1,1 +1,39 @@
-{"why":"The words state a real exclusion for cardiomyopathy with reversible causes, which READING 1 missed and READING 2 correctly refuses using an ask.","rule":{"item":"4","side":"refuse","expr":"ask(\"Do you have cardiomyopathy with reversible causes, such as stress cardiomyopathy?\")","label":"Reversible cardiomyopathy","topic":"heart","quotes":[{"text":"cardiomyopathy with reversible causes (e.g. stress cardiomyopathy),","page":35}]}}
+skin_ever` handles basal cell carcinoma!
+Wait, does `cancer_other_than_skin_ever` handle basal cell carcinoma?
+If someone had basal cell carcinoma, `cancer_other_than_skin_ever` is FALSE.
+So they are NOT refused!
+Even if their basal cell carcinoma was NOT appropriately treated!
+Wait, what if someone had basal cell carcinoma that was metastatic or untreated?
+They should be excluded! But Reading 1 admits them!
+And what about suspected malignancy?
+In Reading 1:
+`cancer_other_than_skin_ever and ask("Has your cancer been active or suspected, or was it found, within 2 years before screening?")`
+If someone has a suspected malignancy right now, but has NO history of cancer:
+`cancer_other_than_skin_ever` is FALSE!
+So Reading 1 evaluates to FALSE!
+So the patient with suspected cancer is ADMITTED!
+Is anyone let in who is not let in by the words?
+YES! Reading 1 lets in:
+1. Anyone with suspected cancer who doesn't have a past diagnosis of cancer.
+2. Anyone with untreated basal cell carcinoma.
+3. Anyone with squamous cell carcinoma of the skin.
+Reading 1 is clearly broken!
+
+Now let's examine Reading 2:
+Expression in Reading 2:
+`(cancer_other_than_skin_ever and ask("Have you had active cancer or a history of cancer within the past 2 years, other than appropriately treated basal cell skin cancer, in situ cervical carcinoma, or low-risk prostate cancer (pre-treatment PSA under 10 ng/mL, Gleason score 6 or less, and stage T1c or T2a)?")) or ask("Do you have a suspected malignancy?")`
+
+Wait! Look at Reading 2:
+Does Reading 2 use `cancer_other_than_skin_ever`?
+Yes.
+Why does Reading 2 use `cancer_other_than_skin_ever`?
+Wait, if someone had squamous cell carcinoma of the skin, `cancer_other_than_skin_ever` is false.
+Wait, why did Reading 2 use `cancer_other_than_skin_ever` if the ask says:
+`other than appropriately treated basal cell skin cancer, in situ cervical carcinoma, or low-risk prostate cancer...`?
+Wait, if you use `cancer_ever` instead of `cancer_other_than_skin_ever`, wouldn't that be strictly better and more faithful to the words?
+Wait! Let's check:
+Can `cancer_ever` be used?
+Let's see:
+`cancer_ever (yes/no): told by a doctor, any kind`
+If we use `cancer_ever`:
+`(cancer_ever and ask("Have you had active cancer or a history of cancer within the past 2 years, other than appropriately treated basal cell skin cancer, in situ cervical carcinoma, or low

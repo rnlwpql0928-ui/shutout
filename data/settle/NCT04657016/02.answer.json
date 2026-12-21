@@ -1,1 +1,52 @@
-{"why":"Reading 1 preserves the alternative eligibility categories and all applicable pregnancy-testing, contraception, and breastfeeding requirements, while Reading 2 wrongly admits women through sexual inactivity or a contraception promise alone.","rule":{"item":"4b","side":"admit","expr":"male or (not male and ((ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, have you had no periods for at least 1 year without another cause, and is your FSH at least 40 mIU/mL?\") and ask(\"Did you test negative for pregnancy prior to study entry?\")) or (age >= 55 and ask(\"Are you not on hormone therapy and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\"))) or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal)?\") and ask(\"Did you test negative for pregnancy at Visit 1 on a serum pregnancy test?\") and ((not ask(\"Are you sexually active?\")) or promise(\"use 2 forms of effective contraception, at least 1 highly effective, for the duration of the trial plus 30 days, corresponding to 2 months after the last injection\")) and not breastfeeding)))","label":"Female pregnancy contraception rules","topic":"pregnancy","quotes":[{"text":"Female participants not of childbearing potential may participate and include those who are:","page":33},{"text":"infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)","page":33},{"text":"A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL; women in this category must test negative in pregnancy test prior to study entry","page":33},{"text":"A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea","page":33},{"text":"A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy","page":33},{"text":"Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:","page":33},{"text":"test negative for pregnancy at Visit 1 based on a serum pregnancy test","page":33},{"text":"if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection","page":33},{"text":"not be breastfeeding","page":33}]}}
+```json
+{
+  "why": "Item 4b is a single inclusion criterion covering female reproductive status and contraception requirements, which should not be broken into separate refuse rules.",
+  "rules": [
+    {
+      "item": "4b",
+      "side": "admit",
+      "expr": "male or (not male and ((ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, have you had no periods for at least 1 year without another cause, and is your FSH at least 40 mIU/mL?\") and ask(\"Did you test negative for pregnancy prior to study entry?\")) or (age >= 55 and ask(\"Are you not on hormone therapy and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\"))) or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal)?\") and ask(\"Did you test negative for pregnancy at Visit 1 on a serum pregnancy test?\") and ((not ask(\"Are you sexually active?\")) or promise(\"use 2 forms of effective contraception, at least 1 highly effective, for the duration of the trial plus 30 days, corresponding to 2 months after the last injection\")) and not breastfeeding)))",
+      "label": "Female pregnancy contraception rules",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female participants not of childbearing potential may participate and include those who are:",
+          "page": 33
+        },
+        {
+          "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
+          "page": 33
+        },
+        {
+          "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL; women in this category must test negative in pregnancy test prior to study entry",
+          "page": 33
+        },
+        {
+          "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+          "page": 33
+        },
+        {
+          "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
+          "page": 33
+        },
+        {
+          "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+          "page": 33
+        },
+        {
+          "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
+          "page": 33
+        },
+        {
+          "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
+          "page": 33
+        },
+        {
+          "text": "not be breastfeeding",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,24 @@
-{"why":"The words exclude use of any listed or other CYP2B6 inhibitor or inducer, and the page spells one example \"ticlopidene\".","rule":{"item":"10","side":"refuse","expr":"takes(\"clopidogrel\") or takes(\"ticlopidene\") or takes(\"prasugrel\") or takes(\"ritonavir\") or takes(\"lopinavir\") or takes(\"efavirenz\") or ask(\"Do you use any other drug that is an inhibitor or inducer of CYP2B6?\")","label":"CYP2B6 inhibitor or inducer use","topic":"other_drugs","quotes":[{"text":"10. Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz).","page":23}]}}
+```json
+{
+  "why": "The parenthetical clause clarifies what counseling is allowed rather than acting as a separate condition that could improperly exempt prohibited depression psychotherapy.",
+  "rules": [
+    {
+      "item": "16",
+      "side": "refuse",
+      "expr": "ask(\"Have you started or stopped psychotherapy for depression within 3 months of Visit 1, or do you plan to start, stop, or change it during the study (not counting weekly or less frequent counseling that is not aimed at treating depression)?\")",
+      "label": "Recent or planned talk therapy changes",
+      "topic": "mind",
+      "quotes": [
+        {
+          "text": "16. Initiation or termination of psychotherapy for depression within 3 months of Visit 1, or plans to initiate, terminate, or change",
+          "page": 23
+        },
+        {
+          "text": "such therapy during the course of the study (Support meetings or counseling [e.g., marital counseling] are allowed provided they are no more frequent than weekly and do not have treatment of depression as their objective).",
+          "page": 23
+        }
+      ]
+    }
+  ]
+}
+```

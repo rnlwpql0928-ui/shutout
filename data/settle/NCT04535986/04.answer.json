@@ -1,1 +1,24 @@
-{"why":"Reading 2 has the right direction but omits pregnancy; either condition makes a female ineligible.","rule":{"item":"3","side":"refuse","expr":"pregnant or breastfeeding","label":"Pregnant or breastfeeding","topic":"pregnancy","quotes":[{"text":"Females are eligible to participate if they are not pregnant, not breastfeeding","page":56}]}}
+```json
+{
+  "why": "Alternatives joined by and/or within a single numbered exclusion criterion must be combined into one refuse rule with an or expression.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "refuse",
+      "expr": "ask(\"Were you hospitalized for COPD, pneumonia, or COVID-19 in the 12 weeks prior to Screening?\") or ask(\"Do you have a positive COVID-19 test indicating active infection at Screening?\")",
+      "label": "Recent hospitalization or active COVID",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "Hospitalizations for COPD, pneumonia, or Corona Virus Disease 2019 (COVID-19) in the 12 weeks prior to Screening and/or a positive COVID-19 test result indicating an active infection at Screening.",
+          "page": 57
+        },
+        {
+          "text": "Patients with COVID-19 antibodies from a previous exposure with no active infection are not excluded.",
+          "page": 57
+        }
+      ]
+    }
+  ]
+}
+```

@@ -343,24 +343,6 @@
     },
     {
       "source": "a",
-      "a_index": 21,
-      "b_index": 21,
-      "rule": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "ask(\"Is your obesity caused by another endocrine disorder (such as Cushing syndrome) or a diagnosed genetic or syndromic form of obesity (such as Melanocortin 4 Receptor deficiency or Prader-Willi syndrome)?\")",
-        "label": "Hormonal or genetic cause of obesity",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have obesity induced by other endocrinologic disorders (for example, Cushing syndrome) or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)",
-            "page": 35
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 22,
       "b_index": 22,
       "rule": {
@@ -613,24 +595,6 @@
     },
     {
       "source": "a",
-      "a_index": 38,
-      "b_index": 38,
-      "rule": {
-        "item": "25",
-        "side": "refuse",
-        "expr": "ask(\"Do you or anyone in your family have a history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia (MEN) syndrome type 2?\")",
-        "label": "Personal or family MTC or MEN2",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have a family or personal history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia (MEN) syndrome type 2",
-            "page": 36
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 40,
       "b_index": 41,
       "rule": {
@@ -719,28 +683,6 @@
           {
             "text": "Have any hematological condition that may interfere with HbA1c measurement (for example, hemolytic anemias, sickle cell disease)",
             "page": 36
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 46,
-      "b_index": 46,
-      "rule": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "(rheumatoid_arthritis or ask(\"Do you have another autoimmune abnormality, such as lupus?\")) and ask(\"Is your autoimmune abnormality active?\") and judge(\"autoimmune abnormality is significant\") and (ask(\"Has your autoimmune abnormality required systemic glucocorticoids (excluding topical, eye, nasal, joint injection, or inhaled preparations) within the last 3 months?\") or judge(\"Likely to require concurrent treatment with systemic glucocorticoids during the course of the study\"))",
-        "label": "Active autoimmune disease needing steroids",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "have evidence of a significant, active autoimmune abnormality (for example, lupus or rheumatoid arthritis) that has required",
-            "page": 36
-          },
-          {
-            "text": "(within the last 3 months) or is likely to require, in the opinion of the investigator, concurrent treatment with systemic glucocorticoids (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations) during the course of the study",
-            "page": 37
           }
         ]
       }
@@ -924,678 +866,850 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.010 of people",
-      "a_index": 0,
-      "b_index": 0,
-      "a": {
-        "item": "1",
-        "side": "admit",
-        "expr": "bmi >= 30 or (bmi >= 27 and ((hypertension or systolic_bp >= 130 or diastolic_bp >= 80) or (high_cholesterol or on_statin or ask(\"Are you treated for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50)) or ask(\"Have you been diagnosed with obstructive sleep apnea?\") or (heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Have you been diagnosed with any other cardiovascular disease?\"))))",
-        "label": "BMI high enough to join",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have a BMI of:",
-            "page": 32
-          },
-          {
-            "text": "≥30 kg/m2 or",
-            "page": 32
-          },
-          {
-            "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities",
-            "page": 32
-          },
-          {
-            "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
-            "page": 32
-          },
-          {
-            "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
-            "page": 32
-          },
-          {
-            "text": "Obstructive sleep apnea",
-            "page": 32
-          },
-          {
-            "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
-            "page": 32
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "admit",
-        "expr": "bmi >= 30 or (bmi >= 27 and count(blood_pressure_drug_kinds >= 1 or systolic_bp >= 130 or diastolic_bp >= 80, on_statin or ask(\"Are you receiving treatment for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50), ask(\"Have you been diagnosed with obstructive sleep apnea?\"), heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other cardiovascular disease, such as ischemic cardiovascular disease?\")) >= 1)",
-        "label": "BMI too low or no comorbidity",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have a BMI of:",
-            "page": 32
-          },
-          {
-            "text": "≥30 kg/m2 or",
-            "page": 32
-          },
-          {
-            "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities",
-            "page": 32
-          },
-          {
-            "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
-            "page": 32
-          },
-          {
-            "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L)",
-            "page": 32
-          },
-          {
-            "text": "high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
-            "page": 32
-          },
-          {
-            "text": "Obstructive sleep apnea",
-            "page": 32
-          },
-          {
-            "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
-            "page": 32
-          }
-        ]
-      }
+      "a_index": [
+        0
+      ],
+      "b_index": [
+        0
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "bmi >= 30 or (bmi >= 27 and ((hypertension or systolic_bp >= 130 or diastolic_bp >= 80) or (high_cholesterol or on_statin or ask(\"Are you treated for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50)) or ask(\"Have you been diagnosed with obstructive sleep apnea?\") or (heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Have you been diagnosed with any other cardiovascular disease?\"))))",
+          "label": "BMI high enough to join",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have a BMI of:",
+              "page": 32
+            },
+            {
+              "text": "≥30 kg/m2 or",
+              "page": 32
+            },
+            {
+              "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities",
+              "page": 32
+            },
+            {
+              "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
+              "page": 32
+            },
+            {
+              "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
+              "page": 32
+            },
+            {
+              "text": "Obstructive sleep apnea",
+              "page": 32
+            },
+            {
+              "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "bmi >= 30 or (bmi >= 27 and count(blood_pressure_drug_kinds >= 1 or systolic_bp >= 130 or diastolic_bp >= 80, on_statin or ask(\"Are you receiving treatment for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50), ask(\"Have you been diagnosed with obstructive sleep apnea?\"), heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other cardiovascular disease, such as ischemic cardiovascular disease?\")) >= 1)",
+          "label": "BMI too low or no comorbidity",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have a BMI of:",
+              "page": 32
+            },
+            {
+              "text": "≥30 kg/m2 or",
+              "page": 32
+            },
+            {
+              "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities",
+              "page": 32
+            },
+            {
+              "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
+              "page": 32
+            },
+            {
+              "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L)",
+              "page": 32
+            },
+            {
+              "text": "high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
+              "page": 32
+            },
+            {
+              "text": "Obstructive sleep apnea",
+              "page": 32
+            },
+            {
+              "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "the verdicts differ for 0.517 of people",
-      "a_index": 7,
-      "b_index": 5,
-      "a": {
-        "item": "4b",
-        "side": "admit",
-        "expr": "male or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and past_menopause and ask(\"Do you have an intact uterus, are not on hormone therapy, have had no periods for at least 1 year without another medical cause, and have FSH of at least 40 mIU/mL?\")) or (age >= 55 and past_menopause and ask(\"Have you had at least 12 months without periods while not on hormone therapy, or a menopause diagnosis before starting hormone replacement therapy?\")) or not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, with at least 1 highly effective form, for the duration of the trial plus 30 days (2 months after the last injection), consistent with local regulations\")",
-        "label": "Women must use birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "b. Female participants:",
-            "page": 33
-          },
-          {
-            "text": "Female participants not of childbearing potential may participate and include those who are:",
-            "page": 33
-          },
-          {
-            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis) or",
-            "page": 33
-          },
-          {
-            "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL",
-            "page": 33
-          },
-          {
-            "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
-            "page": 33
-          },
-          {
-            "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
-            "page": 33
-          },
-          {
-            "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
-            "page": 33
-          },
-          {
-            "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection,",
-            "page": 33
-          },
-          {
-            "text": "Note: Contraceptive use by men or women should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies.",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "4b",
-        "side": "admit",
-        "expr": "male or (not male and ((ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, have you had no periods for at least 1 year without another cause, and is your FSH at least 40 mIU/mL?\") and ask(\"Did you test negative for pregnancy prior to study entry?\")) or (age >= 55 and ask(\"Are you not on hormone therapy and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\"))) or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal)?\") and ask(\"Did you test negative for pregnancy at Visit 1 on a serum pregnancy test?\") and ((not ask(\"Are you sexually active?\")) or promise(\"use 2 forms of effective contraception, at least 1 highly effective, for the duration of the trial plus 30 days, corresponding to 2 months after the last injection\")) and not breastfeeding)))",
-        "label": "Female pregnancy contraception rules",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female participants not of childbearing potential may participate and include those who are:",
-            "page": 33
-          },
-          {
-            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
-            "page": 33
-          },
-          {
-            "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL; women in this category must test negative in pregnancy test prior to study entry",
-            "page": 33
-          },
-          {
-            "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
-            "page": 33
-          },
-          {
-            "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
-            "page": 33
-          },
-          {
-            "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
-            "page": 33
-          },
-          {
-            "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
-            "page": 33
-          },
-          {
-            "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
-            "page": 33
-          },
-          {
-            "text": "not be breastfeeding",
-            "page": 33
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.517 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        5,
+        6,
+        7
+      ],
+      "b_index": [
+        5
+      ],
+      "a": [
+        {
+          "item": "4b",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "women in this category must test negative in pregnancy test prior to study entry",
+              "page": 33
+            },
+            {
+              "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+              "page": 33
+            },
+            {
+              "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "4b",
+          "side": "refuse",
+          "expr": "not male and breastfeeding and not (ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and past_menopause and ask(\"Do you have an intact uterus, are not on hormone therapy, have had no periods for at least 1 year without another medical cause, and have FSH of at least 40 mIU/mL?\")) or (age >= 55 and past_menopause and ask(\"Have you had at least 12 months without periods while not on hormone therapy, or a menopause diagnosis before starting hormone replacement therapy?\")))",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "b. Female participants:",
+              "page": 33
+            },
+            {
+              "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis) or",
+              "page": 33
+            },
+            {
+              "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL",
+              "page": 33
+            },
+            {
+              "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+              "page": 33
+            },
+            {
+              "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
+              "page": 33
+            },
+            {
+              "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+              "page": 33
+            },
+            {
+              "text": "not be breastfeeding",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "4b",
+          "side": "admit",
+          "expr": "male or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and past_menopause and ask(\"Do you have an intact uterus, are not on hormone therapy, have had no periods for at least 1 year without another medical cause, and have FSH of at least 40 mIU/mL?\")) or (age >= 55 and past_menopause and ask(\"Have you had at least 12 months without periods while not on hormone therapy, or a menopause diagnosis before starting hormone replacement therapy?\")) or not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, with at least 1 highly effective form, for the duration of the trial plus 30 days (2 months after the last injection), consistent with local regulations\")",
+          "label": "Women must use birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "b. Female participants:",
+              "page": 33
+            },
+            {
+              "text": "Female participants not of childbearing potential may participate and include those who are:",
+              "page": 33
+            },
+            {
+              "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis) or",
+              "page": 33
+            },
+            {
+              "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL",
+              "page": 33
+            },
+            {
+              "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+              "page": 33
+            },
+            {
+              "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
+              "page": 33
+            },
+            {
+              "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+              "page": 33
+            },
+            {
+              "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection,",
+              "page": 33
+            },
+            {
+              "text": "Note: Contraceptive use by men or women should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies.",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4b",
+          "side": "admit",
+          "expr": "male or (not male and ((ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, have you had no periods for at least 1 year without another cause, and is your FSH at least 40 mIU/mL?\") and ask(\"Did you test negative for pregnancy prior to study entry?\")) or (age >= 55 and ask(\"Are you not on hormone therapy and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\"))) or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal)?\") and ask(\"Did you test negative for pregnancy at Visit 1 on a serum pregnancy test?\") and ((not ask(\"Are you sexually active?\")) or promise(\"use 2 forms of effective contraception, at least 1 highly effective, for the duration of the trial plus 30 days, corresponding to 2 months after the last injection\")) and not breastfeeding)))",
+          "label": "Female pregnancy contraception rules",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female participants not of childbearing potential may participate and include those who are:",
+              "page": 33
+            },
+            {
+              "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
+              "page": 33
+            },
+            {
+              "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL; women in this category must test negative in pregnancy test prior to study entry",
+              "page": 33
+            },
+            {
+              "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+              "page": 33
+            },
+            {
+              "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
+              "page": 33
+            },
+            {
+              "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+              "page": 33
+            },
+            {
+              "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
+              "page": 33
+            },
+            {
+              "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
+              "page": 33
+            },
+            {
+              "text": "not be breastfeeding",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 6,
-      "b_index": null,
-      "a": {
-        "item": "4b",
-        "side": "refuse",
-        "expr": "not male and breastfeeding and not (ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly?\") or (age >= 40 and past_menopause and ask(\"Do you have an intact uterus, are not on hormone therapy, have had no periods for at least 1 year without another medical cause, and have FSH of at least 40 mIU/mL?\")) or (age >= 55 and past_menopause and ask(\"Have you had at least 12 months without periods while not on hormone therapy, or a menopause diagnosis before starting hormone replacement therapy?\")))",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "b. Female participants:",
-            "page": 33
-          },
-          {
-            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis) or",
-            "page": 33
-          },
-          {
-            "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥40 mIU/mL",
-            "page": 33
-          },
-          {
-            "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
-            "page": 33
-          },
-          {
-            "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
-            "page": 33
-          },
-          {
-            "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
-            "page": 33
-          },
-          {
-            "text": "not be breastfeeding",
-            "page": 33
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.106 of people",
+      "a_index": [
+        9
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "diabetes",
+          "label": "Has type 1 or 2 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have Type 1 diabetes mellitus (T1DM) or T2DM",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6a",
+          "side": "refuse",
+          "expr": "likely_type1_diabetes",
+          "label": "Type 1 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have Type 1 diabetes mellitus (T1DM)",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 5,
-      "b_index": null,
-      "a": {
-        "item": "4b",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "women in this category must test negative in pregnancy test prior to study entry",
-            "page": 33
-          },
-          {
-            "text": "Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
-            "page": 33
-          },
-          {
-            "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
-            "page": 33
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        8
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "6b",
+          "side": "refuse",
+          "expr": "diabetes and not likely_type1_diabetes",
+          "label": "Type 2 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "or T2DM",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the verdicts differ for 0.106 of people",
-      "a_index": 9,
-      "b_index": 7,
-      "a": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "diabetes",
-        "label": "Has type 1 or 2 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have Type 1 diabetes mellitus (T1DM) or T2DM",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "6a",
-        "side": "refuse",
-        "expr": "likely_type1_diabetes",
-        "label": "Type 1 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have Type 1 diabetes mellitus (T1DM)",
-            "page": 34
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        21
+      ],
+      "b_index": [
+        20,
+        21
+      ],
+      "a": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "ask(\"Is your obesity caused by another endocrine disorder (such as Cushing syndrome) or a diagnosed genetic or syndromic form of obesity (such as Melanocortin 4 Receptor deficiency or Prader-Willi syndrome)?\")",
+          "label": "Hormonal or genetic cause of obesity",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have obesity induced by other endocrinologic disorders (for example, Cushing syndrome) or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "15a",
+          "side": "refuse",
+          "expr": "ask(\"Is your obesity caused by another endocrine disorder, such as Cushing syndrome?\")",
+          "label": "Obesity from endocrine disorder",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Have obesity induced by other endocrinologic disorders (for example, Cushing syndrome)",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "15b",
+          "side": "refuse",
+          "expr": "ask(\"Have you been diagnosed with a monogenetic or syndromic form of obesity, such as melanocortin 4 receptor deficiency or Prader-Willi syndrome?\")",
+          "label": "Genetic obesity syndrome",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 8,
-      "a": null,
-      "b": {
-        "item": "6b",
-        "side": "refuse",
-        "expr": "diabetes and not likely_type1_diabetes",
-        "label": "Type 2 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "or T2DM",
-            "page": 34
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.975 of people",
+      "a_index": [
+        29
+      ],
+      "b_index": [
+        29
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "angina and ask(\"Have you had unstable angina within the last 3 months?\")",
+          "label": "Unstable angina in last 3 months",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have any of the following cardiovascular conditions within 3 months prior to Visit 2:",
+              "page": 35
+            },
+            {
+              "text": "unstable angina, or",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "21c",
+          "side": "refuse",
+          "expr": "ask(\"Have you had unstable angina within 3 months prior to Visit 2?\")",
+          "label": "Recent unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "unstable angina",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 20,
-      "a": null,
-      "b": {
-        "item": "15a",
-        "side": "refuse",
-        "expr": "ask(\"Is your obesity caused by another endocrine disorder, such as Cushing syndrome?\")",
-        "label": "Obesity from endocrine disorder",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Have obesity induced by other endocrinologic disorders (for example, Cushing syndrome)",
-            "page": 35
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": [
+        30
+      ],
+      "b_index": [
+        30
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Have you been hospitalized for congestive heart failure within the last 3 months?\")",
+          "label": "Heart failure hospital stay recently",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have any of the following cardiovascular conditions within 3 months prior to Visit 2:",
+              "page": 35
+            },
+            {
+              "text": "hospitalization due to congestive heart failure (CHF)",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "21d",
+          "side": "refuse",
+          "expr": "ask(\"Were you hospitalized for congestive heart failure within 3 months prior to Visit 2?\")",
+          "label": "Recent heart failure hospital stay",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "hospitalization due to congestive heart failure (CHF)",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "the verdicts differ for 0.975 of people",
-      "a_index": 29,
-      "b_index": 29,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "angina and ask(\"Have you had unstable angina within the last 3 months?\")",
-        "label": "Unstable angina in last 3 months",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have any of the following cardiovascular conditions within 3 months prior to Visit 2:",
-            "page": 35
-          },
-          {
-            "text": "unstable angina, or",
-            "page": 35
-          }
-        ]
-      },
-      "b": {
-        "item": "21c",
-        "side": "refuse",
-        "expr": "ask(\"Have you had unstable angina within 3 months prior to Visit 2?\")",
-        "label": "Recent unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "unstable angina",
-            "page": 35
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": [
+        31
+      ],
+      "b_index": [
+        31
+      ],
+      "a": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Is your congestive heart failure NYHA Functional Classification Class IV?\")",
+          "label": "Severe Class IV heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have NYHA Functional Classification Class IV CHF",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "ask(\"Do you have NYHA Functional Classification Class IV congestive heart failure?\")",
+          "label": "Class IV heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have NYHA Functional Classification Class IV CHF",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "the verdicts differ for 0.973 of people",
-      "a_index": 30,
-      "b_index": 30,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Have you been hospitalized for congestive heart failure within the last 3 months?\")",
-        "label": "Heart failure hospital stay recently",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have any of the following cardiovascular conditions within 3 months prior to Visit 2:",
-            "page": 35
-          },
-          {
-            "text": "hospitalization due to congestive heart failure (CHF)",
-            "page": 35
-          }
-        ]
-      },
-      "b": {
-        "item": "21d",
-        "side": "refuse",
-        "expr": "ask(\"Were you hospitalized for congestive heart failure within 3 months prior to Visit 2?\")",
-        "label": "Recent heart failure hospital stay",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "hospitalization due to congestive heart failure (CHF)",
-            "page": 35
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.003 of people",
+      "a_index": [
+        33
+      ],
+      "b_index": [
+        33
+      ],
+      "a": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "cirrhosis or (liver_disease_now and not ask(\"Is your liver condition only nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs or symptoms of any other liver disease besides nonalcoholic fatty liver disease (NAFLD)?\")",
+          "label": "Liver disease other than NAFLD",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+              "page": 36
+            },
+            {
+              "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X ULN for the reference range.",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "23b",
+          "side": "refuse",
+          "expr": "ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+          "label": "Other liver disease signs",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "the verdicts differ for 0.973 of people",
-      "a_index": 31,
-      "b_index": 31,
-      "a": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Is your congestive heart failure NYHA Functional Classification Class IV?\")",
-        "label": "Severe Class IV heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have NYHA Functional Classification Class IV CHF",
-            "page": 35
-          }
-        ]
-      },
-      "b": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "ask(\"Do you have NYHA Functional Classification Class IV congestive heart failure?\")",
-        "label": "Class IV heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have NYHA Functional Classification Class IV CHF",
-            "page": 35
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        38
+      ],
+      "b_index": [
+        38,
+        39
+      ],
+      "a": [
+        {
+          "item": "25",
+          "side": "refuse",
+          "expr": "ask(\"Do you or anyone in your family have a history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia (MEN) syndrome type 2?\")",
+          "label": "Personal or family MTC or MEN2",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a family or personal history of medullary thyroid carcinoma (MTC) or multiple endocrine neoplasia (MEN) syndrome type 2",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "25a",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a personal or family history of medullary thyroid carcinoma?\")",
+          "label": "Medullary thyroid cancer history",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a family or personal history of medullary thyroid carcinoma (MTC)",
+              "page": 36
+            }
+          ]
+        },
+        {
+          "item": "25b",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a personal or family history of multiple endocrine neoplasia syndrome type 2?\")",
+          "label": "MEN type 2 history",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "or multiple endocrine neoplasia (MEN) syndrome type 2",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "the verdicts differ for 0.003 of people",
-      "a_index": 33,
-      "b_index": 33,
-      "a": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "cirrhosis or (liver_disease_now and not ask(\"Is your liver condition only nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs or symptoms of any other liver disease besides nonalcoholic fatty liver disease (NAFLD)?\")",
-        "label": "Liver disease other than NAFLD",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-            "page": 36
-          },
-          {
-            "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X ULN for the reference range.",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "23b",
-        "side": "refuse",
-        "expr": "ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
-        "label": "Other liver disease signs",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-            "page": 36
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.025 of people",
+      "a_index": [
+        39
+      ],
+      "b_index": [
+        40
+      ],
+      "a": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "(cancer_ever and ask(\"Do you have an active or untreated malignancy?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ carcinoma of the cervix, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
+          "label": "Active or recent serious cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active or untreated, or in remission for less than 5 years, and not an in situ carcinoma of the cervix or in situ prostate cancer?\")",
+          "label": "Active or recent cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "12",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 39,
-      "a": null,
-      "b": {
-        "item": "25b",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a personal or family history of multiple endocrine neoplasia syndrome type 2?\")",
-        "label": "MEN type 2 history",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "or multiple endocrine neoplasia (MEN) syndrome type 2",
-            "page": 36
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        45,
+        46
+      ],
+      "b_index": [
+        46
+      ],
+      "a": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "(on_steroid_pills and ask(\"Have you taken oral steroid pills for more than 14 days?\")) or ask(\"Are you receiving or have you received within the last 3 months chronic (more than 14 days) systemic glucocorticoid therapy (excluding topical, eye, nasal, joint injection, or inhaled preparations)?\")",
+          "label": "Recent chronic systemic steroid use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations)",
+              "page": 36
+            }
+          ]
+        },
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "(rheumatoid_arthritis or ask(\"Do you have another autoimmune abnormality, such as lupus?\")) and ask(\"Is your autoimmune abnormality active?\") and judge(\"autoimmune abnormality is significant\") and (ask(\"Has your autoimmune abnormality required systemic glucocorticoids (excluding topical, eye, nasal, joint injection, or inhaled preparations) within the last 3 months?\") or judge(\"Likely to require concurrent treatment with systemic glucocorticoids during the course of the study\"))",
+          "label": "Active autoimmune disease needing steroids",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "have evidence of a significant, active autoimmune abnormality (for example, lupus or rheumatoid arthritis) that has required",
+              "page": 36
+            },
+            {
+              "text": "(within the last 3 months) or is likely to require, in the opinion of the investigator, concurrent treatment with systemic glucocorticoids (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations) during the course of the study",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "ask(\"Have you received systemic glucocorticoid therapy for more than 2 weeks within 3 months before screening, excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations?\") or (ask(\"Do you have an active autoimmune abnormality, such as lupus or rheumatoid arthritis?\") and (ask(\"Has it required systemic glucocorticoids within the last 3 months?\") or judge(\"Is it likely to require systemic glucocorticoid treatment during the study?\")))",
+          "label": "Steroids or autoimmune disease",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations)",
+              "page": 36
+            },
+            {
+              "text": "or have evidence of a significant, active autoimmune abnormality (for example, lupus or rheumatoid arthritis) that has required",
+              "page": 36
+            },
+            {
+              "text": "(within the last 3 months) or is likely to require, in the opinion of the investigator, concurrent treatment with systemic glucocorticoids (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations) during the course of the study",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "13",
-      "why": "the verdicts differ for 0.025 of people",
-      "a_index": 39,
-      "b_index": 40,
-      "a": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "(cancer_ever and ask(\"Do you have an active or untreated malignancy?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ carcinoma of the cervix, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
-        "label": "Active or recent serious cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active or untreated, or in remission for less than 5 years, and not an in situ carcinoma of the cervix or in situ prostate cancer?\")",
-        "label": "Active or recent cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-            "page": 36
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 45,
-      "b_index": null,
-      "a": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "(on_steroid_pills and ask(\"Have you taken oral steroid pills for more than 14 days?\")) or ask(\"Are you receiving or have you received within the last 3 months chronic (more than 14 days) systemic glucocorticoid therapy (excluding topical, eye, nasal, joint injection, or inhaled preparations)?\")",
-        "label": "Recent chronic systemic steroid use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations)",
-            "page": 36
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "15",
-      "why": "the verdicts differ for 0.127 of people",
-      "a_index": 48,
-      "b_index": 48,
-      "a": {
-        "item": "34",
-        "side": "refuse",
-        "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription, over-the-counter, or alternative medication or remedy that promotes weight loss within the last 3 months?\")",
-        "label": "Recent weight-loss drugs or remedies",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
-            "page": 37
-          },
-          {
-            "text": "Saxenda (liraglutide 3.0 mg)",
-            "page": 37
-          },
-          {
-            "text": "Xenical®/Alli® (orlistat)",
-            "page": 37
-          },
-          {
-            "text": "Meridia® (sibutramine)",
-            "page": 37
-          },
-          {
-            "text": "Acutrim® (phenylpropanolamine)",
-            "page": 37
-          },
-          {
-            "text": "Sanorex® (mazindol)",
-            "page": 37
-          },
-          {
-            "text": "Apidex® (phentermine)",
-            "page": 37
-          },
-          {
-            "text": "BELVIQ® (lorcaserin)",
-            "page": 37
-          },
-          {
-            "text": "Bontril® (phendimetrazine)",
-            "page": 37
-          },
-          {
-            "text": "QsymiaTM(phentermine/topiramate combination)",
-            "page": 37
-          },
-          {
-            "text": "Contrave® (naltrexone/bupropion)",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "34",
-        "side": "refuse",
-        "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"Have you taken within 3 months before Visit 2 any medication or alternative remedy that promotes weight loss?\") or on_any_diabetes_drug or on_metformin",
-        "label": "Weight-loss or glucose drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
-            "page": 37
-          },
-          {
-            "text": "Saxenda (liraglutide 3.0 mg)",
-            "page": 37
-          },
-          {
-            "text": "Xenical®/Alli® (orlistat)",
-            "page": 37
-          },
-          {
-            "text": "Meridia® (sibutramine)",
-            "page": 37
-          },
-          {
-            "text": "Acutrim® (phenylpropanolamine)",
-            "page": 37
-          },
-          {
-            "text": "Sanorex® (mazindol)",
-            "page": 37
-          },
-          {
-            "text": "Apidex® (phentermine)",
-            "page": 37
-          },
-          {
-            "text": "BELVIQ® (lorcaserin)",
-            "page": 37
-          },
-          {
-            "text": "Bontril® (phendimetrazine)",
-            "page": 37
-          },
-          {
-            "text": "QsymiaTM(phentermine/topiramate combination)",
-            "page": 37
-          },
-          {
-            "text": "Contrave® (naltrexone/bupropion)",
-            "page": 37
-          },
-          {
-            "text": "Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted.",
-            "page": 37
-          }
-        ]
-      }
-    },
-    {
-      "nn": "16",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 49,
-      "b_index": null,
-      "a": {
-        "item": "34",
-        "side": "refuse",
-        "expr": "on_metformin or on_any_diabetes_drug or ask(\"Have you used metformin or any other glucose-lowering medication within the last 3 months?\")",
-        "label": "Uses metformin or diabetes drugs",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have taken, within 3 months prior to Visit 2",
-            "page": 37
-          },
-          {
-            "text": "Note: Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted.",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.127 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        48,
+        49
+      ],
+      "b_index": [
+        48
+      ],
+      "a": [
+        {
+          "item": "34",
+          "side": "refuse",
+          "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription, over-the-counter, or alternative medication or remedy that promotes weight loss within the last 3 months?\")",
+          "label": "Recent weight-loss drugs or remedies",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+              "page": 37
+            },
+            {
+              "text": "Saxenda (liraglutide 3.0 mg)",
+              "page": 37
+            },
+            {
+              "text": "Xenical®/Alli® (orlistat)",
+              "page": 37
+            },
+            {
+              "text": "Meridia® (sibutramine)",
+              "page": 37
+            },
+            {
+              "text": "Acutrim® (phenylpropanolamine)",
+              "page": 37
+            },
+            {
+              "text": "Sanorex® (mazindol)",
+              "page": 37
+            },
+            {
+              "text": "Apidex® (phentermine)",
+              "page": 37
+            },
+            {
+              "text": "BELVIQ® (lorcaserin)",
+              "page": 37
+            },
+            {
+              "text": "Bontril® (phendimetrazine)",
+              "page": 37
+            },
+            {
+              "text": "QsymiaTM(phentermine/topiramate combination)",
+              "page": 37
+            },
+            {
+              "text": "Contrave® (naltrexone/bupropion)",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "34",
+          "side": "refuse",
+          "expr": "on_metformin or on_any_diabetes_drug or ask(\"Have you used metformin or any other glucose-lowering medication within the last 3 months?\")",
+          "label": "Uses metformin or diabetes drugs",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have taken, within 3 months prior to Visit 2",
+              "page": 37
+            },
+            {
+              "text": "Note: Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted.",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "34",
+          "side": "refuse",
+          "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"Have you taken within 3 months before Visit 2 any medication or alternative remedy that promotes weight loss?\") or on_any_diabetes_drug or on_metformin",
+          "label": "Weight-loss or glucose drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+              "page": 37
+            },
+            {
+              "text": "Saxenda (liraglutide 3.0 mg)",
+              "page": 37
+            },
+            {
+              "text": "Xenical®/Alli® (orlistat)",
+              "page": 37
+            },
+            {
+              "text": "Meridia® (sibutramine)",
+              "page": 37
+            },
+            {
+              "text": "Acutrim® (phenylpropanolamine)",
+              "page": 37
+            },
+            {
+              "text": "Sanorex® (mazindol)",
+              "page": 37
+            },
+            {
+              "text": "Apidex® (phentermine)",
+              "page": 37
+            },
+            {
+              "text": "BELVIQ® (lorcaserin)",
+              "page": 37
+            },
+            {
+              "text": "Bontril® (phendimetrazine)",
+              "page": 37
+            },
+            {
+              "text": "QsymiaTM(phentermine/topiramate combination)",
+              "page": 37
+            },
+            {
+              "text": "Contrave® (naltrexone/bupropion)",
+              "page": 37
+            },
+            {
+              "text": "Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted.",
+              "page": 37
+            }
+          ]
+        }
+      ]
     }
   ]
 }

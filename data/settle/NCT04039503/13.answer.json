@@ -1,1 +1,20 @@
-{"why":"The words exclude ALT above 3.0 times the upper reference limit, exactly matching Reading 1.","rule":{"item":"18","side":"refuse","expr":"alt_x_upper_limit > 3.0","label":"Liver enzyme ALT too high","topic":"liver","quotes":[{"text":"oralanineaminotransferase","page":39},{"text":"(ALT)level>3.0timestheupperlimitofthereferencerange","page":39}]}}
+```json
+{
+  "why": "A participant who is willing and able can promise to comply with using the paper diary, using the exact wording from the protocol.",
+  "rules": [
+    {
+      "item": "37",
+      "side": "refuse",
+      "expr": "not promise(\"comply with the use of a paper diary to directly record data from the subject\")",
+      "label": "Unable or unwilling to keep diary",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "Are unwilling or unable to comply with the use of a paper diary to directly record data from the subject",
+          "page": 41
+        }
+      ]
+    }
+  ]
+}
+```

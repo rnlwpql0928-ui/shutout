@@ -1,1 +1,20 @@
-{"why":"The words exclude any disease with evidence of malabsorption, a medical fact not covered by the listed facts.","rule":{"item":"E 18","side":"refuse","expr":"ask(\"Do you have any disease with evidence of malabsorption?\")","label":"Disease with malabsorption","topic":"gut","quotes":[{"text":"any diseases with evidence of malabsorption","page":48}]}}
+```json
+{
+  "why": "A single numbered exclusion criterion with alternatives joined by 'or' is one rule with 'or' inside it.",
+  "rules": [
+    {
+      "item": "E 22",
+      "side": "refuse",
+      "expr": "pregnant or breastfeeding",
+      "label": "Pregnant or breastfeeding",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Pregnant (demonstrated by serum pregnancy test at Screening) or breastfeeding women",
+          "page": 48
+        }
+      ]
+    }
+  ]
+}
+```

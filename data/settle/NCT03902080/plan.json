@@ -285,24 +285,6 @@
     },
     {
       "source": "a",
-      "a_index": 15,
-      "b_index": 15,
-      "rule": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Have you had prostate surgery or a procedural treatment for BPH within the past 6 months, or do you have prostate surgery planned during the study?\")",
-        "label": "Recent or planned prostate surgery",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Has a history of prostate surgery, including minimally invasive transurethral or transrectal procedures, procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
-            "page": 30
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 16,
       "b_index": 17,
       "rule": {
@@ -368,24 +350,6 @@
         "quotes": [
           {
             "text": "Irregular use of long-acting medications (eg, tadalafil) to treat erectile dysfunction (ED). Note: ED medications with a short half-life such as sildenafil and vardenafil may be used on an irregular basis.",
-            "page": 30
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 20,
-      "b_index": 21,
-      "rule": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Do you have any planned procedure to treat erectile dysfunction (such as a penile device implant) during the treatment period?\")",
-        "label": "Planned erectile dysfunction procedure",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Subject has any planned procedures to treat ED (eg, implantation of a penile device) during the treatment period,",
             "page": 30
           }
         ]
@@ -667,28 +631,6 @@
     },
     {
       "source": "a",
-      "a_index": 42,
-      "b_index": 40,
-      "rule": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")) or (angina and ask(\"Have you had unstable angina within the past 6 months?\")) or ask(\"Have you had a coronary artery procedure such as bypass surgery, angioplasty, or a stent within the past 6 months?\")",
-        "label": "Recent heart attack, angina, or procedure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]),",
-            "page": 31
-          },
-          {
-            "text": "within 6 months prior to the Screening Visit.",
-            "page": 31
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 43,
       "b_index": 41,
       "rule": {
@@ -947,183 +889,307 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 16,
-      "a": null,
-      "b": {
-        "item": "4b",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a procedure to treat BPH within 6 months of screening, or do you have a planned prostate surgery or minimally invasive prostate procedure during the study?\")",
-        "label": "Recent or planned prostate procedure",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
-            "page": 30
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        15
+      ],
+      "b_index": [
+        15,
+        16
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Have you had prostate surgery or a procedural treatment for BPH within the past 6 months, or do you have prostate surgery planned during the study?\")",
+          "label": "Recent or planned prostate surgery",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Has a history of prostate surgery, including minimally invasive transurethral or transrectal procedures, procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4a",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had prostate surgery, including minimally invasive transurethral or transrectal procedures?\")",
+          "label": "Had prostate surgery",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Has a history of prostate surgery, including minimally invasive transurethral or transrectal procedures, procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
+              "page": 30
+            }
+          ]
+        },
+        {
+          "item": "4b",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a procedure to treat BPH within 6 months of screening, or do you have a planned prostate surgery or minimally invasive prostate procedure during the study?\")",
+          "label": "Recent or planned prostate procedure",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 21,
-      "b_index": null,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Do you have any planned prostate procedure?\")",
-        "label": "Planned prostate procedure",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "or has any planned prostate procedure.",
-            "page": 30
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        20,
+        21
+      ],
+      "b_index": [
+        21
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Do you have any planned procedure to treat erectile dysfunction (such as a penile device implant) during the treatment period?\")",
+          "label": "Planned erectile dysfunction procedure",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Subject has any planned procedures to treat ED (eg, implantation of a penile device) during the treatment period,",
+              "page": 30
+            }
+          ]
+        },
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Do you have any planned prostate procedure?\")",
+          "label": "Planned prostate procedure",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "or has any planned prostate procedure.",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Do you have any planned procedure to treat erectile dysfunction, such as a penile implant, or any planned prostate procedure during the study?\")",
+          "label": "Planned ED or prostate procedure",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Subject has any planned procedures to treat ED (eg, implantation of a penile device) during the treatment period, or has any planned prostate procedure.",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 0.025 of people",
-      "a_index": 33,
-      "b_index": 33,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Do you currently have this cancer or have you had it within the past 5 years?\")",
-        "label": "Cancer within past 5 years",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to screening, except for adequately treated basal cell or squamous cell skin cancer.",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "cancer_ever and not ask(\"Was it an adequately treated basal cell or squamous cell skin cancer?\") and ask(\"Is the cancer present now, or was it diagnosed within 5 years before screening?\")",
-        "label": "Cancer now or in past 5 years",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to screening, except for adequately treated basal cell or squamous cell skin cancer.",
-            "page": 31
-          }
-        ]
-      }
+      "a_index": [
+        33
+      ],
+      "b_index": [
+        33
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Do you currently have this cancer or have you had it within the past 5 years?\")",
+          "label": "Cancer within past 5 years",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to screening, except for adequately treated basal cell or squamous cell skin cancer.",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "cancer_ever and not ask(\"Was it an adequately treated basal cell or squamous cell skin cancer?\") and ask(\"Is the cancer present now, or was it diagnosed within 5 years before screening?\")",
+          "label": "Cancer now or in past 5 years",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to screening, except for adequately treated basal cell or squamous cell skin cancer.",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "the verdicts differ for 0.096 of people",
-      "a_index": 36,
-      "b_index": 36,
-      "a": {
-        "item": "24",
-        "side": "refuse",
-        "expr": "systolic_bp >= 180 or diastolic_bp >= 100",
-        "label": "Blood pressure at or over 180/100",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Has uncontrolled hypertension (systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg)",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "24",
-        "side": "refuse",
-        "expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
-        "label": "Blood pressure or pulse too high",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Has uncontrolled hypertension (systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
-            "page": 31
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.096 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        36,
+        37
+      ],
+      "b_index": [
+        36
+      ],
+      "a": [
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "systolic_bp >= 180 or diastolic_bp >= 100",
+          "label": "Blood pressure at or over 180/100",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Has uncontrolled hypertension (systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg)",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "resting_pulse > 100",
+          "label": "Resting pulse over 100 beats/min",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "has a resting heart rate (by pulse) > 100 beats per minute.",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "24",
+          "side": "refuse",
+          "expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
+          "label": "Blood pressure or pulse too high",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Has uncontrolled hypertension (systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 37,
-      "b_index": null,
-      "a": {
-        "item": "24",
-        "side": "refuse",
-        "expr": "resting_pulse > 100",
-        "label": "Resting pulse over 100 beats/min",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "has a resting heart rate (by pulse) > 100 beats per minute.",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a failed check: 0 is absent from the quotes; reading b failed check: 1 is absent from the quotes",
+      "a_index": [
+        39
+      ],
+      "b_index": [
+        38
+      ],
+      "a": [
+        {
+          "item": "25",
+          "side": "refuse",
+          "expr": "blood_pressure_drug_kinds > 0 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months?\")",
+          "label": "Unstable blood pressure medicine dose",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "25b",
+          "side": "refuse",
+          "expr": "blood_pressure_drug_kinds >= 1 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months before screening?\")",
+          "label": "Blood pressure medicine dose not stable",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading a failed check: 0 is absent from the quotes; reading b failed check: 1 is absent from the quotes",
-      "a_index": 39,
-      "b_index": 38,
-      "a": {
-        "item": "25",
-        "side": "refuse",
-        "expr": "blood_pressure_drug_kinds > 0 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months?\")",
-        "label": "Unstable blood pressure medicine dose",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "25b",
-        "side": "refuse",
-        "expr": "blood_pressure_drug_kinds >= 1 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months before screening?\")",
-        "label": "Blood pressure medicine dose not stable",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.",
-            "page": 31
-          }
-        ]
-      }
-    },
-    {
-      "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 41,
-      "b_index": null,
-      "a": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "(stroke_ever and ask(\"Was your stroke within the past 6 months?\")) or ask(\"Have you had a transient ischemic attack (mini-stroke) or a neurovascular procedure such as carotid artery stenting within the past 6 months?\")",
-        "label": "Recent stroke, mini-stroke, or brain procedure",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
-            "page": 31
-          },
-          {
-            "text": "or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        41,
+        42
+      ],
+      "b_index": [
+        40
+      ],
+      "a": [
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "(stroke_ever and ask(\"Was your stroke within the past 6 months?\")) or ask(\"Have you had a transient ischemic attack (mini-stroke) or a neurovascular procedure such as carotid artery stenting within the past 6 months?\")",
+          "label": "Recent stroke, mini-stroke, or brain procedure",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
+              "page": 31
+            },
+            {
+              "text": "or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")) or (angina and ask(\"Have you had unstable angina within the past 6 months?\")) or ask(\"Have you had a coronary artery procedure such as bypass surgery, angioplasty, or a stent within the past 6 months?\")",
+          "label": "Recent heart attack, angina, or procedure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]),",
+              "page": 31
+            },
+            {
+              "text": "within 6 months prior to the Screening Visit.",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "27a",
+          "side": "refuse",
+          "expr": "(stroke_ever and ask(\"Was your stroke within 6 months before the screening visit?\")) or (heart_attack_ever and ask(\"Was your heart attack within 6 months before the screening visit?\")) or ask(\"Did you have a transient ischemic attack, unstable angina, or a heart artery or brain artery intervention (such as bypass, angioplasty, stent or carotid stenting) within 6 months before the screening visit?\")",
+          "label": "Stroke, heart event or artery procedure recently",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]), or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
+              "page": 31
+            }
+          ]
+        }
+      ]
     }
   ]
 }

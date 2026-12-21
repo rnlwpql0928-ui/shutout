@@ -1,1 +1,28 @@
-{"why":"Reading 1 has the right direction, but non-childbearing potential is broader than past_menopause and the quoted words contain no 30-day detail.","rule":{"item":"3","side":"admit","expr":"not pregnant and not breastfeeding and (ask(\"not a woman of childbearing potential\") or promise(\"follow the contraceptive guidance\"))","label":"Female pregnancy and contraception eligibility","topic":"pregnancy","quotes":[{"text":"Females are eligible to participate if they are not pregnant, not breastfeeding","page":53},{"text":"Not a woman of childbearing potential","page":53},{"text":"A WOCBP who agrees to follow the contraceptive guidance","page":53}]}}
+```json
+{
+  "why": "This is a single inclusion rule for female participants with alternative conditions for childbearing potential, which must also allow male participants to be eligible.",
+  "rules": [
+    {
+      "item": "3",
+      "side": "admit",
+      "expr": "male or (not pregnant and not breastfeeding and (past_menopause or promise(\"follow the contraceptive guidance\")))",
+      "label": "Female eligibility and contraception guidance",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Females are eligible to participate if they are not pregnant, not breastfeeding",
+          "page": 53
+        },
+        {
+          "text": "Not a woman of childbearing potential",
+          "page": 53
+        },
+        {
+          "text": "A WOCBP who agrees to follow the contraceptive guidance",
+          "page": 53
+        }
+      ]
+    }
+  ]
+}
+```

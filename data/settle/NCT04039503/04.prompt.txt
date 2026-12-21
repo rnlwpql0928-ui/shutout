@@ -107,33 +107,102 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "testnegativeforpregnancyatVisit1basedonaserumpregnancy"
-p. 38: "test"
+p. 39: "Haveaknownclinicallysignificantgastricemptyingabnormality(forexample,"
+p. 39: "severediabeticgastroparesisorgastricoutletobstruction)"
+p. 39: "haveundergoneor"
+p. 39: "plantohaveduringthecourseofthestudy:agastricbypass(bariatric)surgery"
+p. 39: "orrestrictivebariatricsurgery(forexample,Lap-Band®)"
+p. 39: "orchronicallytake"
+p. 39: "drugsthatdirectlyaffectGImotility"
+p. 39: "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)"
+p. 39: "have undergone or plan to have during the course of the study: a gastric bypass (bariatric) surgery or restrictive bariatric surgery"
+p. 39: "chronically take drugs that directly affect GI motility"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "7b",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "pregnant",
-  "label": "Currently pregnant",
-  "topic": "pregnancy",
+  "expr": "ask(\"Do you have a known clinically significant gastric emptying abnormality, such as severe diabetic gastroparesis or gastric outlet obstruction?\") or ask(\"Have you had or do you plan to have gastric bypass or restrictive bariatric surgery during the study?\") or ask(\"Do you chronically take drugs that directly affect GI motility?\")",
+  "label": "Gastric problem or surgery",
+  "topic": "gut",
   "quotes": [
     {
-      "text": "testnegativeforpregnancyatVisit1basedonaserumpregnancy",
-      "page": 38
+      "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)",
+      "page": 39
     },
     {
-      "text": "test",
-      "page": 38
+      "text": "have undergone or plan to have during the course of the study: a gastric bypass (bariatric) surgery or restrictive bariatric surgery",
+      "page": 39
+    },
+    {
+      "text": "chronically take drugs that directly affect GI motility",
+      "page": 39
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "ask(\"Do you have a known gastric emptying abnormality, such as severe diabetic gastroparesis or gastric outlet obstruction?\") and judge(\"the gastric emptying abnormality is clinically significant\")",
+  "label": "Stomach emptying problem",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "Haveaknownclinicallysignificantgastricemptyingabnormality(forexample,",
+      "page": 39
+    },
+    {
+      "text": "severediabeticgastroparesisorgastricoutletobstruction)",
+      "page": 39
+    }
+  ]
+}
+
+2. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "ask(\"Have you had, or do you plan to have during the study, gastric bypass or restrictive bariatric weight-loss surgery such as Lap-Band?\")",
+  "label": "Had or plans weight-loss surgery",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "haveundergoneor",
+      "page": 39
+    },
+    {
+      "text": "plantohaveduringthecourseofthestudy:agastricbypass(bariatric)surgery",
+      "page": 39
+    },
+    {
+      "text": "orrestrictivebariatricsurgery(forexample,Lap-Band®)",
+      "page": 39
+    }
+  ]
+}
+
+3. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")",
+  "label": "Takes gut movement drugs long-term",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "orchronicallytake",
+      "page": 39
+    },
+    {
+      "text": "drugsthatdirectlyaffectGImotility",
+      "page": 39
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

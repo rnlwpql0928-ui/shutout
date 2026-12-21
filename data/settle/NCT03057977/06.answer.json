@@ -1,16 +1,1 @@
-{
-  "why": "The words exclude hypertrophic obstructive cardiomyopathy, which no listed fact captures, so it must be asked directly.",
-  "rule": {
-    "item": "4",
-    "side": "refuse",
-    "expr": "ask(\"Do you have hypertrophic obstructive cardiomyopathy?\")",
-    "label": "Hypertrophic obstructive cardiomyopathy",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "hypertrophic obstructive cardiomyopathy",
-        "page": 35
-      }
-    ]
-  }
-}
+{"why":"Reading 2 is correct: item 26 is one exclusion rule whose alternatives are joined by “or.”","rules":[{"item":"26","side":"refuse","expr":"ask(\"Do you have chronic alcohol or drug abuse?\") or judge(\"Is there any condition that makes the person an unreliable trial subject or unlikely to complete the trial?\")","label":"Alcohol or drug abuse","topic":"habits","quotes":[{"text":"26. Chronic alcohol or drug abuse or any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial","page":36}]}]}

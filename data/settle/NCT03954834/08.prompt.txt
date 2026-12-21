@@ -107,100 +107,43 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization
-(hysterectomyorbilateraloophorectomyortuballigation),congenitalanomaly
-(thatis,Mullerianagenesis),ormenopause"
-p. 31: "Womenwithanintactuterusaredeemedpostmenopausaliftheyareat
-least45yearsoldand"
-p. 31: "havenottakenhormonesororalcontraceptiveswithinthelast
-yearandhadcessationofmensesforatleast1year"
-p. 31: "havehadatleast6monthsandlessthan12monthsof
-spontaneousamenorrheawithfollicle-stimulatinghormone"
-p. 31: "Male patients should be willing to use reliable contraceptive methods throughout the study and for at least 3 months after last injection"
-p. 31: "Female patients not of childbearing potential due to surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation), congenital anomaly (that is, Mullerian agenesis), or menopause"
-p. 32: "(FSH)andestradiollevelsconsistentwithapostmenopausal
-state(FSH≥40mIU/mLandestradiol<30pg/mL)."
-p. 32: "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand
-betweenmenarcheand1-yearpostmenopausal)must"
-p. 32: "ifsexuallyactive,agreetouse2formsofeffective
-contraception,whereatleast1formishighlyeffectiveforthe
-durationofthetrialandfor30daysthereafter,"
-p. 32: "test negative for pregnancy at Visit 1 based on a serum pregnancy test"
-p. 32: "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial and for 30 days thereafter"
-p. 32: "not be breastfeeding"
+p. 33: "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIV
+CHF"
+p. 33: "Have a history of New York Heart Association Functional Classification IV CHF"
 
 READING 1
-{
-  "item": "5",
-  "side": "admit",
-  "expr": "male or (past_menopause and age >= 45 and ask(\"Have you had no periods for at least 1 year without taking hormones or birth control pills in the last year, or 6 to 12 months without periods with postmenopausal FSH (>=40 mIU/mL) and estradiol (<30 pg/mL) levels?\")) or ask(\"Have you had surgical sterilization (hysterectomy, both ovaries removed, or tubal ligation) or Mullerian agenesis, or have you not started having periods yet?\") or not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, including at least 1 highly effective form, for the duration of the trial and for 30 days after\")",
-  "label": "Women agree to use contraception",
-  "topic": "agreement",
+1. {
+  "item": "14",
+  "side": "refuse",
+  "expr": "heart_failure and ask(\"Have you ever had New York Heart Association Class IV congestive heart failure?\")",
+  "label": "Severe Class IV heart failure",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization\n(hysterectomyorbilateraloophorectomyortuballigation),congenitalanomaly\n(thatis,Mullerianagenesis),ormenopause",
-      "page": 31
-    },
-    {
-      "text": "Womenwithanintactuterusaredeemedpostmenopausaliftheyareat\nleast45yearsoldand",
-      "page": 31
-    },
-    {
-      "text": "havenottakenhormonesororalcontraceptiveswithinthelast\nyearandhadcessationofmensesforatleast1year",
-      "page": 31
-    },
-    {
-      "text": "havehadatleast6monthsandlessthan12monthsof\nspontaneousamenorrheawithfollicle-stimulatinghormone",
-      "page": 31
-    },
-    {
-      "text": "(FSH)andestradiollevelsconsistentwithapostmenopausal\nstate(FSH≥40mIU/mLandestradiol<30pg/mL).",
-      "page": 32
-    },
-    {
-      "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
-      "page": 32
-    },
-    {
-      "text": "ifsexuallyactive,agreetouse2formsofeffective\ncontraception,whereatleast1formishighlyeffectiveforthe\ndurationofthetrialandfor30daysthereafter,",
-      "page": 32
+      "text": "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIV\nCHF",
+      "page": 33
     }
   ]
 }
 
 READING 2
-{
-  "item": "5",
-  "side": "admit",
-  "expr": "(not male or promise(\"You agree to use reliable contraceptive methods throughout the study and for at least 3 months after the last injection\")) and (male or past_menopause or ask(\"Have you been surgically sterilised (hysterectomy, bilateral oophorectomy or tubal ligation) or do you have a congenital anomaly such as Mullerian agenesis?\") or (ask(\"Did the serum pregnancy test at Visit 1 test negative?\") and promise(\"If sexually active, you agree to use 2 forms of effective contraception, at least 1 highly effective, during the trial and for 30 days after\") and not breastfeeding))",
-  "label": "Contraception and pregnancy rules",
-  "topic": "pregnancy",
+1. {
+  "item": "14",
+  "side": "refuse",
+  "expr": "ask(\"Has a doctor told you that your heart failure is New York Heart Association class IV?\")",
+  "label": "Class IV heart failure",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Male patients should be willing to use reliable contraceptive methods throughout the study and for at least 3 months after last injection",
-      "page": 31
-    },
-    {
-      "text": "Female patients not of childbearing potential due to surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation), congenital anomaly (that is, Mullerian agenesis), or menopause",
-      "page": 31
-    },
-    {
-      "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
-      "page": 32
-    },
-    {
-      "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial and for 30 days thereafter",
-      "page": 32
-    },
-    {
-      "text": "not be breastfeeding",
-      "page": 32
+      "text": "Have a history of New York Heart Association Functional Classification IV CHF",
+      "page": 33
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

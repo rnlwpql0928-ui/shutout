@@ -1,16 +1,1 @@
-{
-  "why": "Any lifetime adalimumab exposure requires refusal, and adding current-use takes(\"adalimumab\") is redundant because the direct exposure question already covers it.",
-  "rule": {
-    "item": "2",
-    "side": "refuse",
-    "expr": "ask(\"Have you ever been exposed to adalimumab?\")",
-    "label": "Any adalimumab exposure",
-    "topic": "other_drugs",
-    "quotes": [
-      {
-        "text": "Subjects who have had any exposure to adalimumab",
-        "page": 45
-      }
-    ]
-  }
-}
+{"why":"Reading 1 has the right structure: the three alternatives form one exclusion rule, but the perforation exception should say penetrating injury.","rules":[{"item":"14","side":"refuse","expr":"ask(\"Have you ever had a gastrointestinal perforation other than from appendicitis or penetrating injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"Significantly increased risk for GI perforation per investigator judgment\")","label":"Bowel perforation, diverticulitis, or risk","topic":"gut","quotes":[{"text":"History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis or significantly increased risk for GI perforation per investigator judgment.","page":47}]}]}

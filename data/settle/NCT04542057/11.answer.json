@@ -1,1 +1,24 @@
-{"why":"Reading 1 matches the prescription-based exclusion; Reading 2 adds a current-use requirement, and the over-12-hour threshold preserves the as-needed exception.","rule":{"item":"5","side":"refuse","expr":"ask(\"Are you prescribed oxygen therapy for more than 12 hours per day?\")","label":"Oxygen over 12 hours daily","topic":"lungs","quotes":[{"text":"Long term oxygen use defined as oxygen therapy prescribed for greater than 12 hours per day. As needed oxygen use (”12 hours per day) is not exclusionary.","page":54}]}}
+```json
+{
+  "why": "Alternative exclusions belonging to a single numbered criterion must be combined into one rule with or.",
+  "rules": [
+    {
+      "item": "8",
+      "side": "refuse",
+      "expr": "asthma_now or ask(\"Do you have active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung disease, unstable sleep apnea, alpha-1 antitrypsin deficiency, cor pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or another active pulmonary disease?\")",
+      "label": "Other lung disease",
+      "topic": "lungs",
+      "quotes": [
+        {
+          "text": "a current diagnosis of asthma, active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung diseases, unstable sleep apnea",
+          "page": 55
+        },
+        {
+          "text": "known alpha-1 antitrypsin deficiency, core pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or other active pulmonary diseases",
+          "page": 55
+        }
+      ]
+    }
+  ]
+}
+```

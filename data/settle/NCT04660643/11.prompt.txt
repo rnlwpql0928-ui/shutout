@@ -107,41 +107,151 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 37: "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations)"
-p. 37: "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy"
+p. 38: "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss"
+p. 38: "Saxenda (liraglutide 3.0 mg)"
+p. 38: "Xenical®/Alli® (orlistat)"
+p. 38: "Meridia® (sibutramine)"
+p. 38: "Acutrim® (phenylpropanolamine)"
+p. 38: "Sanorex® (mazindol)"
+p. 38: "Apidex® (phentermine)"
+p. 38: "BELVIQ® (lorcaserin)"
+p. 38: "Bontril® (phendimetrazine)"
+p. 38: "Qsymia™ (phentermine/topiramate combination), or"
+p. 38: "Contrave® (naltrexone/bupropion)"
+p. 38: "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted."
+p. 38: "Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted."
 
 READING 1
-{
-  "item": "32",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "(on_steroid_pills and ask(\"Have you been taking your oral steroid for more than 14 days?\")) or ask(\"Have you received chronic (more than 14 days) systemic glucocorticoid therapy within the last 3 months, excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations?\")",
-  "label": "Recent long-term systemic steroid use",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or ask(\"Within the last 3 months, have you taken any prescribed or over-the-counter medication or alternative remedy that promotes weight loss?\")",
+  "label": "Recent weight-loss drugs or remedies",
   "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations)",
-      "page": 37
+      "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+      "page": 38
+    },
+    {
+      "text": "Saxenda (liraglutide 3.0 mg)",
+      "page": 38
+    },
+    {
+      "text": "Xenical®/Alli® (orlistat)",
+      "page": 38
+    },
+    {
+      "text": "Meridia® (sibutramine)",
+      "page": 38
+    },
+    {
+      "text": "Acutrim® (phenylpropanolamine)",
+      "page": 38
+    },
+    {
+      "text": "Sanorex® (mazindol)",
+      "page": 38
+    },
+    {
+      "text": "Apidex® (phentermine)",
+      "page": 38
+    },
+    {
+      "text": "BELVIQ® (lorcaserin)",
+      "page": 38
+    },
+    {
+      "text": "Bontril® (phendimetrazine)",
+      "page": 38
+    },
+    {
+      "text": "Qsymia™ (phentermine/topiramate combination), or",
+      "page": 38
+    },
+    {
+      "text": "Contrave® (naltrexone/bupropion)",
+      "page": 38
+    }
+  ]
+}
+
+2. {
+  "item": "34",
+  "side": "refuse",
+  "expr": "on_metformin or on_any_diabetes_drug",
+  "label": "Takes metformin or blood-sugar drugs",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted.",
+      "page": 38
     }
   ]
 }
 
 READING 2
-{
-  "item": "32",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "on_steroid_pills and ask(\"Have you received chronic systemic glucocorticoid therapy (more than 2 weeks) within 3 months prior to screening?\")",
-  "label": "Recent systemic steroids",
+  "expr": "takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phendimetrazine\") or takes(\"topiramate\") or takes(\"naltrexone\") or takes(\"bupropion\") or ask(\"Within 3 months prior to Visit 2, did you take any prescribed, over-the-counter or alternative remedy that promotes weight loss?\") or on_any_diabetes_drug or on_metformin",
+  "label": "Weight-loss or glucose drugs",
   "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy",
-      "page": 37
+      "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+      "page": 38
+    },
+    {
+      "text": "Saxenda (liraglutide 3.0 mg)",
+      "page": 38
+    },
+    {
+      "text": "Xenical®/Alli® (orlistat)",
+      "page": 38
+    },
+    {
+      "text": "Meridia® (sibutramine)",
+      "page": 38
+    },
+    {
+      "text": "Acutrim® (phenylpropanolamine)",
+      "page": 38
+    },
+    {
+      "text": "Sanorex® (mazindol)",
+      "page": 38
+    },
+    {
+      "text": "Apidex® (phentermine)",
+      "page": 38
+    },
+    {
+      "text": "BELVIQ® (lorcaserin)",
+      "page": 38
+    },
+    {
+      "text": "Bontril® (phendimetrazine)",
+      "page": 38
+    },
+    {
+      "text": "Qsymia™ (phentermine/topiramate combination), or",
+      "page": 38
+    },
+    {
+      "text": "Contrave® (naltrexone/bupropion)",
+      "page": 38
+    },
+    {
+      "text": "Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted.",
+      "page": 38
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

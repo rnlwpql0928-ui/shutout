@@ -1,1 +1,47 @@
-{"why":"Exclusion requires the specified eye disease and qualified dilated-exam verification, without Reading 1’s extra diabetic_eye_disease gate.","rule":{"item":"5","side":"refuse","expr":"ask(\"Do you have uncontrolled and potentially unstable diabetic retinopathy or maculopathy verified by a pharmacologically pupil-dilated fundus examination performed by an ophthalmologist or an equally qualified health care provider within the past 90 days prior to screening or in the period between screening and randomisation?\")","label":"Unstable diabetic eye disease","topic":"diabetes","quotes":[{"text":"Uncontrolled and potentially unstable diabetic retinopathy or maculopathy.","page":"28"},{"text":"Verified by a pharmacologically pupil-dilated fundus examination performed by an ophthalmologist or an equally qualified health care provider (e.g. optometrist) within the past 90 days prior to screening or in the period between screening and randomisation","page":"28"}]}}
+ past 90 days prior to screening or in the period between screening and randomisation") and a number ("90").
+So both sentences must be quoted!
+Quotes must be:
+```json
+[
+  {
+    "text": "Uncontrolled and potentially unstable diabetic retinopathy or maculopathy.",
+    "page": 28
+  },
+  {
+    "text": "Verified by a pharmacologically pupil-dilated fundus examination performed by an ophthalmologist or an equally qualified health care provider (e.g. optometrist) within the past 90 days prior to screening or in the period between screening and randomisation",
+    "page": 28
+  }
+]
+```
+
+Wait, now what should `expr` be?
+Should `expr` be:
+`diabetic_eye_disease and ask(...)`
+or just `ask(...)`?
+
+Let's think carefully:
+Could `diabetic_eye_disease and ask(...)` be wrong in any way?
+Wait! Let's check:
+What if someone does NOT have `diabetic_eye_disease`?
+Can someone have "Uncontrolled and potentially unstable diabetic retinopathy or maculopathy. Verified by a pharmacologically pupil-dilated fundus examination..." without having `diabetic_eye_disease`?
+Wait! Let's re-read:
+`diabetic_eye_disease (yes/no): told diabetes affected the eyes`
+If someone has uncontrolled diabetic retinopathy verified by a pupil-dilated fundus examination performed by an ophthalmologist, they were told diabetes affected their eyes!
+Wait, what if someone was NEVER told diabetes affected their eyes, but at the screening visit of the trial, they have a pupil-dilated fundus examination, and the ophthalmologist finds uncontrolled diabetic retinopathy?
+At that moment, they are told! But before that visit, they were not told.
+However, in this eligibility framework, the eligibility logic is evaluated.
+Wait, let's re-read Rule 2 very carefully:
+"2. Is anyone sent home by the logic who is not sent home by the words? That is the worse mistake. If the words are narrower than a fact, add ask."
+Why did the author write:
+"If the words are narrower than a fact, add ask."?
+Notice:
+It does NOT say: "If the words are narrower than a fact, do not use the fact."
+It says: "If the words are narrower than a fact, add ask."
+ADD ask!
+"Add" means: you use the fact, and you ADD `ask` to it!
+For example: `fact and ask(...)`.
+Wait! Is there ANY other interpretation of "If the words are narrower than a fact, add ask"?
+Let's consider:
+Suppose someone writes just `diabetic_eye_disease`.
+The prompt says:
+"Is anyone sent home by the logic who is not sent home by the words? That is the worse

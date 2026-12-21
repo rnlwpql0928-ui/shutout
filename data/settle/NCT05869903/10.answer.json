@@ -1,1 +1,24 @@
-{"why":"The words exclude personal history as well as first-degree-family history, which READING 2 omits.","rule":{"item":"19","side":"refuse","expr":"ask(\"Do you have a personal history of MTC or MEN2 syndrome?\") or ask(\"Does a first-degree relative (parent, child, brother or sister) have a history of MTC or MEN2 syndrome?\")","label":"Personal or family MTC or MEN2","topic":"other_illness","quotes":[{"text":"Have family (first-degree relative) or personal history of MTC or MEN2 syndrome.","page":74}]}}
+```json
+{
+  "why": "A future washout requirement prior to Visit 3 can be agreed to by a willing participant, which is properly represented with promise().",
+  "rules": [
+    {
+      "item": "37",
+      "side": "refuse",
+      "expr": "ask(\"Do you take any strong CYP3A inhibitor or inducer, strong OATP inhibitor, or a sensitive P-gp/BCRP substrate drug with a narrow therapeutic index?\") and not promise(\"Stop those drugs at least 2 weeks before Visit 3 and take a stable dose of an alternative medicine for at least 2 weeks before Visit 3\")",
+      "label": "Takes interacting drugs",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or drugs that are sensitive P-gp/BCRP substrates with narrow therapeutic index",
+          "page": 76
+        },
+        {
+          "text": "To be eligible for screening into this study, these drugs need to be washed out for at least 2 weeks prior to Visit 3 and the participant should be on a stable dose of alternative medications for at least 2 weeks prior to Visit 3.",
+          "page": 76
+        }
+      ]
+    }
+  ]
+}
+```

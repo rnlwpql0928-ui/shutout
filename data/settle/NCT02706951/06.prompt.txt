@@ -107,46 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 40: "Subjects must have discontinued"
-p. 40: "traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug"
-p. 40: "Subjects must have discontinued all high-potency opiates for at least 1 week and traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug"
+p. 40: "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control (refer to Section 5.2.4), that is effective from Study Day 1 through at least 180 days after the last dose of study drug."
 
 READING 1
-{
-  "item": "7",
-  "side": "refuse",
-  "expr": "ask(\"Have you used traditional Chinese medicine within 4 weeks prior to the first dose of study drug?\")",
-  "label": "Recent traditional Chinese medicine",
-  "topic": "other_drugs",
+1. {
+  "item": "9",
+  "side": "admit",
+  "expr": "male or past_menopause or ask(\"Are you permanently surgically sterile?\") or promise(\"Practice at least one protocol-specified method of birth control effective from Study Day 1 through at least 180 days after the last dose of study drug\")",
+  "label": "Female birth control or sterile",
+  "topic": "pregnancy",
   "quotes": [
     {
-      "text": "Subjects must have discontinued",
-      "page": 40
-    },
-    {
-      "text": "traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug",
+      "text": "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control (refer to Section 5.2.4), that is effective from Study Day 1 through at least 180 days after the last dose of study drug.",
       "page": 40
     }
   ]
 }
 
 READING 2
-{
-  "item": "7",
+1. {
+  "item": "9",
   "side": "admit",
-  "expr": "ask(\"Have you been off all high-potency opiates for at least 1 week and off traditional Chinese medicine for at least 4 weeks before the first dose?\")",
-  "label": "Off opiates and Chinese medicine",
-  "topic": "other_drugs",
+  "expr": "not male and not past_menopause then (past_menopause or ask(\"Are you permanently surgically sterile, or using at least one protocol-specified method of birth control from Study Day 1 through at least 180 days after the last dose?\")) or male or past_menopause",
+  "label": "Sterile or using birth control",
+  "topic": "pregnancy",
   "quotes": [
     {
-      "text": "Subjects must have discontinued all high-potency opiates for at least 1 week and traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug",
+      "text": "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control (refer to Section 5.2.4), that is effective from Study Day 1 through at least 180 days after the last dose of study drug.",
       "page": 40
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

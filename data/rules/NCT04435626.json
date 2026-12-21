@@ -155,22 +155,6 @@
     "id": "NCT04435626-07",
     "item": "7",
     "side": "admit",
-    "expr": "male or not male",
-    "label": "Male or female",
-    "topic": "sex",
-    "quotes": [
-      {
-        "text": "Male or female.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04435626-08",
-    "item": "7",
-    "side": "admit",
     "expr": "not ask(\"Are you a woman of childbearing potential?\") or (ask(\"Did you have a negative pregnancy test at screening and baseline?\") and promise(\"use adequate contraception consistent with local regulations\"))",
     "label": "Contraception if fertile",
     "topic": "pregnancy",
@@ -184,15 +168,23 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04435626-09",
+    "id": "NCT04435626-08",
     "item": "8",
     "side": "admit",
-    "expr": "ask(\"Are you capable of giving signed informed consent?\") and promise(\"comply with the requirements and restrictions in the informed consent form and this protocol\")",
-    "label": "Consent and compliance",
+    "expr": "promise(\"give signed informed consent and comply with the requirements and restrictions in the informed consent form and protocol\")",
+    "label": "Sign consent and follow study rules",
     "topic": "agreement",
     "quotes": [
       {
-        "text": "Capable of giving signed informed consent as described in Section 10.1.3 which includes compliance with the requirements and restrictions listed in the informed consent form (ICF) and in this protocol.",
+        "text": "Capable of giving signed informed consent as described in Section 10.1.3 which",
+        "page": 32
+      },
+      {
+        "text": "includes compliance with the requirements and restrictions listed in the informed",
+        "page": 32
+      },
+      {
+        "text": "consent form (ICF) and in this protocol.",
         "page": 32
       }
     ],
@@ -200,7 +192,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04435626-10",
+    "id": "NCT04435626-09",
     "item": "1",
     "side": "refuse",
     "expr": "egfr < 25",
@@ -216,7 +208,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-11",
+    "id": "NCT04435626-10",
     "item": "3",
     "side": "refuse",
     "expr": "ask(\"Have you had acute inflammatory heart disease, such as acute myocarditis, within the last 90 days?\")",
@@ -236,7 +228,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-12",
+    "id": "NCT04435626-11",
     "item": "2",
     "side": "refuse",
     "expr": "potassium > 5.0",
@@ -252,7 +244,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-13",
+    "id": "NCT04435626-12",
     "item": "4",
     "side": "refuse",
     "expr": "(heart_attack_ever and ask(\"Was your heart attack within the last 90 days?\")) or ask(\"Have you had any other event that could have reduced your heart ejection fraction within the last 90 days?\")",
@@ -272,7 +264,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-14",
+    "id": "NCT04435626-13",
     "item": "5",
     "side": "refuse",
     "expr": "ask(\"Have you had coronary artery bypass graft surgery in the last 90 days?\")",
@@ -288,7 +280,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-15",
+    "id": "NCT04435626-14",
     "item": "6",
     "side": "refuse",
     "expr": "ask(\"Have you had a percutaneous coronary intervention in the last 30 days?\")",
@@ -304,7 +296,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-16",
+    "id": "NCT04435626-15",
     "item": "7",
     "side": "refuse",
     "expr": "(stroke_ever and ask(\"Was your stroke within the last 90 days?\")) or ask(\"Have you had a transient ischemic attack (mini-stroke) within the last 90 days?\")",
@@ -320,7 +312,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-17",
+    "id": "NCT04435626-16",
     "item": "8",
     "side": "refuse",
     "expr": "judge(\"Does the investigator believe a probable alternative cause primarily accounts for the participant's shortness of breath?\")",
@@ -344,11 +336,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-18",
+    "id": "NCT04435626-17",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Do you have severe pulmonary disease requiring home oxygen?\") or (on_steroid_pills and ask(\"Do you require chronic oral steroid therapy for severe pulmonary disease?\"))",
-    "label": "Severe pulmonary disease or chronic steroids",
+    "label": "Severe pulmonary disease",
     "topic": "lungs",
     "quotes": [
       {
@@ -360,7 +352,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04435626-19",
+    "id": "NCT04435626-18",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Have you ever had primary pulmonary arterial hypertension?\")",
@@ -376,7 +368,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-20",
+    "id": "NCT04435626-19",
     "item": "8",
     "side": "refuse",
     "expr": "hemoglobin < 10",
@@ -392,7 +384,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-21",
+    "id": "NCT04435626-20",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Do you have heart valve disease?\") and judge(\"Does the investigator consider the valvular heart disease to be clinically significant?\")",
@@ -408,7 +400,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-22",
+    "id": "NCT04435626-21",
     "item": "8",
     "side": "refuse",
     "expr": "bmi > 50",
@@ -424,7 +416,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-23",
+    "id": "NCT04435626-22",
     "item": "9",
     "side": "refuse",
     "expr": "(systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180",
@@ -444,7 +436,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-24",
+    "id": "NCT04435626-23",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you have a life-threatening or uncontrolled heart rhythm problem, such as sustained ventricular tachycardia?\") or (ask(\"Do you have atrial fibrillation or atrial flutter?\") and resting_pulse > 110)",
@@ -468,7 +460,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-25",
+    "id": "NCT04435626-24",
     "item": "21",
     "side": "refuse",
     "expr": "(on_ace_or_arb or ask(\"Do you require treatment with an angiotensin-receptor neprilysin inhibitor (ARNI)?\")) and ask(\"Do you require more than one ACE inhibitor, ARB, or ARNI, or two of them at the same time?\")",
@@ -492,7 +484,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-26",
+    "id": "NCT04435626-25",
     "item": "11",
     "side": "refuse",
     "expr": "systolic_bp < 90 and ask(\"Do you have symptoms of low blood pressure?\")",
@@ -512,7 +504,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-27",
+    "id": "NCT04435626-26",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Are you scheduled for surgery for a primary cause of your heart failure, such as severe heart valve disease?\")",
@@ -532,7 +524,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-28",
+    "id": "NCT04435626-27",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you ever had peripartum cardiomyopathy?\")",
@@ -548,7 +540,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-29",
+    "id": "NCT04435626-28",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you ever had chemotherapy-induced cardiomyopathy?\")",
@@ -568,7 +560,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-30",
+    "id": "NCT04435626-29",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you ever had viral myocarditis?\")",
@@ -588,7 +580,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-31",
+    "id": "NCT04435626-30",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you ever had right heart failure without left-sided structural heart disease?\")",
@@ -608,7 +600,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-32",
+    "id": "NCT04435626-31",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you ever had pericardial constriction?\")",
@@ -628,7 +620,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-33",
+    "id": "NCT04435626-32",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you ever had genetic hypertrophic cardiomyopathy?\")",
@@ -648,7 +640,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-34",
+    "id": "NCT04435626-33",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you ever had infiltrative cardiomyopathy, including amyloidosis?\")",
@@ -668,7 +660,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-35",
+    "id": "NCT04435626-34",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Do you have a left ventricular assist device?\")",
@@ -684,7 +676,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-36",
+    "id": "NCT04435626-35",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Have you ever had high blood potassium or acute kidney failure for more than 7 consecutive days during MRA treatment that caused you to permanently stop the MRA?\")",
@@ -704,7 +696,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-37",
+    "id": "NCT04435626-36",
     "item": "16",
     "side": "refuse",
     "expr": "pregnant or breastfeeding",
@@ -720,23 +712,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04435626-38",
-    "item": "16",
-    "side": "refuse",
-    "expr": "pregnant or breastfeeding",
-    "label": "Pregnant or nursing women",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Pregnant or nursing (lactating) women",
-        "page": 33
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04435626-39",
+    "id": "NCT04435626-37",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Are you allergic or hypersensitive to the study drug or any of its ingredients?\")",
@@ -752,7 +728,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-40",
+    "id": "NCT04435626-38",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
@@ -768,7 +744,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04435626-41",
+    "id": "NCT04435626-39",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Do you have Addison's disease?\")",
@@ -784,7 +760,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-42",
+    "id": "NCT04435626-40",
     "item": "20",
     "side": "refuse",
     "expr": "ask(\"Have you required any IV vasodilating drug (such as nitrates or nitroprusside), IV natriuretic peptide (such as nesiritide or carperitide), IV positive inotropic drug, or mechanical support (balloon pump, breathing tube, ventilator, or ventricular assist device) within the last 24 hours?\")",
@@ -812,23 +788,27 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-43",
+    "id": "NCT04435626-41",
     "item": "22",
     "side": "refuse",
-    "expr": "ask(\"Have you had continuous treatment with a mineralocorticoid receptor antagonist (MRA) for at least 90 days within the 12 months prior to screening?\") or ask(\"Did you take any MRA less than 30 days before randomization?\") or ask(\"Did you interrupt MRA treatment for the purpose of enrollment into the study?\")",
-    "label": "MRA treatment and washout restrictions",
+    "expr": "on_mineralocorticoid_blocker or takes(\"spironolactone\", \"eplerenone\", \"canrenone\", \"esaxerenone\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) continuously for at least 90 days within the past 12 months?\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) within the past 30 days?\")",
+    "label": "Recent or long-term MRA medicine",
     "topic": "other_drugs",
     "quotes": [
       {
-        "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone, canrenone, esaxerenone) within 12 months prior to screening.",
+        "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone,",
         "page": 33
       },
       {
-        "text": "Last intake at least 30 days before randomization.",
+        "text": "canrenone, esaxerenone) within 12 months prior to screening. Last intake at least",
         "page": 33
       },
       {
-        "text": "Treatment with MRA should not be interrupted with the purpose of enrollment into the study",
+        "text": "30 days before randomization. Treatment with MRA should not be interrupted with the",
+        "page": 33
+      },
+      {
+        "text": "purpose of enrollment into the study",
         "page": 33
       }
     ],
@@ -836,7 +816,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04435626-44",
+    "id": "NCT04435626-42",
     "item": "23",
     "side": "refuse",
     "expr": "ask(\"Do you take a renin inhibitor that cannot be stopped before randomization and during the study treatment period?\") or ((on_diuretic or on_mineralocorticoid_blocker) and ask(\"Do you take a potassium-sparing diuretic that cannot be stopped before randomization and during the study treatment period?\"))",
@@ -856,7 +836,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-45",
+    "id": "NCT04435626-43",
     "item": "24",
     "side": "refuse",
     "expr": "(takes(\"itraconazole\", \"ritonavir\", \"indinavir\", \"cobicistat\", \"clarithromycin\") and ask(\"Is this systemic therapy unable to be stopped 7 days before randomization and during the study treatment period?\")) or ask(\"Do you take any other systemic potent CYP3A4 inhibitor or moderate or potent CYP3A4 inducer that cannot be stopped 7 days before randomization and during the study treatment period?\")",
@@ -884,7 +864,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-46",
+    "id": "NCT04435626-44",
     "item": "27",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another interventional clinical study or received another investigational medicinal product within the last 30 days?\")",
@@ -908,7 +888,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-47",
+    "id": "NCT04435626-45",
     "item": "25",
     "side": "refuse",
     "expr": "judge(\"Does the participant have any other condition or therapy that makes them unsuitable for this study and unable to participate for the full planned study period?\") or (cancer_ever and ask(\"Do you have an active cancer that would prevent full study participation or limit life expectancy to less than 12 months?\")) or ask(\"Do you have any other condition limiting life expectancy to less than 12 months?\")",
@@ -932,7 +912,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-48",
+    "id": "NCT04435626-46",
     "item": "26",
     "side": "refuse",
     "expr": "ask(\"Have you previously been assigned to treatment in this study?\")",
@@ -948,7 +928,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-49",
+    "id": "NCT04435626-47",
     "item": "28",
     "side": "refuse",
     "expr": "ask(\"Do you have a close affiliation with the study site, such as being a close relative of the investigator or an employee or student of the site?\")",
@@ -968,7 +948,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-50",
+    "id": "NCT04435626-48",
     "item": "29",
     "side": "refuse",
     "expr": "ask(\"Do you currently have alcohol or illicit drug abuse?\") and judge(\"May the alcohol or illicit drug abuse interfere with the participant's safety or compliance?\")",
@@ -988,7 +968,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04435626-51",
+    "id": "NCT04435626-49",
     "item": "30",
     "side": "refuse",
     "expr": "ask(\"Are you in custody by order of an authority or a court of law?\")",

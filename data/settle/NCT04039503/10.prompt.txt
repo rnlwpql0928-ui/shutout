@@ -107,41 +107,77 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 39: "HaveNewYorkHeartAssociationFunctionalClassificationIIIandIVCHF"
-p. 39: "Have New York Heart Association Functional Classification III and IV CHF"
+p. 40: "Havebeentreatedwithprescriptiondrugsthatpromoteweightloss(forexample,"
+p. 40: "Saxenda[liraglutide3.0mg],Xenical®[orlistat],Meridia®[sibutramine],"
+p. 40: "Acutrim®[phenylpropanolamine],Sanorex®[mazindol],Apidex®[phentermine],"
+p. 40: "BELVIQ®[lorcaserin],Qsymia™[phentermine/topiramatecombination],"
+p. 40: "Contrave®[naltrexone/bupropion],orsimilarotherbodyweightlossmedications"
+p. 40: "includingover-the-counter(OTC)medications[forexample,allī®])within3"
+p. 40: "monthspriortoVisit1and/orbetweenstudyentry(Visit1)andrandomization"
+p. 40: "Have been treated with prescription drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion]"
+p. 40: "or similar other body weight loss medications including over-the-counter (OTC) medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)"
 
 READING 1
-{
-  "item": "17",
+1. {
+  "item": "30",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association Class III or IV?\")",
-  "label": "Severe heart failure",
-  "topic": "heart",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or ask(\"Have you used any prescription or over-the-counter weight-loss medication in the past 3 months or before randomization?\")",
+  "label": "Recently took weight-loss drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "HaveNewYorkHeartAssociationFunctionalClassificationIIIandIVCHF",
-      "page": 39
+      "text": "Havebeentreatedwithprescriptiondrugsthatpromoteweightloss(forexample,",
+      "page": 40
+    },
+    {
+      "text": "Saxenda[liraglutide3.0mg],Xenical®[orlistat],Meridia®[sibutramine],",
+      "page": 40
+    },
+    {
+      "text": "Acutrim®[phenylpropanolamine],Sanorex®[mazindol],Apidex®[phentermine],",
+      "page": 40
+    },
+    {
+      "text": "BELVIQ®[lorcaserin],Qsymia™[phentermine/topiramatecombination],",
+      "page": 40
+    },
+    {
+      "text": "Contrave®[naltrexone/bupropion],orsimilarotherbodyweightlossmedications",
+      "page": 40
+    },
+    {
+      "text": "includingover-the-counter(OTC)medications[forexample,allī®])within3",
+      "page": 40
+    },
+    {
+      "text": "monthspriortoVisit1and/orbetweenstudyentry(Visit1)andrandomization",
+      "page": 40
     }
   ]
 }
 
 READING 2
-{
-  "item": "17",
+1. {
+  "item": "30",
   "side": "refuse",
-  "expr": "ask(\"Do you have New York Heart Association Functional Classification III or IV congestive heart failure?\")",
-  "label": "Severe heart failure",
-  "topic": "heart",
+  "expr": "(takes(\"liraglutide\",\"orlistat\",\"sibutramine\",\"phenylpropanolamine\",\"mazindol\",\"phentermine\",\"lorcaserin\",\"topiramate\",\"naltrexone\",\"bupropion\") and ask(\"Was this weight-loss medicine taken within 3 months prior to Visit 1 or between Visit 1 and Visit 3?\")) or ask(\"Have you taken an over-the-counter weight-loss medicine such as alli within 3 months prior to Visit 1 or between Visit 1 and Visit 3?\")",
+  "label": "Weight-loss drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have New York Heart Association Functional Classification III and IV CHF",
-      "page": 39
+      "text": "Have been treated with prescription drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion]",
+      "page": 40
+    },
+    {
+      "text": "or similar other body weight loss medications including over-the-counter (OTC) medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+      "page": 40
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

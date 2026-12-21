@@ -1,1 +1,52 @@
-{"why":"READING 1 captures the full exclusion, while READING 2 wrongly omits breastfeeding and considering pregnancy.","rule":{"item":"7","side":"refuse","expr":"not male and (pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug?\"))","label":"Pregnant, breastfeeding, or planning pregnancy","topic":"pregnancy","quotes":[{"text":"Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.","page":47}]}}
+{
+  "why": "Reading 1 has the right structure, but HCV exclusion also requires anti-HCV antibody, while other viral infections require the investigator's unsuitability assessment.",
+  "rules": [
+    {
+      "item": "9",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with detectable HBV DNA by qualitative PCR?\")",
+      "label": "Active hepatitis B infection",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "hepatitis B virus (HBV)",
+          "page": 47
+        },
+        {
+          "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
+          "page": 47
+        }
+      ]
+    },
+    {
+      "item": "9",
+      "side": "refuse",
+      "expr": "hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")",
+      "label": "Active hepatitis C infection",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "hepatitis C virus (HCV)",
+          "page": 47
+        },
+        {
+          "text": "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab).",
+          "page": 47
+        }
+      ]
+    },
+    {
+      "item": "9",
+      "side": "refuse",
+      "expr": "ask(\"Do you have another active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\")",
+      "label": "Other unsuitable viral infection",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study",
+          "page": 47
+        }
+      ]
+    }
+  ]
+}

@@ -572,362 +572,442 @@
     {
       "nn": "01",
       "why": "reading b failed check: quote 2 absent on page 27 and the next page",
-      "a_index": 11,
-      "b_index": 11,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Is your thyroid stimulating hormone (TSH) above 6.0 mIU/L or below 0.4 mIU/L?\")",
-        "label": "Uncontrolled thyroid hormone level",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L as measured by the central laboratory at screening",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Is your thyroid stimulating hormone (TSH) above 6.0 mIU/L or below 0.4 mIU/L?\")",
-        "label": "Thyroid test out of range",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or <",
-            "page": 26
-          },
-          {
-            "text": "0.4 mIU/L as measured by the central laboratory at screening",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        11
+      ],
+      "b_index": [
+        11
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Is your thyroid stimulating hormone (TSH) above 6.0 mIU/L or below 0.4 mIU/L?\")",
+          "label": "Uncontrolled thyroid hormone level",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L as measured by the central laboratory at screening",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Is your thyroid stimulating hormone (TSH) above 6.0 mIU/L or below 0.4 mIU/L?\")",
+          "label": "Thyroid test out of range",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or <",
+              "page": 26
+            },
+            {
+              "text": "0.4 mIU/L as measured by the central laboratory at screening",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 25,
-      "b_index": 27,
-      "a": {
-        "item": "22a",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 60 days?\")",
-        "label": "Heart attack in past 60 days",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Any of the following: myocardial infarction,",
-            "page": 27
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "ask(\"Were you in hospital for unstable angina in the past 60 days?\")",
-        "label": "Hospitalised for unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        25
+      ],
+      "b_index": [
+        27
+      ],
+      "a": [
+        {
+          "item": "22a",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 60 days?\")",
+          "label": "Heart attack in past 60 days",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Any of the following: myocardial infarction,",
+              "page": 27
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "ask(\"Were you in hospital for unstable angina in the past 60 days?\")",
+          "label": "Hospitalised for unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 26,
-      "b_index": 28,
-      "a": {
-        "item": "22b",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Was your stroke within the past 60 days?\")",
-        "label": "Stroke in past 60 days",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Any of the following:",
-            "page": 27
-          },
-          {
-            "text": "stroke,",
-            "page": 27
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "ask(\"Did you have a transient ischaemic attack (TIA) in the past 60 days?\")",
-        "label": "Mini-stroke in last 60 days",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        26
+      ],
+      "b_index": [
+        28
+      ],
+      "a": [
+        {
+          "item": "22b",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Was your stroke within the past 60 days?\")",
+          "label": "Stroke in past 60 days",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Any of the following:",
+              "page": 27
+            },
+            {
+              "text": "stroke,",
+              "page": 27
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "ask(\"Did you have a transient ischaemic attack (TIA) in the past 60 days?\")",
+          "label": "Mini-stroke in last 60 days",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.039 of people",
-      "a_index": 27,
-      "b_index": 25,
-      "a": {
-        "item": "22c",
-        "side": "refuse",
-        "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
-        "label": "Recent hospitalised unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Any of the following:",
-            "page": 27
-          },
-          {
-            "text": "hospitalisation for unstable angina",
-            "page": 27
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack in the past 60 days?\")",
-        "label": "Heart attack in last 60 days",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        27
+      ],
+      "b_index": [
+        25
+      ],
+      "a": [
+        {
+          "item": "22c",
+          "side": "refuse",
+          "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
+          "label": "Recent hospitalised unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Any of the following:",
+              "page": 27
+            },
+            {
+              "text": "hospitalisation for unstable angina",
+              "page": 27
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack in the past 60 days?\")",
+          "label": "Heart attack in last 60 days",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 28,
-      "b_index": 26,
-      "a": {
-        "item": "22d",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a transient ischaemic attack within the past 60 days?\")",
-        "label": "Mini-stroke in past 60 days",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Any of the following:",
-            "page": 27
-          },
-          {
-            "text": "transient ischaemic attack within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Was your stroke in the past 60 days?\")",
-        "label": "Stroke in last 60 days",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        28
+      ],
+      "b_index": [
+        26
+      ],
+      "a": [
+        {
+          "item": "22d",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a transient ischaemic attack within the past 60 days?\")",
+          "label": "Mini-stroke in past 60 days",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Any of the following:",
+              "page": 27
+            },
+            {
+              "text": "transient ischaemic attack within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Was your stroke in the past 60 days?\")",
+          "label": "Stroke in last 60 days",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
       "why": "the verdicts differ for 0.973 of people",
-      "a_index": 29,
-      "b_index": 29,
-      "a": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Is your heart failure presently classified as New York Heart Association (NYHA) Class IV?\")",
-        "label": "Severe heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "ask(\"Are you presently in New York Heart Association (NYHA) Class IV?\")",
-        "label": "Severe heart failure NYHA IV",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        29
+      ],
+      "b_index": [
+        29
+      ],
+      "a": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Is your heart failure presently classified as New York Heart Association (NYHA) Class IV?\")",
+          "label": "Severe heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "ask(\"Are you presently in New York Heart Association (NYHA) Class IV?\")",
+          "label": "Severe heart failure NYHA IV",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
       "why": "the verdicts differ for 0.014 of people",
-      "a_index": 36,
-      "b_index": 39,
-      "a": {
-        "item": "30a",
-        "side": "refuse",
-        "expr": "not male and pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant,",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "30",
-        "side": "refuse",
-        "expr": "not male and not past_menopause and not promise(\"Use a highly effective contraceptive method\")",
-        "label": "No contraception",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        36
+      ],
+      "b_index": [
+        39
+      ],
+      "a": [
+        {
+          "item": "30a",
+          "side": "refuse",
+          "expr": "not male and pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant,",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "30",
+          "side": "refuse",
+          "expr": "not male and not past_menopause and not promise(\"Use a highly effective contraceptive method\")",
+          "label": "No contraception",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
       "why": "the verdicts differ for 0.959 of people",
-      "a_index": 37,
-      "b_index": 38,
-      "a": {
-        "item": "30b",
-        "side": "refuse",
-        "expr": "not male and breastfeeding",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is",
-            "page": 27
-          },
-          {
-            "text": "breast-feeding",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "30",
-        "side": "refuse",
-        "expr": "ask(\"Do you intend to become pregnant?\")",
-        "label": "Plans pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        37
+      ],
+      "b_index": [
+        38
+      ],
+      "a": [
+        {
+          "item": "30b",
+          "side": "refuse",
+          "expr": "not male and breastfeeding",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is",
+              "page": 27
+            },
+            {
+              "text": "breast-feeding",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "30",
+          "side": "refuse",
+          "expr": "ask(\"Do you intend to become pregnant?\")",
+          "label": "Plans pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
       "why": "the verdicts differ for 0.477 of people",
-      "a_index": 38,
-      "b_index": 37,
-      "a": {
-        "item": "30c",
-        "side": "refuse",
-        "expr": "not male and ask(\"Do you intend to become pregnant?\")",
-        "label": "Plans to become pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is",
-            "page": 27
-          },
-          {
-            "text": "intends to become pregnant",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "30",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        38
+      ],
+      "b_index": [
+        37
+      ],
+      "a": [
+        {
+          "item": "30c",
+          "side": "refuse",
+          "expr": "not male and ask(\"Do you intend to become pregnant?\")",
+          "label": "Plans to become pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is",
+              "page": 27
+            },
+            {
+              "text": "intends to become pregnant",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "30",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+              "page": 27
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
       "why": "the verdicts differ for 0.014 of people",
-      "a_index": 39,
-      "b_index": 36,
-      "a": {
-        "item": "30d",
-        "side": "refuse",
-        "expr": "not male and not past_menopause and ask(\"Are you of child-bearing potential?\") and not promise(\"Use a highly effective contraceptive method\")",
-        "label": "Not using effective birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is",
-            "page": 27
-          },
-          {
-            "text": "is of child-bearing potential and not using a highly effective contraceptive method",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "30",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        39
+      ],
+      "b_index": [
+        36
+      ],
+      "a": [
+        {
+          "item": "30d",
+          "side": "refuse",
+          "expr": "not male and not past_menopause and ask(\"Are you of child-bearing potential?\") and not promise(\"Use a highly effective contraceptive method\")",
+          "label": "Not using effective birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is",
+              "page": 27
+            },
+            {
+              "text": "is of child-bearing potential and not using a highly effective contraceptive method",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "30",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+              "page": 27
+            }
+          ]
+        }
+      ]
     }
   ]
 }

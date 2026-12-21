@@ -1,1 +1,32 @@
-{"why":"The quoted exclusion is real and requires refusing people whose obesity is caused by another endocrinologic disorder.","rule":{"item":"12","side":"refuse","expr":"ask(\"Do you have obesity caused by another hormone disorder, such as Cushing syndrome?\")","label":"Obesity from hormone disorder","topic":"other_illness","quotes":[{"text":"Have obesity induced by other endocrinologic disorders, for example Cushing syndrome","page":73}]}}
+_now`), and the entry rule mentions a specific liver disease (which is narrower than `liver_disease_now`), you should use the fact and add `ask`!
+For example, `liver_disease_now and ask(...)`!
+Wait, look at how both Reader 1 and Reader 2 did it:
+Reader 1:
+`(liver_disease_now and ask("Is your liver disease something other than nonalcoholic fatty liver disease?")) or ask("Do you have signs and symptoms of a liver disease other than nonalcoholic fatty liver disease?")`
+Reader 2:
+`liver_disease_now and not ask("Is your liver condition nonalcoholic fatty liver disease (NAFLD)?")`
+BOTH readers used `liver_disease_now`!
+And Reader 1 used:
+`(liver_disease_now and ask("Is your liver disease something other than nonalcoholic fatty liver disease?")) or ask("Do you have signs and symptoms of a liver disease other than nonalcoholic fatty liver disease?")`
+Wait, what if someone has NAFLD?
+With `liver_disease_now`:
+`liver_disease_now and ask("Is your liver disease nonalcoholic fatty liver disease?") and alt_x_upper_limit >= 3.0`?
+Or `(ask("Do you have nonalcoholic fatty liver disease?") and alt_x_upper_limit >= 3.0)`?
+Wait, if someone has NAFLD, `liver_disease_now and ask("Is your liver disease nonalcoholic fatty liver disease?")` is also `liver_disease_now and ask(...)`.
+Wait, what if someone has NAFLD:
+Could they just be asked `ask("Do you have nonalcoholic fatty liver disease?")`?
+Wait, if someone has `liver_disease_now and not ask("Is your liver disease something other than nonalcoholic fatty liver disease?")`, that means their liver disease IS NAFLD!
+Wait, why not:
+`(liver_disease_now and ask("Is your liver disease something other than nonalcoholic fatty liver disease?")) or ask("Do you have signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease?") or (ask("Do you have nonalcoholic fatty liver disease?") and alt_x_upper_limit >= 3.0)`?
+
+Wait! Let's check the exact wording in Reader 1's ask:
+Reader 1 had:
+`ask("Do you have signs and symptoms of a liver disease other than nonalcoholic fatty liver disease?")`
+Wait, the words on the page are:
+"signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease"
+So "any other liver disease" or "a liver disease".
+
+Wait, let's re-read the why sentence:
+"Both readers missed the requirement that participants with nonalcoholic fatty liver disease must have an ALT level < 3.0x ULN to be eligible."
+Yes! That's so clear and concise!
+"Both readers missed the

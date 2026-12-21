@@ -1,0 +1,639 @@
+{
+ "nct": "NCT03541174",
+ "reader": "deepseek-v4.1-flash-1214",
+ "via": "ds-fast swarm, river3, effort high, no tools",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "prompt_sha256": "1dac7bf6c65b7b6e7f323a9f1a9de683676ad31ce6b0979fddde7ca8b8aec362",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"I will sign and date the informed consent form before any study-mandated procedure.\")",
+   "label": "Signs consent form",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Signed and dated ICF prior to any study-mandated procedure.",
+     "page": 49
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age 18 or older",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Male and female subjects; 18 years (or year of country specific majority) or older.",
+     "page": 49
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ask(\"Does your medical record show uncontrolled blood pressure despite at least 3 background blood pressure medicines within 1 year before screening?\")",
+   "label": "Uncontrolled BP on 3 drugs",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Historical documentation in the subject’s medical records of uncontrolled BP despite at least 3 background antihypertensive medications within 1 year before screening visit.",
+     "page": 49
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "blood_pressure_drug_kinds >= 3 and ask(\"Have you been taking those blood pressure medicines for at least 4 weeks before the screening visit?\")",
+   "label": "Three BP drug classes 4 weeks",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Treated with at least 3 antihypertensive therapies of different pharmacological classes",
+     "page": 49
+    },
+    {
+     "text": "for at least 4 weeks before the screening visit (Visit 1).",
+     "page": 49
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "systolic_bp >= 140",
+   "label": "Systolic BP at least 140",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Mean SiSBP ≥ 140 mmHg measured by AOBPM at screening visit.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "ask(\"Does your medical record show a diagnosis of resistant hypertension with secondary causes excluded and adherence to medication confirmed?\")",
+   "label": "Documented resistant hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Documentation in the subject’s medical records of diagnosis of RHT according to the site’s medical practice:",
+     "page": 50
+    },
+    {
+     "text": "Exclusion of secondary causes of hypertension",
+     "page": 50
+    },
+    {
+     "text": "Adherence to medication (e.g., how the adherence was checked and/or monitored) to eliminate apparent RHT.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "not ask(\"Are you a woman who could become pregnant?\") or (ask(\"Did you have a negative pregnancy test at Screening and at baseline?\") and promise(\"I will undertake pregnancy tests during the study and up to 30 days after randomized study treatment discontinuation.\") and promise(\"I will use birth control as described in Section 4.5 from Screening up to at least 30 days after randomized study treatment discontinuation.\"))",
+   "label": "Pregnancy test and birth control",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "A woman of childbearing potential [see definition in Section 4.5.1] is eligible only if the following applies:",
+     "page": 50
+    },
+    {
+     "text": "Negative pregnancy test at Screening and at baseline (i.e., end of RI period).",
+     "page": 50
+    },
+    {
+     "text": "Agreement to undertake pregnancy tests during the study and up to 30 days after randomized study treatment discontinuation.",
+     "page": 50
+    },
+    {
+     "text": "Agreement to use methods of birth control as described in Section 4.5 from Screening up to at least 30 days after randomized study treatment discontinuation.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "systolic_bp >= 140",
+   "label": "Trough systolic BP at least 140",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Mean trough SiSBP ≥ 140 mmHg measured by AOBPM at the switch from background antihypertensive medications (i.e., at least 3 medications from different pharmacological classes]) to the standardized background antihypertensive therapy.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "admit",
+   "expr": "ask(\"Were you switched to the standardized background blood pressure therapy at least 4 weeks before your first RI visit?\")",
+   "label": "Standardized therapy 4 weeks",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Switched to the standardized background antihypertensive therapy at least 4 weeks before the first RI visit.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "admit",
+   "expr": "systolic_bp >= 140",
+   "label": "Trough systolic BP at least 140",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Mean trough SiSBP ≥ 140 mmHg measured by AOBPM.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "admit",
+   "expr": "ask(\"Has your dose of the standardized background blood pressure therapy been stable for at least 1 week before Day –1?\")",
+   "label": "Stable BP therapy 1 week",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Stable dose of the standardized background antihypertensive therapy for at least 1 week before Day –1 (end of the RI period).",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "admit",
+   "expr": "systolic_bp >= 140",
+   "label": "Trough systolic BP at least 140",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Mean trough SiSBP ≥ 140 mmHg measured by AOBPM.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "admit",
+   "expr": "ask(\"Did you take at least 80% of your study treatment (placebo), by pill count, during the RI period?\") and ask(\"Did you take at least 80% of the standardized background blood pressure therapy, by pill count, during the RI period?\")",
+   "label": "Takes 80% of pills",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects demonstrating ≥ 80% compliance (pill counting) to study treatment (i.e., placebo) as well as ≥ 80% compliance (pill counting) to the standardized background antihypertensive therapy during the RI period.",
+     "page": 50
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "lactating subjects.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Do you have apparent or pseudo resistant hypertension due to white coat effect?\")",
+   "label": "Pseudo RHT from white coat",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Apparent/pseudo RHT due to white coat effect, medical inertia, poor therapeutic adherence, or secondary causes of hypertension (not including obstructive sleep apnea).",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Do you have apparent or pseudo resistant hypertension due to medical inertia?\")",
+   "label": "Pseudo RHT from medical inertia",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Apparent/pseudo RHT due to white coat effect, medical inertia, poor therapeutic adherence, or secondary causes of hypertension (not including obstructive sleep apnea).",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Do you have apparent or pseudo resistant hypertension due to poor therapeutic adherence?\")",
+   "label": "Pseudo RHT from poor adherence",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Apparent/pseudo RHT due to white coat effect, medical inertia, poor therapeutic adherence, or secondary causes of hypertension (not including obstructive sleep apnea).",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Do you have apparent or pseudo resistant hypertension due to secondary causes of hypertension other than obstructive sleep apnea?\")",
+   "label": "Secondary cause of hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Apparent/pseudo RHT due to white coat effect, medical inertia, poor therapeutic adherence, or secondary causes of hypertension (not including obstructive sleep apnea).",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "(systolic_bp >= 180 or diastolic_bp >= 110) and ask(\"Was this blood pressure measured at two different time points?\")",
+   "label": "Severe hypertension grade 3",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Confirmed severe hypertension (grade 3) defined as mean SiSBP ≥ 180 mmHg and/or SiDBP ≥ 110 mmHg measured by AOBPM at two different time points.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a known and documented transient ischemic attack within 6 months before Screening?\")",
+   "label": "TIA in last 6 months",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Known and documented transient ischemic attack, stroke, unstable angina or MI within 6 months prior to Screening.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "stroke_ever and ask(\"Was your stroke within 6 months before Screening?\")",
+   "label": "Stroke in last 6 months",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Known and documented transient ischemic attack, stroke, unstable angina or MI within 6 months prior to Screening.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Have you had known and documented unstable angina within 6 months before Screening?\")",
+   "label": "Unstable angina in last 6 months",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Known and documented transient ischemic attack, stroke, unstable angina or MI within 6 months prior to Screening.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was your heart attack within 6 months before Screening?\")",
+   "label": "Heart attack in last 6 months",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Known and documented transient ischemic attack, stroke, unstable angina or MI within 6 months prior to Screening.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "judge(\"Does the investigator consider you to have clinically significant unstable cardiac disease at screening or in the past?\")",
+   "label": "Unstable heart disease",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Clinically significant unstable cardiac disease at screening or in the past in the opinion of the investigator, e.g., uncontrolled symptomatic arrhythmia, atrial fibrillation, congestive heart failure NYHA stage II with relevant mitral valve insufficiency and/or aortic stenosis, congestive heart failure NYHA stage III or IV.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "egfr < 15",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Severe renal insufficiency defined as an eGFR per the CKD Epidemiology (CKD-EPI) collaboration creatinine equation < 15 mL/min/1.73 m2.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "likely_type1_diabetes",
+   "label": "Type 1 diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Type 1 DM.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you work more than 2 night shifts per week?\")",
+   "label": "More than 2 night shifts",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Subjects working night shifts.",
+     "page": 51
+    },
+    {
+     "text": "A maximum of 2 night shifts per week is permitted except within 3 days prior to a study visit.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you work any night shift within 3 days before a study visit?\")",
+   "label": "Night shift before visit",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "A maximum of 2 night shifts per week is permitted except within 3 days prior to a study visit.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you work any night shift during a visit at which ABPM is recorded?\")",
+   "label": "Night shift at ABPM visit",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Night shifts are not allowed during visits at which ABPM is recorded.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "judge(\"Does the investigator consider that any known factor, disease, or clinically relevant medical or surgical condition might put you at risk, interfere with treatment compliance, study conduct, or interpretation of the results?\")",
+   "label": "Investigator judges unsafe",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any known factor, disease or clinically relevant medical or surgical conditions that, in the opinion of the investigator, might put the subject at risk, interfere with treatment compliance, study conduct or interpretation of the results.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known life-threatening disease with life expectancy less than 18 months from Screening?\")",
+   "label": "Life expectancy under 18 months",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Known concomitant life-threatening disease with a life expectancy < 18 months of Screening.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking any medication that may affect blood pressure (see Appendix 1)?\")",
+   "label": "Takes BP-affecting medicine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with any medication which may affect BP [see Appendix 1]",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Do you take furosemide more than 80 mg/day or an equivalent high dose of another loop diuretic?\")",
+   "label": "High-dose loop diuretic",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "and/or treatment with high dose of loop diuretics (i.e., furosemide greater than 80 mg/day, or equivalent dosage of other loop diuretics).",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking any other ERA (endothelin receptor antagonist)?\")",
+   "label": "Takes another ERA",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with any other ERAs.",
+     "page": 51
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a contraindication or known hypersensitivity to amlodipine, valsartan, HCTZ, any drug of the same class, or any of their excipients?\")",
+   "label": "Allergic to BP drug components",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Contraindication and/or known hypersensitivity to any of the three components of the standardized background antihypertensive therapies (fixed combination of CCB",
+     "page": 51
+    },
+    {
+     "text": "[amlodipine], ARB [valsartan] and diuretic [HCTZ]) according to their labels or drugs of the same class, or to any of the excipients.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known hypersensitivity to the study drug or drugs of the same class, or to any of the excipients?\")",
+   "label": "Allergic to study drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Known hypersensitivity to [NAME] or drugs of the same class, or any of the excipients.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken another investigational treatment within 3 months before Screening?\")",
+   "label": "Recent investigational treatment",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with another investigational treatment within 3 months prior to Screening.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+   "label": "Liver enzymes over 3 times",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "ALT or AST > 3 times the upper limit of normal range",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Do you have severe hepatic impairment?\")",
+   "label": "Severe liver impairment",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "severe hepatic impairment.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Was your hemoglobin less than 100 g/L?\")",
+   "label": "Low hemoglobin",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Hemoglobin < 100 g/L.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Was your NT-proBNP 500 pg/mL or higher?\")",
+   "label": "High NT-proBNP",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "NT-proBNP ≥ 500 pg/mL.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "(systolic_bp >= 180 or diastolic_bp >= 110) and ask(\"Was this blood pressure measured at two different time points?\")",
+   "label": "Severe hypertension grade 3",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Confirmed severe hypertension (grade 3) defined as mean SiSBP ≥ 180 mmHg and/or SiDBP ≥ 110 mmHg measured by AOBPM at two different time points.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+   "label": "Liver enzymes over 3 times",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "ALT or AST > 3 times the upper limit of normal range.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Was your hemoglobin less than 100 g/L?\")",
+   "label": "Low hemoglobin",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Hemoglobin < 100 g/L.",
+     "page": 52
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "egfr < 15",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "eGFR per the CKD-EPI creatinine equation < 15 mL/min/1.73 m2.",
+     "page": 52
+    }
+   ]
+  }
+ ]
+}

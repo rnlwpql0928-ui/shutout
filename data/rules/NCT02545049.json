@@ -79,8 +79,8 @@
     "id": "NCT02545049-05",
     "item": "5",
     "side": "admit",
-    "expr": "(urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90) or (urine_albumin_ratio >= 300 and egfr >= 60)",
-    "label": "Diabetic kidney disease lab results",
+    "expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")))",
+    "label": "Diabetic kidney disease",
     "topic": "kidney",
     "quotes": [
       {
@@ -88,7 +88,7 @@
         "page": 32
       },
       {
-        "text": "Persistent high albuminuria defined as UACR of  30 mg/g ( 3.4 mg/mmol) but < 300 mg/g (< 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR  25 but ≤ 90 mL/min/1.73 m2 (CKD-EPI)",
+        "text": "Persistent high albuminuria defined as UACR of  30 mg/g ( 3.4 mg/mmol) but < 300 mg/g (< 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR  25 but ≤ 90 mL/min/1.73 m2 (CKD-EPI)",
         "page": 32
       },
       {
@@ -145,7 +145,7 @@
     "item": "8",
     "side": "admit",
     "expr": "ask(\"Are you able to understand and follow study-related instructions?\")",
-    "label": "Can follow instructions",
+    "label": "Can follow study instructions",
     "topic": "mind",
     "quotes": [
       {
@@ -206,22 +206,6 @@
   },
   {
     "id": "NCT02545049-12",
-    "item": "4",
-    "side": "refuse",
-    "expr": "(ask(\"Are these the mean sitting blood pressure readings from the Run-in Visit?\") and (systolic_bp >= 170 or diastolic_bp >= 110)) or (ask(\"Are these the mean sitting blood pressure readings from the Screening Visit?\") and (systolic_bp >= 160 or diastolic_bp >= 100))",
-    "label": "Uncontrolled hypertension by visit thresholds",
-    "topic": "blood_pressure",
-    "quotes": [
-      {
-        "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) 170 mmHg or mean sitting diastolic blood pressure (DBP) 110 mmHg at the Run-in Visit or mean sitting SBP 160 mmHg or mean sitting DBP 100 mmHg at the Screening Visit",
-        "page": 33
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02545049-13",
     "item": "5",
     "side": "refuse",
     "expr": "systolic_bp < 90",
@@ -237,7 +221,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-14",
+    "id": "NCT02545049-13",
     "item": "6",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure chronic with reduced ejection fraction (HFrEF) and persistent symptoms (NYHA class II to IV)?\")",
@@ -253,11 +237,27 @@
     "settled_by": "both"
   },
   {
+    "id": "NCT02545049-14",
+    "item": "7",
+    "side": "refuse",
+    "expr": "ask(\"Did you have a stroke in the last 30 days prior to the Screening Visit?\") or ask(\"Did you have a transient ischemic cerebral attack in the last 30 days prior to the Screening Visit?\") or ask(\"Did you have an acute coronary syndrome in the last 30 days prior to the Screening Visit?\") or ask(\"Were you hospitalized for worsening heart failure in the last 30 days prior to the Screening Visit?\")",
+    "label": "Recent stroke or acute cardiovascular events",
+    "topic": "cardiovascular",
+    "quotes": [
+      {
+        "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+        "page": 33
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
     "id": "NCT02545049-15",
     "item": "7",
     "side": "refuse",
-    "expr": "ask(\"Were you hospitalized for worsening heart failure in the last 30 days before the Screening Visit?\")",
-    "label": "Recent heart failure hospitalization",
+    "expr": "ask(\"Did you have a stroke in the last 30 days prior to the Screening Visit?\") or ask(\"Did you have a transient ischemic cerebral attack in the last 30 days prior to the Screening Visit?\") or ask(\"Did you have acute coronary syndrome in the last 30 days prior to the Screening Visit?\") or ask(\"Were you hospitalized for worsening heart failure in the last 30 days prior to the Screening Visit?\")",
+    "label": "Recent cardiovascular events",
     "topic": "heart",
     "quotes": [
       {
@@ -270,6 +270,22 @@
   },
   {
     "id": "NCT02545049-16",
+    "item": "7",
+    "side": "refuse",
+    "expr": "(stroke_ever and ask(\"Was your stroke in the last 30 days before the Screening Visit?\")) or ask(\"Have you had a transient ischemic cerebral attack in the last 30 days before the Screening Visit?\") or ask(\"Have you had an acute coronary syndrome in the last 30 days before the Screening Visit?\") or (heart_failure and ask(\"Were you hospitalized for worsening heart failure in the last 30 days before the Screening Visit?\"))",
+    "label": "Recent stroke or cardiovascular events",
+    "topic": "cardiovascular",
+    "quotes": [
+      {
+        "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+        "page": 33
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT02545049-17",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Did you have a transient ischemic cerebral attack (mini-stroke) in the last 30 days?\")",
@@ -289,44 +305,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-17",
-    "item": "7",
-    "side": "refuse",
-    "expr": "(heart_attack_ever or coronary_disease or angina) and ask(\"Did you have an acute coronary syndrome in the last 30 days?\")",
-    "label": "Recent acute coronary syndrome",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "acute coronary syndrome,",
-        "page": 33
-      },
-      {
-        "text": "in the last 30 days prior to the Screening Visit",
-        "page": 33
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer's rule is not in reading form"
-  },
-  {
     "id": "NCT02545049-18",
-    "item": "7",
-    "side": "refuse",
-    "expr": "ask(\"Were you hospitalized for worsening heart failure in the last 30 days prior to the Screening Visit?\")",
-    "label": "Recent worsening heart failure hospitalization",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
-        "page": 33
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02545049-19",
     "item": "8",
     "side": "refuse",
     "expr": "dialysis and ask(\"Was your dialysis for acute kidney failure within the last 12 weeks?\")",
@@ -342,11 +321,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-20",
+    "id": "NCT02545049-19",
     "item": "9",
     "side": "refuse",
-    "expr": "ask(\"Do you have a transplanted kidney in place?\") or ask(\"Do you have a kidney transplant scheduled within the next 12 months?\")",
-    "label": "Has or plans a kidney transplant",
+    "expr": "ask(\"Do you have a renal allograft in place?\") or ask(\"Do you have a kidney transplant scheduled within the next 12 months from the Run-in Visit?\")",
+    "label": "Kidney transplant present or scheduled",
     "topic": "kidney",
     "quotes": [
       {
@@ -355,26 +334,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT02545049-21",
-    "item": "9",
-    "side": "refuse",
-    "expr": "ask(\"Do you have a renal allograft in place?\")",
-    "label": "Kidney transplant in place",
-    "topic": "kidney",
-    "quotes": [
-      {
-        "text": "Renal allograft in place",
-        "page": 33
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT02545049-22",
+    "id": "NCT02545049-20",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you have a known allergy or hypersensitivity to the study drug or its ingredients?\")",
@@ -390,7 +353,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-23",
+    "id": "NCT02545049-21",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Do you have Addison's disease?\")",
@@ -406,7 +369,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-24",
+    "id": "NCT02545049-22",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
@@ -414,7 +377,7 @@
     "topic": "liver",
     "quotes": [
       {
-        "text": "Hepatic insufficiency classified as Child-Pugh C",
+        "text": "Hepatic insufficiency classified as Child-Pugh C (see Section 16.2).",
         "page": 33
       }
     ],
@@ -422,7 +385,24 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02545049-25",
+    "id": "NCT02545049-23",
+    "item": "4",
+    "side": "refuse",
+    "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
+    "label": "Uncontrolled high blood pressure",
+    "topic": "blood_pressure",
+    "quotes": [
+      {
+        "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) 170 mmHg or mean sitting diastolic blood pressure (DBP) 110 mmHg at the Run-in Visit or mean sitting SBP 160 mmHg or mean sitting DBP 100 mmHg at the Screening Visit",
+        "page": 33
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: quote 1 absent on page 33 and the next page"
+  },
+  {
+    "id": "NCT02545049-24",
     "item": "4",
     "side": "refuse",
     "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
@@ -439,7 +419,7 @@
     "open_reason": "the third reader's rule failed check: quote 1 absent on page 33 and the next page"
   },
   {
-    "id": "NCT02545049-26",
+    "id": "NCT02545049-25",
     "item": "13",
     "side": "refuse",
     "expr": "(on_mineralocorticoid_blocker or takes(\"eplerenone\", \"spironolactone\") or ask(\"Do you take any renin inhibitor?\") or (on_diuretic and ask(\"Do you take a potassium-sparing diuretic?\"))) and ask(\"Are you unable to discontinue this medication at least 4 weeks before the screening visit?\")",
@@ -455,7 +435,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-27",
+    "id": "NCT02545049-26",
     "item": "14",
     "side": "refuse",
     "expr": "on_ace_or_arb and ask(\"Do you take both an ACE inhibitor and an ARB together?\") and ask(\"Are you unable to stop taking one of them for the study?\")",
@@ -471,7 +451,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-28",
+    "id": "NCT02545049-27",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Do you take a potent CYP3A4 inhibitor or inducer that cannot be stopped at least 7 days before randomization?\")",
@@ -487,7 +467,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-29",
+    "id": "NCT02545049-28",
     "item": "16",
     "side": "refuse",
     "expr": "(cancer_ever and ask(\"Do you have an active cancer?\")) or ask(\"Do you have a condition limiting life expectancy to less than 12 months?\") or judge(\"Does the person have any other condition or therapy that would make them unsuitable for this study and not allow participation for the full planned study period?\")",
@@ -503,7 +483,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-30",
+    "id": "NCT02545049-29",
     "item": "17",
     "side": "refuse",
     "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant during the study?\")",
@@ -519,7 +499,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02545049-31",
+    "id": "NCT02545049-30",
     "item": "17",
     "side": "refuse",
     "expr": "pregnant",
@@ -535,24 +515,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02545049-32",
-    "item": "17",
-    "side": "refuse",
-    "expr": "breastfeeding",
-    "label": "Breastfeeding",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "breast-feeding",
-        "page": 34
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "The isolated phrase \"breast-feeding\" does not state an entry rule or establish that breastfeeding requires refusal."
-  },
-  {
-    "id": "NCT02545049-33",
+    "id": "NCT02545049-31",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Were you previously assigned to treatment in this study or Study 16244?\")",
@@ -568,7 +531,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-34",
+    "id": "NCT02545049-32",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Are you participating in, or did you participate within the last 30 days in, another Phase I-III clinical study with an investigational drug?\") and not ask(\"Was that participation only in the Run-in and Screening period of Study 16244?\")",
@@ -584,7 +547,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02545049-35",
+    "id": "NCT02545049-33",
     "item": "20",
     "side": "refuse",
     "expr": "ask(\"Do you have a close affiliation with the study site, such as being a close relative of the investigator or an employee or student of the site?\")",

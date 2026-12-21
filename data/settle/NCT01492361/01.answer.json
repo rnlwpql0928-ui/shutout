@@ -1,0 +1,108 @@
+```json
+{
+  "why": "Reading 1 correctly includes the specific diagnostic thresholds and sub-criteria for cardiovascular disease and high-risk diabetes rather than over-admitting patients under broad categories.",
+  "rules": [
+    {
+      "item": "3",
+      "side": "admit",
+      "expr": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
+      "label": "Heart disease or high-risk diabetes",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
+          "page": 39
+        },
+        {
+          "text": "Documented multivessel CAD (one or more >50% stenoses in two major epicardial coronary arteries – with or without antecedent revascularization)",
+          "page": 39
+        },
+        {
+          "text": "Documented prior MI",
+          "page": 39
+        },
+        {
+          "text": "Hospitalization for high-risk NSTE-ACS (with objective evidence of ischemia: ST-segment deviation or biomarker positivity)",
+          "page": 39
+        },
+        {
+          "text": "Documented prior ischemic stroke",
+          "page": 40
+        },
+        {
+          "text": "Symptomatic carotid artery disease with ≥50% carotid arterial stenosis",
+          "page": 40
+        },
+        {
+          "text": "Asymptomatic carotid artery disease with ≥70% carotid arterial stenosis per angiography or duplex ultrasound",
+          "page": 40
+        },
+        {
+          "text": "History of carotid revascularization (catheter-based or surgical)",
+          "page": 40
+        },
+        {
+          "text": "ABI <0.9 with symptoms of intermittent claudication",
+          "page": 40
+        },
+        {
+          "text": "History of aorto-iliac or peripheral arterial intervention (catheter-based or surgical)",
+          "page": 40
+        },
+        {
+          "text": "CV Risk Category 2: defined as patients with:",
+          "page": 40
+        },
+        {
+          "text": "Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication AND",
+          "page": 40
+        },
+        {
+          "text": "Men and women ≥50 years of age AND",
+          "page": 40
+        },
+        {
+          "text": "One of the following at Visit 1 (additional risk factor for CVD):",
+          "page": 40
+        },
+        {
+          "text": "Men ≥55 years of age or women ≥65 years of age;",
+          "page": 40
+        },
+        {
+          "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1;",
+          "page": 40
+        },
+        {
+          "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication;",
+          "page": 40
+        },
+        {
+          "text": "HDL-C ≤40 mg/dL for men or ≤50 mg/dL for women;",
+          "page": 40
+        },
+        {
+          "text": "Hs-CRP >3.0 mg/L;",
+          "page": 40
+        },
+        {
+          "text": "Renal dysfunction: CrCL >30 and <60 mL/min;",
+          "page": 40
+        },
+        {
+          "text": "Retinopathy, defined as any of the following: non-proliferative retinopathy, preproliferative retinopathy, proliferative retinopathy, maculopathy, advanced diabetic eye disease or a history of photocoagulation;",
+          "page": 40
+        },
+        {
+          "text": "Micro- or macroalbuminuria. Microalbuminuria is defined as either a positive micral or other strip test, an albumin creatinine ratio ≥2.5 mg/mmol or an albumin excretion rate on timed collection ≥20 mg/min all on at least two successive occasions; macroalbuminuria, defined as albustix or other dipstick evidence of gross proteinuria, an albumin:creatinine ratio ≥25 mg/mmol or an albumin excretion rate on timed collection ≥200 mg/min all on at least two successive occasions;",
+          "page": 40
+        },
+        {
+          "text": "ABI <0.9 without symptoms of intermittent claudication",
+          "page": 40
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,30 @@
-{"why":"Current enrollment in another clinical study is a real exclusion, and a yes answer correctly leads to refusal.","rule":{"item":"4","side":"refuse","expr":"ask(\"Are you currently enrolled in another clinical study?\")","label":"Currently in another clinical study","topic":"paperwork","quotes":[{"text":"currently enrolled in another clinical study.","page":41}]}}
+{
+  "why": "Item 7 is one refusal rule with alternatives, preserving the full HBV/HCV definitions and the Investigator assessment for the general infection clause.",
+  "rules": [
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with HBV DNA detected on a qualitative PCR test?\") or (hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")) or ask(\"Have you ever had recurrent herpes zoster, or disseminated herpes zoster even once?\") or ask(\"Have you ever had disseminated herpes simplex, even once?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or (ask(\"Do you have any active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\"))",
+      "label": "Active or recurrent viral infection",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV), recurrent or disseminated (even a single episode) herpes zoster, disseminated (even a single episode) herpes simplex, or known history of human immunodeficiency virus (HIV).",
+          "page": 41
+        },
+        {
+          "text": "Active HBV and HCV are defined as:",
+          "page": 41
+        },
+        {
+          "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
+          "page": 42
+        },
+        {
+          "text": "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab).",
+          "page": 42
+        }
+      ]
+    }
+  ]
+}

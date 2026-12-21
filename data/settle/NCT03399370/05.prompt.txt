@@ -107,40 +107,60 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy."
+p. 31: "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver"
+p. 31: "unexplained elevations in ALT, aspartate aminotransferase (AST), >3x the ULN, or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart."
 
 READING 1
-{
-  "item": "6",
+1. {
+  "item": "7",
   "side": "refuse",
-  "expr": "systolic_bp > 180 or diastolic_bp > 110",
-  "label": "Blood pressure over 180/110",
-  "topic": "blood_pressure",
+  "expr": "ask(\"Do you have any current liver disease that is infectious, neoplastic, or metabolic?\") or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Are these liver test elevations unexplained?\") and ask(\"Were the abnormal liver tests confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
+  "label": "Active liver disease or high tests",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
+      "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
+      "page": 31
+    },
+    {
+      "text": "unexplained elevations in ALT, aspartate aminotransferase (AST), >3x the ULN, or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
       "page": 31
     }
   ]
 }
 
 READING 2
-{
-  "item": "6",
+1. {
+  "item": "7",
   "side": "refuse",
-  "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
-  "label": "Very high blood pressure despite drugs",
-  "topic": "blood_pressure",
+  "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and ask(\"Is your current liver condition an infectious, neoplastic, or metabolic liver disease?\")) or (cancer_other_than_skin_ever and ask(\"Do you currently have cancer in your liver?\"))",
+  "label": "Active liver disease",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
+      "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
       "page": 31
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "(alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Are your elevated liver blood tests unexplained?\") and ask(\"Were your abnormal liver blood tests confirmed by a repeat abnormal test at least 1 week apart?\")",
+  "label": "High liver enzymes or bilirubin",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "unexplained elevations in ALT, aspartate aminotransferase (AST), >3x the ULN, or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
+      "page": 31
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

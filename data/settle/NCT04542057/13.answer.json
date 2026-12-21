@@ -1,20 +1,32 @@
+```json
 {
-  "why": "The words provide a real exclusion for other active respiratory or pulmonary disease, which no listed fact captures, so an affirmative ask correctly refuses entry.",
-  "rule": {
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have any other active lung or respiratory disorder?\")",
-    "label": "Other active lung disease",
-    "topic": "lungs",
-    "quotes": [
-      {
-        "text": "Other respiratory disorders including, but not limited to,",
-        "page": 55
-      },
-      {
-        "text": "or other active pulmonary diseases.",
-        "page": 55
-      }
-    ]
-  }
+  "why": "All parts belong to exclusion criterion 10 and must be combined into a single refuse rule with or.",
+  "rules": [
+    {
+      "item": "10",
+      "side": "refuse",
+      "expr": "judge(\"Historical or current evidence of clinically significant cardiovascular disease defined as any disease that in the opinion of the Investigator would put the safety of the patient at risk through participation or which could affect the efficacy or safety analysis if the disease/condition were to exacerbate during the study\") or ((heart_attack_ever or angina) and ask(\"Was your myocardial infarction or unstable angina within 6 months prior to Screening?\")) or ask(\"Have you had an unstable or life-threatening cardiac arrhythmia requiring intervention within 3 months prior to Screening?\") or (heart_failure and ask(\"Is your heart failure New York Heart Association Class III or Class IV?\"))",
+      "label": "Clinically significant cardiovascular disease",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Historical or current evidence of clinically significant cardiovascular disease defined as any disease that in the opinion of the Investigator would put the safety of the patient at risk through participation or which could affect the efficacy or safety analysis if the disease/condition were to exacerbate during the study,",
+          "page": 55
+        },
+        {
+          "text": "Myocardial infarction or unstable angina within 6 months prior to Screening.",
+          "page": 55
+        },
+        {
+          "text": "Unstable or life-threatening cardiac arrhythmia requiring intervention within 3 months prior to Screening.",
+          "page": 55
+        },
+        {
+          "text": "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure.",
+          "page": 55
+        }
+      ]
+    }
+  ]
 }
+```

@@ -1,1 +1,92 @@
-{"why":"This is a real inclusion rule, and asking about weight stability admits those who satisfy it without changing its direction or time window.","rule":{"item":"3","side":"admit","expr":"ask(\"Has your body weight stayed stable within 5% during the 3 months preceding Visit 1?\")","label":"Stable weight for three months","topic":"weight","quotes":[{"text":"Areofstableweight(±5%)duringthe3monthsprecedingVisit1","page":31}]}}
+```json
+{
+  "why": "Reading 1 correctly parses each distinct sub-criterion (a through e) separately, whereas Reading 2 omits sub-item (c) entirely.",
+  "rules": [
+    {
+      "item": "6a",
+      "side": "admit",
+      "expr": "judge(\"investigator considers patient well motivated and capable of finger-stick blood glucose monitoring\") and promise(\"perform finger-stick blood glucose monitoring, including scheduled profiles with up to 7 measurements in 1 day\")",
+      "label": "Will do finger-stick sugar checks",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+          "page": 32
+        },
+        {
+          "text": "(a)performfinger-stickBGmonitoring,includingscheduledBGprofileswithupto7\nmeasurementsin1day",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "item": "6b",
+      "side": "admit",
+      "expr": "judge(\"investigator considers patient well motivated and capable of learning to self-inject study drugs or using a trained assistant\") and promise(\"learn how to self-inject study drugs, or have a trained assistant inject them if visually impaired or physically limited\")",
+      "label": "Will learn to inject study drug",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+          "page": 32
+        },
+        {
+          "text": "(b)learnhowtoself-injectstudydrugs,asrequiredforthisprotocol(visuallyimpaired\npersonswhoarenotabletoperformtheinjectionsmusthavetheassistanceofa\nsightedindividualtrainedtoinjectthestudydrug;personswithphysicallimitations\nwhoarenotabletoperformtheinjectionsmusthavetheassistanceofanindividual\ntrainedtoinjectthestudydrug)",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "item": "6c",
+      "side": "admit",
+      "expr": "judge(\"investigator considers patient able to inject study drugs\") and promise(\"inject study drugs\")",
+      "label": "Willing and able to inject drug",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+          "page": 32
+        },
+        {
+          "text": "(c)arewillingandabletoinjectstudydrugs",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "item": "6d",
+      "side": "admit",
+      "expr": "judge(\"investigator considers patient well motivated and capable of maintaining study diaries\") and promise(\"maintain study diaries as required\")",
+      "label": "Will keep study diaries",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+          "page": 32
+        },
+        {
+          "text": "(d)maintainstudydiaries,asrequiredforthisprotocol",
+          "page": 32
+        }
+      ]
+    },
+    {
+      "item": "6e",
+      "side": "admit",
+      "expr": "judge(\"investigator considers patient has sufficient understanding of a provided language to complete questionnaires\") and ask(\"Do you understand one of the provided languages well enough to complete the patient questionnaires?\")",
+      "label": "Understands language for questionnaires",
+      "topic": "paperwork",
+      "quotes": [
+        {
+          "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+          "page": 32
+        },
+        {
+          "text": "(e)haveasufficientunderstandingofoneoftheprovidedlanguagesofthecountry\nsuchthattheywillbeabletocompletethepatientquestionnaires",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}
+```

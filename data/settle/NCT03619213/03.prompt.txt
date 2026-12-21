@@ -107,14 +107,56 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 32: "coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)),"
+p. 32: "MI,"
 p. 32: "within 12 weeks prior to enrolment."
+p. 32: "unstable angina,"
+p. 32: "coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)),"
+p. 32: "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement"
+p. 32: "Before enrolment, these patients must have their qualifying echocardiography and/or cardiac MRI examination at least 12 weeks after the event."
 p. 32: "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement within 12 weeks prior to enrolment."
+p. 32: "coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG))"
 
 READING 1
-{
+1. {
+  "item": "5.2.6",
+  "side": "refuse",
+  "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 12 weeks?\")",
+  "label": "Heart attack within 12 weeks",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "MI,",
+      "page": 32
+    },
+    {
+      "text": "within 12 weeks prior to enrolment.",
+      "page": 32
+    }
+  ]
+}
+
+2. {
+  "item": "5.2.6",
+  "side": "refuse",
+  "expr": "angina and ask(\"Have you had unstable angina within the last 12 weeks?\")",
+  "label": "Unstable angina within 12 weeks",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "unstable angina,",
+      "page": 32
+    },
+    {
+      "text": "within 12 weeks prior to enrolment.",
+      "page": 32
+    }
+  ]
+}
+
+3. {
   "item": "5.2.6",
   "side": "refuse",
   "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) within the last 12 weeks?\")",
@@ -132,8 +174,40 @@ READING 1
   ]
 }
 
+4. {
+  "item": "5.2.6",
+  "side": "refuse",
+  "expr": "(heart_attack_ever or (angina and ask(\"Have you ever had unstable angina?\")) or ask(\"Have you ever had coronary revascularization (PCI or CABG), ablation of atrial flutter/fibrillation, or valve repair/replacement?\")) and not ask(\"Was your qualifying echocardiography or cardiac MRI examination done at least 12 weeks after that event?\")",
+  "label": "Heart scan too soon after event",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement",
+      "page": 32
+    },
+    {
+      "text": "Before enrolment, these patients must have their qualifying echocardiography and/or cardiac MRI examination at least 12 weeks after the event.",
+      "page": 32
+    }
+  ]
+}
+
 READING 2
-{
+1. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "heart_attack_ever and ask(\"Was your heart attack within 12 weeks before enrolment?\")",
+  "label": "Recent heart attack",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement within 12 weeks prior to enrolment.",
+      "page": 32
+    }
+  ]
+}
+
+2. {
   "item": "6",
   "side": "refuse",
   "expr": "angina and ask(\"Was that unstable angina within 12 weeks before enrolment?\")",
@@ -147,6 +221,24 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+3. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "ask(\"Have you had coronary revascularization, such as PCI or CABG, within 12 weeks before enrolment?\")",
+  "label": "Recent coronary revascularization",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG))",
+      "page": 32
+    },
+    {
+      "text": "within 12 weeks prior to enrolment.",
+      "page": 32
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

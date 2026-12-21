@@ -379,24 +379,6 @@
     },
     {
       "source": "a",
-      "a_index": 22,
-      "b_index": 23,
-      "rule": {
-        "item": "19",
-        "side": "refuse",
-        "expr": "ask(\"Do you or a first-degree relative have a history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma?\")",
-        "label": "Family or personal rare thyroid cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma",
-            "page": 26
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 23,
       "b_index": 25,
       "rule": {
@@ -729,291 +711,363 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "the verdicts differ for 0.007 of people",
-      "a_index": 5,
-      "b_index": 6,
-      "a": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "diabetes",
-        "label": "Has type 1 or 2 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "History of type 1 or type 2 diabetes mellitus",
-            "page": 25
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2-2b",
-        "side": "refuse",
-        "expr": "diabetes and not likely_type1_diabetes",
-        "label": "Type 2 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "type 2 diabetes mellitus",
-            "page": 25
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.007 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        5
+      ],
+      "b_index": [
+        5,
+        6
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "diabetes",
+          "label": "Has type 1 or 2 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "History of type 1 or type 2 diabetes mellitus",
+              "page": 25
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2-2a",
+          "side": "refuse",
+          "expr": "likely_type1_diabetes",
+          "label": "Type 1 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "History of type 1",
+              "page": 25
+            }
+          ]
+        },
+        {
+          "item": "6.2-2b",
+          "side": "refuse",
+          "expr": "diabetes and not likely_type1_diabetes",
+          "label": "Type 2 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "type 2 diabetes mellitus",
+              "page": 25
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 5,
-      "a": null,
-      "b": {
-        "item": "6.2-2a",
-        "side": "refuse",
-        "expr": "likely_type1_diabetes",
-        "label": "Type 1 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "History of type 1",
-            "page": 25
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.890 of people",
+      "a_index": [
+        6
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")",
+          "label": "Took diabetes medicine recently",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Treatment with glucose-lowering agent(s) within 90 days before screening",
+              "page": 25
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2-3",
+          "side": "refuse",
+          "expr": "on_any_diabetes_drug",
+          "label": "Takes blood sugar medicine",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Treatment with glucose-lowering agent(s) within 90 days before screening",
+              "page": 25
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "the verdicts differ for 0.890 of people",
-      "a_index": 6,
-      "b_index": 7,
-      "a": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")",
-        "label": "Took diabetes medicine recently",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Treatment with glucose-lowering agent(s) within 90 days before screening",
-            "page": 25
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2-3",
-        "side": "refuse",
-        "expr": "on_any_diabetes_drug",
-        "label": "Takes blood sugar medicine",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Treatment with glucose-lowering agent(s) within 90 days before screening",
-            "page": 25
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        22
+      ],
+      "b_index": [
+        23,
+        24
+      ],
+      "a": [
+        {
+          "item": "19",
+          "side": "refuse",
+          "expr": "ask(\"Do you or a first-degree relative have a history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma?\")",
+          "label": "Family or personal rare thyroid cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2-19a",
+          "side": "refuse",
+          "expr": "ask(\"Have you, or a parent, brother, sister or child, been told you have multiple endocrine neoplasia type 2?\")",
+          "label": "Family history of MEN2",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2",
+              "page": 26
+            }
+          ]
+        },
+        {
+          "item": "6.2-19b",
+          "side": "refuse",
+          "expr": "ask(\"Have you, or a parent, brother, sister or child, been told you have medullary thyroid carcinoma?\")",
+          "label": "Family history of medullary thyroid cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Personal or first degree relative(s) history of",
+              "page": 26
+            },
+            {
+              "text": "medullary thyroid carcinoma",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 24,
-      "a": null,
-      "b": {
-        "item": "6.2-19b",
-        "side": "refuse",
-        "expr": "ask(\"Have you, or a parent, brother, sister or child, been told you have medullary thyroid carcinoma?\")",
-        "label": "Family history of medullary thyroid cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Personal or first degree relative(s) history of",
-            "page": 26
-          },
-          {
-            "text": "medullary thyroid carcinoma",
-            "page": 26
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.975 of people",
+      "a_index": [
+        27
+      ],
+      "b_index": [
+        29
+      ],
+      "a": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
+          "label": "Hospitalised for unstable angina recently",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "hospitalisation for unstable angina",
+              "page": 26
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2-22c",
+          "side": "refuse",
+          "expr": "ask(\"Were you in hospital for unstable angina in the last 60 days?\")",
+          "label": "Hospitalised for unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "hospitalisation for unstable angina",
+              "page": 26
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the verdicts differ for 0.975 of people",
-      "a_index": 27,
-      "b_index": 29,
-      "a": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
-        "label": "Hospitalised for unstable angina recently",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "hospitalisation for unstable angina",
-            "page": 26
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2-22c",
-        "side": "refuse",
-        "expr": "ask(\"Were you in hospital for unstable angina in the last 60 days?\")",
-        "label": "Hospitalised for unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "hospitalisation for unstable angina",
-            "page": 26
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": [
+        29
+      ],
+      "b_index": [
+        31
+      ],
+      "a": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Are you presently classified as being in New York Heart Association (NYHA) Class IV?\")",
+          "label": "Severe heart failure (NYHA IV)",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2-23",
+          "side": "refuse",
+          "expr": "ask(\"Has a doctor said your heart failure is New York Heart Association class IV?\")",
+          "label": "Heart failure class IV",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the verdicts differ for 0.973 of people",
-      "a_index": 29,
-      "b_index": 31,
-      "a": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Are you presently classified as being in New York Heart Association (NYHA) Class IV?\")",
-        "label": "Severe heart failure (NYHA IV)",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2-23",
-        "side": "refuse",
-        "expr": "ask(\"Has a doctor said your heart failure is New York Heart Association class IV?\")",
-        "label": "Heart failure class IV",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
-            "page": 26
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.483 of people",
+      "a_index": [
+        38
+      ],
+      "b_index": [
+        40
+      ],
+      "a": [
+        {
+          "item": "30",
+          "side": "refuse",
+          "expr": "not male and ask(\"Do you intend to become pregnant?\")",
+          "label": "Plans to become pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is",
+              "page": 26
+            },
+            {
+              "text": "intends to become pregnant",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2-30c",
+          "side": "refuse",
+          "expr": "ask(\"Do you intend to become pregnant?\")",
+          "label": "Plans to become pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "intends to become pregnant",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "the verdicts differ for 0.483 of people",
-      "a_index": 38,
-      "b_index": 40,
-      "a": {
-        "item": "30",
-        "side": "refuse",
-        "expr": "not male and ask(\"Do you intend to become pregnant?\")",
-        "label": "Plans to become pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is",
-            "page": 26
-          },
-          {
-            "text": "intends to become pregnant",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2-30c",
-        "side": "refuse",
-        "expr": "ask(\"Do you intend to become pregnant?\")",
-        "label": "Plans to become pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "intends to become pregnant",
-            "page": 26
-          }
-        ]
-      }
-    },
-    {
-      "nn": "08",
       "why": "the two sides differ",
-      "a_index": 43,
-      "b_index": 45,
-      "a": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Have you had any suicidal behaviour between screening and randomisation?\")",
-        "label": "Suicidal behaviour before randomisation",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "No suicidal behaviour in the period between screening and randomisation.",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "6.3-3",
-        "side": "admit",
-        "expr": "not ask(\"Have you shown any suicidal behaviour between screening and randomisation?\")",
-        "label": "No suicidal behaviour since screening",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "No suicidal behaviour in the period between screening and randomisation.",
-            "page": 27
-          }
-        ]
-      }
-    },
-    {
-      "nn": "09",
-      "why": "the two sides differ",
-      "a_index": 44,
-      "b_index": 46,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Have you had suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) between screening and randomisation?\")",
-        "label": "Serious suicidal thoughts before randomisation",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "No suicidal ideation corresponding to type 4 or 5 on the Columbia–Suicide Severity Rating",
-            "page": 27
-          },
-          {
-            "text": "Scale (C-SSRS) in the period between screening and randomisation.",
-            "page": 27
-          }
-        ]
-      },
-      "b": {
-        "item": "6.3-4",
-        "side": "admit",
-        "expr": "not ask(\"Between screening and randomisation, have you had suicidal thoughts of type 4 or 5 on the Columbia-Suicide Severity Rating Scale?\")",
-        "label": "No suicidal thoughts type 4 or 5",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "No suicidal ideation corresponding to type 4 or 5",
-            "page": 27
-          },
-          {
-            "text": "in the period between screening and randomisation",
-            "page": 27
-          }
-        ]
-      }
+      "a_index": [
+        43,
+        44
+      ],
+      "b_index": [
+        45,
+        46
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Have you had any suicidal behaviour between screening and randomisation?\")",
+          "label": "Suicidal behaviour before randomisation",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "No suicidal behaviour in the period between screening and randomisation.",
+              "page": 27
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Have you had suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) between screening and randomisation?\")",
+          "label": "Serious suicidal thoughts before randomisation",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "No suicidal ideation corresponding to type 4 or 5 on the Columbia–Suicide Severity Rating",
+              "page": 27
+            },
+            {
+              "text": "Scale (C-SSRS) in the period between screening and randomisation.",
+              "page": 27
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.3-3",
+          "side": "admit",
+          "expr": "not ask(\"Have you shown any suicidal behaviour between screening and randomisation?\")",
+          "label": "No suicidal behaviour since screening",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "No suicidal behaviour in the period between screening and randomisation.",
+              "page": 27
+            }
+          ]
+        },
+        {
+          "item": "6.3-4",
+          "side": "admit",
+          "expr": "not ask(\"Between screening and randomisation, have you had suicidal thoughts of type 4 or 5 on the Columbia-Suicide Severity Rating Scale?\")",
+          "label": "No suicidal thoughts type 4 or 5",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "No suicidal ideation corresponding to type 4 or 5",
+              "page": 27
+            },
+            {
+              "text": "in the period between screening and randomisation",
+              "page": 27
+            }
+          ]
+        }
+      ]
     }
   ]
 }

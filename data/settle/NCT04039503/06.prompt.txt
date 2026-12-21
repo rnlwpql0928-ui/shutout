@@ -107,33 +107,42 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 39: "orchronicallytake"
-p. 39: "drugsthatdirectlyaffectGImotility"
+p. 39: "HaveNewYorkHeartAssociationFunctionalClassificationIIIandIVCHF"
+p. 39: "Have New York Heart Association Functional Classification III and IV CHF"
 
 READING 1
-{
-  "item": "15",
+1. {
+  "item": "17",
   "side": "refuse",
-  "expr": "ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")",
-  "label": "Takes gut movement drugs long-term",
-  "topic": "other_drugs",
+  "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association Class III or IV?\")",
+  "label": "Severe heart failure",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "orchronicallytake",
-      "page": 39
-    },
-    {
-      "text": "drugsthatdirectlyaffectGImotility",
+      "text": "HaveNewYorkHeartAssociationFunctionalClassificationIIIandIVCHF",
       "page": 39
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "17",
+  "side": "refuse",
+  "expr": "ask(\"Do you have New York Heart Association Functional Classification III or IV congestive heart failure?\")",
+  "label": "Severe heart failure",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Have New York Heart Association Functional Classification III and IV CHF",
+      "page": 39
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

@@ -1,1 +1,20 @@
-{"why":"Reading 1 matches the exclusion; Reading 2 wrongly adds an angina-history requirement.","rule":{"item":"25c","side":"refuse","expr":"ask(\"Have you had unstable angina within 3 months prior to randomization?\")","label":"Recent unstable angina","topic":"heart","quotes":[{"text":"unstable angina","page":38},{"text":"within 3 months prior to randomization","page":38}]}}
+```json
+{
+  "why": "Reading 2 correctly reflects the sentence structure, distinguishing active or untreated malignancy from remission under 5 years, and includes judge() for clinically significant malignancy.",
+  "rules": [
+    {
+      "item": "30",
+      "side": "refuse",
+      "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical cancer or in situ prostate cancer?\") and judge(\"The malignancy is clinically significant\"))",
+      "label": "Active or recent cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,16 +1,18 @@
 {
-  "why": "Both readings correctly encode the age requirement and merely cite different pages containing identical wording.",
-  "rule": {
-    "item": "1",
-    "side": "admit",
-    "expr": "age >= 18",
-    "label": "At least 18 years old",
-    "topic": "age",
-    "quotes": [
-      {
-        "text": "Adult male or female, at least 18 years old.",
-        "page": 43
-      }
-    ]
-  }
+  "why": "Both readings agree on the correct single admission rule; the identical wording is merely repeated on pages 42 and 43.",
+  "rules": [
+    {
+      "item": "1",
+      "side": "admit",
+      "expr": "age >= 18",
+      "label": "At least 18 years old",
+      "topic": "age",
+      "quotes": [
+        {
+          "text": "Adult male or female, at least 18 years old.",
+          "page": 42
+        }
+      ]
+    }
+  ]
 }

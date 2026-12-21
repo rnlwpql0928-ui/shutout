@@ -1,1 +1,28 @@
-{"why":"The rule requires only recent hospitalisation for unstable angina; adding a separate angina fact could wrongly admit someone who had that hospitalisation.","rule":{"item":"21","side":"refuse","expr":"ask(\"Were you hospitalised for unstable angina within the past 60 days prior to screening?\")","label":"Recent unstable angina hospitalisation","topic":"heart","quotes":[{"text":"hospitalisation for unstable angina","page":29},{"text":"within the past 60 days prior to screening","page":29}]}}
+```json
+{
+  "why": "Reading 1 is correct because when trial criteria are narrower than an available fact, the logic should combine the fact with an ask clause as instructed.",
+  "rules": [
+    {
+      "item": "21",
+      "side": "refuse",
+      "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
+      "label": "Recent unstable angina hospital stay",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Any of the following:",
+          "page": 29
+        },
+        {
+          "text": "hospitalisation for unstable angina",
+          "page": 29
+        },
+        {
+          "text": "within the past 60 days prior to screening",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}
+```

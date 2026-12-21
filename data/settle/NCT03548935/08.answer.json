@@ -1,1 +1,20 @@
-{"why":"Reading 1 correctly excludes a female who is currently breast-feeding; Reading 2 encodes a separate exclusion for intended pregnancy.","rule":{"item":"30b","side":"refuse","expr":"not male and breastfeeding","label":"Currently breastfeeding","topic":"pregnancy","quotes":[{"text":"Female who is","page":27},{"text":"breast-feeding","page":27}]}}
+```json
+{
+  "why": "The alternatives in exclusion item 30 must be combined with 'or' into a single refuse rule rather than split or truncated.",
+  "rules": [
+    {
+      "item": "30",
+      "side": "refuse",
+      "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not ask(\"Are you using a highly effective contraceptive method?\")))",
+      "label": "Pregnancy, breastfeeding, or inadequate contraception",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+          "page": 27
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,20 @@
-{"why":"Reading 2 wrongly excludes every cirrhosis and inactive liver condition, while Reading 1 misses unlisted past active disease, so the full qualifying history must be asked.","rule":{"item":"4","side":"refuse","expr":"hepatitis_b_now or hepatitis_c_now or ask(\"Do you have a known medical history of active liver disease other than nonalcoholic hepatic steatosis, including chronic or active hepatitis B or C infection, primary biliary cirrhosis, Child-Pugh Class B or C, or acute liver failure?\")","label":"Active liver disease","topic":"liver","quotes":[{"text":"Known medical history of active liver disease (other than nonalcoholic hepatic steatosis), including chronic or active hepatitis B or C infection, primary biliary cirrhosis, Child-Pugh Class B or C, or acute liver failure.","page":34}]}}
+```json
+{
+  "why": "The text specifies primary biliary cirrhosis and Child-Pugh Class B or C rather than all cirrhosis, so using general cirrhosis excludes patients with Child-Pugh Class A cirrhosis.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and ask(\"Is your liver condition active liver disease other than nonalcoholic fatty liver (hepatic steatosis)?\")) or ask(\"Have you ever had acute liver failure or a medical history of chronic hepatitis B or C, primary biliary cirrhosis, or Child-Pugh Class B or C liver disease?\")",
+      "label": "Active liver disease",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Known medical history of active liver disease (other than nonalcoholic hepatic steatosis), including chronic or active hepatitis B or C infection, primary biliary cirrhosis, Child-Pugh Class B or C, or acute liver failure.",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
+```

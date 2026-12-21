@@ -1,1 +1,20 @@
-{"why":"The words state a real exclusion, and an ask is needed because no listed fact or named drug captures chronic use of drugs that directly affect GI motility.","rule":{"item":"12","side":"refuse","expr":"ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")","label":"Chronic drugs affecting gut motility","topic":"other_drugs","quotes":[{"text":"chronically take drugs that directly affect GI motility","page":35}]}}
+```json
+{
+  "why": "A single exclusion item containing alternatives joined by 'or' must be formulated as one rule rather than split into multiple rules.",
+  "rules": [
+    {
+      "item": "12",
+      "side": "refuse",
+      "expr": "ask(\"Do you have a known clinically significant gastric emptying abnormality such as severe gastroparesis or gastric outlet obstruction?\") or ask(\"Do you chronically take drugs that directly affect gastrointestinal motility?\")",
+      "label": "Stomach emptying problem",
+      "topic": "gut",
+      "quotes": [
+        {
+          "text": "Have a known clinically significant gastric emptying abnormality (for example, severe gastroparesis or gastric outlet obstruction) or chronically take drugs that directly affect GI motility",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

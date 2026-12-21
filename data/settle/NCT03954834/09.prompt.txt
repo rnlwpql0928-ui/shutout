@@ -107,35 +107,91 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 32: "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand
-betweenmenarcheand1-yearpostmenopausal)must"
-p. 32: "testnegativeforpregnancyatVisit1basedonaserum
-pregnancytest,"
+p. 33: "Haveacuteorchronichepatitis,"
+p. 33: "signsandsymptomsofanyliverdisease
+otherthannonalcoholicfattyliverdisease(NAFLD),"
+p. 33: "PatientswithNAFLDareeligibletoparticipateinthistrialiftheirALTlevel
+is≤3.0timestheULNforthereferencerange"
+p. 33: "oralanine
+aminotransferase(ALT)level>3.0timestheupperlimitofnormal(ULN)for
+thereferencerange,asdeterminedbythecentrallaboratoryatstudyentry."
+p. 33: "Have acute or chronic hepatitis"
+p. 33: "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)"
+p. 33: "alanine aminotransferase (ALT) level >3.0 times the upper limit of normal (ULN)"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "5",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "pregnant",
-  "label": "Currently pregnant",
-  "topic": "pregnancy",
+  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\") or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\") or cirrhosis or alt_x_upper_limit > 3.0",
+  "label": "Liver disease or high ALT",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
-      "page": 32
+      "text": "Have acute or chronic hepatitis",
+      "page": 33
     },
     {
-      "text": "testnegativeforpregnancyatVisit1basedonaserum\npregnancytest,",
-      "page": 32
+      "text": "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+      "page": 33
+    },
+    {
+      "text": "alanine aminotransferase (ALT) level >3.0 times the upper limit of normal (ULN)",
+      "page": 33
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis?\")",
+  "label": "Acute or chronic hepatitis",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "Haveacuteorchronichepatitis,",
+      "page": 33
+    }
+  ]
+}
+
+2. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "cirrhosis or (liver_disease_now and not ask(\"Is your liver condition only nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
+  "label": "Liver disease besides fatty liver",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "signsandsymptomsofanyliverdisease\notherthannonalcoholicfattyliverdisease(NAFLD),",
+      "page": 33
+    },
+    {
+      "text": "PatientswithNAFLDareeligibletoparticipateinthistrialiftheirALTlevel\nis≤3.0timestheULNforthereferencerange",
+      "page": 33
+    }
+  ]
+}
+
+3. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "alt_x_upper_limit > 3.0",
+  "label": "ALT liver enzyme too high",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "oralanine\naminotransferase(ALT)level>3.0timestheupperlimitofnormal(ULN)for\nthereferencerange,asdeterminedbythecentrallaboratoryatstudyentry.",
+      "page": 33
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

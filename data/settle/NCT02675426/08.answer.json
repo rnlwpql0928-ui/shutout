@@ -1,1 +1,18 @@
-{"why":"The exclusion covers any prior JAK-inhibitor exposure, so a direct history question is needed rather than checking only current use of three examples.","rule":{"item":"1","side":"refuse","expr":"ask(\"Have you ever been exposed to any JAK inhibitor, including but not limited to tofacitinib, baricitinib, and filgotinib?\")","label":"Prior JAK inhibitor exposure","topic":"other_drugs","quotes":[{"text":"Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).","page":41}]}}
+{
+  "why": "The words exclude prior exposure to any JAK inhibitor, best captured by one direct yes/no question without adding separate current-drug conditions.",
+  "rules": [
+    {
+      "item": "1",
+      "side": "refuse",
+      "expr": "ask(\"Have you ever been exposed to any JAK inhibitor, including but not limited to tofacitinib, baricitinib, or filgotinib?\")",
+      "label": "Prior JAK inhibitor exposure",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+          "page": 41
+        }
+      ]
+    }
+  ]
+}

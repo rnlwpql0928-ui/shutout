@@ -1,1 +1,20 @@
-{"why":"Reading 2 has the right two branches, but the remission branch should also start from cancer_ever so non-exempt skin malignancies are not missed.","rule":{"item":"26","side":"refuse","expr":"cancer_ever and (ask(\"Do you have an active or untreated malignancy?\") or (judge(\"the malignancy is clinically significant\") and ask(\"Have you been in remission from that malignancy for less than 5 years?\") and ask(\"Is that malignancy other than basal or squamous cell skin cancer, in situ carcinoma of the cervix, or in situ prostate cancer?\")))","label":"Active cancer or recent remission","topic":"cancer","quotes":[{"text":"Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years","page":37}]}}
+```json
+{
+  "why": "Reading 2 correctly uses 'or' so that patients who recently discontinued chronic systemic glucocorticoids are still excluded, and it includes the specific route exclusions.",
+  "rules": [
+    {
+      "item": "32",
+      "side": "refuse",
+      "expr": "(on_steroid_pills and ask(\"Have you been taking your oral steroid for more than 14 days?\")) or ask(\"Have you received chronic (more than 14 days) systemic glucocorticoid therapy within the last 3 months, excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations?\")",
+      "label": "Recent long-term systemic steroid use",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations)",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

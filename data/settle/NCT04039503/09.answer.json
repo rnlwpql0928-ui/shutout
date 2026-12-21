@@ -1,1 +1,20 @@
-{"why":"The words establish exclusion for a cerebrovascular accident (stroke) within 2 months prior, and READING 1 correctly captures that timeframe without widening the rule.","rule":{"item":"16","side":"refuse","expr":"stroke_ever and ask(\"Have you had a stroke within the past 2 months?\")","label":"Stroke in past 2 months","topic":"stroke","quotes":[{"text":"within2monthsprior","page":39},{"text":"orcerebrovascularaccident(stroke)","page":39}]}}
+```json
+{
+  "why": "Reading 1 correctly distinguishes active or untreated malignancy from malignancy in remission for less than 5 years, and properly includes a judgment for whether the malignancy was clinically significant.",
+  "rules": [
+    {
+      "item": "26",
+      "side": "refuse",
+      "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical cancer or in situ prostate cancer?\") and judge(\"the malignancy is clinically significant\"))",
+      "label": "Active or recent cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+          "page": 40
+        }
+      ]
+    }
+  ]
+}
+```

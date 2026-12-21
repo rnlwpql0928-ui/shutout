@@ -107,28 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 57: "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70."
+p. 57: "COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening."
 
 READING 1
-{
-  "item": "7a",
-  "side": "admit",
-  "expr": "ask(\"Is your FEV1/FVC ratio below 0.70 both before and after albuterol/salbutamol?\")",
-  "label": "FEV1/FVC ratio below 0.70",
+1. {
+  "item": "3",
+  "side": "refuse",
+  "expr": "copd and ask(\"Have you had a COPD exacerbation requiring oral or injected steroids within the past 3 months?\")",
+  "label": "Recent COPD flare needing steroids",
   "topic": "lungs",
   "quotes": [
     {
-      "text": "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70.",
+      "text": "COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening.",
       "page": 57
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "3",
+  "side": "refuse",
+  "expr": "ask(\"Have you had a COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening?\")",
+  "label": "Steroid-treated flare recently",
+  "topic": "lungs",
+  "quotes": [
+    {
+      "text": "COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening.",
+      "page": 57
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

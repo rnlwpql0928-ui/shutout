@@ -1,23 +1,6 @@
 [
   {
     "id": "NCT02991118-01",
-    "item": "7.1",
-    "side": "admit",
-    "expr": "high_cholesterol or ask(\"Has a doctor told you that you have hyperlipidemia?\")",
-    "label": "Has high blood lipids",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "Each patient with hyperlipidemia must meet the following criteria to be randomized in this study:",
-        "page": 36
-      }
-    ],
-    "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "The sentence only introduces criteria for patients with hyperlipidemia and does not itself make hyperlipidemia an entry requirement."
-  },
-  {
-    "id": "NCT02991118-02",
     "item": "1",
     "side": "admit",
     "expr": "promise(\"provide written informed consent prior to any study-specific procedure\")",
@@ -33,11 +16,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-03",
+    "id": "NCT02991118-02",
     "item": "2",
     "side": "admit",
     "expr": "age >= 18 and ask(\"Are you at least the legal age of majority in your region?\")",
-    "label": "Meets greater minimum age",
+    "label": "At least 18 and legal majority",
     "topic": "age",
     "quotes": [
       {
@@ -49,11 +32,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-04",
+    "id": "NCT02991118-03",
     "item": "3",
     "side": "admit",
     "expr": "male or (not pregnant and not breastfeeding)",
-    "label": "Men or nonpregnant nonlactating women",
+    "label": "Men and nonpregnant nonlactating women",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -65,7 +48,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-05",
+    "id": "NCT02991118-04",
     "item": "4",
     "side": "admit",
     "expr": "male or (past_menopause and age > 55 and ask(\"Have you gone at least 1 year without menses?\")) or (past_menopause and age < 55 and ask(\"Have you gone at least 1 year without menses?\") and ask(\"Is your follicle-stimulating hormone (FSH) at least 40.0 IU/L?\")) or ask(\"Are you surgically sterile, including hysterectomy, bilateral oophorectomy, or tubal ligation?\") or promise(\"use 2 acceptable methods of birth control or follow true abstinence starting on Day 1, during the study, and for at least 30 days after the last dose of study drug\")",
@@ -93,11 +76,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-06",
+    "id": "NCT02991118-05",
     "item": "5",
     "side": "admit",
-    "expr": "ask(\"Was your LDL-C after at least 10 hours of fasting at Week -5 (Visit S1) at least 100 mg/dL?\") and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
-    "label": "Both fasting LDL thresholds met",
+    "expr": "ask(\"Was your LDL-C at Week -5 (Visit S1), after at least 10 hours of fasting, at least 100 mg/dL?\") and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
+    "label": "Fasting LDL meets both thresholds",
     "topic": "blood",
     "quotes": [
       {
@@ -109,67 +92,39 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-07",
-    "item": "6a",
+    "id": "NCT02991118-06",
+    "item": "6",
     "side": "admit",
-    "expr": "ask(\"Have you been diagnosed with HeFH by genotyping, or by clinical assessment showing either Dutch Lipid Clinical Network Criteria with a score >8 points or Simon Broome Register Diagnostic Criteria with Definite HeFH?\")",
-    "label": "High CV risk HeFH",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "Diagnosis of HeFH.",
-        "page": 36
-      },
-      {
-        "text": "Diagnosis must be made by either genotyping or by clinical assessment",
-        "page": 36
-      },
-      {
-        "text": "Dutch Lipid Clinical Network Criteria with a score that is >8 points",
-        "page": 36
-      },
-      {
-        "text": "Simon Broome Register Diagnostic Criteria",
-        "page": 36
-      },
-      {
-        "text": "Definite HeFH",
-        "page": 36
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-08",
-    "item": "6b",
-    "side": "admit",
-    "expr": "heart_attack_ever or ask(\"Have you had unstable angina?\") or ask(\"Have you had a coronary revascularization procedure (eg, PCI or CABG)?\") or ask(\"Have you been diagnosed with clinically significant CHD by invasive or non-invasive testing?\")",
-    "label": "Documented history of CHD",
+    "expr": "ask(\"Have you been diagnosed with heterozygous familial hypercholesterolemia (HeFH) by genotyping, WHO/Dutch Lipid Clinical Network Criteria score >8 points, or Simon Broome Definite HeFH criteria?\") or heart_attack_ever or (angina and ask(\"Have you had unstable angina?\")) or ask(\"Have you had a coronary revascularization procedure such as PCI or CABG?\") or (coronary_disease and ask(\"Was your coronary heart disease diagnosed by invasive or non-invasive testing such as coronary angiography, stress test, stress echocardiography, or nuclear imaging?\") and judge(\"clinically significant CHD\")) or ask(\"Do you have symptomatic peripheral arterial disease with claudication or resting limb ischemia and ankle brachial index <0.9, or angiogram showing ≥50% stenosis, or peripheral arterial revascularization or lower extremity amputation due to peripheral vascular disease more than 90 days ago?\") or (stroke_ever and ask(\"Was your stroke an ischemic stroke occurring more than 90 days ago?\")) or ask(\"Have you had carotid endarterectomy, carotid stenting, or more than 70% carotid artery stenosis on ultrasound or angiogram more than 90 days ago?\")",
+    "label": "High heart or vessel disease risk",
     "topic": "heart",
     "quotes": [
       {
-        "text": "Documented history of CHD (includes 1 or more of the following):",
+        "text": "Have high CV risk that is defined as either:",
+        "page": 36
+      },
+      {
+        "text": "Diagnosis of HeFH. Diagnosis must be made by either genotyping or by clinical assessment using either the World Health Organization (WHO) criteria/Dutch Lipid Clinical Network Criteria with a score that is >8 points (see Appendix 4) or the Simon Broome Register Diagnostic Criteria with an assessment of ‘Definite HeFH’ (see Appendix 5).",
+        "page": 36
+      },
+      {
+        "text": "Have ASCVD (with established CHD or CHD risk equivalents)",
         "page": 37
       },
       {
-        "text": "Acute MI",
+        "text": "Documented history of CHD (includes 1 or more of the following): − Acute MI − Silent MI − Unstable angina − Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery) − Clinically significant CHD diagnosed by invasive or non-invasive testing (such as coronary angiography, stress test using treadmill, stress echocardiography or nuclear imaging)",
         "page": 37
       },
       {
-        "text": "Silent MI",
+        "text": "Symptomatic peripheral arterial disease (PAD) defined as ○ Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab or ○ Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis or ○ Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1 or ○ Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
         "page": 37
       },
       {
-        "text": "Unstable angina",
+        "text": "Cerebrovascular atherosclerotic disease defined by: ○ ischemic stroke occurring greater than 90 days prior to Visit S1 or ○ Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.",
         "page": 37
       },
       {
-        "text": "Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery)",
-        "page": 37
-      },
-      {
-        "text": "Clinically significant CHD diagnosed by invasive or non-invasive testing",
+        "text": "Note: Patients with T2DM are allowed in this study; however, for this study T2DM is not considered a CHD risk equivalent",
         "page": 37
       }
     ],
@@ -177,66 +132,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-09",
-    "item": "6c",
-    "side": "admit",
-    "expr": "(ask(\"Do you have peripheral vascular disease with symptoms of claudication or resting limb ischemia?\") and (ask(\"Did a vascular lab find that your ankle brachial index was <0.9?\") or ask(\"Has an angiogram (including computed tomographic angiography [CTA]) shown ≥50% stenosis?\"))) or ask(\"Did you have peripheral arterial revascularization (surgical or percutaneous) more than 90 days before Visit S1?\") or ask(\"Did you have a lower extremity amputation due to peripheral vascular disease more than 90 days before Visit S1?\")",
-    "label": "Symptomatic peripheral arterial disease",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "Symptomatic peripheral arterial disease (PAD) defined as",
-        "page": 37
-      },
-      {
-        "text": "Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab",
-        "page": 37
-      },
-      {
-        "text": "Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis",
-        "page": 37
-      },
-      {
-        "text": "Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1",
-        "page": 37
-      },
-      {
-        "text": "Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
-        "page": 37
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-10",
-    "item": "6d",
-    "side": "admit",
-    "expr": "ask(\"Did you have an ischemic stroke occurring greater than 90 days prior to Visit S1?\") or ask(\"Did you have carotid endarterectomy or carotid stenting occurring greater than 90 days prior to Visit S1?\") or ask(\"Did you have more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1?\")",
-    "label": "Cerebrovascular atherosclerotic disease",
-    "topic": "stroke",
-    "quotes": [
-      {
-        "text": "Cerebrovascular atherosclerotic disease defined by:",
-        "page": 37
-      },
-      {
-        "text": "ischemic stroke occurring greater than 90 days prior to Visit S1",
-        "page": 37
-      },
-      {
-        "text": "Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.",
-        "page": 37
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-11",
+    "id": "NCT02991118-07",
     "item": "7",
     "side": "admit",
-    "expr": "judge(\"Has the investigator determined, using medical judgment and available sources, that the patient is on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies?\") and ask(\"Have your lipid-modifying therapy doses and regimens been stable for at least 4 weeks before Screening Visit S1 (at least 6 weeks for fibrates) and taken at a consistent time each day?\") and not takes(\"gemfibrozil\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are your reasons for not using high-intensity statin dosing documented?\")) and (not ask(\"Are you currently using a PCSK9 inhibitor?\") or ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) and (not ask(\"Have you discontinued an investigational or commercial PCSK9 inhibitor?\") or ask(\"Was your last dose at least 4 months before Screening Visit S1?\"))",
+    "expr": "judge(\"Is the patient on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, as determined by the investigator?\") and ask(\"Have the lipid-modifying therapy doses and regimens been stable for at least 4 weeks prior to screening, with 6 weeks required for fibrates, and taken at a consistent time each day?\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are the reasons for not using high-intensity statin dosing documented?\"))",
     "label": "Stable maximally tolerated lipid therapy",
     "topic": "other_drugs",
     "quotes": [
@@ -253,19 +152,7 @@
         "page": 37
       },
       {
-        "text": "gemfibrozil is not allowed",
-        "page": 37
-      },
-      {
         "text": "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day.",
-        "page": 38
-      },
-      {
-        "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
-        "page": 38
-      },
-      {
-        "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
         "page": 38
       }
     ],
@@ -273,11 +160,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-12",
+    "id": "NCT02991118-08",
     "item": "7",
     "side": "refuse",
     "expr": "takes(\"gemfibrozil\")",
-    "label": "Takes gemfibrozil",
+    "label": "Gemfibrozil use",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -289,11 +176,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-13",
+    "id": "NCT02991118-09",
     "item": "7",
     "side": "refuse",
-    "expr": "(ask(\"Are you currently using a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of your PCSK9 inhibitor?\")) or ask(\"Did you discontinue an investigational or commercial PCSK9 inhibitor less than 4 months ago?\")",
-    "label": "Unstable or recently stopped PCSK9 drug",
+    "expr": "(ask(\"Are you currently using a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) or (ask(\"Have you discontinued an investigational or commercial PCSK9 inhibitor?\") and ask(\"Was your last dose of that PCSK9 inhibitor less than 4 months prior to Screening Visit S1?\"))",
+    "label": "Unstable or recently stopped PCSK9",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -309,11 +196,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-14",
+    "id": "NCT02991118-10",
     "item": "1",
     "side": "refuse",
-    "expr": "ask(\"At Week -5 (Visit S1), was your total triglyceride at least 500 mg/dL after a fast of at least 10 hours?\")",
-    "label": "Fasting triglycerides too high",
+    "expr": "ask(\"At Week -5 (Visit S1), was your total triglyceride at least 500 mg/dL after fasting for at least 10 hours?\")",
+    "label": "High fasting triglycerides at screening",
     "topic": "blood",
     "quotes": [
       {
@@ -325,11 +212,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-15",
+    "id": "NCT02991118-11",
     "item": "2",
     "side": "refuse",
-    "expr": "ask(\"Do you have renal dysfunction or nephritic syndrome, or a history of nephritis?\") or ask(\"Was your central laboratory eGFR, determined using the MDRD formula, less than 30 mL/min/1.73m2 at Week -5 (Visit S1)?\")",
-    "label": "Renal disease or low MDRD eGFR",
+    "expr": "egfr < 30 or ask(\"Do you have renal dysfunction or nephritic syndrome, or a history of nephritis?\")",
+    "label": "Renal disease or very low eGFR",
     "topic": "kidney",
     "quotes": [
       {
@@ -341,7 +228,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-16",
+    "id": "NCT02991118-12",
     "item": "3",
     "side": "refuse",
     "expr": "bmi >= 50",
@@ -357,27 +244,35 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-17",
+    "id": "NCT02991118-13",
     "item": "4",
     "side": "refuse",
-    "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
-    "label": "Recent heart attack",
+    "expr": "(heart_attack_ever and ask(\"Was your heart attack within 3 months before screening, or between screening and randomization?\")) or ask(\"Have you had CABG or PCI within 3 months before screening, or between screening and randomization?\")",
+    "label": "Recent MI, CABG, or PCI",
     "topic": "heart",
     "quotes": [
       {
         "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI",
         "page": 38
+      },
+      {
+        "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
+        "page": 38
+      },
+      {
+        "text": "CABG, PCI",
+        "page": 38
       }
     ],
     "kind": "stage",
-    "settled_by": "both"
+    "settled_by": "third"
   },
   {
-    "id": "NCT02991118-18",
+    "id": "NCT02991118-14",
     "item": "4b",
     "side": "refuse",
-    "expr": "ask(\"Did you have unstable angina leading to hospitalization within 3 months before screening, or between screening and randomization?\")",
-    "label": "Recent unstable angina hospitalization",
+    "expr": "ask(\"Have you had unstable angina leading to hospitalization within 3 months before the screening visit, or between the screening and randomization visits?\")",
+    "label": "Recent hospitalization for unstable angina",
     "topic": "heart",
     "quotes": [
       {
@@ -393,7 +288,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-19",
+    "id": "NCT02991118-15",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you had an uncontrolled, symptomatic cardiac arrhythmia within the last 3 months?\") or ask(\"Have you started or changed the dose of a medication for an arrhythmia within the last 3 months?\")",
@@ -413,27 +308,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-20",
-    "item": "4",
-    "side": "refuse",
-    "expr": "ask(\"Have you had CABG or PCI within 3 months prior to the screening visit or between the screening and randomization visits?\")",
-    "label": "Recent CABG or PCI",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
-        "page": 38
-      },
-      {
-        "text": "CABG, PCI",
-        "page": 38
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-21",
+    "id": "NCT02991118-16",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you had carotid surgery or stenting within the last 3 months?\")",
@@ -453,7 +328,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-22",
+    "id": "NCT02991118-17",
     "item": "4",
     "side": "refuse",
     "expr": "(stroke_ever and ask(\"Was your stroke within the last 3 months?\")) or ask(\"Have you had a transient ischemic attack (TIA) within the last 3 months?\")",
@@ -473,7 +348,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-23",
+    "id": "NCT02991118-18",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you had an endovascular procedure or surgical intervention for peripheral vascular disease within the last 3 months?\")",
@@ -493,7 +368,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-24",
+    "id": "NCT02991118-19",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Do you plan to undergo a major surgical or interventional procedure such as PCI, CABG, or carotid or peripheral revascularization?\")",
@@ -509,11 +384,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-25",
+    "id": "NCT02991118-20",
     "item": "4",
     "side": "refuse",
-    "expr": "ask(\"Do you have an implantable pacemaker or automatic implantable cardioverter defibrillator?\") and not judge(\"Investigator deems the patient stable for the previous 3 months\")",
-    "label": "Unstable pacemaker or defibrillator",
+    "expr": "(ask(\"Do you have an implantable pacemaker?\") or ask(\"Do you have an automatic implantable cardioverter defibrillator?\")) and not judge(\"Investigator deems the patient stable for the previous 3 months\")",
+    "label": "Cardiac device without required stability",
     "topic": "heart",
     "quotes": [
       {
@@ -525,11 +400,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-26",
+    "id": "NCT02991118-21",
     "item": "5",
     "side": "refuse",
     "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
-    "label": "Blood pressure remains too high",
+    "label": "Blood pressure too high",
     "topic": "blood_pressure",
     "quotes": [
       {
@@ -545,7 +420,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-27",
+    "id": "NCT02991118-22",
     "item": "6",
     "side": "refuse",
     "expr": "a1c >= 10",
@@ -561,7 +436,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-28",
+    "id": "NCT02991118-23",
     "item": "7",
     "side": "refuse",
     "expr": "((thyroid_problem_now and ask(\"Do you have uncontrolled hypothyroidism?\")) or ask(\"Is your thyroid-stimulating hormone (TSH) greater than 1.5 times the upper limit of normal?\")) and not (on_thyroid_hormone and ask(\"Have you been stabilized on thyroid replacement therapy for at least 6 weeks?\"))",
@@ -577,7 +452,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-29",
+    "id": "NCT02991118-24",
     "item": "8",
     "side": "refuse",
     "expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
@@ -593,27 +468,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-30",
-    "item": "8a",
-    "side": "refuse",
-    "expr": "hepatitis_b_now",
-    "label": "Hepatitis B surface antigen positive",
-    "topic": "infection",
-    "quotes": [
-      {
-        "text": "Positive serology for hepatitis B surface antigen (HBsAg)",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-31",
+    "id": "NCT02991118-25",
     "item": "8",
     "side": "refuse",
-    "expr": "hepatitis_b_now or (ask(\"hepatitis C antibodies were positive at Week -5 (Visit S1)\") and hepatitis_c_now)",
-    "label": "Hepatitis B or active hepatitis C",
+    "expr": "hepatitis_b_now or hepatitis_c_now",
+    "label": "Hepatitis B or C infection",
     "topic": "infection",
     "quotes": [
       {
@@ -629,23 +488,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-32",
-    "item": "8",
-    "side": "refuse",
-    "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2",
-    "label": "Liver enzymes ALT or AST high",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Alanine aminotransferase (ALT), aspartate aminotransferase (AST) ≥2 × ULN",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-33",
+    "id": "NCT02991118-26",
     "item": "8c",
     "side": "refuse",
     "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or (bilirubin_x_upper_limit >= 1.2 and not ask(\"Is your indirect (unconjugated) bilirubin consistent with Gilbert's disease, or do you have a history of Gilbert's disease?\"))",
@@ -665,7 +508,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-34",
+    "id": "NCT02991118-27",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Do you have any gastrointestinal conditions or have you had procedures (including weight loss surgery such as Lap-Band or gastric bypass) that may affect drug absorption?\")",
@@ -681,7 +524,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-35",
+    "id": "NCT02991118-28",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you have a hematologic or coagulation disorder?\")",
@@ -697,7 +540,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-36",
+    "id": "NCT02991118-29",
     "item": "10",
     "side": "refuse",
     "expr": "hemoglobin < 10.0",
@@ -713,7 +556,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-37",
+    "id": "NCT02991118-30",
     "item": "11",
     "side": "refuse",
     "expr": "(cancer_other_than_skin_ever and ask(\"Have you had active malignancy, or cancer requiring surgery, chemotherapy, or radiation in the past 5 years, other than cervical carcinoma in situ?\")) or (cancer_ever and ask(\"Have you had metastatic basal or squamous cell carcinoma of the skin active or treated in the past 5 years?\"))",
@@ -729,7 +572,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-38",
+    "id": "NCT02991118-31",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Is your creatine kinase (CK) greater than 3 times the upper limit of normal without recent trauma or strenuous physical activity, or above 3 times the upper limit on repeat testing?\")",
@@ -745,7 +588,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-39",
+    "id": "NCT02991118-32",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you had a history of drug, alcohol, or cocaine abuse within the last 2 years?\") or (ask(\"Have you had a history of amphetamine or amphetamine derivative abuse within the last 2 years?\") and not (ask(\"Are your amphetamine derivatives prescribed by and under the care of a health care practitioner?\") and judge(\"eligible after evaluation by the Investigator\")))",
@@ -761,11 +604,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-40",
+    "id": "NCT02991118-33",
     "item": "14",
     "side": "refuse",
-    "expr": "ask(\"Have you had a blood donation, blood transfusion, clinical study with multiple blood draws, major trauma, or surgery within the last 30 days?\")",
-    "label": "Recent blood loss, trauma, or surgery",
+    "expr": "ask(\"Within 30 days prior to randomization, did you have any of the following: blood donation, blood transfusion for any reason, participation in a clinical study with multiple blood draws, major trauma, or surgery with or without blood loss?\")",
+    "label": "Recent blood events, trauma, or surgery",
     "topic": "blood",
     "quotes": [
       {
@@ -774,90 +617,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT02991118-41",
-    "item": "14a",
-    "side": "refuse",
-    "expr": "ask(\"Did you donate blood within 30 days prior to randomization?\")",
-    "label": "Recent blood donation",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "Blood donation",
-        "page": 39
-      },
-      {
-        "text": "within 30 days prior to randomization",
-        "page": 39
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-42",
-    "item": "14b",
-    "side": "refuse",
-    "expr": "ask(\"Did you have a blood transfusion for any reason within 30 days prior to randomization?\")",
-    "label": "Recent blood transfusion",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "blood transfusion for any reason",
-        "page": 39
-      },
-      {
-        "text": "within 30 days prior to randomization",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-43",
-    "item": "14c",
-    "side": "refuse",
-    "expr": "ask(\"Did you participate in a clinical study with multiple blood draws within 30 days prior to randomization?\")",
-    "label": "Recent study with blood draws",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "participation in a clinical study with multiple blood draws",
-        "page": 39
-      },
-      {
-        "text": "within 30 days prior to randomization",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-44",
-    "item": "14d",
-    "side": "refuse",
-    "expr": "ask(\"Did you have major trauma within 30 days prior to randomization?\")",
-    "label": "Recent major trauma",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "major trauma",
-        "page": 39
-      },
-      {
-        "text": "within 30 days prior to randomization",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-45",
+    "id": "NCT02991118-34",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Have you used any experimental or investigational drugs within the last 30 days?\")",
@@ -873,7 +636,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-46",
+    "id": "NCT02991118-35",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you previously been enrolled in a clinical study of this study drug?\")",
@@ -889,11 +652,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-47",
-    "item": "17a",
+    "id": "NCT02991118-36",
+    "item": "17",
     "side": "refuse",
-    "expr": "ask(\"Are you using a systemic corticosteroid whose dose has not been stable for at least 4 weeks before Visit S1?\") or ask(\"Do you plan to start a systemic corticosteroid or change the dose of one during the study?\")",
-    "label": "New or changing systemic steroids",
+    "expr": "(on_steroid_pills and ask(\"Have you been on your oral corticosteroid for less than 4 weeks, or do you plan to change the dose during the study?\")) or ask(\"Have you recently started or changed a systemic corticosteroid (other than a stable dose for at least 4 weeks or topical steroids), or do you plan to start or change one during the study?\")",
+    "label": "New or changing steroid dose",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -901,7 +664,7 @@
         "page": 40
       },
       {
-        "text": "New or planned dose changes of systemic corticosteroids.  Stable doses (≥4 weeks before Visit S1) and topical steroids allowed.",
+        "text": "New or planned dose changes of systemic corticosteroids. Stable doses (≥4 weeks before Visit S1) and topical steroids allowed.",
         "page": 40
       }
     ],
@@ -909,7 +672,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-48",
+    "id": "NCT02991118-37",
     "item": "17",
     "side": "refuse",
     "expr": "takes(\"evaceptrapib\") or ask(\"Have you used evaceptrapib within the last 3 months or do you plan to use it during the study?\") or ask(\"Have you used any other CETP inhibitor within the last 2 years or do you plan to use one during the study?\")",
@@ -929,7 +692,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-49",
+    "id": "NCT02991118-38",
     "item": "17",
     "side": "refuse",
     "expr": "takes(\"mipomersen\") or ask(\"Have you used mipomersen within the last 6 months or do you plan to use it during the study?\")",
@@ -949,7 +712,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-50",
+    "id": "NCT02991118-39",
     "item": "17",
     "side": "refuse",
     "expr": "takes(\"lomitapide\") or ask(\"Have you used lomitapide within the last 3 months or do you plan to use it during the study?\")",
@@ -969,7 +732,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-51",
+    "id": "NCT02991118-40",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Have you had apheresis within the last 3 months or do you plan to have it during the study?\")",
@@ -989,7 +752,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-52",
+    "id": "NCT02991118-41",
     "item": "17",
     "side": "refuse",
     "expr": "(takes(\"simvastatin\") and ask(\"Is your simvastatin dose 40 mg/day or higher?\")) or ask(\"Have you taken simvastatin 40 mg/day or higher within the last 4 weeks, or do you plan to take it during the study?\")",
@@ -1009,7 +772,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-53",
+    "id": "NCT02991118-42",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Have you used any red yeast rice extract-containing products within the last 2 weeks, or do you plan to use them during the study?\")",
@@ -1029,7 +792,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-54",
+    "id": "NCT02991118-43",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you started or changed hormone replacement therapy within the last 6 weeks, or do you plan to start it during the study?\")",
@@ -1049,7 +812,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-55",
+    "id": "NCT02991118-44",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you started or changed thyroid replacement therapy within the last 6 weeks, or do you plan to start it during the study?\")",
@@ -1069,7 +832,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-56",
+    "id": "NCT02991118-45",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you started or changed diabetes medications within the last 4 weeks, or do you plan to start them during the study?\")",
@@ -1089,7 +852,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-57",
+    "id": "NCT02991118-46",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you started or changed obesity medication within the last 44 weeks, or do you plan to start it during the study?\")",
@@ -1109,7 +872,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-58",
+    "id": "NCT02991118-47",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Did you take less than 80% of planned doses of the single-blind placebo during the run-in period?\")",
@@ -1125,7 +888,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-59",
+    "id": "NCT02991118-48",
     "item": "20",
     "side": "refuse",
     "expr": "ask(\"Did you lack tolerance to the single-blind placebo during the run-in period?\")",
@@ -1141,7 +904,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-60",
+    "id": "NCT02991118-49",
     "item": "21",
     "side": "refuse",
     "expr": "judge(\"medical or situational finding that may compromise the patient's safety or ability to complete the study\")",
@@ -1157,7 +920,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-61",
+    "id": "NCT02991118-50",
     "item": "22",
     "side": "refuse",
     "expr": "ask(\"Are you an employee or contractor of the facility conducting the study, or a family member of the Principal Investigator, Co-Investigator, or Sponsor?\")",
@@ -1173,11 +936,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02991118-62",
+    "id": "NCT02991118-51",
     "item": "23",
     "side": "refuse",
     "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant within 30 days after the last dose of study drug?\")",
-    "label": "Pregnancy, breastfeeding, or pregnancy intention",
+    "label": "Pregnant, breastfeeding, or planning pregnancy",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -1189,39 +952,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02991118-63",
-    "item": "23b",
-    "side": "refuse",
-    "expr": "breastfeeding",
-    "label": "Breastfeeding",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
-        "page": 40
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-64",
-    "item": "23c",
-    "side": "refuse",
-    "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant within 30 days after the last dose of study drug?\")",
-    "label": "Pregnancy, breastfeeding, or intended pregnancy",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
-        "page": 40
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02991118-65",
+    "id": "NCT02991118-52",
     "item": "24",
     "side": "refuse",
     "expr": "ask(\"Have you ever enrolled in a study of an experimental siRNA inhibitor of PCSK9?\")",

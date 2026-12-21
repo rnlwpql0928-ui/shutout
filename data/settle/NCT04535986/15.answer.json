@@ -1,1 +1,20 @@
-{"why":"Reading 1 directly matches the diagnosed NYHA Class III/IV exclusion, while Reading 2 adds a redundant general heart-failure condition and omits diagnosis from its severity question.","rule":{"item":"10","side":"refuse","expr":"ask(\"Have you been diagnosed with New York Heart Association Class III or Class IV heart failure?\")","label":"Severe heart failure","topic":"heart","quotes":[{"text":"Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure.","page":58}]}}
+```json
+{
+  "why": "Alternative parts of a single exclusion criterion belong in one rule rather than being split into separate rules.",
+  "rules": [
+    {
+      "item": "22",
+      "side": "refuse",
+      "expr": "ask(\"Have you used an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer, or participated in a study treatment-free follow-up phase within 30 days prior to Screening?\")",
+      "label": "Recent experimental drug",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Use of an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer, and/or participation in a study treatment-free follow-up phase of a clinical study within 30 days prior to Screening.",
+          "page": 59
+        }
+      ]
+    }
+  ]
+}
+```

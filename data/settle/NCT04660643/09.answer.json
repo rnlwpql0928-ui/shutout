@@ -1,1 +1,20 @@
-{"why":"The exclusion is real, and Reading 2 correctly refuses current hepatitis B or C while asking about all other acute or chronic hepatitis.","rule":{"item":"23","side":"refuse","expr":"hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other acute or chronic hepatitis?\")","label":"Acute or chronic hepatitis","topic":"liver","quotes":[{"text":"Have acute or chronic hepatitis","page":36}]}}
+```json
+{
+  "why": "Reading 2 accurately separates active or untreated malignancy from remission under 5 years, preserving the exceptions and the clinical judgment required for clinical significance.",
+  "rules": [
+    {
+      "item": "26",
+      "side": "refuse",
+      "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
+      "label": "Active cancer or recent cancer remission",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

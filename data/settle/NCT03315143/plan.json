@@ -347,40 +347,6 @@
     },
     {
       "source": "a",
-      "a_index": 26,
-      "b_index": 21,
-      "rule": {
-        "item": "E 18",
-        "side": "refuse",
-        "expr": "judge(\"Severe cardiovascular, respiratory, hepatic, neurological, psychiatric, or other major systemic disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult\")",
-        "label": "Severe illness or short life expectancy",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Severe disease or short life expectancy making implementation of the protocol or",
-            "page": 48
-          },
-          {
-            "text": "interpretation of the study results difficult (CV disease",
-            "page": 48
-          },
-          {
-            "text": "respiratory, hepatic, neurological",
-            "page": 48
-          },
-          {
-            "text": "psychiatric",
-            "page": 48
-          },
-          {
-            "text": "other major systemic disease",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 27,
       "b_index": 24,
       "rule": {
@@ -498,630 +464,728 @@
     {
       "nn": "01",
       "why": "reading b failed check: 0 is absent from the quotes; the verdicts differ for 0.014 of people",
-      "a_index": 3,
-      "b_index": 3,
-      "a": {
-        "item": "I 04",
-        "side": "admit",
-        "expr": "(age >= 18 and count(heart_failure and ask(\"Were you hospitalized for heart failure during the previous 2 years?\"), ask(\"Is your heart ejection fraction 40% or less?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy by ECG or echocardiogram?\"), ask(\"Is your coronary artery calcium score 300 Agatston Units or higher on a CT scan?\"), ask(\"Is your NT-proBNP level 400 pg/mL or higher?\"), (male and ask(\"Is your high-sensitivity troponin T above 15.0 pg/mL?\")) or (not male and ask(\"Is your high-sensitivity troponin T above 10.0 pg/mL?\")), ask(\"Is your high-sensitivity C-reactive protein above 3 mg/L?\") and not judge(\"Investigator considers high-sensitivity C-reactive protein elevation to be due to an acute inflammatory condition\"), urine_albumin_ratio >= 300) >= 1) or (age >= 55 and count(bmi >= 35, on_statin and ask(\"Is your statin therapy at your maximally-tolerated dose?\") and (ldl > 130 or (male and hdl < 40) or (not male and hdl < 50)), (smoker_now and ask(\"Do you smoke an average of at least 1 cigarette per day?\")) or ask(\"Do you smoke an average of at least 1 pipe or cigar per day?\"), ask(\"Is your coronary artery calcium score above 100 and below 300 Agatston Units on a CT scan?\"), urine_albumin_ratio >= 30 and urine_albumin_ratio < 300, systolic_bp > 140 and diastolic_bp > 90 and blood_pressure_drug_kinds >= 1, ask(\"Did a first-degree male relative under 55 or female relative under 65 have a heart attack or coronary revascularization procedure?\")) >= 2)",
-        "label": "Adult with heart risk factors",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Age ≥18 years with at least 1 (one) of the major CV risk factors listed below OR",
-            "page": 45
-          },
-          {
-            "text": "In the absence of a major CV risk factor, age ≥55 years with at least 2 (two) of the",
-            "page": 45
-          },
-          {
-            "text": "minor CV risk factors listed below",
-            "page": 45
-          },
-          {
-            "text": "A) Hospitalization for HF during previous 2 years",
-            "page": 45
-          },
-          {
-            "text": "B) Ejection Fraction (EF) ≤40%",
-            "page": 45
-          },
-          {
-            "text": "C) Diagnosis of left ventricular hypertrophy",
-            "page": 45
-          },
-          {
-            "text": "By either electrocardiogram (ECG) or echocardiogram",
-            "page": 45
-          },
-          {
-            "text": "D) Coronary artery calcium (CAC) score ≥300 Agatston Units",
-            "page": 45
-          },
-          {
-            "text": "Documented by coronary artery CT scan",
-            "page": 45
-          },
-          {
-            "text": "E) N-terminal pro-B-type natriuretic peptide ≥400 pg/mL (47 pmol/L)",
-            "page": 46
-          },
-          {
-            "text": "F) High-sensitivity troponin T >15.0 pg/mL (0.015 µg/L) for men and >10.0 pg/mL",
-            "page": 46
-          },
-          {
-            "text": "(0.010 µg/L) for women",
-            "page": 46
-          },
-          {
-            "text": "G) High-sensitivity C-reactive protein >3 mg/L (28.6 nmol/L)",
-            "page": 46
-          },
-          {
-            "text": "if the Investigator does not consider the",
-            "page": 46
-          },
-          {
-            "text": "elevation to be due to an acute inflammatory condition (eg, acute infection)",
-            "page": 46
-          },
-          {
-            "text": "H) Urinary albumin-to-creatinine ratio ≥300 mg/g (34 mg/mmol)",
-            "page": 46
-          },
-          {
-            "text": "I) Body mass index (BMI) ≥35 kg/m2 at Screening",
-            "page": 46
-          },
-          {
-            "text": "J) Dyslipidemia despite maximally-tolerated statin therapy:",
-            "page": 46
-          },
-          {
-            "text": "Low-density lipoprotein cholesterol >130 mg/dL (>3.36 mmol/L)",
-            "page": 46
-          },
-          {
-            "text": "High-density lipoprotein cholesterol <40 mg/dL (<1.03 mmol/L) for men or",
-            "page": 46
-          },
-          {
-            "text": "<50 mg/dL (<1.29 mmol/L) for women",
-            "page": 46
-          },
-          {
-            "text": "K) Currently smoking tobacco",
-            "page": 46
-          },
-          {
-            "text": "Consumes an average of at least 1 cigarette, pipe, or cigar per day, at Screening",
-            "page": 46
-          },
-          {
-            "text": "L) Coronary artery calcium score >100 and <300 Agatston Units",
-            "page": 46
-          },
-          {
-            "text": "Documented by coronary artery CT scan",
-            "page": 46
-          },
-          {
-            "text": "M) Urinary albumin-to-creatinine ratio ≥30 mg/g and <300 mg/g (3 and 34 mg/mmol)",
-            "page": 46
-          },
-          {
-            "text": "N) Systolic Blood Pressure >140 mmHg and DBP >90 mmHg despite antihypertensive",
-            "page": 46
-          },
-          {
-            "text": "therapy at the Screening Visit",
-            "page": 46
-          },
-          {
-            "text": "O) Family history of premature coronary heart disease (defined as MI or coronary",
-            "page": 46
-          },
-          {
-            "text": "revascularization procedure) in a first degree relative",
-            "page": 46
-          },
-          {
-            "text": "In a male relative <55 years or in a female relative <65 years",
-            "page": 46
-          }
-        ]
-      },
-      "b": {
-        "item": "I 04",
-        "side": "admit",
-        "expr": "(age >= 18 and count(ask(\"Were you in hospital for heart failure in the past 2 years?\"), ask(\"Was your ejection fraction 40% or lower on an imaging scan in the past year?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy on an ECG or echocardiogram?\"), ask(\"Was your coronary artery calcium score 300 Agatston units or higher?\"), ask(\"Was your NT-proBNP 400 pg/mL or higher at screening?\"), (male and ask(\"Was your high-sensitivity troponin T above 15.0 pg/mL at screening?\")) or (not male and ask(\"Was your high-sensitivity troponin T above 10.0 pg/mL at screening?\")), ask(\"Was your high-sensitivity C-reactive protein above 3 mg/L at screening?\"), urine_albumin_ratio >= 300) >= 1) or (age >= 55 and count(ask(\"Were you in hospital for heart failure in the past 2 years?\"), ask(\"Was your ejection fraction 40% or lower on an imaging scan in the past year?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy on an ECG or echocardiogram?\"), ask(\"Was your coronary artery calcium score 300 Agatston units or higher?\"), ask(\"Was your NT-proBNP 400 pg/mL or higher at screening?\"), (male and ask(\"Was your high-sensitivity troponin T above 15.0 pg/mL at screening?\")) or (not male and ask(\"Was your high-sensitivity troponin T above 10.0 pg/mL at screening?\")), ask(\"Was your high-sensitivity C-reactive protein above 3 mg/L at screening?\"), urine_albumin_ratio >= 300) == 0 and count(bmi >= 35, on_statin and (ldl > 130 or (male and hdl < 40) or (not male and hdl < 50)), smoker_now and ask(\"Do you smoke at least 1 cigarette, pipe or cigar a day?\"), ask(\"Was your coronary artery calcium score above 100 and below 300 Agatston units?\"), urine_albumin_ratio >= 30 and urine_albumin_ratio < 300, systolic_bp > 140 and diastolic_bp > 90 and blood_pressure_drug_kinds >= 1, ask(\"Did a first-degree relative have a heart attack or coronary revascularization, a male relative before age 55 or a female relative before age 65?\")) >= 2)",
-        "label": "Age plus heart risk factors",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Age ≥18 years with at least 1 (one) of the major CV risk factors listed below OR",
-            "page": 45
-          },
-          {
-            "text": "In the absence of a major CV risk factor, age ≥55 years with at least 2 (two) of the minor CV risk factors listed below",
-            "page": 45
-          },
-          {
-            "text": "Hospitalization for HF during previous 2 years",
-            "page": 45
-          },
-          {
-            "text": "Ejection Fraction (EF) ≤40% Documented within the past year by previous imaging modality",
-            "page": 45
-          },
-          {
-            "text": "Diagnosis of left ventricular hypertrophy By either electrocardiogram (ECG) or echocardiogram",
-            "page": 45
-          },
-          {
-            "text": "Coronary artery calcium (CAC) score ≥300 Agatston Units",
-            "page": 45
-          },
-          {
-            "text": "N-terminal pro-B-type natriuretic peptide ≥400 pg/mL (47 pmol/L)",
-            "page": 46
-          },
-          {
-            "text": "High-sensitivity troponin T >15.0 pg/mL (0.015 µg/L) for men and >10.0 pg/mL (0.010 µg/L) for women",
-            "page": 46
-          },
-          {
-            "text": "High-sensitivity C-reactive protein >3 mg/L (28.6 nmol/L)",
-            "page": 46
-          },
-          {
-            "text": "Urinary albumin-to-creatinine ratio ≥300 mg/g (34 mg/mmol)",
-            "page": 46
-          },
-          {
-            "text": "Body mass index (BMI) ≥35 kg/m2 at Screening",
-            "page": 46
-          },
-          {
-            "text": "Dyslipidemia despite maximally-tolerated statin therapy:",
-            "page": 46
-          },
-          {
-            "text": "Low-density lipoprotein cholesterol >130 mg/dL (>3.36 mmol/L)",
-            "page": 46
-          },
-          {
-            "text": "High-density lipoprotein cholesterol <40 mg/dL (<1.03 mmol/L) for men or <50 mg/dL (<1.29 mmol/L) for women",
-            "page": 46
-          },
-          {
-            "text": "Currently smoking tobacco Consumes an average of at least 1 cigarette, pipe, or cigar per day, at Screening",
-            "page": 46
-          },
-          {
-            "text": "Coronary artery calcium score >100 and <300 Agatston Units",
-            "page": 46
-          },
-          {
-            "text": "Urinary albumin-to-creatinine ratio ≥30 mg/g and <300 mg/g (3 and 34 mg/mmol)",
-            "page": 46
-          },
-          {
-            "text": "Systolic Blood Pressure >140 mmHg and DBP >90 mmHg despite antihypertensive therapy at the Screening Visit",
-            "page": 46
-          },
-          {
-            "text": "Family history of premature coronary heart disease (defined as MI or coronary revascularization procedure) in a first degree relative In a male relative <55 years or in a female relative <65 years",
-            "page": 46
-          }
-        ]
-      }
+      "a_index": [
+        3
+      ],
+      "b_index": [
+        3
+      ],
+      "a": [
+        {
+          "item": "I 04",
+          "side": "admit",
+          "expr": "(age >= 18 and count(heart_failure and ask(\"Were you hospitalized for heart failure during the previous 2 years?\"), ask(\"Is your heart ejection fraction 40% or less?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy by ECG or echocardiogram?\"), ask(\"Is your coronary artery calcium score 300 Agatston Units or higher on a CT scan?\"), ask(\"Is your NT-proBNP level 400 pg/mL or higher?\"), (male and ask(\"Is your high-sensitivity troponin T above 15.0 pg/mL?\")) or (not male and ask(\"Is your high-sensitivity troponin T above 10.0 pg/mL?\")), ask(\"Is your high-sensitivity C-reactive protein above 3 mg/L?\") and not judge(\"Investigator considers high-sensitivity C-reactive protein elevation to be due to an acute inflammatory condition\"), urine_albumin_ratio >= 300) >= 1) or (age >= 55 and count(bmi >= 35, on_statin and ask(\"Is your statin therapy at your maximally-tolerated dose?\") and (ldl > 130 or (male and hdl < 40) or (not male and hdl < 50)), (smoker_now and ask(\"Do you smoke an average of at least 1 cigarette per day?\")) or ask(\"Do you smoke an average of at least 1 pipe or cigar per day?\"), ask(\"Is your coronary artery calcium score above 100 and below 300 Agatston Units on a CT scan?\"), urine_albumin_ratio >= 30 and urine_albumin_ratio < 300, systolic_bp > 140 and diastolic_bp > 90 and blood_pressure_drug_kinds >= 1, ask(\"Did a first-degree male relative under 55 or female relative under 65 have a heart attack or coronary revascularization procedure?\")) >= 2)",
+          "label": "Adult with heart risk factors",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Age ≥18 years with at least 1 (one) of the major CV risk factors listed below OR",
+              "page": 45
+            },
+            {
+              "text": "In the absence of a major CV risk factor, age ≥55 years with at least 2 (two) of the",
+              "page": 45
+            },
+            {
+              "text": "minor CV risk factors listed below",
+              "page": 45
+            },
+            {
+              "text": "A) Hospitalization for HF during previous 2 years",
+              "page": 45
+            },
+            {
+              "text": "B) Ejection Fraction (EF) ≤40%",
+              "page": 45
+            },
+            {
+              "text": "C) Diagnosis of left ventricular hypertrophy",
+              "page": 45
+            },
+            {
+              "text": "By either electrocardiogram (ECG) or echocardiogram",
+              "page": 45
+            },
+            {
+              "text": "D) Coronary artery calcium (CAC) score ≥300 Agatston Units",
+              "page": 45
+            },
+            {
+              "text": "Documented by coronary artery CT scan",
+              "page": 45
+            },
+            {
+              "text": "E) N-terminal pro-B-type natriuretic peptide ≥400 pg/mL (47 pmol/L)",
+              "page": 46
+            },
+            {
+              "text": "F) High-sensitivity troponin T >15.0 pg/mL (0.015 µg/L) for men and >10.0 pg/mL",
+              "page": 46
+            },
+            {
+              "text": "(0.010 µg/L) for women",
+              "page": 46
+            },
+            {
+              "text": "G) High-sensitivity C-reactive protein >3 mg/L (28.6 nmol/L)",
+              "page": 46
+            },
+            {
+              "text": "if the Investigator does not consider the",
+              "page": 46
+            },
+            {
+              "text": "elevation to be due to an acute inflammatory condition (eg, acute infection)",
+              "page": 46
+            },
+            {
+              "text": "H) Urinary albumin-to-creatinine ratio ≥300 mg/g (34 mg/mmol)",
+              "page": 46
+            },
+            {
+              "text": "I) Body mass index (BMI) ≥35 kg/m2 at Screening",
+              "page": 46
+            },
+            {
+              "text": "J) Dyslipidemia despite maximally-tolerated statin therapy:",
+              "page": 46
+            },
+            {
+              "text": "Low-density lipoprotein cholesterol >130 mg/dL (>3.36 mmol/L)",
+              "page": 46
+            },
+            {
+              "text": "High-density lipoprotein cholesterol <40 mg/dL (<1.03 mmol/L) for men or",
+              "page": 46
+            },
+            {
+              "text": "<50 mg/dL (<1.29 mmol/L) for women",
+              "page": 46
+            },
+            {
+              "text": "K) Currently smoking tobacco",
+              "page": 46
+            },
+            {
+              "text": "Consumes an average of at least 1 cigarette, pipe, or cigar per day, at Screening",
+              "page": 46
+            },
+            {
+              "text": "L) Coronary artery calcium score >100 and <300 Agatston Units",
+              "page": 46
+            },
+            {
+              "text": "Documented by coronary artery CT scan",
+              "page": 46
+            },
+            {
+              "text": "M) Urinary albumin-to-creatinine ratio ≥30 mg/g and <300 mg/g (3 and 34 mg/mmol)",
+              "page": 46
+            },
+            {
+              "text": "N) Systolic Blood Pressure >140 mmHg and DBP >90 mmHg despite antihypertensive",
+              "page": 46
+            },
+            {
+              "text": "therapy at the Screening Visit",
+              "page": 46
+            },
+            {
+              "text": "O) Family history of premature coronary heart disease (defined as MI or coronary",
+              "page": 46
+            },
+            {
+              "text": "revascularization procedure) in a first degree relative",
+              "page": 46
+            },
+            {
+              "text": "In a male relative <55 years or in a female relative <65 years",
+              "page": 46
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "I 04",
+          "side": "admit",
+          "expr": "(age >= 18 and count(ask(\"Were you in hospital for heart failure in the past 2 years?\"), ask(\"Was your ejection fraction 40% or lower on an imaging scan in the past year?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy on an ECG or echocardiogram?\"), ask(\"Was your coronary artery calcium score 300 Agatston units or higher?\"), ask(\"Was your NT-proBNP 400 pg/mL or higher at screening?\"), (male and ask(\"Was your high-sensitivity troponin T above 15.0 pg/mL at screening?\")) or (not male and ask(\"Was your high-sensitivity troponin T above 10.0 pg/mL at screening?\")), ask(\"Was your high-sensitivity C-reactive protein above 3 mg/L at screening?\"), urine_albumin_ratio >= 300) >= 1) or (age >= 55 and count(ask(\"Were you in hospital for heart failure in the past 2 years?\"), ask(\"Was your ejection fraction 40% or lower on an imaging scan in the past year?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy on an ECG or echocardiogram?\"), ask(\"Was your coronary artery calcium score 300 Agatston units or higher?\"), ask(\"Was your NT-proBNP 400 pg/mL or higher at screening?\"), (male and ask(\"Was your high-sensitivity troponin T above 15.0 pg/mL at screening?\")) or (not male and ask(\"Was your high-sensitivity troponin T above 10.0 pg/mL at screening?\")), ask(\"Was your high-sensitivity C-reactive protein above 3 mg/L at screening?\"), urine_albumin_ratio >= 300) == 0 and count(bmi >= 35, on_statin and (ldl > 130 or (male and hdl < 40) or (not male and hdl < 50)), smoker_now and ask(\"Do you smoke at least 1 cigarette, pipe or cigar a day?\"), ask(\"Was your coronary artery calcium score above 100 and below 300 Agatston units?\"), urine_albumin_ratio >= 30 and urine_albumin_ratio < 300, systolic_bp > 140 and diastolic_bp > 90 and blood_pressure_drug_kinds >= 1, ask(\"Did a first-degree relative have a heart attack or coronary revascularization, a male relative before age 55 or a female relative before age 65?\")) >= 2)",
+          "label": "Age plus heart risk factors",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Age ≥18 years with at least 1 (one) of the major CV risk factors listed below OR",
+              "page": 45
+            },
+            {
+              "text": "In the absence of a major CV risk factor, age ≥55 years with at least 2 (two) of the minor CV risk factors listed below",
+              "page": 45
+            },
+            {
+              "text": "Hospitalization for HF during previous 2 years",
+              "page": 45
+            },
+            {
+              "text": "Ejection Fraction (EF) ≤40% Documented within the past year by previous imaging modality",
+              "page": 45
+            },
+            {
+              "text": "Diagnosis of left ventricular hypertrophy By either electrocardiogram (ECG) or echocardiogram",
+              "page": 45
+            },
+            {
+              "text": "Coronary artery calcium (CAC) score ≥300 Agatston Units",
+              "page": 45
+            },
+            {
+              "text": "N-terminal pro-B-type natriuretic peptide ≥400 pg/mL (47 pmol/L)",
+              "page": 46
+            },
+            {
+              "text": "High-sensitivity troponin T >15.0 pg/mL (0.015 µg/L) for men and >10.0 pg/mL (0.010 µg/L) for women",
+              "page": 46
+            },
+            {
+              "text": "High-sensitivity C-reactive protein >3 mg/L (28.6 nmol/L)",
+              "page": 46
+            },
+            {
+              "text": "Urinary albumin-to-creatinine ratio ≥300 mg/g (34 mg/mmol)",
+              "page": 46
+            },
+            {
+              "text": "Body mass index (BMI) ≥35 kg/m2 at Screening",
+              "page": 46
+            },
+            {
+              "text": "Dyslipidemia despite maximally-tolerated statin therapy:",
+              "page": 46
+            },
+            {
+              "text": "Low-density lipoprotein cholesterol >130 mg/dL (>3.36 mmol/L)",
+              "page": 46
+            },
+            {
+              "text": "High-density lipoprotein cholesterol <40 mg/dL (<1.03 mmol/L) for men or <50 mg/dL (<1.29 mmol/L) for women",
+              "page": 46
+            },
+            {
+              "text": "Currently smoking tobacco Consumes an average of at least 1 cigarette, pipe, or cigar per day, at Screening",
+              "page": 46
+            },
+            {
+              "text": "Coronary artery calcium score >100 and <300 Agatston Units",
+              "page": 46
+            },
+            {
+              "text": "Urinary albumin-to-creatinine ratio ≥30 mg/g and <300 mg/g (3 and 34 mg/mmol)",
+              "page": 46
+            },
+            {
+              "text": "Systolic Blood Pressure >140 mmHg and DBP >90 mmHg despite antihypertensive therapy at the Screening Visit",
+              "page": 46
+            },
+            {
+              "text": "Family history of premature coronary heart disease (defined as MI or coronary revascularization procedure) in a first degree relative In a male relative <55 years or in a female relative <65 years",
+              "page": 46
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.999 of people",
-      "a_index": 7,
-      "b_index": 7,
-      "a": {
-        "item": "E 04",
-        "side": "refuse",
-        "expr": "on_sglt2 or ask(\"Have you taken any SGLT2 inhibitor within 1 month prior to Screening?\")",
-        "label": "Recent or current SGLT2 inhibitor",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and",
-            "page": 47
-          },
-          {
-            "text": "Randomization",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "E 04",
-        "side": "refuse",
-        "expr": "on_sglt2 and ask(\"Did you take an SGLT2 inhibitor within 1 month before screening or between screening and randomization?\")",
-        "label": "Recent SGLT2 inhibitor",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and Randomization",
-            "page": 47
-          }
-        ]
-      }
+      "a_index": [
+        7
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "E 04",
+          "side": "refuse",
+          "expr": "on_sglt2 or ask(\"Have you taken any SGLT2 inhibitor within 1 month prior to Screening?\")",
+          "label": "Recent or current SGLT2 inhibitor",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and",
+              "page": 47
+            },
+            {
+              "text": "Randomization",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 04",
+          "side": "refuse",
+          "expr": "on_sglt2 and ask(\"Did you take an SGLT2 inhibitor within 1 month before screening or between screening and randomization?\")",
+          "label": "Recent SGLT2 inhibitor",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and Randomization",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 0.890 of people",
-      "a_index": 5,
-      "b_index": 5,
-      "a": {
-        "item": "E 02",
-        "side": "refuse",
-        "expr": "judge(\"Antihyperglycemic treatment has not been stable in the 12 weeks prior to Screening or between Screening and Randomization\")",
-        "label": "Unstable diabetes treatment",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Antihyperglycemic treatment (if applicable) has not been stable in the 12 weeks prior to",
-            "page": 47
-          },
-          {
-            "text": "Screening or between Screening and Randomization, in the opinion of the Investigator",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "E 02",
-        "side": "refuse",
-        "expr": "on_any_diabetes_drug and judge(\"In the investigator's opinion, has the patient's blood sugar treatment not been stable in the 12 weeks before screening or between screening and randomization?\")",
-        "label": "Diabetes treatment not stable",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Antihyperglycemic treatment (if applicable) has not been stable in the 12 weeks prior to Screening or between Screening and Randomization, in the opinion of the Investigator",
-            "page": 47
-          }
-        ]
-      }
+      "a_index": [
+        5
+      ],
+      "b_index": [
+        5
+      ],
+      "a": [
+        {
+          "item": "E 02",
+          "side": "refuse",
+          "expr": "judge(\"Antihyperglycemic treatment has not been stable in the 12 weeks prior to Screening or between Screening and Randomization\")",
+          "label": "Unstable diabetes treatment",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Antihyperglycemic treatment (if applicable) has not been stable in the 12 weeks prior to",
+              "page": 47
+            },
+            {
+              "text": "Screening or between Screening and Randomization, in the opinion of the Investigator",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 02",
+          "side": "refuse",
+          "expr": "on_any_diabetes_drug and judge(\"In the investigator's opinion, has the patient's blood sugar treatment not been stable in the 12 weeks before screening or between screening and randomization?\")",
+          "label": "Diabetes treatment not stable",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Antihyperglycemic treatment (if applicable) has not been stable in the 12 weeks prior to Screening or between Screening and Randomization, in the opinion of the Investigator",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.973 of people",
-      "a_index": 12,
-      "b_index": 12,
-      "a": {
-        "item": "E 09",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Do you require an LV assist device, intra-aortic balloon pump, or any type of mechanical heart support?\")",
-        "label": "Heart failure requiring mechanical support",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "End-stage HF: requiring LV assist device, intra-aortic balloon pump (IABP), or any type of",
-            "page": 47
-          },
-          {
-            "text": "mechanical support at the time of Screening",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "E 09",
-        "side": "refuse",
-        "expr": "ask(\"Are you on a left ventricular assist device, intra-aortic balloon pump or other mechanical support for heart failure?\")",
-        "label": "Heart failure needing machines",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "End-stage HF: requiring LV assist device, intra-aortic balloon pump (IABP), or any type of mechanical support at the time of Screening",
-            "page": 47
-          }
-        ]
-      }
+      "a_index": [
+        12
+      ],
+      "b_index": [
+        12
+      ],
+      "a": [
+        {
+          "item": "E 09",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Do you require an LV assist device, intra-aortic balloon pump, or any type of mechanical heart support?\")",
+          "label": "Heart failure requiring mechanical support",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "End-stage HF: requiring LV assist device, intra-aortic balloon pump (IABP), or any type of",
+              "page": 47
+            },
+            {
+              "text": "mechanical support at the time of Screening",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 09",
+          "side": "refuse",
+          "expr": "ask(\"Are you on a left ventricular assist device, intra-aortic balloon pump or other mechanical support for heart failure?\")",
+          "label": "Heart failure needing machines",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "End-stage HF: requiring LV assist device, intra-aortic balloon pump (IABP), or any type of mechanical support at the time of Screening",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
       "why": "the verdicts differ for 0.005 of people",
-      "a_index": 16,
-      "b_index": 16,
-      "a": {
-        "item": "E 13",
-        "side": "refuse",
-        "expr": "takes(\"trimethoprim\", \"cimetidine\", \"probenecid\", \"ketoconazole\") or ask(\"Have you taken trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, ketoconazole, or any other serum creatinine-altering drug (excluding diuretics) within 30 days before Screening?\")",
-        "label": "Recent creatinine-altering drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Serum creatinine altering drugs ≤30 days before Screening, or between Screening and",
-            "page": 47
-          },
-          {
-            "text": "Randomization (trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides,",
-            "page": 47
-          },
-          {
-            "text": "ketoconazole). Please note that diuretics are allowed within 30 days of Screening",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "E 13",
-        "side": "refuse",
-        "expr": "(takes(\"trimethoprim\", \"cimetidine\", \"probenecid\", \"ketoconazole\") and ask(\"Did you take one of these within 30 days before screening or between screening and randomization?\")) or ask(\"Have you taken a cephalosporin or aminoglycoside antibiotic within 30 days before screening or between screening and randomization?\")",
-        "label": "Creatinine-raising drugs recently",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Serum creatinine altering drugs ≤30 days before Screening, or between Screening and Randomization (trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, ketoconazole).",
-            "page": 47
-          }
-        ]
-      }
+      "a_index": [
+        16
+      ],
+      "b_index": [
+        16
+      ],
+      "a": [
+        {
+          "item": "E 13",
+          "side": "refuse",
+          "expr": "takes(\"trimethoprim\", \"cimetidine\", \"probenecid\", \"ketoconazole\") or ask(\"Have you taken trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, ketoconazole, or any other serum creatinine-altering drug (excluding diuretics) within 30 days before Screening?\")",
+          "label": "Recent creatinine-altering drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Serum creatinine altering drugs ≤30 days before Screening, or between Screening and",
+              "page": 47
+            },
+            {
+              "text": "Randomization (trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides,",
+              "page": 47
+            },
+            {
+              "text": "ketoconazole). Please note that diuretics are allowed within 30 days of Screening",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 13",
+          "side": "refuse",
+          "expr": "(takes(\"trimethoprim\", \"cimetidine\", \"probenecid\", \"ketoconazole\") and ask(\"Did you take one of these within 30 days before screening or between screening and randomization?\")) or ask(\"Have you taken a cephalosporin or aminoglycoside antibiotic within 30 days before screening or between screening and randomization?\")",
+          "label": "Creatinine-raising drugs recently",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Serum creatinine altering drugs ≤30 days before Screening, or between Screening and Randomization (trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, ketoconazole).",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
       "why": "the verdicts differ for 0.982 of people",
-      "a_index": 18,
-      "b_index": 18,
-      "a": {
-        "item": "E 15",
-        "side": "refuse",
-        "expr": "(on_steroid_pills and ask(\"Have you taken oral corticosteroids for more than 10 consecutive days within 3 months prior to Screening?\")) or ask(\"Have you used any other systemic glucocorticoids (excluding topical or inhaled forms) for more than 10 consecutive days within 3 months prior to Screening?\")",
-        "label": "Recent systemic steroid use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Use of systemic glucocorticoids (excluding topical application or inhaled forms) for more",
-            "page": 48
-          },
-          {
-            "text": "than 10 consecutive days within 3 months prior to Screening Visit or for more than",
-            "page": 48
-          },
-          {
-            "text": "10 consecutive days between Screening and randomization",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "E 15",
-        "side": "refuse",
-        "expr": "on_steroid_pills and ask(\"Did you take oral steroids for more than 10 days in a row within 3 months before screening or between screening and randomization?\")",
-        "label": "Long course of steroid pills",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Use of systemic glucocorticoids (excluding topical application or inhaled forms) for more than 10 consecutive days within 3 months prior to Screening Visit or for more than 10 consecutive days between Screening and randomization",
-            "page": 48
-          }
-        ]
-      }
+      "a_index": [
+        18
+      ],
+      "b_index": [
+        18
+      ],
+      "a": [
+        {
+          "item": "E 15",
+          "side": "refuse",
+          "expr": "(on_steroid_pills and ask(\"Have you taken oral corticosteroids for more than 10 consecutive days within 3 months prior to Screening?\")) or ask(\"Have you used any other systemic glucocorticoids (excluding topical or inhaled forms) for more than 10 consecutive days within 3 months prior to Screening?\")",
+          "label": "Recent systemic steroid use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Use of systemic glucocorticoids (excluding topical application or inhaled forms) for more",
+              "page": 48
+            },
+            {
+              "text": "than 10 consecutive days within 3 months prior to Screening Visit or for more than",
+              "page": 48
+            },
+            {
+              "text": "10 consecutive days between Screening and randomization",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 15",
+          "side": "refuse",
+          "expr": "on_steroid_pills and ask(\"Did you take oral steroids for more than 10 days in a row within 3 months before screening or between screening and randomization?\")",
+          "label": "Long course of steroid pills",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Use of systemic glucocorticoids (excluding topical application or inhaled forms) for more than 10 consecutive days within 3 months prior to Screening Visit or for more than 10 consecutive days between Screening and randomization",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 21,
-      "b_index": null,
-      "a": {
-        "item": "E 18",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association class IV?\")",
-        "label": "Class IV congestive heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "including congestive HF New",
-            "page": 48
-          },
-          {
-            "text": "York Heart Association IV",
-            "page": 48
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 3 rules no pair used",
+      "a_index": [
+        21,
+        24,
+        25,
+        26
+      ],
+      "b_index": [
+        21
+      ],
+      "a": [
+        {
+          "item": "E 18",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association class IV?\")",
+          "label": "Class IV congestive heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "including congestive HF New",
+              "page": 48
+            },
+            {
+              "text": "York Heart Association IV",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "item": "E 18",
+          "side": "refuse",
+          "expr": "ask(\"Do you have any disease with evidence of malabsorption?\")",
+          "label": "Disease with malabsorption",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "any diseases with evidence of malabsorption",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "item": "E 18",
+          "side": "refuse",
+          "expr": "vague(\"severe anemia\")",
+          "label": "Severe anemia",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "severe anemia",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "item": "E 18",
+          "side": "refuse",
+          "expr": "judge(\"Severe cardiovascular, respiratory, hepatic, neurological, psychiatric, or other major systemic disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult\")",
+          "label": "Severe illness or short life expectancy",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Severe disease or short life expectancy making implementation of the protocol or",
+              "page": 48
+            },
+            {
+              "text": "interpretation of the study results difficult (CV disease",
+              "page": 48
+            },
+            {
+              "text": "respiratory, hepatic, neurological",
+              "page": 48
+            },
+            {
+              "text": "psychiatric",
+              "page": 48
+            },
+            {
+              "text": "other major systemic disease",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 18",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator's opinion, does the patient have a severe disease or short life expectancy that would make carrying out the protocol or interpreting the study results difficult?\")",
+          "label": "Severe disease, short life",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Severe disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult (CV disease [including congestive HF New York Heart Association IV], respiratory, hepatic, neurological [including stroke in 3 months prior to Screening], psychiatric, or active malignant tumor [except for non-melanoma skin cancers, which are not exclusionary] or other major systemic disease [including any diseases with evidence of malabsorption or severe anemia])",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 24,
-      "b_index": null,
-      "a": {
-        "item": "E 18",
-        "side": "refuse",
-        "expr": "ask(\"Do you have any disease with evidence of malabsorption?\")",
-        "label": "Disease with malabsorption",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "any diseases with evidence of malabsorption",
-            "page": 48
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.041 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        30
+      ],
+      "b_index": [
+        27,
+        28
+      ],
+      "a": [
+        {
+          "item": "E 22",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding",
+          "label": "Pregnant or breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant (demonstrated by serum pregnancy test at Screening) or breastfeeding women",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 22",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant (demonstrated by serum pregnancy test at Screening)",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "item": "E 22",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "or breastfeeding women",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 25,
-      "b_index": null,
-      "a": {
-        "item": "E 18",
-        "side": "refuse",
-        "expr": "vague(\"severe anemia\")",
-        "label": "Severe anemia",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "severe anemia",
-            "page": 48
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.281 of people",
+      "a_index": [
+        31
+      ],
+      "b_index": [
+        29
+      ],
+      "a": [
+        {
+          "item": "E 23",
+          "side": "refuse",
+          "expr": "not male and not past_menopause and (not promise(\"Use a highly-effective method of birth control during the study treatment period and follow-up period\") or not promise(\"Be tested for pregnancy during the study\") or ask(\"Are you unable to be tested for pregnancy during the study?\"))",
+          "label": "No birth control or pregnancy tests",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential (WOCBP) not willing to use a highly-effective method(s)",
+              "page": 48
+            },
+            {
+              "text": "of birth control during the study treatment period and the follow-up period or who are",
+              "page": 48
+            },
+            {
+              "text": "unwilling or unable to be tested for pregnancy (see contraceptive guidance in",
+              "page": 48
+            },
+            {
+              "text": "Appendix A), during the study",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 23",
+          "side": "refuse",
+          "expr": "not male and not past_menopause and (not promise(\"Use a highly effective method of birth control during the study treatment and follow-up periods\") or not promise(\"Be tested for pregnancy during the study\"))",
+          "label": "No birth control or pregnancy test",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential (WOCBP) not willing to use a highly-effective method(s) of birth control during the study treatment period and the follow-up period or who are unwilling or unable to be tested for pregnancy",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "the verdicts differ for 0.041 of people",
-      "a_index": 30,
-      "b_index": 27,
-      "a": {
-        "item": "E 22",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding",
-        "label": "Pregnant or breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant (demonstrated by serum pregnancy test at Screening) or breastfeeding women",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "E 22",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant (demonstrated by serum pregnancy test at Screening)",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "11",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 28,
-      "a": null,
-      "b": {
-        "item": "E 22",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "or breastfeeding women",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "the verdicts differ for 0.281 of people",
-      "a_index": 31,
-      "b_index": 29,
-      "a": {
-        "item": "E 23",
-        "side": "refuse",
-        "expr": "not male and not past_menopause and (not promise(\"Use a highly-effective method of birth control during the study treatment period and follow-up period\") or not promise(\"Be tested for pregnancy during the study\") or ask(\"Are you unable to be tested for pregnancy during the study?\"))",
-        "label": "No birth control or pregnancy tests",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential (WOCBP) not willing to use a highly-effective method(s)",
-            "page": 48
-          },
-          {
-            "text": "of birth control during the study treatment period and the follow-up period or who are",
-            "page": 48
-          },
-          {
-            "text": "unwilling or unable to be tested for pregnancy (see contraceptive guidance in",
-            "page": 48
-          },
-          {
-            "text": "Appendix A), during the study",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "E 23",
-        "side": "refuse",
-        "expr": "not male and not past_menopause and (not promise(\"Use a highly effective method of birth control during the study treatment and follow-up periods\") or not promise(\"Be tested for pregnancy during the study\"))",
-        "label": "No birth control or pregnancy test",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential (WOCBP) not willing to use a highly-effective method(s) of birth control during the study treatment period and the follow-up period or who are unwilling or unable to be tested for pregnancy",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "13",
-      "why": "the verdicts differ for 0.004 of people",
-      "a_index": 32,
-      "b_index": 30,
-      "a": {
-        "item": "E 24",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
-        "label": "ALT or AST above 3x limit",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the",
-            "page": 48
-          },
-          {
-            "text": "upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "E 24",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit > 3",
-        "label": "ALT above 3 times normal",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 31,
-      "a": null,
-      "b": {
-        "item": "E 24",
-        "side": "refuse",
-        "expr": "ast_x_upper_limit > 3",
-        "label": "AST above 3 times normal",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
-            "page": 48
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.004 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        32
+      ],
+      "b_index": [
+        30,
+        31
+      ],
+      "a": [
+        {
+          "item": "E 24",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+          "label": "ALT or AST above 3x limit",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the",
+              "page": 48
+            },
+            {
+              "text": "upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E 24",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit > 3",
+          "label": "ALT above 3 times normal",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "item": "E 24",
+          "side": "refuse",
+          "expr": "ast_x_upper_limit > 3",
+          "label": "AST above 3 times normal",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
+              "page": 48
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,1 +1,18 @@
-{"why":"The fragment supplies no age comparator, so interpreting it as a minimum of 8 years is unsupported.","rule":{"item":"2","side":"admit","expr":"vague(\"Age requirement is incomplete in the text ('8 years of age.')\")","label":"Meets age requirement","topic":"age","quotes":[{"text":"8 years of age.","page":45}]}}
+{
+  "why": "The fragment states no age relationship, so a minimum age of 8 cannot be inferred.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "admit",
+      "expr": "vague(\"Age requirement is incomplete in the text ('8 years of age.')\")",
+      "label": "Meets age requirement",
+      "topic": "age",
+      "quotes": [
+        {
+          "text": "8 years of age.",
+          "page": 45
+        }
+      ]
+    }
+  ]
+}

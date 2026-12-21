@@ -221,24 +221,6 @@
     },
     {
       "source": "a",
-      "a_index": 11,
-      "b_index": 13,
-      "rule": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Have you had surgery to correct stress urinary incontinence, surgery for pelvic organ prolapse, or procedural treatments for BPH within the past 6 months?\")",
-        "label": "Recent bladder, prolapse, or BPH surgery",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Has a history of surgery to correct stress urinary incontinence, pelvic organ prolapse, or procedural treatments for BPH within 6 months of Screening.",
-            "page": 46
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 12,
       "b_index": 14,
       "rule": {
@@ -430,28 +412,6 @@
         "quotes": [
           {
             "text": "Has narrow angle glaucoma (primary open angle glaucoma is not excluded).",
-            "page": 47
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 28,
-      "b_index": 31,
-      "rule": {
-        "item": "19a",
-        "side": "refuse",
-        "expr": "(stroke_ever and (ask(\"Was your stroke within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your stroke for at least 3 months?\"))) or (ask(\"Have you had a transient ischemic attack (TIA) or neurovascular intervention such as carotid artery stenting?\") and (ask(\"Was your TIA or neurovascular intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
-        "label": "Recent stroke or brain artery procedure",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
-            "page": 47
-          },
-          {
-            "text": "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
             "page": 47
           }
         ]
@@ -744,378 +704,506 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 1,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "vague(\"Age requirement is incomplete in the text ('8 years of age.')\")",
-        "label": "Meets age requirement",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "8 years of age.",
-            "page": 45
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "age >= 8",
-        "label": "At least 8 years old",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "8 years of age.",
-            "page": 45
-          }
-        ]
-      }
+      "a_index": [
+        1
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "vague(\"Age requirement is incomplete in the text ('8 years of age.')\")",
+          "label": "Meets age requirement",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "8 years of age.",
+              "page": 45
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "age >= 8",
+          "label": "At least 8 years old",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "8 years of age.",
+              "page": 45
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 6,
-      "b_index": 6,
-      "a": {
-        "item": "7",
-        "side": "admit",
-        "expr": "promise(\"maintain 80% compliance with self-administration of Study Treatment during the Run-in Period\")",
-        "label": "Follow run-in treatment dosing",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "80% compliance with self-administration of Study Treatment during the Run-in Period.",
-            "page": 45
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "ask(\"Did you take at least 80% of study treatment during the Run-in Period?\")",
-        "label": "80% run-in compliance",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "80% compliance with self-administration of Study Treatment during the Run-in Period.",
-            "page": 45
-          }
-        ]
-      }
+      "a_index": [
+        6
+      ],
+      "b_index": [
+        6
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "promise(\"maintain 80% compliance with self-administration of Study Treatment during the Run-in Period\")",
+          "label": "Follow run-in treatment dosing",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "80% compliance with self-administration of Study Treatment during the Run-in Period.",
+              "page": 45
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "ask(\"Did you take at least 80% of study treatment during the Run-in Period?\")",
+          "label": "80% run-in compliance",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "80% compliance with self-administration of Study Treatment during the Run-in Period.",
+              "page": 45
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 11,
-      "a": null,
-      "b": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Have you had surgery to correct stress urinary incontinence within 6 months of Screening?\")",
-        "label": "Recent incontinence surgery",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "history of surgery to correct stress urinary incontinence",
-            "page": 46
-          },
-          {
-            "text": "within 6 months of Screening.",
-            "page": 46
-          }
-        ]
-      }
+      "why": "reading b only: 2 rules no pair used",
+      "a_index": [
+        11
+      ],
+      "b_index": [
+        11,
+        12,
+        13
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Have you had surgery to correct stress urinary incontinence, surgery for pelvic organ prolapse, or procedural treatments for BPH within the past 6 months?\")",
+          "label": "Recent bladder, prolapse, or BPH surgery",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Has a history of surgery to correct stress urinary incontinence, pelvic organ prolapse, or procedural treatments for BPH within 6 months of Screening.",
+              "page": 46
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Have you had surgery to correct stress urinary incontinence within 6 months of Screening?\")",
+          "label": "Recent incontinence surgery",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "history of surgery to correct stress urinary incontinence",
+              "page": 46
+            },
+            {
+              "text": "within 6 months of Screening.",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Have you had surgery to correct pelvic organ prolapse within 6 months of Screening?\")",
+          "label": "Recent prolapse surgery",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "pelvic organ prolapse",
+              "page": 46
+            },
+            {
+              "text": "within 6 months of Screening.",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a procedure for BPH within 6 months of Screening?\")",
+          "label": "Recent BPH procedure",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "procedural treatments for BPH within 6 months of Screening.",
+              "page": 46
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 12,
-      "a": null,
-      "b": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Have you had surgery to correct pelvic organ prolapse within 6 months of Screening?\")",
-        "label": "Recent prolapse surgery",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "pelvic organ prolapse",
-            "page": 46
-          },
-          {
-            "text": "within 6 months of Screening.",
-            "page": 46
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.015 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        21
+      ],
+      "b_index": [
+        24,
+        25
+      ],
+      "a": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding or ask(\"Are you planning to conceive within the projected duration of the study?\")",
+          "label": "Pregnant, breastfeeding, or planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Is pregnant, breast-feeding, or is planning to conceive within the projected duration of the study.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "breast-feeding",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Are you planning to conceive during the study?\")",
+          "label": "Planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "is planning to conceive within the projected duration of the study.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the verdicts differ for 0.015 of people",
-      "a_index": 21,
-      "b_index": 25,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding or ask(\"Are you planning to conceive within the projected duration of the study?\")",
-        "label": "Pregnant, breastfeeding, or planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Is pregnant, breast-feeding, or is planning to conceive within the projected duration of the study.",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "ask(\"Are you planning to conceive during the study?\")",
-        "label": "Planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "is planning to conceive within the projected duration of the study.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        23
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Is pregnant",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 23,
-      "a": null,
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Is pregnant",
-            "page": 47
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.915 of people",
+      "a_index": [
+        22
+      ],
+      "b_index": [
+        26
+      ],
+      "a": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Do you currently have cancer, or did you have cancer within the past 5 years, excluding adequately treated in situ cervical cancer?\")",
+          "label": "Cancer within past 5 years",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to signing informed consent, except for adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "ask(\"Do you have cancer now or a history of any malignancy within 5 years before consent?\") and not ask(\"Was it adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer?\")",
+          "label": "Recent cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to signing informed consent",
+              "page": 47
+            },
+            {
+              "text": "except for adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 24,
-      "a": null,
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "breast-feeding",
-            "page": 47
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        24
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "15b",
+          "side": "refuse",
+          "expr": "diastolic_bp >= 100 or vague(\"Systolic blood pressure limit is incomplete in the text ('Has 0 mmHg')\")",
+          "label": "Very high blood pressure",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Has 0 mmHg and/or diastolic",
+              "page": 47
+            },
+            {
+              "text": "100 mmHg)",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "08",
-      "why": "the verdicts differ for 0.915 of people",
-      "a_index": 22,
-      "b_index": 26,
-      "a": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Do you currently have cancer, or did you have cancer within the past 5 years, excluding adequately treated in situ cervical cancer?\")",
-        "label": "Cancer within past 5 years",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to signing informed consent, except for adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer.",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "ask(\"Do you have cancer now or a history of any malignancy within 5 years before consent?\") and not ask(\"Was it adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer?\")",
-        "label": "Recent cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to signing informed consent",
-            "page": 47
-          },
-          {
-            "text": "except for adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.017 of people",
+      "a_index": [
+        23
+      ],
+      "b_index": [
+        27
+      ],
+      "a": [
+        {
+          "item": "15a",
+          "side": "refuse",
+          "expr": "resting_pulse > 100",
+          "label": "Resting heart rate over 100",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "or has a resting heart rate (by pulse) > 100 beats per minute.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100",
+          "label": "Blood pressure or pulse too high",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
+              "page": 47
+            },
+            {
+              "text": "180 mmHg",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 24,
-      "b_index": null,
-      "a": {
-        "item": "15b",
-        "side": "refuse",
-        "expr": "diastolic_bp >= 100 or vague(\"Systolic blood pressure limit is incomplete in the text ('Has 0 mmHg')\")",
-        "label": "Very high blood pressure",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Has 0 mmHg and/or diastolic",
-            "page": 47
-          },
-          {
-            "text": "100 mmHg)",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a failed check: 1 is absent from the quotes; the verdicts differ for 0.009 of people",
+      "a_index": [
+        25
+      ],
+      "b_index": [
+        28
+      ],
+      "a": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "systolic_bp >= 160 and systolic_bp < 180 and (not judge(\"Investigator and/or Medical Monitor deem it safe to proceed and patient able to complete the study per protocol\") or not (blood_pressure_drug_kinds >= 1 and ask(\"Have you been on stable hypertension medication for at least 90 days?\")))",
+          "label": "High blood pressure not cleared",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "160 mmHg but < 180 mmHg are excluded, unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol; these patients must be on stable hypertension medication for at least 90 days.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "systolic_bp >= 160 and systolic_bp < 180 and not (judge(\"Is it safe for the patient to proceed and able to complete the study?\") and ask(\"Have you been on stable hypertension medication for at least 90 days?\"))",
+          "label": "Systolic 160 to under 180",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "160 mmHg but < 180 mmHg are excluded",
+              "page": 47
+            },
+            {
+              "text": "unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol",
+              "page": 47
+            },
+            {
+              "text": "these patients must be on stable hypertension medication for at least 90 days.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "the verdicts differ for 0.017 of people",
-      "a_index": 23,
-      "b_index": 27,
-      "a": {
-        "item": "15a",
-        "side": "refuse",
-        "expr": "resting_pulse > 100",
-        "label": "Resting heart rate over 100",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "or has a resting heart rate (by pulse) > 100 beats per minute.",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100",
-        "label": "Blood pressure or pulse too high",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
-            "page": 47
-          },
-          {
-            "text": "180 mmHg",
-            "page": 47
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        28,
+        29
+      ],
+      "b_index": [
+        31
+      ],
+      "a": [
+        {
+          "item": "19a",
+          "side": "refuse",
+          "expr": "(stroke_ever and (ask(\"Was your stroke within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your stroke for at least 3 months?\"))) or (ask(\"Have you had a transient ischemic attack (TIA) or neurovascular intervention such as carotid artery stenting?\") and (ask(\"Was your TIA or neurovascular intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
+          "label": "Recent stroke or brain artery procedure",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
+              "page": 47
+            },
+            {
+              "text": "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "19b",
+          "side": "refuse",
+          "expr": "(heart_attack_ever and (ask(\"Was your heart attack within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your heart attack for at least 3 months?\"))) or (angina and ask(\"Have you had unstable angina?\") and (ask(\"Was your unstable angina within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your unstable angina for at least 3 months?\"))) or (ask(\"Have you had a coronary artery intervention such as coronary artery bypass grafting?\") and (ask(\"Was your coronary artery intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
+          "label": "Recent heart attack or heart procedure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "unstable angina, myocardial infarction, coronary artery interventions (e.g., coronary artery bypass grafting",
+              "page": 47
+            },
+            {
+              "text": "within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "19",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a stroke, transient ischemic attack, unstable angina, heart attack, coronary intervention, or neurovascular intervention within 6 months before Screening?\")",
+          "label": "Recent heart or brain event",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions",
+              "page": 47
+            },
+            {
+              "text": "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "reading a failed check: 1 is absent from the quotes; the verdicts differ for 0.009 of people",
-      "a_index": 25,
-      "b_index": 28,
-      "a": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "systolic_bp >= 160 and systolic_bp < 180 and (not judge(\"Investigator and/or Medical Monitor deem it safe to proceed and patient able to complete the study per protocol\") or not (blood_pressure_drug_kinds >= 1 and ask(\"Have you been on stable hypertension medication for at least 90 days?\")))",
-        "label": "High blood pressure not cleared",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "160 mmHg but < 180 mmHg are excluded, unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol; these patients must be on stable hypertension medication for at least 90 days.",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "systolic_bp >= 160 and systolic_bp < 180 and not (judge(\"Is it safe for the patient to proceed and able to complete the study?\") and ask(\"Have you been on stable hypertension medication for at least 90 days?\"))",
-        "label": "Systolic 160 to under 180",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "160 mmHg but < 180 mmHg are excluded",
-            "page": 47
-          },
-          {
-            "text": "unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol",
-            "page": 47
-          },
-          {
-            "text": "these patients must be on stable hypertension medication for at least 90 days.",
-            "page": 47
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 29,
-      "b_index": null,
-      "a": {
-        "item": "19b",
-        "side": "refuse",
-        "expr": "(heart_attack_ever and (ask(\"Was your heart attack within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your heart attack for at least 3 months?\"))) or (angina and ask(\"Have you had unstable angina?\") and (ask(\"Was your unstable angina within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your unstable angina for at least 3 months?\"))) or (ask(\"Have you had a coronary artery intervention such as coronary artery bypass grafting?\") and (ask(\"Was your coronary artery intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
-        "label": "Recent heart attack or heart procedure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "unstable angina, myocardial infarction, coronary artery interventions (e.g., coronary artery bypass grafting",
-            "page": 47
-          },
-          {
-            "text": "within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "13",
       "why": "the verdicts differ for 0.006 of people",
-      "a_index": 30,
-      "b_index": 32,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "liver_disease_now or cirrhosis or hepatitis_b_now or hepatitis_c_now or ask(\"Have you ever had any other history of liver disease?\")",
-        "label": "History of liver disease",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Has a known history of liver disease.",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "liver_disease_now or ask(\"Have you ever been told you have liver disease?\")",
-        "label": "History of liver disease",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Has a known history of liver disease.",
-            "page": 47
-          }
-        ]
-      }
+      "a_index": [
+        30
+      ],
+      "b_index": [
+        32
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "liver_disease_now or cirrhosis or hepatitis_b_now or hepatitis_c_now or ask(\"Have you ever had any other history of liver disease?\")",
+          "label": "History of liver disease",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Has a known history of liver disease.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "liver_disease_now or ask(\"Have you ever been told you have liver disease?\")",
+          "label": "History of liver disease",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Has a known history of liver disease.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     }
   ]
 }

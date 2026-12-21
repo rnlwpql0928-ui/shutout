@@ -107,40 +107,57 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIVCHF"
+p. 36: "Havebeentreatedwithanyantihyperglycemicmedication(otherthanmetformin)"
+p. 36: "withinthe3monthspriortoVisit1.Anexceptionisfortheuseofinsulinfor"
+p. 36: "gestationaldiabetesorshort-termuse(<14days)foracuteconditionssuchas"
+p. 36: "acuteillness,hospitalization,orelectivesurgery"
+p. 36: "Havebeentreatedwithanyantihyperglycemicmedication(otherthanmetformin)withinthe3monthspriortoVisit1.Anexceptionisfortheuseofinsulinforgestationaldiabetesorshort-termuse(<14days)foracuteconditionssuchasacuteillness,hospitalization,orelectivesurgery"
 
 READING 1
-{
-  "item": "16",
+1. {
+  "item": "28",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Have you ever had New York Heart Association Class IV congestive heart failure?\")",
-  "label": "Severe class IV heart failure",
-  "topic": "heart",
+  "expr": "on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin and not on_insulin) or (on_insulin and not ask(\"Was your insulin use only for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery?\")) or ask(\"In the past 3 months, have you taken any other blood-sugar-lowering medicine besides metformin (excluding insulin for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery)?\")",
+  "label": "Recent diabetes drugs besides metformin",
+  "topic": "diabetes",
   "quotes": [
     {
-      "text": "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIVCHF",
-      "page": 35
+      "text": "Havebeentreatedwithanyantihyperglycemicmedication(otherthanmetformin)",
+      "page": 36
+    },
+    {
+      "text": "withinthe3monthspriortoVisit1.Anexceptionisfortheuseofinsulinfor",
+      "page": 36
+    },
+    {
+      "text": "gestationaldiabetesorshort-termuse(<14days)foracuteconditionssuchas",
+      "page": 36
+    },
+    {
+      "text": "acuteillness,hospitalization,orelectivesurgery",
+      "page": 36
     }
   ]
 }
 
 READING 2
-{
-  "item": "16",
+1. {
+  "item": "28",
   "side": "refuse",
-  "expr": "ask(\"Have you ever had New York Heart Association Functional Classification IV congestive heart failure?\")",
-  "label": "Severe heart failure",
-  "topic": "heart",
+  "expr": "ask(\"Have you taken any antihyperglycemic medication other than metformin in the 3 months before Visit 1, excluding insulin used for gestational diabetes or insulin used short-term (less than 14 days) for an acute condition such as acute illness, hospitalization, or elective surgery?\")",
+  "label": "Other diabetes drugs recently",
+  "topic": "diabetes",
   "quotes": [
     {
-      "text": "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIVCHF",
-      "page": 35
+      "text": "Havebeentreatedwithanyantihyperglycemicmedication(otherthanmetformin)withinthe3monthspriortoVisit1.Anexceptionisfortheuseofinsulinforgestationaldiabetesorshort-termuse(<14days)foracuteconditionssuchasacuteillness,hospitalization,orelectivesurgery",
+      "page": 36
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

@@ -107,46 +107,47 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 55: "clinically significant pulmonary hypertension,"
-p. 55: "a current diagnosis of asthma, active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung diseases, unstable sleep apnea"
-p. 55: "known alpha-1 antitrypsin deficiency, core pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or other active pulmonary diseases"
+p. 55: "History of or current malignancy of any organ system, treated or untreated within the past 5 years, except for localized basal or squamous cell carcinoma of the skin."
+p. 55: "History of or current malignancy of any organ system, treated or untreated within the past 5 years"
+p. 55: "except for localized basal or squamous cell carcinoma of the skin"
 
 READING 1
-{
-  "item": "8",
+1. {
+  "item": "13",
   "side": "refuse",
-  "expr": "ask(\"Do you have pulmonary hypertension?\") and judge(\"pulmonary hypertension is clinically significant\")",
-  "label": "Serious high lung blood pressure",
-  "topic": "lungs",
+  "expr": "cancer_other_than_skin_ever and ask(\"Has the cancer been present or treated within the past 5 years?\")",
+  "label": "Cancer in the past 5 years",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "clinically significant pulmonary hypertension,",
+      "text": "History of or current malignancy of any organ system, treated or untreated within the past 5 years, except for localized basal or squamous cell carcinoma of the skin.",
       "page": 55
     }
   ]
 }
 
 READING 2
-{
-  "item": "8",
+1. {
+  "item": "13",
   "side": "refuse",
-  "expr": "asthma_now or ask(\"Do you have active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung disease, unstable sleep apnea, alpha-1 antitrypsin deficiency, cor pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or another active pulmonary disease?\")",
-  "label": "Other lung disease",
-  "topic": "lungs",
+  "expr": "cancer_ever and ask(\"Was the malignancy treated or untreated within the past 5 years?\") and not ask(\"Was it localized basal or squamous cell carcinoma of the skin?\")",
+  "label": "Cancer within 5 years",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "a current diagnosis of asthma, active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung diseases, unstable sleep apnea",
+      "text": "History of or current malignancy of any organ system, treated or untreated within the past 5 years",
       "page": 55
     },
     {
-      "text": "known alpha-1 antitrypsin deficiency, core pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or other active pulmonary diseases",
+      "text": "except for localized basal or squamous cell carcinoma of the skin",
       "page": 55
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

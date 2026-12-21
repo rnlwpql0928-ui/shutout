@@ -1,1 +1,20 @@
-{"why":"Reading 1 missed a real suicide-risk exclusion: an attempt within the current depressive episode requires refusal, and no listed fact captures it.","rule":{"item":"8b","side":"refuse","expr":"ask(\"Have you attempted suicide within your current depressive episode?\")","label":"Suicide attempt during current episode","topic":"mind","quotes":[{"text":"Risk of suicide is determined by meeting any of the following criteria:","page":22},{"text":"b) The subject has attempted suicide within the current depressive episode.","page":23}]}}
+```json
+{
+  "why": "The generic name must appear exactly as written in the text ('ticlopidene', not 'ticlopidine').",
+  "rules": [
+    {
+      "item": "10",
+      "side": "refuse",
+      "expr": "takes(\"clopidogrel\", \"ticlopidene\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you use any other drug that is an inhibitor or inducer of CYP2B6?\")",
+      "label": "CYP2B6 inhibitors or inducers",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "10. Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz).",
+          "page": 23
+        }
+      ]
+    }
+  ]
+}
+```

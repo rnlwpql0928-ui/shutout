@@ -107,46 +107,61 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 54: "Pre- and Post-albuterol/salbutamol FEV1/FVC ratio of <0.70."
-p. 54: "Pre- and Post-albuterol/salbutamol FEV1/FVC ratio of <0.70"
-p. 54: "Post-albuterol/salbutamol FEV1 30 % and 70% of predicted normal"
+p. 54: "Hospitalizations for COPD, pneumonia, or Corona Virus Disease 2019 (COVID-19) in the 12 weeks prior to Screening"
+p. 54: "a positive COVID-19 test result indicating an active infection at Screening. Patients with COVID-19 antibodies from a previous exposure with no active infection are not excluded."
+p. 54: "a positive COVID-19 test result indicating an active infection at Screening"
 
 READING 1
-{
-  "item": "7a",
-  "side": "admit",
-  "expr": "ask(\"Is your FEV1/FVC ratio below 0.70 both before and after albuterol/salbutamol?\")",
-  "label": "FEV1/FVC ratio below 0.70",
+1. {
+  "item": "2",
+  "side": "refuse",
+  "expr": "ask(\"Have you been hospitalized for COPD, pneumonia, or COVID-19 in the past 12 weeks?\")",
+  "label": "Recent lung or COVID hospital stay",
   "topic": "lungs",
   "quotes": [
     {
-      "text": "Pre- and Post-albuterol/salbutamol FEV1/FVC ratio of <0.70.",
+      "text": "Hospitalizations for COPD, pneumonia, or Corona Virus Disease 2019 (COVID-19) in the 12 weeks prior to Screening",
+      "page": 54
+    }
+  ]
+}
+
+2. {
+  "item": "2",
+  "side": "refuse",
+  "expr": "ask(\"Do you have a positive COVID-19 test indicating an active infection (not just antibodies from past exposure)?\")",
+  "label": "Active COVID-19 infection",
+  "topic": "infection",
+  "quotes": [
+    {
+      "text": "a positive COVID-19 test result indicating an active infection at Screening. Patients with COVID-19 antibodies from a previous exposure with no active infection are not excluded.",
       "page": 54
     }
   ]
 }
 
 READING 2
-{
-  "item": "7",
-  "side": "admit",
-  "expr": "ask(\"Is your pre- and post-albuterol/salbutamol FEV1/FVC ratio <0.70?\") and ask(\"Is your post-albuterol/salbutamol FEV1 30% to 70% of predicted normal?\")",
-  "label": "COPD severity on spirometry",
-  "topic": "lungs",
+1. {
+  "item": "2",
+  "side": "refuse",
+  "expr": "ask(\"Were you hospitalized for COPD, pneumonia, or COVID-19 in the 12 weeks before Screening, or do you have a positive COVID-19 test indicating active infection?\")",
+  "label": "Recent hospitalization or COVID",
+  "topic": "infection",
   "quotes": [
     {
-      "text": "Pre- and Post-albuterol/salbutamol FEV1/FVC ratio of <0.70",
+      "text": "Hospitalizations for COPD, pneumonia, or Corona Virus Disease 2019 (COVID-19) in the 12 weeks prior to Screening",
       "page": 54
     },
     {
-      "text": "Post-albuterol/salbutamol FEV1 30 % and 70% of predicted normal",
+      "text": "a positive COVID-19 test result indicating an active infection at Screening",
       "page": 54
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

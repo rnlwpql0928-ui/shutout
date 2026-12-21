@@ -1,1 +1,24 @@
-{"why":"The exclusion concerns treatment during the three months before screening, so current-medication facts cannot replace a question covering that entire window.","rule":{"item":"30","side":"refuse","expr":"ask(\"Have you received any glucose-lowering treatment other than metformin, an SGLT-2 inhibitor, or a sulfonylurea during the 3 months before screening?\")","label":"Recent other glucose-lowering treatment","topic":"diabetes","quotes":[{"text":"which may only include metformin, SGLT-2i, and/or sulfonylurea","page":34},{"text":"Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria (including DPP-4 inhibitors and GLP-1 receptor agonists) in a period of 3 months before screening prior to Visit 1","page":38}]}}
+```json
+{
+  "why": "Glucose-lowering agents other than metformin, SGLT-2 inhibitors, and sulfonylureas include insulin and other drug classes, which are excluded if taken within 3 months of screening.",
+  "rules": [
+    {
+      "item": "30",
+      "side": "refuse",
+      "expr": "on_dpp4 or on_glp1 or on_glitazone or on_insulin or (diabetes_pill_kinds > count(on_metformin, on_sglt2, on_sulfonylurea)) or ask(\"Have you taken any diabetes medicine other than metformin, an SGLT-2 inhibitor, or a sulfonylurea in the last 3 months?\")",
+      "label": "Recent other diabetes drugs",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "which may only include metformin, SGLT-2i, and/or sulfonylurea",
+          "page": 34
+        },
+        {
+          "text": "Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria (including DPP-4 inhibitors and GLP-1 receptor agonists) in a period of 3 months before screening prior to Visit 1",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

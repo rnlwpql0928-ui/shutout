@@ -1,1 +1,20 @@
-{"why":"The words state a real exclusion, and Reading 1 covers hepatitis B, hepatitis C, and other acute or chronic forms without excluding unrelated liver disease.","rule":{"item":"18a","side":"refuse","expr":"hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis of any other kind?\")","label":"Acute or chronic hepatitis","topic":"liver","quotes":[{"text":"Have acute or chronic hepatitis","page":37}]}}
+```json
+{
+  "why": "Complying with paper diary use is a study commitment captured by promise, not a medical fact to ask.",
+  "rules": [
+    {
+      "item": "37",
+      "side": "refuse",
+      "expr": "not promise(\"use a paper diary to record data directly\")",
+      "label": "Won't use paper diary",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "Are unwilling or unable to comply with the use of a paper diary to directly record data from the subject",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

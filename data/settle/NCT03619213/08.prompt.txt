@@ -107,41 +107,50 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 32: "transient ischemic attack (TIA) within 12 weeks prior to enrolment."
-p. 32: "Stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment."
+p. 32: "HF due to any of the following:"
+p. 32: "cardiac tamponade,"
 
 READING 1
-{
-  "item": "8",
+1. {
+  "item": "13",
   "side": "refuse",
-  "expr": "stroke_ever and ask(\"Was your stroke within 12 weeks before enrolment?\")",
-  "label": "Recent stroke",
-  "topic": "stroke",
+  "expr": "ask(\"Is your heart failure due to cardiac tamponade?\")",
+  "label": "Cardiac tamponade",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
+      "text": "HF due to any of the following:",
+      "page": 32
+    },
+    {
+      "text": "cardiac tamponade,",
       "page": 32
     }
   ]
 }
 
 READING 2
-{
-  "item": "5.2.8",
+1. {
+  "item": "5.2.13",
   "side": "refuse",
-  "expr": "ask(\"Have you had a transient ischemic attack (TIA) within the last 12 weeks?\")",
-  "label": "Mini-stroke within 12 weeks",
-  "topic": "stroke",
+  "expr": "heart_failure and ask(\"Is your heart failure due to cardiac tamponade?\")",
+  "label": "Heart failure from cardiac tamponade",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
+      "text": "HF due to any of the following:",
+      "page": 32
+    },
+    {
+      "text": "cardiac tamponade,",
       "page": 32
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

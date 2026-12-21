@@ -107,56 +107,56 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 26: "Personalorfirstdegreerelative(s)historyof"
-p. 26: "medullary"
-p. 26: "thyroidcarcinoma"
-p. 26: "ormedullary"
-p. 27: "thyroidcarcinoma"
+p. 27: "Femalewho"
+p. 27: "isofchild-bearing"
+p. 27: "potentialandnotusingahighlyeffectivecontraceptivemethod"
+p. 27: "Femalewhoispregnant,breast-feedingorintendstobecomepregnantorisofchild-bearing"
 
 READING 1
-{
-  "item": "10",
+1. {
+  "item": "17",
   "side": "refuse",
-  "expr": "ask(\"Do you or a first-degree relative have a history of medullary thyroid carcinoma?\")",
-  "label": "History of medullary thyroid cancer",
-  "topic": "cancer",
+  "expr": "not male and not past_menopause and not promise(\"use a highly effective contraceptive method\")",
+  "label": "Not using effective birth control",
+  "topic": "pregnancy",
   "quotes": [
     {
-      "text": "Personalorfirstdegreerelative(s)historyof",
-      "page": 26
+      "text": "Femalewho",
+      "page": 27
     },
     {
-      "text": "medullary",
-      "page": 26
+      "text": "isofchild-bearing",
+      "page": 27
     },
     {
-      "text": "thyroidcarcinoma",
-      "page": 26
-    }
-  ]
-}
-
-READING 2
-{
-  "item": "10",
-  "side": "refuse",
-  "expr": "ask(\"Have you or a first-degree relative had medullary thyroid carcinoma?\")",
-  "label": "Medullary thyroid cancer",
-  "topic": "cancer",
-  "quotes": [
-    {
-      "text": "ormedullary",
-      "page": 26
-    },
-    {
-      "text": "thyroidcarcinoma",
+      "text": "potentialandnotusingahighlyeffectivecontraceptivemethod",
       "page": 27
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "17",
+  "side": "refuse",
+  "expr": "not male and not past_menopause and not ask(\"Are you using a highly effective contraceptive method?\")",
+  "label": "No highly effective birth control",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Femalewhoispregnant,breast-feedingorintendstobecomepregnantorisofchild-bearing",
+      "page": 27
+    },
+    {
+      "text": "potentialandnotusingahighlyeffectivecontraceptivemethod",
+      "page": 27
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

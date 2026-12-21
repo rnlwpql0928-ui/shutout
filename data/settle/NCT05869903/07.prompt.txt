@@ -107,28 +107,57 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 73: "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome"
+p. 74: "signs and"
+p. 74: "symptoms of any other liver disease other than nonalcoholic fatty liver disease"
+p. 74: "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this"
+p. 74: "trial if their ALT level is <3.0x the ULN for the reference range."
+p. 74: "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "12",
+1. {
+  "item": "18",
   "side": "refuse",
-  "expr": "ask(\"Do you have obesity caused by another hormone disorder, such as Cushing syndrome?\")",
-  "label": "Obesity from hormone disorder",
-  "topic": "other_illness",
+  "expr": "(liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic fatty liver disease?\")) or ask(\"Do you have signs and symptoms of a liver disease other than nonalcoholic fatty liver disease?\")",
+  "label": "Other liver disease",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome",
-      "page": 73
+      "text": "signs and",
+      "page": 74
+    },
+    {
+      "text": "symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+      "page": 74
+    },
+    {
+      "text": "Note: Participants with nonalcoholic fatty liver disease are eligible to participate in this",
+      "page": 74
+    },
+    {
+      "text": "trial if their ALT level is <3.0x the ULN for the reference range.",
+      "page": 74
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "18",
+  "side": "refuse",
+  "expr": "liver_disease_now and not ask(\"Is your liver condition nonalcoholic fatty liver disease (NAFLD)?\")",
+  "label": "Other liver disease",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease",
+      "page": 74
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

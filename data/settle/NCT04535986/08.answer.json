@@ -1,1 +1,20 @@
-{"why":"Reading 1 matches the exclusion directly, without adding a diagnosed-COPD condition or narrowing parenteral steroids to injections.","rule":{"item":"3","side":"refuse","expr":"ask(\"Have you had a COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening?\")","label":"Steroid-treated flare recently","topic":"lungs","quotes":[{"text":"COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening.","page":57}]}}
+```json
+{
+  "why": "A single exclusion criterion with alternatives must be kept as one rule rather than split into multiple rules.",
+  "rules": [
+    {
+      "item": "9",
+      "side": "refuse",
+      "expr": "ask(\"Did you have major surgery requiring general anesthesia in the 6 weeks prior to Screening, are you not fully recovered from surgery at Screening, or do you have planned surgery through the end of the study?\")",
+      "label": "Recent or planned surgery",
+      "topic": "other_illness",
+      "quotes": [
+        {
+          "text": "Major surgery (requiring general anesthesia) in the 6 weeks prior to Screening, lack of full recovery from surgery at Screening, or planned surgery through the end of the study.",
+          "page": 58
+        }
+      ]
+    }
+  ]
+}
+```

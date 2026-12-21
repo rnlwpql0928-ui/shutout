@@ -1,1 +1,24 @@
-{"why":"Reading 1 is directionally correct, but the question should also preserve the required minimum 10-hour fast and Week -5 timing, which Reading 2 ignores.","rule":{"item":"1","side":"refuse","expr":"ask(\"At Week -5 (Visit S1), was your total triglyceride at least 500 mg/dL after a fast of at least 10 hours?\")","label":"Fasting triglycerides too high","topic":"blood","quotes":[{"text":"Total fasting (minimum of 10 hours) triglyceride ≥500 mg/dL (5.6 mmol/L) at Week -5 (Visit S1)","page":38}]}}
+```json
+{
+  "why": "The protocol specifies that patients may not continue screening if either the systolic or diastolic value meets or exceeds the threshold.",
+  "rules": [
+    {
+      "item": "5",
+      "side": "refuse",
+      "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "label": "Blood pressure too high",
+      "topic": "blood_pressure",
+      "quotes": [
+        {
+          "text": "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes",
+          "page": 38
+        },
+        {
+          "text": "If the systolic or the diastolic values continue to meet or exceed the threshold, the patient may not continue screening.",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

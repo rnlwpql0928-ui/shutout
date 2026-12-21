@@ -107,28 +107,42 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 6: "is not currently pregnant or breastfeeding"
+p. 7: "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz)."
+p. 7: "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz). Please refer to the Wellbutrin SR (bupropion) FDA package insert."
 
 READING 1
-{
-  "item": "7",
+1. {
+  "item": "10",
   "side": "refuse",
-  "expr": "breastfeeding",
-  "label": "Currently breastfeeding",
-  "topic": "pregnancy",
+  "expr": "takes(\"clopidogrel\", \"ticlopidine\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you take any other CYP2B6 inhibitor or CYP2B6 inducer drug?\")",
+  "label": "Takes CYP2B6 blocking or boosting drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "is not currently pregnant or breastfeeding",
-      "page": 6
+      "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz).",
+      "page": 7
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "10",
+  "side": "refuse",
+  "expr": "takes(\"clopidogrel\",\"ticlopidene\",\"prasugrel\",\"ritonavir\",\"lopinavir\",\"efavirenz\") or ask(\"Do you take any other inhibitor or inducer of CYP2B6?\")",
+  "label": "CYP2B6 inhibitors or inducers",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz). Please refer to the Wellbutrin SR (bupropion) FDA package insert.",
+      "page": 7
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

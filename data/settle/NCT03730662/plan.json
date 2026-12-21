@@ -426,32 +426,6 @@
       }
     },
     {
-      "source": "b",
-      "a_index": 18,
-      "b_index": 18,
-      "rule": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "ask(\"Have you been told you have a significant gastric emptying abnormality, such as severe diabetic gastroparesis or gastric outlet obstruction?\") or ask(\"Have you had gastric bypass or restrictive bariatric surgery, such as Lap-Band?\") or ask(\"Do you regularly take medicines that directly affect gut movement?\")",
-        "label": "Stomach or gut problems",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)",
-            "page": 37
-          },
-          {
-            "text": "have undergone gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band®)",
-            "page": 37
-          },
-          {
-            "text": "chronically take drugs that directly affect GI motility",
-            "page": 37
-          }
-        ]
-      }
-    },
-    {
       "source": "a",
       "a_index": 21,
       "b_index": 19,
@@ -770,414 +744,490 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.001 of people",
-      "a_index": 2,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "diabetes_pill_kinds >= 1 and diabetes_pill_kinds <= 3 and diabetes_pill_kinds == count(on_metformin, on_sglt2, on_sulfonylurea) and ask(\"Have you been on a stable, unchanged dose of these oral diabetes medicines for at least 3 months?\")",
-        "label": "Stable on allowed diabetes pills",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "On stable treatment with unchanged dose of at least 1 and no more than 3 oral antihyperglycemic drugs, which may only include metformin, SGLT-2i, and/or sulfonylurea for at least 3 months before Visit 1",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "count(on_metformin, on_sglt2, on_sulfonylurea) >= 1 and diabetes_pill_kinds <= 3 and not on_dpp4 and not on_glitazone and ask(\"Have you taken the same dose of these oral diabetes medicines without any change for at least 3 months before Visit 1?\")",
-        "label": "Stable 1 to 3 diabetes pills",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "On stable treatment with unchanged dose of at least 1 and no more than 3 oral antihyperglycemic drugs, which may only include metformin, SGLT-2i, and/or sulfonylurea for at least 3 months before Visit 1",
-            "page": 34
-          }
-        ]
-      }
+      "a_index": [
+        2
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "diabetes_pill_kinds >= 1 and diabetes_pill_kinds <= 3 and diabetes_pill_kinds == count(on_metformin, on_sglt2, on_sulfonylurea) and ask(\"Have you been on a stable, unchanged dose of these oral diabetes medicines for at least 3 months?\")",
+          "label": "Stable on allowed diabetes pills",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "On stable treatment with unchanged dose of at least 1 and no more than 3 oral antihyperglycemic drugs, which may only include metformin, SGLT-2i, and/or sulfonylurea for at least 3 months before Visit 1",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "count(on_metformin, on_sglt2, on_sulfonylurea) >= 1 and diabetes_pill_kinds <= 3 and not on_dpp4 and not on_glitazone and ask(\"Have you taken the same dose of these oral diabetes medicines without any change for at least 3 months before Visit 1?\")",
+          "label": "Stable 1 to 3 diabetes pills",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "On stable treatment with unchanged dose of at least 1 and no more than 3 oral antihyperglycemic drugs, which may only include metformin, SGLT-2i, and/or sulfonylurea for at least 3 months before Visit 1",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.025 of people",
-      "a_index": 39,
-      "b_index": 33,
-      "a": {
-        "item": "30",
-        "side": "refuse",
-        "expr": "on_dpp4 or on_glp1 or on_glitazone or on_insulin or (diabetes_pill_kinds > count(on_metformin, on_sglt2, on_sulfonylurea)) or ask(\"Have you taken any diabetes medicine other than metformin, an SGLT-2 inhibitor, or a sulfonylurea in the last 3 months?\")",
-        "label": "Recent other diabetes drugs",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "which may only include metformin, SGLT-2i, and/or sulfonylurea",
-            "page": 34
-          },
-          {
-            "text": "Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria (including DPP-4 inhibitors and GLP-1 receptor agonists) in a period of 3 months before screening prior to Visit 1",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "30",
-        "side": "refuse",
-        "expr": "on_dpp4 or on_glp1 or on_glitazone or ask(\"Have you taken any blood sugar lowering medicine, other than metformin, an SGLT-2 inhibitor or a sulfonylurea, in the 3 months before screening?\")",
-        "label": "Other diabetes medicine recently",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria (including DPP-4 inhibitors and GLP-1 receptor agonists) in a period of 3 months before screening prior to Visit 1",
-            "page": 38
-          }
-        ]
-      }
+      "a_index": [
+        39
+      ],
+      "b_index": [
+        33
+      ],
+      "a": [
+        {
+          "item": "30",
+          "side": "refuse",
+          "expr": "on_dpp4 or on_glp1 or on_glitazone or on_insulin or (diabetes_pill_kinds > count(on_metformin, on_sglt2, on_sulfonylurea)) or ask(\"Have you taken any diabetes medicine other than metformin, an SGLT-2 inhibitor, or a sulfonylurea in the last 3 months?\")",
+          "label": "Recent other diabetes drugs",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "which may only include metformin, SGLT-2i, and/or sulfonylurea",
+              "page": 34
+            },
+            {
+              "text": "Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria (including DPP-4 inhibitors and GLP-1 receptor agonists) in a period of 3 months before screening prior to Visit 1",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "30",
+          "side": "refuse",
+          "expr": "on_dpp4 or on_glp1 or on_glitazone or ask(\"Have you taken any blood sugar lowering medicine, other than metformin, an SGLT-2 inhibitor or a sulfonylurea, in the 3 months before screening?\")",
+          "label": "Other diabetes medicine recently",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Treatment with any glucose-lowering agent(s) other than stated in the inclusion criteria (including DPP-4 inhibitors and GLP-1 receptor agonists) in a period of 3 months before screening prior to Visit 1",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 0.977 of people",
-      "a_index": 15,
-      "b_index": 15,
-      "a": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "diabetic_eye_disease and ask(\"Have you had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
-        "label": "Severe diabetic eye disease",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have a history of proliferative diabetic retinopathy or diabetic maculopathy",
-            "page": 36
-          },
-          {
-            "text": "nonproliferative diabetic retinopathy that requires acute treatment",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "ask(\"Have you been told you have proliferative diabetic retinopathy or diabetic maculopathy, or nonproliferative diabetic retinopathy that needs acute treatment?\")",
-        "label": "Serious eye disease from diabetes",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Have a history of proliferative diabetic retinopathy or diabetic maculopathy",
-            "page": 36
-          },
-          {
-            "text": "nonproliferative diabetic retinopathy that requires acute treatment",
-            "page": 36
-          }
-        ]
-      }
+      "a_index": [
+        15
+      ],
+      "b_index": [
+        15
+      ],
+      "a": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "diabetic_eye_disease and ask(\"Have you had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
+          "label": "Severe diabetic eye disease",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have a history of proliferative diabetic retinopathy or diabetic maculopathy",
+              "page": 36
+            },
+            {
+              "text": "nonproliferative diabetic retinopathy that requires acute treatment",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Have you been told you have proliferative diabetic retinopathy or diabetic maculopathy, or nonproliferative diabetic retinopathy that needs acute treatment?\")",
+          "label": "Serious eye disease from diabetes",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Have a history of proliferative diabetic retinopathy or diabetic maculopathy",
+              "page": 36
+            },
+            {
+              "text": "nonproliferative diabetic retinopathy that requires acute treatment",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 19,
-      "b_index": null,
-      "a": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "ask(\"Have you had gastric bypass or restrictive weight-loss surgery, such as a Lap-Band?\")",
-        "label": "Had weight-loss stomach surgery",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "have undergone gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band®)",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 2 rules no pair used",
+      "a_index": [
+        18,
+        19,
+        20
+      ],
+      "b_index": [
+        18
+      ],
+      "a": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a known gastric emptying disorder, such as severe diabetic gastroparesis or gastric outlet obstruction?\") and judge(\"the gastric emptying abnormality is clinically significant\")",
+          "label": "Stomach emptying problem",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "ask(\"Have you had gastric bypass or restrictive weight-loss surgery, such as a Lap-Band?\")",
+          "label": "Had weight-loss stomach surgery",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "have undergone gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band®)",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")",
+          "label": "Takes gut-movement drugs regularly",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "chronically take drugs that directly affect GI motility",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "ask(\"Have you been told you have a significant gastric emptying abnormality, such as severe diabetic gastroparesis or gastric outlet obstruction?\") or ask(\"Have you had gastric bypass or restrictive bariatric surgery, such as Lap-Band?\") or ask(\"Do you regularly take medicines that directly affect gut movement?\")",
+          "label": "Stomach or gut problems",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)",
+              "page": 37
+            },
+            {
+              "text": "have undergone gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band®)",
+              "page": 37
+            },
+            {
+              "text": "chronically take drugs that directly affect GI motility",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 20,
-      "b_index": null,
-      "a": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")",
-        "label": "Takes gut-movement drugs regularly",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "chronically take drugs that directly affect GI motility",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.963 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        22,
+        23,
+        24
+      ],
+      "b_index": [
+        20
+      ],
+      "a": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Have you had a heart attack within the last 2 months?\")",
+          "label": "Heart attack in last 2 months",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
+              "page": 37
+            },
+            {
+              "text": "acute myocardial infarction",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Have you had a stroke within the last 2 months?\")",
+          "label": "Stroke in last 2 months",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
+              "page": 37
+            },
+            {
+              "text": "cerebrovascular accident (stroke)",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Have you been hospitalized for heart failure within the last 2 months?\")",
+          "label": "Heart failure hospital stay recently",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
+              "page": 37
+            },
+            {
+              "text": "hospitalization for CHF",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "(heart_attack_ever and ask(\"Was your heart attack within 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke within 2 months before Visit 1?\")) or ask(\"Were you hospitalised for heart failure within 2 months before Visit 1?\")",
+          "label": "Recent heart attack or stroke",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
+              "page": 37
+            },
+            {
+              "text": "acute myocardial infarction, cerebrovascular accident (stroke), or hospitalization for CHF",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the verdicts differ for 0.963 of people",
-      "a_index": 23,
-      "b_index": 20,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Have you had a stroke within the last 2 months?\")",
-        "label": "Stroke in last 2 months",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
-            "page": 37
-          },
-          {
-            "text": "cerebrovascular accident (stroke)",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "(heart_attack_ever and ask(\"Was your heart attack within 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke within 2 months before Visit 1?\")) or ask(\"Were you hospitalised for heart failure within 2 months before Visit 1?\")",
-        "label": "Recent heart attack or stroke",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
-            "page": 37
-          },
-          {
-            "text": "acute myocardial infarction, cerebrovascular accident (stroke), or hospitalization for CHF",
-            "page": 37
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.012 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        25,
+        26,
+        27
+      ],
+      "b_index": [
+        21
+      ],
+      "a": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis?\")",
+          "label": "Has acute or chronic hepatitis",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Have acute or chronic hepatitis",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "(cirrhosis or liver_disease_now or ask(\"Do you have signs or symptoms of any other liver disease?\")) and not ask(\"Is your liver condition only nonalcoholic fatty liver disease?\")",
+          "label": "Other liver disease besides fatty liver",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs or symptoms of any other liver disease",
+              "page": 37
+            },
+            {
+              "text": "Patients with nonalcoholic fatty liver disease are eligible to participate only if their ALT level is ≤3.0 the ULN for the reference range",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit > 3.0",
+          "label": "ALT over 3 times normal",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "an alanine aminotransferase (ALT) level >3.0 the upper limit of normal (ULN) for the reference range, as determined by the central laboratory.",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "(liver_disease_now and not (ask(\"Is nonalcoholic fatty liver disease your only liver condition?\") and alt_x_upper_limit <= 3)) or hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit > 3 or ask(\"Do you have acute hepatitis or any signs or symptoms of liver disease?\")",
+          "label": "Liver disease or high ALT",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Have acute or chronic hepatitis, signs or symptoms of any other liver disease, or an alanine aminotransferase (ALT) level >3.0 the upper limit of normal (ULN) for the reference range, as determined by the central laboratory.",
+              "page": 37
+            },
+            {
+              "text": "Patients with nonalcoholic fatty liver disease are eligible to participate only if their ALT level is ≤3.0 the ULN for the reference range",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 22,
-      "b_index": null,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Have you had a heart attack within the last 2 months?\")",
-        "label": "Heart attack in last 2 months",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
-            "page": 37
-          },
-          {
-            "text": "acute myocardial infarction",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.025 of people",
+      "a_index": [
+        35
+      ],
+      "b_index": [
+        29
+      ],
+      "a": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical or in situ prostate cancer?\") and judge(\"the malignancy is clinically significant\"))",
+          "label": "Active or recent cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Is that cancer active, untreated, or in remission for less than 5 years, and not an in situ carcinoma of the cervix or an in situ prostate cancer?\")",
+          "label": "Cancer in last 5 years",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 24,
-      "b_index": null,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Have you been hospitalized for heart failure within the last 2 months?\")",
-        "label": "Heart failure hospital stay recently",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
-            "page": 37
-          },
-          {
-            "text": "hospitalization for CHF",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.017 of people",
+      "a_index": [
+        40
+      ],
+      "b_index": [
+        34
+      ],
+      "a": [
+        {
+          "item": "31",
+          "side": "refuse",
+          "expr": "(on_steroid_pills and ask(\"Have you been taking steroid pills for more than 14 days?\")) or ask(\"Are you taking injected systemic steroids for more than 14 days, or did you receive systemic steroid therapy lasting more than 14 days within the last month?\")",
+          "label": "Recent chronic systemic steroid use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "31",
+          "side": "refuse",
+          "expr": "on_steroid_pills or ask(\"Have you taken systemic glucocorticoid steroids for more than 14 days, or received them within 1 month before Visit 1?\")",
+          "label": "Steroid pills recently",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 25,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis?\")",
-        "label": "Has acute or chronic hepatitis",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Have acute or chronic hepatitis",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "10",
-      "why": "the verdicts differ for 0.012 of people",
-      "a_index": 26,
-      "b_index": 21,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "(cirrhosis or liver_disease_now or ask(\"Do you have signs or symptoms of any other liver disease?\")) and not ask(\"Is your liver condition only nonalcoholic fatty liver disease?\")",
-        "label": "Other liver disease besides fatty liver",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs or symptoms of any other liver disease",
-            "page": 37
-          },
-          {
-            "text": "Patients with nonalcoholic fatty liver disease are eligible to participate only if their ALT level is ≤3.0 the ULN for the reference range",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "(liver_disease_now and not (ask(\"Is nonalcoholic fatty liver disease your only liver condition?\") and alt_x_upper_limit <= 3)) or hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit > 3 or ask(\"Do you have acute hepatitis or any signs or symptoms of liver disease?\")",
-        "label": "Liver disease or high ALT",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Have acute or chronic hepatitis, signs or symptoms of any other liver disease, or an alanine aminotransferase (ALT) level >3.0 the upper limit of normal (ULN) for the reference range, as determined by the central laboratory.",
-            "page": 37
-          },
-          {
-            "text": "Patients with nonalcoholic fatty liver disease are eligible to participate only if their ALT level is ≤3.0 the ULN for the reference range",
-            "page": 37
-          }
-        ]
-      }
-    },
-    {
-      "nn": "11",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 27,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit > 3.0",
-        "label": "ALT over 3 times normal",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "an alanine aminotransferase (ALT) level >3.0 the upper limit of normal (ULN) for the reference range, as determined by the central laboratory.",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "12",
-      "why": "the verdicts differ for 0.025 of people",
-      "a_index": 35,
-      "b_index": 29,
-      "a": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical or in situ prostate cancer?\") and judge(\"the malignancy is clinically significant\"))",
-        "label": "Active or recent cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Is that cancer active, untreated, or in remission for less than 5 years, and not an in situ carcinoma of the cervix or an in situ prostate cancer?\")",
-        "label": "Cancer in last 5 years",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-            "page": 37
-          }
-        ]
-      }
-    },
-    {
-      "nn": "13",
-      "why": "the verdicts differ for 0.017 of people",
-      "a_index": 40,
-      "b_index": 34,
-      "a": {
-        "item": "31",
-        "side": "refuse",
-        "expr": "(on_steroid_pills and ask(\"Have you been taking steroid pills for more than 14 days?\")) or ask(\"Are you taking injected systemic steroids for more than 14 days, or did you receive systemic steroid therapy lasting more than 14 days within the last month?\")",
-        "label": "Recent chronic systemic steroid use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "31",
-        "side": "refuse",
-        "expr": "on_steroid_pills or ask(\"Have you taken systemic glucocorticoid steroids for more than 14 days, or received them within 1 month before Visit 1?\")",
-        "label": "Steroid pills recently",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
-            "page": 38
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
       "why": "the verdicts differ for 0.026 of people",
-      "a_index": 41,
-      "b_index": 35,
-      "a": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any weight-loss medicines, including over-the-counter weight-loss products, in the last 3 months?\")",
-        "label": "Recent weight-loss medicines",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"Have you taken any other medicine to lose weight, including over-the-counter products, within 3 months before Visit 1?\")",
-        "label": "Weight loss medicine recently",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
-            "page": 38
-          }
-        ]
-      }
+      "a_index": [
+        41
+      ],
+      "b_index": [
+        35
+      ],
+      "a": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any weight-loss medicines, including over-the-counter weight-loss products, in the last 3 months?\")",
+          "label": "Recent weight-loss medicines",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"Have you taken any other medicine to lose weight, including over-the-counter products, within 3 months before Visit 1?\")",
+          "label": "Weight loss medicine recently",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over-the-counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+              "page": 38
+            }
+          ]
+        }
+      ]
     }
   ]
 }

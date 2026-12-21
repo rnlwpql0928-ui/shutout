@@ -1,1 +1,24 @@
-{"why":"Neither reading is complete: admission requires chronic HF, a qualifying local LVEF reading above 40%, and no prior LVEF of 40% or less under stable conditions.","rule":{"item":"4","side":"admit","expr":"heart_failure and ask(\"Is your heart failure chronic?\") and ask(\"Is your LVEF greater than 40% on a local reading obtained by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT?\") and not ask(\"Have you ever had an LVEF measurement of 40% or less under stable conditions?\")","label":"Chronic heart failure with preserved EF","topic":"heart","quotes":[{"text":"Chronic HF with preserved EF defined as LVEF > 40 % per local reading (obtained by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT), and no prior measurement of LVEF ≤ 40% under stable conditionsb.","page":127}]}}
+```json
+{
+  "why": "Reading 1 correctly requires heart failure and applies judge() to the investigator's opinion on stable conditions.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "admit",
+      "expr": "heart_failure and ask(\"Is your left ventricular ejection fraction (LVEF) greater than 40%?\") and not (ask(\"Have you ever had an LVEF measurement of 40% or less?\") and judge(\"Any prior LVEF measurement of 40% or less occurred under stable conditions\"))",
+      "label": "Heart pumping strength over 40%",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Chronic HF with preserved EF defined as LVEF > 40 % per local reading (obtained by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT), and no prior measurement of LVEF ≤ 40% under stable conditionsb.",
+          "page": 127
+        },
+        {
+          "text": "In the Investigator’s opinion",
+          "page": 127
+        }
+      ]
+    }
+  ]
+}
+```

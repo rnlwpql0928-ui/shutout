@@ -107,45 +107,47 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 40: "Women of childbearing potential (refer to Section 5.2.4), must not have a positive pregnancy test at the Screening or Baseline Visits."
-p. 40: "subjects with borderline pregnancy test at Screening must have a serum pregnancy test ≥ 3 days later to document continued lack of a positive result."
+p. 40: "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control (refer to Section 5.2.4), that is effective from Study Day 1 through at least 30 days after the last dose of study drug."
+p. 40: "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control"
+p. 40: "that is effective from Study Day 1 through at least 30 days after the last dose of study drug."
 
 READING 1
-{
-  "item": "9",
-  "side": "refuse",
-  "expr": "ask(\"Are you a woman of childbearing potential?\") and (ask(\"Did you have a positive pregnancy test at Screening or Baseline?\") or (ask(\"Was your pregnancy test borderline at Screening?\") and not ask(\"Did a serum pregnancy test at least 3 days later show no positive result?\")))",
-  "label": "Positive pregnancy test",
+1. {
+  "item": "10",
+  "side": "admit",
+  "expr": "male or past_menopause or ask(\"Are you permanently surgically sterile?\") or (ask(\"Are you a woman of childbearing potential?\") and promise(\"use at least one protocol-specified method of birth control from Study Day 1 through at least 30 days after the last dose of study drug\"))",
+  "label": "Postmenopausal, sterile, or birth control",
   "topic": "pregnancy",
   "quotes": [
     {
-      "text": "Women of childbearing potential (refer to Section 5.2.4), must not have a positive pregnancy test at the Screening or Baseline Visits.",
+      "text": "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control",
       "page": 40
     },
     {
-      "text": "subjects with borderline pregnancy test at Screening must have a serum pregnancy test ≥ 3 days later to document continued lack of a positive result.",
+      "text": "that is effective from Study Day 1 through at least 30 days after the last dose of study drug.",
       "page": 40
     }
   ]
 }
 
 READING 2
-{
-  "item": "9",
-  "side": "refuse",
-  "expr": "pregnant",
-  "label": "Positive pregnancy test",
+1. {
+  "item": "10",
+  "side": "admit",
+  "expr": "male or past_menopause or ask(\"Are you permanently surgically sterile?\") or promise(\"practice at least one protocol-specified method of birth control from Study Day 1 through at least 30 days after the last dose of study drug\")",
+  "label": "Female birth control or sterile",
   "topic": "pregnancy",
   "quotes": [
     {
-      "text": "Women of childbearing potential (refer to Section 5.2.4), must not have a positive pregnancy test at the Screening or Baseline Visits.",
+      "text": "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control (refer to Section 5.2.4), that is effective from Study Day 1 through at least 30 days after the last dose of study drug.",
       "page": 40
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

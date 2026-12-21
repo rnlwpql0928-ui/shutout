@@ -1,1 +1,20 @@
-{"why":"The words exclude any CHF hospitalization within 3 months, without requiring a separate heart_failure fact.","rule":{"item":"21d","side":"refuse","expr":"ask(\"Were you hospitalized for congestive heart failure in the last 3 months?\")","label":"Recent CHF hospitalization","topic":"heart","quotes":[{"text":"Have any of the following cardiovascular conditions within 3 months prior to randomization:","page":52},{"text":"or hospitalization due to congestive heart failure (CHF)","page":52}]}}
+```json
+{
+  "why": "Reading 1 correctly restricts the exception for non-melanoma skin cancer and in situ cancers to malignancies in remission, rather than applying it to active or untreated malignancies, and accounts for clinical significance.",
+  "rules": [
+    {
+      "item": "26",
+      "side": "refuse",
+      "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal- or squamous-cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"Was the malignancy clinically significant?\"))",
+      "label": "Active or recent cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal- or squamous-cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+          "page": 53
+        }
+      ]
+    }
+  ]
+}
+```

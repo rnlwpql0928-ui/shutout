@@ -1,28 +1,33 @@
+```json
 {
-  "why": "Reading 1 omits the female pregnancy and breastfeeding conditions, while Reading 2 omits the male eligibility pathway.",
-  "rule": {
-    "item": "3",
-    "side": "admit",
-    "expr": "(male and promise(\"Use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication\")) or (not male and not pregnant and not breastfeeding and (not ask(\"Are you a woman of childbearing potential as defined in Section 11.8?\") or promise(\"Follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication\")))",
-    "label": "Pregnancy and contraception eligibility",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Males are eligible to participate if they agree to use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
-        "page": 56
-      },
-      {
-        "text": "Females are eligible to participate if they are not pregnant, not breastfeeding, and at least one of the following conditions apply:",
-        "page": 56
-      },
-      {
-        "text": "a) Not a woman of childbearing potential (WOCBP) as defined in Section 11.8.",
-        "page": 56
-      },
-      {
-        "text": "b) A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
-        "page": 56
-      }
-    ]
-  }
+  "why": "The two spirometry criteria are separate conjunctive requirements, and Reading 1 preserves the complete quote and inclusive range.",
+  "rules": [
+    {
+      "item": "7a",
+      "side": "admit",
+      "expr": "ask(\"Is your FEV1/FVC ratio below 0.70 both before and after albuterol/salbutamol?\")",
+      "label": "FEV1/FVC ratio below 0.70",
+      "topic": "lungs",
+      "quotes": [
+        {
+          "text": "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70.",
+          "page": 57
+        }
+      ]
+    },
+    {
+      "item": "7b",
+      "side": "admit",
+      "expr": "ask(\"Is your post-albuterol/salbutamol FEV1 at least 30% and no more than 70% of predicted normal?\")",
+      "label": "FEV1 30% to 70% predicted",
+      "topic": "lungs",
+      "quotes": [
+        {
+          "text": "Post-albuterol/salbutamol FEV₁ ≥30 % and ≤70% of predicted normal calculated using the National Health and Nutrition Examination Survey III (Hankinson, 1999).",
+          "page": 57
+        }
+      ]
+    }
+  ]
 }
+```

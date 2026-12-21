@@ -1,1 +1,24 @@
-{"why":"Reading 1 found a real exclusion, but its expression should expressly retain suicide alongside harm to self or others.","rule":{"item":"8","side":"refuse","expr":"judge(\"Clinically significant risk of suicide or harm to self or others\")","label":"Suicide or harm risk","topic":"mind","quotes":[{"text":"Clinically significant risk of suicide or harm to self or others.","page":7}]}}
+```json
+{
+  "why": "Reading 1 correctly incorporates known facts, named drugs, specific washout windows, and exceptions from the text, whereas Reading 2 replaces the explicit criteria with an overgeneralized question.",
+  "rules": [
+    {
+      "item": "13",
+      "side": "refuse",
+      "expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you received any prohibited medication, supplement, or herbal product (including an antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, or antidepressant augmentation agent) within 1 week or 5 half-lives before Visit 2, MAOIs within 2 weeks before Visit 2, or lithium without taper and a 1-week washout?\") or (ask(\"Have you received T3 within 4 weeks before Visit 2?\") and not ask(\"Was the T3 taken as treatment for a thyroid condition?\"))",
+      "label": "Recent prohibited psychiatric or herbal drugs",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Having received any prohibited medications, supplements or herbal products",
+          "page": 8
+        },
+        {
+          "text": "including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs. Lithium must be tapered and followed by a 1-week washout.",
+          "page": 8
+        }
+      ]
+    }
+  ]
+}
+```

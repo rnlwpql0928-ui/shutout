@@ -1,1 +1,32 @@
-{"why":"Reading 1 is closer, but its CKD-EPI eGFR is not the MDRD Week -5 measurement; Reading 2 also omits standalone renal dysfunction and leaves the timing unrestricted.","rule":{"item":"2","side":"refuse","expr":"ask(\"Do you have renal dysfunction or a glomerulonephropathy defined as nephritic or nephrotic syndrome?\") or ask(\"Was your central-laboratory MDRD eGFR below 30 mL/min/1.73 m2 at Week -5 (Visit S1)?\")","label":"Renal dysfunction or low eGFR","topic":"kidney","quotes":[{"text":"Renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome, including estimated glomerular filtration rate (eGFR; using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73 m2 at Week -5 (Visit S1).","page":40}]}}
+```json
+{
+  "why": "The phrase 'including:' introduces the specific alternative criteria for liver disease or dysfunction, making this a single exclusion rule connected by 'or'.",
+  "rules": [
+    {
+      "item": "7.2-6",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2",
+      "label": "Liver disease or enzymes high",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Liver disease or dysfunction, including:",
+          "page": 41
+        },
+        {
+          "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-ABVivi) at Week -4 (Visit S2), or",
+          "page": 41
+        },
+        {
+          "text": "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≥2.0 × ULN at Week -5 (Visit S1).",
+          "page": 41
+        },
+        {
+          "text": "Also, if test for Hepatitis C antibody is positive, but optional reflexive test for Hepatitis C RNA is negative, patient can be enrolled.",
+          "page": 41
+        }
+      ]
+    }
+  ]
+}
+```

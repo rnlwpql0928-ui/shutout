@@ -1,1 +1,20 @@
-{"why":"The words exclude female participants who are pregnant or intending pregnancy; Reading 1 omits current pregnancy, while Reading 2 scopes current pregnancy too broadly.","rule":{"item":"4","side":"refuse","expr":"not male and (pregnant or ask(\"Are you intending to become pregnant?\"))","label":"Pregnant or planning pregnancy","topic":"pregnancy","quotes":[{"text":"Female participants must not be pregnant, intending to be pregnant","page":72}]}}
+```json
+{
+  "why": "The exclusion criteria for pregnancy and intention to become pregnant belong to the same item and should be combined with or into a single refuse rule.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "refuse",
+      "expr": "pregnant or (not male and ask(\"Are you intending to be pregnant?\"))",
+      "label": "Pregnant or intending pregnancy",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female participants must not be pregnant, intending to be pregnant",
+          "page": 72
+        }
+      ]
+    }
+  ]
+}
+```

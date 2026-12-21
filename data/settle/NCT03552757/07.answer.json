@@ -1,1 +1,20 @@
-{"why":"Present NYHA Class IV classification alone requires refusal; adding a separate heart_failure condition would wrongly admit some classified subjects.","rule":{"item":"22","side":"refuse","expr":"ask(\"Are you presently in New York Heart Association Class IV?\")","label":"Present NYHA class IV","topic":"heart","quotes":[{"text":"Subject presently classified as being in New York Heart Association (NYHA) Class IV","page":29}]}}
+```json
+{
+  "why": "Because NYHA Class IV is narrower than the fact heart_failure, heart_failure is combined with ask.",
+  "rules": [
+    {
+      "item": "22",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Are you presently classified as New York Heart Association (NYHA) Class IV?\")",
+      "label": "Severe heart failure (NYHA IV)",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+          "page": 29
+        }
+      ]
+    }
+  ]
+}
+```

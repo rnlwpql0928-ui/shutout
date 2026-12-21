@@ -1,1 +1,22 @@
-{"why":"The refusal threshold of 2,500 WBC/µL equals 2.5 in the white_cells fact's units, so no ask is needed.","rule":{"item":"20","side":"refuse","expr":"white_cells < 2.5","label":"White blood cells too low","topic":"blood","quotes":[{"text":"Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:","page":43},{"text":"Total white blood cell (WBC) count < 2,500/µL;","page":43}]}}
+{
+  "why": "Item 21 is one exclusion rule whose three recent cardiovascular events are alternatives joined by or.",
+  "rules": [
+    {
+      "item": "21",
+      "side": "refuse",
+      "expr": "(stroke_ever and ask(\"Was your stroke (cerebrovascular accident) within the past 6 months?\")) or (heart_attack_ever and ask(\"Was your heart attack (myocardial infarction) within the past 6 months?\")) or ask(\"Have you had coronary stenting within the past 6 months?\")",
+      "label": "Recent stroke, heart attack, or stenting",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "History of any of the following cardiovascular conditions:",
+          "page": 43
+        },
+        {
+          "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+          "page": 43
+        }
+      ]
+    }
+  ]
+}

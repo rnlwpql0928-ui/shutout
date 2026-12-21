@@ -215,24 +215,6 @@
     },
     {
       "source": "b",
-      "a_index": 15,
-      "b_index": 15,
-      "rule": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) within 12 weeks prior to enrolment?\") or ask(\"Are you planned to undergo coronary revascularization (PCI or CABG) after randomisation?\")",
-        "label": "Recent or planned coronary procedure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or planned to undergo any of these operations after randomisation",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "source": "b",
       "a_index": 16,
       "b_index": 17,
       "rule": {
@@ -244,24 +226,6 @@
         "quotes": [
           {
             "text": "Implantation of a CRT within 12 weeks prior to enrolment or intent to implant a CRT device",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 17,
-      "b_index": 18,
-      "rule": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a heart transplant or implantation of a ventricular assistance device (VAD) or similar device, or is implantation expected?\")",
-        "label": "Heart transplant or assist device",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Previous cardiac transplantation or implantation of a ventricular assistance device (VAD) or similar device, or implantation expected after randomisation",
             "page": 33
           }
         ]
@@ -368,24 +332,6 @@
           },
           {
             "text": "uncorrected primary valvular disease",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 23,
-      "b_index": 25,
-      "rule": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "ask(\"Do you have symptomatic bradycardia, or second- or third-degree heart block without a pacemaker?\")",
-        "label": "Slow heartbeat or heart block",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Symptomatic bradycardia or second or third degree heart block without a pacemaker",
             "page": 33
           }
         ]
@@ -516,470 +462,658 @@
           }
         ]
       }
-    },
-    {
-      "source": "a",
-      "a_index": 35,
-      "b_index": 40,
-      "rule": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "judge(\"In the investigator's opinion, is the patient unable to understand or comply with study medications, procedures, or follow-up (other than inability to complete ePRO assessments), or do they have any condition that may render them unable to complete the study?\")",
-        "label": "Unable to follow or finish study",
-        "topic": "opinion",
-        "quotes": [
-          {
-            "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up OR any conditions that, in the opinion of the investigator, may render the patient unable to complete the study",
-            "page": 34
-          },
-          {
-            "text": "NB: Patients who cannot complete the electronic patient reported outcome (ePRO) assessments can still participate in the study",
-            "page": 34
-          }
-        ]
-      }
     }
   ],
   "disputed": [
     {
       "nn": "01",
       "why": "the verdicts differ for 0.892 of people",
-      "a_index": 5,
-      "b_index": 5,
-      "a": {
-        "item": "6",
-        "side": "admit",
-        "expr": "judge(\"Is background HFrEF drug and device therapy guideline-recommended, individually optimized, and stable for at least 4 weeks before visit 1 (excluding diuretics), with a diuretic regimen aimed at optimal fluid status?\") and (on_ace_or_arb or takes(\"sacubitril\", \"valsartan\") or ask(\"Is an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated or not tolerated for you?\")) and (ask(\"Do you take a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated or not tolerated for you?\")) and (on_mineralocorticoid_blocker or not judge(\"Does the treating physician consider a mineralocorticoid receptor antagonist (MRA) appropriate?\") or ask(\"Is a mineralocorticoid receptor antagonist (MRA) contraindicated or not tolerated for you?\"))",
-        "label": "On standard heart failure medications",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Patients should receive background standard of care for HFrEF and be treated according to locally recognized guidelines with both drugs and devices, as appropriate.  Guideline-recommended medications should be used at recommended doses unless contraindicated or not tolerated.  Therapy should have been individually optimized and stable for ≥4 weeks (this does not apply to diuretics – see NB below) before visit 1 and include (unless contraindicated or not tolerated):",
-            "page": 32
-          },
-          {
-            "text": "an ACE inhibitor, or ARB or sacubitril/valsartan",
-            "page": 32
-          },
-          {
-            "text": "a beta-blocker",
-            "page": 32
-          },
-          {
-            "text": "if considered appropriate by the patient’s treating physician; a mineralocorticoid receptor antagonist (MRA)",
-            "page": 33
-          },
-          {
-            "text": "Each patient should, however, be treated with a diuretic regimen aimed at achieving optimal fluid/volume status for that individual.",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "6",
-        "side": "admit",
-        "expr": "ask(\"Are you receiving background standard of care for HFrEF according to local guidelines with drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before Visit 1, not counting diuretics?\") and (on_ace_or_arb or takes(\"sacubitril/valsartan\") or ask(\"Is an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated for you or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated for you or not tolerated?\")) and (not ask(\"Did your treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated for you or not tolerated?\")) and on_diuretic and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
-        "label": "Heart failure standard medicines",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Patients should receive background standard of care for HFrEF and be treated according to locally recognized guidelines with both drugs and devices, as appropriate.",
-            "page": 32
-          },
-          {
-            "text": "Guideline-recommended medications should be used at recommended doses unless contraindicated or not tolerated.",
-            "page": 32
-          },
-          {
-            "text": "Therapy should have been individually optimized and stable for ≥4 weeks (this does not apply to diuretics – see NB below) before visit 1 and include (unless contraindicated or not tolerated):",
-            "page": 32
-          },
-          {
-            "text": "an ACE inhibitor, or ARB or sacubitril/valsartan",
-            "page": 32
-          },
-          {
-            "text": "a beta-blocker",
-            "page": 32
-          },
-          {
-            "text": "if considered appropriate by the patient’s treating physician; a mineralocorticoid receptor antagonist (MRA)",
-            "page": 33
-          },
-          {
-            "text": "Each patient should, however, be treated with a diuretic regimen aimed at achieving optimal fluid/volume status for that individual.",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        5
+      ],
+      "b_index": [
+        5
+      ],
+      "a": [
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "judge(\"Is background HFrEF drug and device therapy guideline-recommended, individually optimized, and stable for at least 4 weeks before visit 1 (excluding diuretics), with a diuretic regimen aimed at optimal fluid status?\") and (on_ace_or_arb or takes(\"sacubitril\", \"valsartan\") or ask(\"Is an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated or not tolerated for you?\")) and (ask(\"Do you take a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated or not tolerated for you?\")) and (on_mineralocorticoid_blocker or not judge(\"Does the treating physician consider a mineralocorticoid receptor antagonist (MRA) appropriate?\") or ask(\"Is a mineralocorticoid receptor antagonist (MRA) contraindicated or not tolerated for you?\"))",
+          "label": "On standard heart failure medications",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Patients should receive background standard of care for HFrEF and be treated according to locally recognized guidelines with both drugs and devices, as appropriate.  Guideline-recommended medications should be used at recommended doses unless contraindicated or not tolerated.  Therapy should have been individually optimized and stable for ≥4 weeks (this does not apply to diuretics – see NB below) before visit 1 and include (unless contraindicated or not tolerated):",
+              "page": 32
+            },
+            {
+              "text": "an ACE inhibitor, or ARB or sacubitril/valsartan",
+              "page": 32
+            },
+            {
+              "text": "a beta-blocker",
+              "page": 32
+            },
+            {
+              "text": "if considered appropriate by the patient’s treating physician; a mineralocorticoid receptor antagonist (MRA)",
+              "page": 33
+            },
+            {
+              "text": "Each patient should, however, be treated with a diuretic regimen aimed at achieving optimal fluid/volume status for that individual.",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "ask(\"Are you receiving background standard of care for HFrEF according to local guidelines with drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before Visit 1, not counting diuretics?\") and (on_ace_or_arb or takes(\"sacubitril/valsartan\") or ask(\"Is an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated for you or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated for you or not tolerated?\")) and (not ask(\"Did your treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated for you or not tolerated?\")) and on_diuretic and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
+          "label": "Heart failure standard medicines",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Patients should receive background standard of care for HFrEF and be treated according to locally recognized guidelines with both drugs and devices, as appropriate.",
+              "page": 32
+            },
+            {
+              "text": "Guideline-recommended medications should be used at recommended doses unless contraindicated or not tolerated.",
+              "page": 32
+            },
+            {
+              "text": "Therapy should have been individually optimized and stable for ≥4 weeks (this does not apply to diuretics – see NB below) before visit 1 and include (unless contraindicated or not tolerated):",
+              "page": 32
+            },
+            {
+              "text": "an ACE inhibitor, or ARB or sacubitril/valsartan",
+              "page": 32
+            },
+            {
+              "text": "a beta-blocker",
+              "page": 32
+            },
+            {
+              "text": "if considered appropriate by the patient’s treating physician; a mineralocorticoid receptor antagonist (MRA)",
+              "page": 33
+            },
+            {
+              "text": "Each patient should, however, be treated with a diuretic regimen aimed at achieving optimal fluid/volume status for that individual.",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.022 of people",
-      "a_index": 9,
-      "b_index": 9,
-      "a": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Do you have symptomatic low blood pressure?\") or systolic_bp < 95",
-        "label": "Low blood pressure",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Symptomatic hypotension or systolic BP <95 mmHg at 2 out of 3 measurements either at visit 1 or visit 2.",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ask(\"Do you have symptomatic hypotension?\") or ask(\"Was your systolic blood pressure below 95 mmHg at 2 out of 3 measurements at visit 1 or visit 2?\")",
-        "label": "Low blood pressure",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "Symptomatic hypotension or systolic BP <95 mmHg at 2 out of 3 measurements either at visit 1 or visit 2.",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        9
+      ],
+      "b_index": [
+        9
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Do you have symptomatic low blood pressure?\") or systolic_bp < 95",
+          "label": "Low blood pressure",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Symptomatic hypotension or systolic BP <95 mmHg at 2 out of 3 measurements either at visit 1 or visit 2.",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ask(\"Do you have symptomatic hypotension?\") or ask(\"Was your systolic blood pressure below 95 mmHg at 2 out of 3 measurements at visit 1 or visit 2?\")",
+          "label": "Low blood pressure",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "Symptomatic hypotension or systolic BP <95 mmHg at 2 out of 3 measurements either at visit 1 or visit 2.",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 0.973 of people",
-      "a_index": 10,
-      "b_index": 10,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "heart_failure and (ask(\"Do you currently have acute decompensated heart failure?\") or ask(\"Were you hospitalised due to decompensated heart failure within the last 4 weeks?\"))",
-        "label": "Recent or current worsening heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Current acute decompensated HF or hospitalisation due to decompensated HF <4 weeks prior to enrolment",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you currently have acute decompensated heart failure?\") or ask(\"Were you hospitalised due to decompensated heart failure less than 4 weeks prior to enrolment?\")",
-        "label": "Recent severe heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Current acute decompensated HF or hospitalisation due to decompensated HF <4 weeks prior to enrolment",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        10
+      ],
+      "b_index": [
+        10
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "heart_failure and (ask(\"Do you currently have acute decompensated heart failure?\") or ask(\"Were you hospitalised due to decompensated heart failure within the last 4 weeks?\"))",
+          "label": "Recent or current worsening heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Current acute decompensated HF or hospitalisation due to decompensated HF <4 weeks prior to enrolment",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you currently have acute decompensated heart failure?\") or ask(\"Were you hospitalised due to decompensated heart failure less than 4 weeks prior to enrolment?\")",
+          "label": "Recent severe heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Current acute decompensated HF or hospitalisation due to decompensated HF <4 weeks prior to enrolment",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 11,
-      "b_index": 14,
-      "a": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Did you have a heart attack (MI) within the last 12 weeks?\")",
-        "label": "Recent heart attack",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "MI",
-            "page": 33
-          },
-          {
-            "text": "within 12 weeks prior to enrolment",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
-        "label": "TIA in last 12 weeks",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        11
+      ],
+      "b_index": [
+        14
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Did you have a heart attack (MI) within the last 12 weeks?\")",
+          "label": "Recent heart attack",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "MI",
+              "page": 33
+            },
+            {
+              "text": "within 12 weeks prior to enrolment",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
+          "label": "TIA in last 12 weeks",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 14,
-      "b_index": 11,
-      "a": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "ask(\"Did you have a transient ischemic attack (TIA) within the last 12 weeks?\")",
-        "label": "Recent mini-stroke (TIA)",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "transient ischemic attack (TIA) within 12 weeks prior to enrolment",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack within 12 weeks prior to enrolment?\")",
-        "label": "Heart attack in last 12 weeks",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        14
+      ],
+      "b_index": [
+        11
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "ask(\"Did you have a transient ischemic attack (TIA) within the last 12 weeks?\")",
+          "label": "Recent mini-stroke (TIA)",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack within 12 weeks prior to enrolment?\")",
+          "label": "Heart attack in last 12 weeks",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 16,
-      "a": null,
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "ask(\"Have you had valvular repair or replacement within 12 weeks prior to enrolment?\") or ask(\"Are you planned to undergo valvular repair or replacement after randomisation?\")",
-        "label": "Recent or planned valve surgery",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or planned to undergo any of these operations after randomisation",
-            "page": 33
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        15
+      ],
+      "b_index": [
+        15,
+        16
+      ],
+      "a": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) or heart valve repair/replacement within the last 12 weeks, or are you planned to undergo any of these operations?\")",
+          "label": "Recent or planned heart procedure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or planned to undergo any of these operations after randomisation",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) within 12 weeks prior to enrolment?\") or ask(\"Are you planned to undergo coronary revascularization (PCI or CABG) after randomisation?\")",
+          "label": "Recent or planned coronary procedure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or planned to undergo any of these operations after randomisation",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Have you had valvular repair or replacement within 12 weeks prior to enrolment?\") or ask(\"Are you planned to undergo valvular repair or replacement after randomisation?\")",
+          "label": "Recent or planned valve surgery",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or planned to undergo any of these operations after randomisation",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 19,
-      "a": null,
-      "b": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a ventricular assistance device (VAD) or similar device implanted?\") or ask(\"Is implantation of a ventricular assistance device (VAD) or similar device expected after randomisation?\")",
-        "label": "Heart pump device",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Previous cardiac transplantation or implantation of a ventricular assistance device (VAD) or similar device, or implantation expected after randomisation",
-            "page": 33
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        17
+      ],
+      "b_index": [
+        18,
+        19
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a heart transplant or implantation of a ventricular assistance device (VAD) or similar device, or is implantation expected?\")",
+          "label": "Heart transplant or assist device",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Previous cardiac transplantation or implantation of a ventricular assistance device (VAD) or similar device, or implantation expected after randomisation",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a cardiac transplantation?\")",
+          "label": "Previous heart transplant",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Previous cardiac transplantation or implantation of a ventricular assistance device (VAD) or similar device, or implantation expected after randomisation",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a ventricular assistance device (VAD) or similar device implanted?\") or ask(\"Is implantation of a ventricular assistance device (VAD) or similar device expected after randomisation?\")",
+          "label": "Heart pump device",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Previous cardiac transplantation or implantation of a ventricular assistance device (VAD) or similar device, or implantation expected after randomisation",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 26,
-      "a": null,
-      "b": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "ask(\"Do you have second or third degree heart block?\") and not ask(\"Do you have a pacemaker?\")",
-        "label": "Heart block without pacemaker",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Symptomatic bradycardia or second or third degree heart block without a pacemaker",
-            "page": 33
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        23
+      ],
+      "b_index": [
+        25,
+        26
+      ],
+      "a": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "ask(\"Do you have symptomatic bradycardia, or second- or third-degree heart block without a pacemaker?\")",
+          "label": "Slow heartbeat or heart block",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Symptomatic bradycardia or second or third degree heart block without a pacemaker",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "ask(\"Do you have symptomatic bradycardia?\")",
+          "label": "Symptomatic slow heart rate",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Symptomatic bradycardia or second or third degree heart block without a pacemaker",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "ask(\"Do you have second or third degree heart block?\") and not ask(\"Do you have a pacemaker?\")",
+          "label": "Heart block without pacemaker",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Symptomatic bradycardia or second or third degree heart block without a pacemaker",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
       "why": "the verdicts differ for 0.025 of people",
-      "a_index": 25,
-      "b_index": 28,
-      "a": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Do you have an active cancer requiring treatment now?\")",
-        "label": "Active cancer needing treatment",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Active malignancy requiring treatment at the time of visit 1(with the exception of successfully treated basal cell or treated squamous cell carcinoma)",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "cancer_ever and ask(\"Is the cancer active and requiring treatment at Visit 1?\") and not ask(\"Is the active cancer a successfully treated basal cell carcinoma or treated squamous cell carcinoma?\")",
-        "label": "Active cancer needing treatment",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Active malignancy requiring treatment at the time of visit 1",
-            "page": 34
-          },
-          {
-            "text": "with the exception of successfully treated basal cell or treated squamous cell carcinoma",
-            "page": 34
-          }
-        ]
-      }
+      "a_index": [
+        25
+      ],
+      "b_index": [
+        28
+      ],
+      "a": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Do you have an active cancer requiring treatment now?\")",
+          "label": "Active cancer needing treatment",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Active malignancy requiring treatment at the time of visit 1(with the exception of successfully treated basal cell or treated squamous cell carcinoma)",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "cancer_ever and ask(\"Is the cancer active and requiring treatment at Visit 1?\") and not ask(\"Is the active cancer a successfully treated basal cell carcinoma or treated squamous cell carcinoma?\")",
+          "label": "Active cancer needing treatment",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Active malignancy requiring treatment at the time of visit 1",
+              "page": 34
+            },
+            {
+              "text": "with the exception of successfully treated basal cell or treated squamous cell carcinoma",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
       "why": "the verdicts differ for 0.008 of people",
-      "a_index": 27,
-      "b_index": 30,
-      "a": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known blood-borne disease?\")",
-        "label": "Known blood-borne infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "Known blood-borne diseases such as specified in Appendix B (category A and B)",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "vague(\"Known blood-borne disease in Appendix B category A or B\")",
-        "label": "Blood-borne disease",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "Known blood-borne diseases such as specified in Appendix B (category A and B)",
-            "page": 34
-          }
-        ]
-      }
+      "a_index": [
+        27
+      ],
+      "b_index": [
+        30
+      ],
+      "a": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known blood-borne disease?\")",
+          "label": "Known blood-borne infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "Known blood-borne diseases such as specified in Appendix B (category A and B)",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "vague(\"Known blood-borne disease in Appendix B category A or B\")",
+          "label": "Blood-borne disease",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "Known blood-borne diseases such as specified in Appendix B (category A and B)",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "the verdicts differ for 0.933 of people",
-      "a_index": 28,
-      "b_index": 31,
-      "a": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "egfr < 30 or ask(\"Do you have unstable or rapidly progressing kidney disease?\")",
-        "label": "Severe or worsening kidney disease",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Severe (eGFR <30 mL/min/1.73 m2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomisation",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "egfr < 30",
-        "label": "Kidneys too weak",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Severe (eGFR <30 mL/min/1.73 m2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomisation",
-            "page": 34
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.933 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        28
+      ],
+      "b_index": [
+        31,
+        32
+      ],
+      "a": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "egfr < 30 or ask(\"Do you have unstable or rapidly progressing kidney disease?\")",
+          "label": "Severe or worsening kidney disease",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Severe (eGFR <30 mL/min/1.73 m2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomisation",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "egfr < 30",
+          "label": "Kidneys too weak",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Severe (eGFR <30 mL/min/1.73 m2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomisation",
+              "page": 34
+            }
+          ]
+        },
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "ask(\"Do you have unstable or rapidly progressing renal disease?\")",
+          "label": "Unstable or worsening kidney disease",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Severe (eGFR <30 mL/min/1.73 m2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomisation",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "12",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 32,
-      "a": null,
-      "b": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "ask(\"Do you have unstable or rapidly progressing renal disease?\")",
-        "label": "Unstable or worsening kidney disease",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Severe (eGFR <30 mL/min/1.73 m2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomisation",
-            "page": 34
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.281 of people",
+      "a_index": [
+        29
+      ],
+      "b_index": [
+        33
+      ],
+      "a": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not promise(\"Use a medically accepted method of contraception considered reliable by the investigator from signing informed consent throughout the study and for 4 weeks thereafter\")",
+          "label": "Unwilling to use birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of child-bearing potential (i.e., those who are not chemically or surgically sterilised or who are not post-menopausal) who are not willing to use a medically accepted method of contraception that is considered reliable in the judgment of the investigator, from the time of signing the informed consent throughout the study and 4 weeks thereafter",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "not male and not past_menopause and not ask(\"Have you been chemically or surgically sterilised?\") and (not promise(\"Use a medically accepted method of contraception from the time of signing the informed consent throughout the study and 4 weeks thereafter\") or judge(\"The contraception method is not considered reliable in the judgment of the investigator\"))",
+          "label": "No reliable birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of child-bearing potential (i.e., those who are not chemically or surgically sterilised or who are not post-menopausal)",
+              "page": 34
+            },
+            {
+              "text": "who are not willing to use a medically accepted method of contraception that is considered reliable in the judgment of the investigator, from the time of signing the informed consent throughout the study and 4 weeks thereafter",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "13",
-      "why": "the verdicts differ for 0.281 of people",
-      "a_index": 29,
-      "b_index": 33,
-      "a": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not promise(\"Use a medically accepted method of contraception considered reliable by the investigator from signing informed consent throughout the study and for 4 weeks thereafter\")",
-        "label": "Unwilling to use birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of child-bearing potential (i.e., those who are not chemically or surgically sterilised or who are not post-menopausal) who are not willing to use a medically accepted method of contraception that is considered reliable in the judgment of the investigator, from the time of signing the informed consent throughout the study and 4 weeks thereafter",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "not male and not past_menopause and not ask(\"Have you been chemically or surgically sterilised?\") and (not promise(\"Use a medically accepted method of contraception from the time of signing the informed consent throughout the study and 4 weeks thereafter\") or judge(\"The contraception method is not considered reliable in the judgment of the investigator\"))",
-        "label": "No reliable birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of child-bearing potential (i.e., those who are not chemically or surgically sterilised or who are not post-menopausal)",
-            "page": 34
-          },
-          {
-            "text": "who are not willing to use a medically accepted method of contraception that is considered reliable in the judgment of the investigator, from the time of signing the informed consent throughout the study and 4 weeks thereafter",
-            "page": 34
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 39,
-      "a": null,
-      "b": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "judge(\"In the investigator's opinion, the patient is unable to understand and/or comply with study medications, procedures and/or follow-up\")",
-        "label": "Investigator thinks cannot comply",
-        "topic": "opinion",
-        "quotes": [
-          {
-            "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up",
-            "page": 34
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        35
+      ],
+      "b_index": [
+        39,
+        40
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator's opinion, is the patient unable to understand or comply with study medications, procedures, or follow-up (other than inability to complete ePRO assessments), or do they have any condition that may render them unable to complete the study?\")",
+          "label": "Unable to follow or finish study",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up OR any conditions that, in the opinion of the investigator, may render the patient unable to complete the study",
+              "page": 34
+            },
+            {
+              "text": "NB: Patients who cannot complete the electronic patient reported outcome (ePRO) assessments can still participate in the study",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator's opinion, the patient is unable to understand and/or comply with study medications, procedures and/or follow-up\")",
+          "label": "Investigator thinks cannot comply",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up",
+              "page": 34
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator's opinion, any condition may render the patient unable to complete the study other than inability to complete ePRO assessments\")",
+          "label": "Investigator thinks cannot finish",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "OR any conditions that, in the opinion of the investigator, may render the patient unable to complete the study",
+              "page": 34
+            },
+            {
+              "text": "Patients who cannot complete the electronic patient reported outcome (ePRO) assessments can still participate in the study",
+              "page": 34
+            }
+          ]
+        }
+      ]
     }
   ]
 }

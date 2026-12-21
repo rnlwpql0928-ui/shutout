@@ -1,1 +1,20 @@
-{"why":"Reading 2 correctly requires both investigator clearance and current hypertension medication stable for at least 90 days to overcome the exclusion.","rule":{"item":"16","side":"refuse","expr":"systolic_bp >= 160 and systolic_bp < 180 and (not judge(\"Investigator and/or Medical Monitor deem it safe to proceed and patient able to complete the study per protocol\") or not (blood_pressure_drug_kinds >= 1 and ask(\"Have you been on stable hypertension medication for at least 90 days?\")))","label":"High blood pressure not cleared","topic":"blood_pressure","quotes":[{"text":"160 mmHg but < 180 mmHg are excluded, unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol; these patients must be on stable hypertension medication for at least 90 days.","page":47}]}}
+```json
+{
+  "why": "A known history of liver disease includes current or past diagnosed liver disease, whereas hepatitis lab results do not establish that a person has a known history.",
+  "rules": [
+    {
+      "item": "20",
+      "side": "refuse",
+      "expr": "liver_disease_now or ask(\"Have you ever been told you have liver disease?\")",
+      "label": "History of liver disease",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Has a known history of liver disease.",
+          "page": 47
+        }
+      ]
+    }
+  ]
+}
+```

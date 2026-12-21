@@ -81,30 +81,14 @@
   },
   {
     "id": "NCT03611582-06",
-    "item": "6.2-2a",
+    "item": "2",
     "side": "refuse",
-    "expr": "ask(\"Have you ever had type 1 diabetes?\")",
-    "label": "History of type 1 diabetes",
+    "expr": "diabetes",
+    "label": "Has type 1 or 2 diabetes",
     "topic": "diabetes",
     "quotes": [
       {
-        "text": "History of type 1",
-        "page": 25
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03611582-07",
-    "item": "6.2-2b",
-    "side": "refuse",
-    "expr": "diabetes and ask(\"Has a doctor told you that you have type 2 diabetes mellitus?\")",
-    "label": "Type 2 diabetes",
-    "topic": "diabetes",
-    "quotes": [
-      {
-        "text": "type 2 diabetes mellitus",
+        "text": "History of type 1 or type 2 diabetes mellitus",
         "page": 25
       }
     ],
@@ -112,11 +96,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03611582-08",
+    "id": "NCT03611582-07",
     "item": "3",
     "side": "refuse",
     "expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")",
-    "label": "Recent glucose-lowering treatment",
+    "label": "Took diabetes medicine recently",
     "topic": "diabetes",
     "quotes": [
       {
@@ -128,7 +112,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03611582-09",
+    "id": "NCT03611582-08",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Has your body weight changed by more than 5 kg (11 lbs) within the past 90 days?\")",
@@ -144,7 +128,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-10",
+    "id": "NCT03611582-09",
     "item": "5",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with any medication for obesity within the past 90 days?\")",
@@ -160,7 +144,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-11",
+    "id": "NCT03611582-10",
     "item": "6.2-6",
     "side": "refuse",
     "expr": "ask(\"Have you had, or is it planned that you have, obesity treatment with surgery or a weight-loss device?\") and not (ask(\"Was it liposuction or abdominoplasty performed more than 1 year before screening?\") or ask(\"Was it lap banding, with the band removed more than 1 year before screening?\") or ask(\"Was it an intragastric balloon, removed more than 1 year before screening?\") or ask(\"Was it a duodenal-jejunal bypass sleeve, removed more than 1 year before screening?\"))",
@@ -188,7 +172,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-12",
+    "id": "NCT03611582-11",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Is your TSH above 6.0 mIU/L or below 0.4 mIU/L?\")",
@@ -204,7 +188,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-13",
+    "id": "NCT03611582-12",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Have you had major depressive disorder within the past 2 years?\")",
@@ -220,7 +204,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-14",
+    "id": "NCT03611582-13",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Have you been diagnosed with another severe psychiatric disorder such as schizophrenia or bipolar disorder?\")",
@@ -236,7 +220,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-15",
+    "id": "NCT03611582-14",
     "item": "10",
     "side": "refuse",
     "expr": "depression_score >= 15",
@@ -252,7 +236,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-16",
+    "id": "NCT03611582-15",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Have you ever attempted suicide in your lifetime?\")",
@@ -268,7 +252,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-17",
+    "id": "NCT03611582-16",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Have you had any suicidal behaviour within the past 30 days?\")",
@@ -284,7 +268,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-18",
+    "id": "NCT03611582-17",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you had suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) within the past 30 days?\")",
@@ -300,7 +284,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-19",
+    "id": "NCT03611582-18",
     "item": "14",
     "side": "refuse",
     "expr": "judge(\"The investigator judges the person is unable to adhere to a low-calorie diet\")",
@@ -316,7 +300,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-20",
+    "id": "NCT03611582-19",
     "item": "15",
     "side": "refuse",
     "expr": "judge(\"The investigator judges that physical activity is unsafe for the person\")",
@@ -332,7 +316,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-21",
+    "id": "NCT03611582-20",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you had acute pancreatitis within the past 180 days?\")",
@@ -348,7 +332,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-22",
+    "id": "NCT03611582-21",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Do you have or have you ever had chronic pancreatitis?\")",
@@ -364,7 +348,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-23",
+    "id": "NCT03611582-22",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Is your blood calcitonin level 100 ng/L or higher?\")",
@@ -380,7 +364,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-24",
+    "id": "NCT03611582-23",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Do you or a first-degree relative have a history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma?\")",
@@ -393,30 +377,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03611582-25",
-    "item": "6.2-19b",
-    "side": "refuse",
-    "expr": "ask(\"Have you or a first-degree relative (parent, sibling, or child) ever been diagnosed with medullary thyroid carcinoma?\")",
-    "label": "Personal or family medullary thyroid cancer",
-    "topic": "cancer",
-    "quotes": [
-      {
-        "text": "Personal or first degree relative(s) history of",
-        "page": 26
-      },
-      {
-        "text": "medullary thyroid carcinoma",
-        "page": 26
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03611582-26",
+    "id": "NCT03611582-24",
     "item": "20",
     "side": "refuse",
     "expr": "egfr < 15",
@@ -432,7 +396,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-27",
+    "id": "NCT03611582-25",
     "item": "6.2-21",
     "side": "refuse",
     "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer, or its treatment, in the last 5 years?\") and not ask(\"Was the cancer a carcinoma in-situ?\")",
@@ -452,7 +416,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-28",
+    "id": "NCT03611582-26",
     "item": "22",
     "side": "refuse",
     "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 60 days?\")",
@@ -472,7 +436,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-29",
+    "id": "NCT03611582-27",
     "item": "22",
     "side": "refuse",
     "expr": "stroke_ever and ask(\"Was your stroke within the past 60 days?\")",
@@ -492,11 +456,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-30",
-    "item": "6.2-22c",
+    "id": "NCT03611582-28",
+    "item": "22",
     "side": "refuse",
-    "expr": "ask(\"Were you in hospital for unstable angina in the last 60 days?\")",
-    "label": "Recent hospitalisation for unstable angina",
+    "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
+    "label": "Hospitalised for unstable angina recently",
     "topic": "heart",
     "quotes": [
       {
@@ -512,7 +476,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03611582-31",
+    "id": "NCT03611582-29",
     "item": "22",
     "side": "refuse",
     "expr": "ask(\"Have you had a transient ischaemic attack within the past 60 days?\")",
@@ -528,11 +492,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-32",
-    "item": "6.2-23",
+    "id": "NCT03611582-30",
+    "item": "23",
     "side": "refuse",
-    "expr": "ask(\"Are you presently classified as being in New York Heart Association (NYHA) Class IV?\")",
-    "label": "Present NYHA class IV",
+    "expr": "heart_failure and ask(\"Are you presently classified as being in New York Heart Association (NYHA) Class IV?\")",
+    "label": "Severe heart failure (NYHA IV)",
     "topic": "heart",
     "quotes": [
       {
@@ -544,7 +508,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03611582-33",
+    "id": "NCT03611582-31",
     "item": "24",
     "side": "refuse",
     "expr": "ask(\"Do you have surgery scheduled during the trial?\") and judge(\"The investigator judges the scheduled surgery is not a minor surgical procedure\")",
@@ -560,7 +524,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-34",
+    "id": "NCT03611582-32",
     "item": "25",
     "side": "refuse",
     "expr": "ask(\"Do you have known or suspected alcohol abuse?\") or ask(\"Do you have known or suspected abuse of recreational drugs?\")",
@@ -576,7 +540,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-35",
+    "id": "NCT03611582-33",
     "item": "26",
     "side": "refuse",
     "expr": "ask(\"Do you have a known or suspected hypersensitivity to the trial product(s) or related products?\")",
@@ -592,7 +556,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-36",
+    "id": "NCT03611582-34",
     "item": "27",
     "side": "refuse",
     "expr": "ask(\"Have you previously signed informed consent to participate in this trial?\")",
@@ -608,7 +572,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-37",
+    "id": "NCT03611582-35",
     "item": "28",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another clinical trial within the past 90 days?\")",
@@ -624,7 +588,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-38",
+    "id": "NCT03611582-36",
     "item": "29",
     "side": "refuse",
     "expr": "ask(\"Is anyone else from your household participating in any trial of this drug?\")",
@@ -640,7 +604,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-39",
+    "id": "NCT03611582-37",
     "item": "30",
     "side": "refuse",
     "expr": "pregnant",
@@ -656,7 +620,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-40",
+    "id": "NCT03611582-38",
     "item": "30",
     "side": "refuse",
     "expr": "breastfeeding",
@@ -676,7 +640,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-41",
+    "id": "NCT03611582-39",
     "item": "30",
     "side": "refuse",
     "expr": "not male and ask(\"Do you intend to become pregnant?\")",
@@ -696,7 +660,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03611582-42",
+    "id": "NCT03611582-40",
     "item": "30",
     "side": "refuse",
     "expr": "not male and not past_menopause and not promise(\"Use highly effective contraceptive methods\")",
@@ -716,7 +680,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-43",
+    "id": "NCT03611582-41",
     "item": "31",
     "side": "refuse",
     "expr": "judge(\"The investigator thinks another disorder, unwillingness, or inability might jeopardise the person's safety or compliance with the protocol\")",
@@ -732,7 +696,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-44",
+    "id": "NCT03611582-42",
     "item": "1",
     "side": "admit",
     "expr": "promise(\"Keep a food diary with at least one entry per day between screening and randomisation, missing at most two days\")",
@@ -752,7 +716,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-45",
+    "id": "NCT03611582-43",
     "item": "2",
     "side": "admit",
     "expr": "depression_score < 15",
@@ -768,7 +732,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03611582-46",
+    "id": "NCT03611582-44",
     "item": "3",
     "side": "refuse",
     "expr": "ask(\"Have you had any suicidal behaviour between screening and randomisation?\")",
@@ -781,10 +745,11 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03611582-47",
+    "id": "NCT03611582-45",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you had suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) between screening and randomisation?\")",
@@ -801,6 +766,7 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the answer holds no JSON object"
   }
 ]

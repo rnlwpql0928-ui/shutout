@@ -1,1 +1,20 @@
-{"why":"The words require outpatient status as well as ages 18 to 65 inclusive, which READING 2 omits.","rule":{"item":"2","side":"admit","expr":"age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")","label":"Outpatients aged 18 to 65","topic":"age","quotes":[{"text":"2. Male or female outpatients, 18 to 65 years of age, inclusive.","page":21}]}}
+```json
+{
+  "why": "The entry criterion restricts eligibility to outpatients aged 18 to 65 years inclusive, so an ask is required for outpatient status.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "admit",
+      "expr": "age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")",
+      "label": "Outpatient aged 18 to 65",
+      "topic": "age",
+      "quotes": [
+        {
+          "text": "2. Male or female outpatients, 18 to 65 years of age, inclusive.",
+          "page": 21
+        }
+      ]
+    }
+  ]
+}
+```

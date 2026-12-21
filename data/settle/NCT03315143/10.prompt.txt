@@ -107,41 +107,61 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 48: "Pregnant (demonstrated by serum pregnancy test at Screening) or breastfeeding women"
-p. 48: "Pregnant (demonstrated by serum pregnancy test at Screening)"
+p. 48: "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the"
+p. 48: "upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*"
+p. 48: "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*"
 
 READING 1
-{
-  "item": "E 22",
+1. {
+  "item": "E 24",
   "side": "refuse",
-  "expr": "pregnant or breastfeeding",
-  "label": "Pregnant or breastfeeding",
-  "topic": "pregnancy",
+  "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+  "label": "ALT or AST above 3x limit",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Pregnant (demonstrated by serum pregnancy test at Screening) or breastfeeding women",
+      "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the",
+      "page": 48
+    },
+    {
+      "text": "upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
       "page": 48
     }
   ]
 }
 
 READING 2
-{
-  "item": "E 22",
+1. {
+  "item": "E 24",
   "side": "refuse",
-  "expr": "pregnant",
-  "label": "Pregnant",
-  "topic": "pregnancy",
+  "expr": "alt_x_upper_limit > 3",
+  "label": "ALT above 3 times normal",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Pregnant (demonstrated by serum pregnancy test at Screening)",
+      "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
       "page": 48
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "E 24",
+  "side": "refuse",
+  "expr": "ast_x_upper_limit > 3",
+  "label": "AST above 3 times normal",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
+      "page": 48
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

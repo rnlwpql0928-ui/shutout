@@ -1,1 +1,24 @@
-{"why":"Reading 2 covers both stated time windows without adding a separate angina prerequisite.","rule":{"item":"4b","side":"refuse","expr":"ask(\"Did you have unstable angina leading to hospitalization within 3 months before screening, or between screening and randomization?\")","label":"Recent unstable angina hospitalization","topic":"heart","quotes":[{"text":"Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)","page":38},{"text":"unstable angina leading to hospitalization","page":38}]}}
+```json
+{
+  "why": "Alternative criteria within a single numbered exclusion item are combined into one refuse rule with 'or'.",
+  "rules": [
+    {
+      "item": "8",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now",
+      "label": "Hepatitis B or C infection",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-AB) at Week -5 (Visit S1)",
+          "page": 39
+        },
+        {
+          "text": "Also, if test for hepatitis C antibody is positive, but reflexive test for Hepatitis C ribonucleic acid (RNA) is negative, patient can be enrolled.",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

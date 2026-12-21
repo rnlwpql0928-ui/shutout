@@ -107,33 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 39: "The washout period for specific csDMARDS prior to first dose of study drug is specified below"
-p. 39: "≥ 8 weeks for leflunomide if no elimination procedure was followed, or adhere to an elimination procedure (i.e., 11 days with colestyramine, or 30 days washout with activated charcoal or as per local label)."
+p. 40: "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug."
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "4",
-  "side": "refuse",
-  "expr": "(takes(\"leflunomide\") or ask(\"Have you taken leflunomide within 8 weeks prior to the first dose of study drug?\")) and not ask(\"Have you completed an elimination procedure for leflunomide (11 days with colestyramine, 30 days with activated charcoal, or per local label)?\")",
-  "label": "Recent leflunomide without washout",
+1. {
+  "item": "6",
+  "side": "admit",
+  "expr": "ask(\"Have you either not taken NSAIDs, acetaminophen, oral corticosteroids or inhaled corticosteroids in the last week, or taken them at the same dose for at least 1 week before the first dose?\")",
+  "label": "Stable pain or steroid dose",
   "topic": "other_drugs",
   "quotes": [
     {
-      "text": "The washout period for specific csDMARDS prior to first dose of study drug is specified below",
-      "page": 39
-    },
-    {
-      "text": "≥ 8 weeks for leflunomide if no elimination procedure was followed, or adhere to an elimination procedure (i.e., 11 days with colestyramine, or 30 days washout with activated charcoal or as per local label).",
-      "page": 39
+      "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug.",
+      "page": 40
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "(on_steroid_pills and ask(\"Is your oral corticosteroid dose above the equivalent of 10 mg/day of prednisone, not for a stable medical condition, or not at a stable dose for at least 1 week prior to the first dose of study drug?\")) or ((takes(\"acetaminophen\") or ask(\"Do you take an NSAID, acetaminophen, or an inhaled corticosteroid?\")) and ask(\"Is your NSAID, acetaminophen, or inhaled corticosteroid not for a stable medical condition or not at a stable dose for at least 1 week prior to the first dose of study drug?\"))",
+  "label": "High or unstable pain/steroid dose",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug.",
+      "page": 40
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

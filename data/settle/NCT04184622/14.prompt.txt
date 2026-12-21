@@ -107,40 +107,141 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 52: "Have NYHA Functional Classification IV CHF"
+p. 54: "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies intended to promote weight loss. Examples include, but are not limited to"
+p. 54: "Saxenda® (liraglutide 3.0 mg)"
+p. 54: "Xenical®/Alli® (orlistat)"
+p. 54: "Meridia® (sibutramine)"
+p. 54: "Acutrim® (phenylpropanolamine)"
+p. 54: "Sanorex® (mazindol)"
+p. 54: "Adipex® (phentermine)"
+p. 54: "BELVIQ® (lorcaserin)"
+p. 54: "Qsymia® (phentermine/topiramate combination)"
+p. 54: "Contrave® (naltrexone/bupropion)"
+p. 54: "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome or diabetes prevention is not permitted."
 
 READING 1
-{
-  "item": "22",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Is your congestive heart failure NYHA Functional Class IV?\")",
-  "label": "Severe Class IV heart failure",
-  "topic": "heart",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription, over-the-counter, or alternative weight-loss medication or remedy within the last 3 months?\")",
+  "label": "Recent weight-loss medicines",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have NYHA Functional Classification IV CHF",
-      "page": 52
+      "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies intended to promote weight loss. Examples include, but are not limited to",
+      "page": 54
+    },
+    {
+      "text": "Saxenda® (liraglutide 3.0 mg)",
+      "page": 54
+    },
+    {
+      "text": "Xenical®/Alli® (orlistat)",
+      "page": 54
+    },
+    {
+      "text": "Meridia® (sibutramine)",
+      "page": 54
+    },
+    {
+      "text": "Acutrim® (phenylpropanolamine)",
+      "page": 54
+    },
+    {
+      "text": "Sanorex® (mazindol)",
+      "page": 54
+    },
+    {
+      "text": "Adipex® (phentermine)",
+      "page": 54
+    },
+    {
+      "text": "BELVIQ® (lorcaserin)",
+      "page": 54
+    },
+    {
+      "text": "Qsymia® (phentermine/topiramate combination)",
+      "page": 54
+    },
+    {
+      "text": "Contrave® (naltrexone/bupropion)",
+      "page": 54
+    }
+  ]
+}
+
+2. {
+  "item": "34",
+  "side": "refuse",
+  "expr": "on_metformin or on_any_diabetes_drug or ask(\"Have you taken metformin or any other glucose-lowering medication within the last 3 months?\")",
+  "label": "Takes blood-sugar-lowering medicine",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome or diabetes prevention is not permitted.",
+      "page": 54
     }
   ]
 }
 
 READING 2
-{
-  "item": "22",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "ask(\"Do you have NYHA Functional Class IV heart failure?\")",
-  "label": "Class IV heart failure",
-  "topic": "heart",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or ask(\"In the last 3 months, have you taken any medicine (prescribed or over-the-counter) or alternative remedy intended to promote weight loss, for example Qsymia or Contrave?\") or on_metformin or on_any_diabetes_drug",
+  "label": "Took weight-loss medicine",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have NYHA Functional Classification IV CHF",
-      "page": 52
+      "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies intended to promote weight loss. Examples include, but are not limited to",
+      "page": 54
+    },
+    {
+      "text": "Saxenda® (liraglutide 3.0 mg)",
+      "page": 54
+    },
+    {
+      "text": "Xenical®/Alli® (orlistat)",
+      "page": 54
+    },
+    {
+      "text": "Meridia® (sibutramine)",
+      "page": 54
+    },
+    {
+      "text": "Acutrim® (phenylpropanolamine)",
+      "page": 54
+    },
+    {
+      "text": "Sanorex® (mazindol)",
+      "page": 54
+    },
+    {
+      "text": "Adipex® (phentermine)",
+      "page": 54
+    },
+    {
+      "text": "BELVIQ® (lorcaserin)",
+      "page": 54
+    },
+    {
+      "text": "Qsymia® (phentermine/topiramate combination)",
+      "page": 54
+    },
+    {
+      "text": "Contrave® (naltrexone/bupropion)",
+      "page": 54
+    },
+    {
+      "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome or diabetes prevention is not permitted.",
+      "page": 54
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

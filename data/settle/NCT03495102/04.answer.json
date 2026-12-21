@@ -1,20 +1,22 @@
 {
-  "why": "The words require both the investigator’s assessment and agreement to the complete monitoring schedule, including designated times throughout the trial.",
-  "rule": {
-    "item": "7b",
-    "side": "admit",
-    "expr": "judge(\"In the investigator's opinion, is the person well-motivated and capable of performing finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial?\") and promise(\"Perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial\")",
-    "label": "Willing and able to monitor glucose",
-    "topic": "agreement",
-    "quotes": [
-      {
-        "text": "in the investigator’s opinion, are well-motivated, capable, and willing to:",
-        "page": 28
-      },
-      {
-        "text": "perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial",
-        "page": 28
-      }
-    ]
-  }
+  "why": "The words require both the investigator’s judgment of motivation and capability and the person’s agreement to maintain the diary.",
+  "rules": [
+    {
+      "item": "7c",
+      "side": "admit",
+      "expr": "judge(\"In the investigator's opinion, is the person well-motivated and capable of maintaining a study diary?\") and promise(\"Maintain a study diary as required for this protocol\")",
+      "label": "Willing to keep study diary",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "in the investigator’s opinion, are well-motivated, capable, and willing to:",
+          "page": 28
+        },
+        {
+          "text": "maintain a study diary as required for this protocol;",
+          "page": 29
+        }
+      ]
+    }
+  ]
 }

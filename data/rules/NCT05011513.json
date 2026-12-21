@@ -107,25 +107,9 @@
     "id": "NCT05011513-07",
     "item": "1",
     "side": "admit",
-    "expr": "vague(\"at least 1 characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
-    "label": "High-risk COVID-19 condition",
-    "topic": "covid_19_severity_risk",
-    "quotes": [
-      {
-        "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
-        "page": 37
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT05011513-08",
-    "item": "1",
-    "side": "refuse",
-    "expr": "age >= 65",
-    "label": "Age 65 or older",
-    "topic": "age",
+    "expr": "age >= 65 or ask(\"has another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
+    "label": "High risk for severe COVID-19",
+    "topic": "covid",
     "quotes": [
       {
         "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
@@ -137,10 +121,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "third"
   },
   {
-    "id": "NCT05011513-09",
+    "id": "NCT05011513-08",
     "item": "1",
     "side": "refuse",
     "expr": "bmi >= 30",
@@ -160,7 +144,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-10",
+    "id": "NCT05011513-09",
     "item": "1",
     "side": "refuse",
     "expr": "smoker_now and smoked_ever",
@@ -180,7 +164,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-11",
+    "id": "NCT05011513-10",
     "item": "1",
     "side": "refuse",
     "expr": "copd or (asthma_now and ask(\"Does your asthma require daily prescribed therapy?\")) or ask(\"Do you have any other chronic lung disease?\")",
@@ -200,7 +184,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-12",
+    "id": "NCT05011513-11",
     "item": "1",
     "side": "refuse",
     "expr": "hypertension",
@@ -220,11 +204,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-13",
+    "id": "NCT05011513-12",
     "item": "1",
-    "side": "admit",
-    "expr": "heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you ever been prescribed nitroglycerin for your angina?\"))) or ask(\"Have you ever had a transient ischemic attack (TIA), CABG, PCI, carotid endarterectomy, or aortic bypass?\")",
-    "label": "History of cardiovascular disease",
+    "side": "refuse",
+    "expr": "heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you been prescribed nitroglycerin for angina?\"))) or ask(\"Have you ever had a transient ischemic attack (TIA), CABG, PCI, carotid endarterectomy, or aortic bypass?\")",
+    "label": "History of heart or vessel disease",
     "topic": "heart",
     "quotes": [
       {
@@ -236,11 +220,12 @@
         "page": 37
       }
     ],
-    "kind": "stage",
-    "settled_by": "third"
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "The text provides only one alternative of an inclusion criterion requiring at least one high-risk condition, which cannot be made into an entry rule on its own without the remaining alternatives."
   },
   {
-    "id": "NCT05011513-14",
+    "id": "NCT05011513-13",
     "item": "1",
     "side": "refuse",
     "expr": "diabetes",
@@ -260,7 +245,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-15",
+    "id": "NCT05011513-14",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Do you have chronic kidney disease (CKD)?\")",
@@ -280,7 +265,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-16",
+    "id": "NCT05011513-15",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Do you have sickle cell disease?\")",
@@ -300,7 +285,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-17",
+    "id": "NCT05011513-16",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Do you have a neurodevelopmental disorder (such as cerebral palsy or Down's syndrome) or another condition that confers medical complexity (such as a genetic or metabolic syndrome or severe congenital anomaly)?\")",
@@ -320,7 +305,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-18",
+    "id": "NCT05011513-17",
     "item": "1",
     "side": "refuse",
     "expr": "cancer_other_than_skin_ever and ask(\"Is your cancer active and not a localized skin cancer?\")",
@@ -340,7 +325,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-19",
+    "id": "NCT05011513-18",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Do you have medical-related technological dependence (such as CPAP not related to COVID-19)?\")",
@@ -360,7 +345,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-20",
+    "id": "NCT05011513-19",
     "item": "2",
     "side": "refuse",
     "expr": "ask(\"Do you have an immunosuppressive disease (such as a bone marrow or organ transplant or primary immune deficiency)?\")",
@@ -376,11 +361,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-21",
+    "id": "NCT05011513-20",
     "item": "2",
     "side": "refuse",
     "expr": "ask(\"Have you received corticosteroids equivalent to prednisone 20 mg or more daily for at least 14 consecutive days within the past 30 days?\")",
-    "label": "Recent high-dose steroid treatment",
+    "label": "recent high-dose corticosteroid use",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -396,11 +381,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT05011513-22",
+    "id": "NCT05011513-21",
     "item": "2",
     "side": "refuse",
     "expr": "ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within 90 days prior to study entry?\")",
-    "label": "Recent immune-weakening treatment",
+    "label": "Recent immune-weakening drug or chemo",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -412,7 +397,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT05011513-23",
+    "id": "NCT05011513-22",
     "item": "2",
     "side": "refuse",
     "expr": "ask(\"Do you have HIV infection with a CD4+ cell count below 200/mm3?\")",
@@ -428,7 +413,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-24",
+    "id": "NCT05011513-23",
     "item": "3",
     "side": "refuse",
     "expr": "ask(\"Have you ever been hospitalized for the medical treatment of COVID-19?\")",
@@ -444,7 +429,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-25",
+    "id": "NCT05011513-24",
     "item": "4",
     "side": "refuse",
     "expr": "judge(\"currently needs hospitalization or is anticipated to need hospitalization within 48 hours after randomization\")",
@@ -460,7 +445,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-26",
+    "id": "NCT05011513-25",
     "item": "5",
     "side": "refuse",
     "expr": "ask(\"Prior to this illness, have you ever had a confirmed SARS-CoV-2 infection by an antigen or nucleic acid test?\")",
@@ -476,7 +461,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-27",
+    "id": "NCT05011513-26",
     "item": "6",
     "side": "refuse",
     "expr": "hepatitis_b_now or hepatitis_c_now or cirrhosis or (liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic hepatic steatosis?\")) or ask(\"Have you ever had primary biliary cirrhosis, Child-Pugh class B or C, or acute liver failure?\")",
@@ -492,7 +477,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-28",
+    "id": "NCT05011513-27",
     "item": "7",
     "side": "refuse",
     "expr": "dialysis or ask(\"Do you have known renal impairment?\")",
@@ -508,7 +493,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-29",
+    "id": "NCT05011513-28",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Have you had known HIV infection with a viral load above 400 copies/mL within the past 6 months?\") or ask(\"Have you taken prohibited medications for HIV treatment within the past 6 months?\")",
@@ -524,7 +509,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-30",
+    "id": "NCT05011513-29",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Do you have a suspected or confirmed active systemic infection other than COVID-19?\") and judge(\"the infection may interfere with evaluating response to the study intervention\")",
@@ -540,7 +525,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-31",
+    "id": "NCT05011513-30",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Have you had any comorbidity requiring hospitalization or surgery within the past 7 days?\") or judge(\"has a comorbidity considered life threatening within 30 days prior to study entry\")",
@@ -556,7 +541,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-32",
+    "id": "NCT05011513-31",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Do you have a history of hypersensitivity to any component of the study intervention?\") or judge(\"has another contraindication to any component of the study intervention\")",
@@ -572,31 +557,15 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-33",
+    "id": "NCT05011513-32",
     "item": "12",
     "side": "refuse",
-    "expr": "judge(\"has another medical or psychiatric condition or laboratory abnormality that may increase the risk of study participation or make the participant inappropriate for the study\")",
-    "label": "Doctor thinks study is unsafe",
+    "expr": "judge(\"Does the investigator judge that another medical or psychiatric condition, recent (past year) or active suicidal thoughts or behavior, or a laboratory abnormality increases risk or makes the person inappropriate for the study?\")",
+    "label": "Investigator judges unsuitable",
     "topic": "opinion",
     "quotes": [
       {
-        "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
-        "page": 38
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT05011513-34",
-    "item": "12",
-    "side": "refuse",
-    "expr": "vague(\"Other medical or psychiatric condition\") or ask(\"Have you had suicidal ideation or behavior within the past year, or do you currently have active suicidal ideation or behavior?\")",
-    "label": "Other conditions and recent suicidality",
-    "topic": "mind",
-    "quotes": [
-      {
-        "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior",
+        "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study",
         "page": 38
       }
     ],
@@ -604,7 +573,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT05011513-35",
+    "id": "NCT05011513-33",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Are you using, or expected to use during treatment or for 4 days after, any medication or substance highly dependent on CYP3A4 for clearance that could cause serious or life-threatening events?\")",
@@ -621,11 +590,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 2 absent on page 38 and the next page"
+    "settled_by": "third"
   },
   {
-    "id": "NCT05011513-36",
+    "id": "NCT05011513-34",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Have you used any strong CYP3A4-inducing medication or substance within the past 28 days, or will you use one during study treatment?\")",
@@ -641,7 +609,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-37",
+    "id": "NCT05011513-35",
     "item": "15",
     "side": "refuse",
     "expr": "takes(\"molnupiravir\") or ask(\"Have you received, or are you expected to receive, monoclonal antibody treatment, antiviral treatment, or convalescent COVID-19 plasma?\")",
@@ -657,7 +625,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-38",
+    "id": "NCT05011513-36",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you received any SARS-CoV-2 vaccination within the past 12 months?\")",
@@ -673,7 +641,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-39",
+    "id": "NCT05011513-37",
     "item": "16",
     "side": "admit",
     "expr": "promise(\"not receive any dose of a SARS-CoV-2 vaccine prior to Day 34\")",
@@ -689,11 +657,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-40",
+    "id": "NCT05011513-38",
     "item": "17",
     "side": "refuse",
     "expr": "not promise(\"abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit\")",
-    "label": "Unwilling to skip other clinical trials",
+    "label": "Unwilling to skip other studies",
     "topic": "agreement",
     "quotes": [
       {
@@ -705,7 +673,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT05011513-41",
+    "id": "NCT05011513-39",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Have you received any investigational drug or vaccine within the past 30 days or 5 half-lives (whichever is longer)?\")",
@@ -721,7 +689,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-42",
+    "id": "NCT05011513-40",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you previously participated in this trial or another trial involving the study drug?\")",
@@ -737,7 +705,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-43",
+    "id": "NCT05011513-41",
     "item": "19",
     "side": "refuse",
     "expr": "ast_x_upper_limit >= 2.5 or alt_x_upper_limit >= 2.5",
@@ -757,7 +725,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-44",
+    "id": "NCT05011513-42",
     "item": "19",
     "side": "refuse",
     "expr": "bilirubin_x_upper_limit >= 3 or (bilirubin_x_upper_limit >= 2 and not ask(\"Do you have Gilbert's syndrome?\"))",
@@ -777,7 +745,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-45",
+    "id": "NCT05011513-43",
     "item": "19",
     "side": "refuse",
     "expr": "egfr < 45",
@@ -797,11 +765,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-46",
+    "id": "NCT05011513-44",
     "item": "19",
     "side": "refuse",
-    "expr": "ask(\"Do you have a known clinical laboratory test result within the past 6 months of the screening visit showing an absolute neutrophil count below 1000/mm3?\")",
-    "label": "Recent low absolute neutrophil count",
+    "expr": "ask(\"Have you had an absolute neutrophil count <1000/mm3 within the past 6 months?\")",
+    "label": "low absolute neutrophil count",
     "topic": "blood",
     "quotes": [
       {
@@ -817,7 +785,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT05011513-47",
+    "id": "NCT05011513-45",
     "item": "20",
     "side": "refuse",
     "expr": "ask(\"Was your resting oxygen saturation below 92% within the past 24 hours (on room air, or on your standard home oxygen if you regularly use chronic supplementary oxygen for a lung condition)?\")",
@@ -837,7 +805,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT05011513-48",
+    "id": "NCT05011513-46",
     "item": "21",
     "side": "refuse",
     "expr": "pregnant or breastfeeding",
@@ -853,23 +821,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT05011513-49",
-    "item": "21",
-    "side": "refuse",
-    "expr": "pregnant or breastfeeding",
-    "label": "Pregnant or breastfeeding",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Females who are pregnant or breastfeeding",
-        "page": 40
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT05011513-50",
+    "id": "NCT05011513-47",
     "item": "22",
     "side": "refuse",
     "expr": "ask(\"Are you investigator site staff or a Pfizer employee directly involved in conducting the study, site staff supervised by the investigator, or a family member of any of these?\")",

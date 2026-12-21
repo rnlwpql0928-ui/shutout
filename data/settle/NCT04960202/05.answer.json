@@ -1,1 +1,36 @@
-{"why":"The words are a real exclusion for AST or ALT at least 2.5 times the ULN within six months, and READING 2 correctly captures measured values and prior history.","rule":{"item":"18","side":"refuse","expr":"ast_x_upper_limit >= 2.5 or alt_x_upper_limit >= 2.5 or ask(\"Within the past 6 months, have you had an AST or ALT level at least 2.5 times the upper limit of normal?\")","label":"Liver enzymes too high","topic":"liver","quotes":[{"text":"Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):","page":36},{"text":"AST or ALT level ≥2.5 X ULN;","page":36}]}}
+```json
+{
+  "why": "All alternatives under item 18 belong to a single refuse rule rather than being split into separate items.",
+  "rules": [
+    {
+      "item": "18",
+      "side": "refuse",
+      "expr": "ast_x_upper_limit >= 2.5 or alt_x_upper_limit >= 2.5 or (bilirubin_x_upper_limit >= 2 and not ask(\"Do you have Gilbert's syndrome?\")) or bilirubin_x_upper_limit >= 3 or neutrophils < 1 or egfr < 45",
+      "label": "Abnormal lab values",
+      "topic": "blood",
+      "quotes": [
+        {
+          "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+          "page": 36
+        },
+        {
+          "text": "AST or ALT level ≥2.5 X ULN;",
+          "page": 36
+        },
+        {
+          "text": "Total bilirubin ≥2 X ULN (≥3 X ULN for Gilbert’s syndrome);",
+          "page": 36
+        },
+        {
+          "text": "Absolute neutrophil count <1000/mm3.",
+          "page": 36
+        },
+        {
+          "text": "GFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula30",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

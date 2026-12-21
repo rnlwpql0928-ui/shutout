@@ -1,1 +1,20 @@
-{"why":"READING 1 missed a real exclusion for prior or study-planned gastric bypass or restrictive bariatric surgery.","rule":{"item":"15","side":"refuse","expr":"ask(\"Have you undergone, or do you plan to have during the course of the study, gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band)?\")","label":"Prior or planned bariatric surgery","topic":"gut","quotes":[{"text":"haveundergoneor","page":39},{"text":"plantohaveduringthecourseofthestudy:agastricbypass(bariatric)surgery","page":39},{"text":"orrestrictivebariatricsurgery(forexample,Lap-Band®)","page":39}]}}
+```json
+{
+  "why": "Alternatives within a single numbered exclusion item must be combined into one refuse rule with 'or'.",
+  "rules": [
+    {
+      "item": "16",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Was your heart attack within 2 months prior to Visit 1?\")) or (stroke_ever and ask(\"Was your stroke within 2 months prior to Visit 1?\")) or ask(\"Were you hospitalized for congestive heart failure within 2 months prior to Visit 1?\")",
+      "label": "Recent heart attack stroke or CHF",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have any of the following cardiovascular (CV) conditions within 2 months prior to Visit 1: acute myocardial infarction, or cerebrovascular accident (stroke) or hospitalization due to congestive heart failure (CHF)",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

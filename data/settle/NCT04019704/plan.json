@@ -446,36 +446,6 @@
       }
     },
     {
-      "source": "b",
-      "a_index": 28,
-      "b_index": 24,
-      "rule": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "judge(\"In the investigator's judgment, is the subject a significant risk for suicide based on the interview or C-SSRS at Visit 1 or Visit 2?\") or ask(\"Have you attempted suicide within the current depressive episode?\") or ask(\"Was your MADRS Item 10 score 5 or more at Visit 1 or Visit 2?\")",
-        "label": "Suicide risk",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Clinically significant risk of suicide or harm to self or others.  Risk of suicide is determined by meeting any of the following criteria:",
-            "page": 7
-          },
-          {
-            "text": "In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia-Suicide Severity Rating Scale (C-SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C-SSRS, and the most recent episode occurred within the current depressive episode).",
-            "page": 7
-          },
-          {
-            "text": "The subject has attempted suicide within the current depressive episode.",
-            "page": 7
-          },
-          {
-            "text": "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
-            "page": 7
-          }
-        ]
-      }
-    },
-    {
       "source": "a",
       "a_index": 31,
       "b_index": 25,
@@ -586,24 +556,6 @@
         "quotes": [
           {
             "text": "Ongoing, initiation or termination of phototherapy within 1 month of Visit 1.",
-            "page": 8
-          }
-        ]
-      }
-    },
-    {
-      "source": "b",
-      "a_index": 47,
-      "b_index": 34,
-      "rule": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a history of seizure disorder, abrupt withdrawal from alcohol or sedative drugs, or another condition that raises seizure risk?\")",
-        "label": "Seizure risk",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure such as stroke, significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome, or clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
             "page": 8
           }
         ]
@@ -726,474 +678,526 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.807 of people",
-      "a_index": 1,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")",
-        "label": "Outpatient aged 18 to 65",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Male or female outpatients, 18 to 65 years of age, inclusive.",
-            "page": 6
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "age >= 18 and age <= 65",
-        "label": "Age 18 to 65",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Male or female outpatients, 18 to 65 years of age, inclusive.",
-            "page": 6
-          }
-        ]
-      }
+      "a_index": [
+        1
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")",
+          "label": "Outpatient aged 18 to 65",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Male or female outpatients, 18 to 65 years of age, inclusive.",
+              "page": 6
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "age >= 18 and age <= 65",
+          "label": "Age 18 to 65",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Male or female outpatients, 18 to 65 years of age, inclusive.",
+              "page": 6
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "the verdicts differ for 0.483 of people",
-      "a_index": 8,
-      "b_index": 6,
-      "a": {
-        "item": "7",
-        "side": "admit",
-        "expr": "male or (past_menopause and ask(\"Have you been post-menopausal for at least 2 years?\")) or ask(\"Are you surgically sterile?\") or (ask(\"Do you have a negative urine pregnancy test result at Visit 1 and Visit 2?\") and promise(\"Practice at least two adequate methods of birth control (or long-term abstinence in line with preferred and usual lifestyle) and not plan to become pregnant during the study\"))",
-        "label": "Negative pregnancy test and birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "If female and of childbearing potential, has a negative urine pregnancy test result at Visit 1 and Visit 2, is practicing at least two adequate methods of birth control (i.e., oral or parenteral contraceptives, intrauterine device, condoms, spermicides), and is not currently pregnant or breastfeeding nor plans to become pregnant during the course of the study.",
-            "page": 6
-          },
-          {
-            "text": "Long-term abstinence is acceptable when it is in line with the subjects preferred and usual lifestyle.",
-            "page": 6
-          },
-          {
-            "text": "Female subjects may be enrolled without a negative urine pregnancy test if they are surgically sterile or at least 2 years post-menopausal.",
-            "page": 7
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "not ask(\"Are you female of childbearing potential?\") or (not pregnant and not breastfeeding and (ask(\"Are you surgically sterile or at least 2 years post-menopausal?\") or ask(\"Did you have a negative urine pregnancy test at Visit 1 and Visit 2?\")) and promise(\"I will practice at least two adequate methods of birth control, or long-term abstinence consistent with my preferred and usual lifestyle, and I do not plan to become pregnant during the study\") and promise(\"If I use a hormonal contraceptive or intrauterine device, I have used it for at least 1 month before Screening and will follow its package insert instructions\"))",
-        "label": "Birth control and pregnancy rules",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "If female and of childbearing potential, has a negative urine pregnancy test result at Visit 1 and Visit 2, is practicing at least two adequate methods of birth control (i.e., oral or parenteral contraceptives, intrauterine device, condoms, spermicides), and is not currently pregnant or breastfeeding nor plans to become pregnant during the course of the study.",
-            "page": 6
-          },
-          {
-            "text": "Long-term abstinence is acceptable when it is in line with the subjects preferred and usual lifestyle.",
-            "page": 6
-          },
-          {
-            "text": "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.",
-            "page": 6
-          },
-          {
-            "text": "Female subjects may be enrolled without a negative urine pregnancy test if they are surgically sterile or at least 2 years post-menopausal.",
-            "page": 7
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.483 of people; reading a only: 3 rules no pair used",
+      "a_index": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "b_index": [
+        6
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "is not currently pregnant",
+              "page": 6
+            }
+          ]
+        },
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "is not currently pregnant or breastfeeding",
+              "page": 6
+            }
+          ]
+        },
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "male or (past_menopause and ask(\"Have you been post-menopausal for at least 2 years?\")) or ask(\"Are you surgically sterile?\") or (ask(\"Do you have a negative urine pregnancy test result at Visit 1 and Visit 2?\") and promise(\"Practice at least two adequate methods of birth control (or long-term abstinence in line with preferred and usual lifestyle) and not plan to become pregnant during the study\"))",
+          "label": "Negative pregnancy test and birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "If female and of childbearing potential, has a negative urine pregnancy test result at Visit 1 and Visit 2, is practicing at least two adequate methods of birth control (i.e., oral or parenteral contraceptives, intrauterine device, condoms, spermicides), and is not currently pregnant or breastfeeding nor plans to become pregnant during the course of the study.",
+              "page": 6
+            },
+            {
+              "text": "Long-term abstinence is acceptable when it is in line with the subjects preferred and usual lifestyle.",
+              "page": 6
+            },
+            {
+              "text": "Female subjects may be enrolled without a negative urine pregnancy test if they are surgically sterile or at least 2 years post-menopausal.",
+              "page": 7
+            }
+          ]
+        },
+        {
+          "item": "7b",
+          "side": "admit",
+          "expr": "male or not ask(\"Are you using a hormonal contraceptive or intrauterine device?\") or (ask(\"Have you been using your hormonal contraceptive or intrauterine device for at least 1 month before Screening?\") and promise(\"Follow the hormonal contraceptive or intrauterine device package insert instructions, including additional protection if doses might be missed\"))",
+          "label": "Hormonal birth control for 1+ month",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.",
+              "page": 6
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "not ask(\"Are you female of childbearing potential?\") or (not pregnant and not breastfeeding and (ask(\"Are you surgically sterile or at least 2 years post-menopausal?\") or ask(\"Did you have a negative urine pregnancy test at Visit 1 and Visit 2?\")) and promise(\"I will practice at least two adequate methods of birth control, or long-term abstinence consistent with my preferred and usual lifestyle, and I do not plan to become pregnant during the study\") and promise(\"If I use a hormonal contraceptive or intrauterine device, I have used it for at least 1 month before Screening and will follow its package insert instructions\"))",
+          "label": "Birth control and pregnancy rules",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "If female and of childbearing potential, has a negative urine pregnancy test result at Visit 1 and Visit 2, is practicing at least two adequate methods of birth control (i.e., oral or parenteral contraceptives, intrauterine device, condoms, spermicides), and is not currently pregnant or breastfeeding nor plans to become pregnant during the course of the study.",
+              "page": 6
+            },
+            {
+              "text": "Long-term abstinence is acceptable when it is in line with the subjects preferred and usual lifestyle.",
+              "page": 6
+            },
+            {
+              "text": "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.",
+              "page": 6
+            },
+            {
+              "text": "Female subjects may be enrolled without a negative urine pregnancy test if they are surgically sterile or at least 2 years post-menopausal.",
+              "page": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 6,
-      "b_index": null,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "is not currently pregnant",
-            "page": 6
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 3 rules no pair used",
+      "a_index": [
+        27,
+        28,
+        29,
+        30
+      ],
+      "b_index": [
+        24
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "judge(\"Clinically significant risk of harm to self or others\")",
+          "label": "Risk of harming self or others",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Clinically significant risk of suicide or harm to self or others.",
+              "page": 7
+            }
+          ]
+        },
+        {
+          "item": "8a",
+          "side": "refuse",
+          "expr": "judge(\"Subject may be a significant risk for suicide based on psychiatric interview or C-SSRS at Visit 1 or Visit 2\")",
+          "label": "Doctor judges high suicide risk",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Risk of suicide is determined by meeting any of the following criteria:",
+              "page": 7
+            },
+            {
+              "text": "In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia-Suicide Severity Rating Scale (C-SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C-SSRS, and the most recent episode occurred within the current depressive episode).",
+              "page": 7
+            }
+          ]
+        },
+        {
+          "item": "8b",
+          "side": "refuse",
+          "expr": "ask(\"Have you attempted suicide within your current depressive episode?\")",
+          "label": "Tried suicide during current episode",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Risk of suicide is determined by meeting any of the following criteria:",
+              "page": 7
+            },
+            {
+              "text": "The subject has attempted suicide within the current depressive episode.",
+              "page": 7
+            }
+          ]
+        },
+        {
+          "item": "8c",
+          "side": "refuse",
+          "expr": "ask(\"Is your MADRS Item 10 score 5 or higher at Visit 1 or Visit 2?\")",
+          "label": "High suicide score on depression test",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Risk of suicide is determined by meeting any of the following criteria:",
+              "page": 7
+            },
+            {
+              "text": "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
+              "page": 7
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "judge(\"In the investigator's judgment, is the subject a significant risk for suicide based on the interview or C-SSRS at Visit 1 or Visit 2?\") or ask(\"Have you attempted suicide within the current depressive episode?\") or ask(\"Was your MADRS Item 10 score 5 or more at Visit 1 or Visit 2?\")",
+          "label": "Suicide risk",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Clinically significant risk of suicide or harm to self or others.  Risk of suicide is determined by meeting any of the following criteria:",
+              "page": 7
+            },
+            {
+              "text": "In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia-Suicide Severity Rating Scale (C-SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C-SSRS, and the most recent episode occurred within the current depressive episode).",
+              "page": 7
+            },
+            {
+              "text": "The subject has attempted suicide within the current depressive episode.",
+              "page": 7
+            },
+            {
+              "text": "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
+              "page": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 7,
-      "b_index": null,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "is not currently pregnant or breastfeeding",
-            "page": 6
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a failed check: takes name 'ticlopidine' is absent from the quotes; the verdicts differ for 0.000 of people",
+      "a_index": [
+        32
+      ],
+      "b_index": [
+        26
+      ],
+      "a": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "takes(\"clopidogrel\", \"ticlopidine\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you take any other CYP2B6 inhibitor or CYP2B6 inducer drug?\")",
+          "label": "Takes CYP2B6 blocking or boosting drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz).",
+              "page": 7
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "takes(\"clopidogrel\",\"ticlopidene\",\"prasugrel\",\"ritonavir\",\"lopinavir\",\"efavirenz\") or ask(\"Do you take any other inhibitor or inducer of CYP2B6?\")",
+          "label": "CYP2B6 inhibitors or inducers",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz). Please refer to the Wellbutrin SR (bupropion) FDA package insert.",
+              "page": 7
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 9,
-      "b_index": null,
-      "a": {
-        "item": "7b",
-        "side": "admit",
-        "expr": "male or not ask(\"Are you using a hormonal contraceptive or intrauterine device?\") or (ask(\"Have you been using your hormonal contraceptive or intrauterine device for at least 1 month before Screening?\") and promise(\"Follow the hormonal contraceptive or intrauterine device package insert instructions, including additional protection if doses might be missed\"))",
-        "label": "Hormonal birth control for 1+ month",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.",
-            "page": 6
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.054 of people",
+      "a_index": [
+        34
+      ],
+      "b_index": [
+        28
+      ],
+      "a": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "on_opioid or takes(\"codeine\", \"oxycodone\", \"morphine\") or ask(\"Have you used any opioid within 14 days before Visit 1?\")",
+          "label": "Used opioid painkillers within 14 days",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Use of opioids (e.g., codeine, oxycodone, morphine) within 14 days before Visit 1.",
+              "page": 8
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Have you used opioids within 14 days before Visit 1?\")",
+          "label": "Recent opioid use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Use of opioids (e.g., codeine, oxycodone, morphine) within 14 days before Visit 1.",
+              "page": 8
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 27,
-      "b_index": null,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "judge(\"Clinically significant risk of harm to self or others\")",
-        "label": "Risk of harming self or others",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Clinically significant risk of suicide or harm to self or others.",
-            "page": 7
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.147 of people",
+      "a_index": [
+        35
+      ],
+      "b_index": [
+        29
+      ],
+      "a": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you received any prohibited medication, supplement, or herbal product (including an antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, or antidepressant augmentation agent) within 1 week or 5 half-lives before Visit 2, MAOIs within 2 weeks before Visit 2, or lithium without taper and a 1-week washout?\") or (ask(\"Have you received T3 within 4 weeks before Visit 2?\") and not ask(\"Was the T3 taken as treatment for a thyroid condition?\"))",
+          "label": "Recent prohibited psychiatric or herbal drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Having received any prohibited medications, supplements or herbal products",
+              "page": 8
+            },
+            {
+              "text": "including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs. Lithium must be tapered and followed by a 1-week washout.",
+              "page": 8
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Have you received any prohibited medication, supplement, or herbal product within the required washout before Visit 2?\")",
+          "label": "Prohibited drugs before visit",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Having received any prohibited medications, supplements or herbal products including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+              "page": 8
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 29,
-      "b_index": null,
-      "a": {
-        "item": "8b",
-        "side": "refuse",
-        "expr": "ask(\"Have you attempted suicide within your current depressive episode?\")",
-        "label": "Tried suicide during current episode",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Risk of suicide is determined by meeting any of the following criteria:",
-            "page": 7
-          },
-          {
-            "text": "The subject has attempted suicide within the current depressive episode.",
-            "page": 7
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "08",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 30,
-      "b_index": null,
-      "a": {
-        "item": "8c",
-        "side": "refuse",
-        "expr": "ask(\"Is your MADRS Item 10 score 5 or higher at Visit 1 or Visit 2?\")",
-        "label": "High suicide score on depression test",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Risk of suicide is determined by meeting any of the following criteria:",
-            "page": 7
-          },
-          {
-            "text": "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
-            "page": 7
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "09",
-      "why": "reading a failed check: takes name 'ticlopidine' is absent from the quotes; the verdicts differ for 0.000 of people",
-      "a_index": 32,
-      "b_index": 26,
-      "a": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "takes(\"clopidogrel\", \"ticlopidine\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you take any other CYP2B6 inhibitor or CYP2B6 inducer drug?\")",
-        "label": "Takes CYP2B6 blocking or boosting drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz).",
-            "page": 7
-          }
-        ]
-      },
-      "b": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "takes(\"clopidogrel\",\"ticlopidene\",\"prasugrel\",\"ritonavir\",\"lopinavir\",\"efavirenz\") or ask(\"Do you take any other inhibitor or inducer of CYP2B6?\")",
-        "label": "CYP2B6 inhibitors or inducers",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz). Please refer to the Wellbutrin SR (bupropion) FDA package insert.",
-            "page": 7
-          }
-        ]
-      }
-    },
-    {
-      "nn": "10",
-      "why": "the verdicts differ for 0.054 of people",
-      "a_index": 34,
-      "b_index": 28,
-      "a": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "on_opioid or takes(\"codeine\", \"oxycodone\", \"morphine\") or ask(\"Have you used any opioid within 14 days before Visit 1?\")",
-        "label": "Used opioid painkillers within 14 days",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Use of opioids (e.g., codeine, oxycodone, morphine) within 14 days before Visit 1.",
-            "page": 8
-          }
-        ]
-      },
-      "b": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "ask(\"Have you used opioids within 14 days before Visit 1?\")",
-        "label": "Recent opioid use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Use of opioids (e.g., codeine, oxycodone, morphine) within 14 days before Visit 1.",
-            "page": 8
-          }
-        ]
-      }
-    },
-    {
-      "nn": "11",
-      "why": "the verdicts differ for 0.147 of people",
-      "a_index": 35,
-      "b_index": 29,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you received any prohibited medication, supplement, or herbal product (including an antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, or antidepressant augmentation agent) within 1 week or 5 half-lives before Visit 2, MAOIs within 2 weeks before Visit 2, or lithium without taper and a 1-week washout?\") or (ask(\"Have you received T3 within 4 weeks before Visit 2?\") and not ask(\"Was the T3 taken as treatment for a thyroid condition?\"))",
-        "label": "Recent prohibited psychiatric or herbal drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Having received any prohibited medications, supplements or herbal products",
-            "page": 8
-          },
-          {
-            "text": "including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs. Lithium must be tapered and followed by a 1-week washout.",
-            "page": 8
-          }
-        ]
-      },
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "ask(\"Have you received any prohibited medication, supplement, or herbal product within the required washout before Visit 2?\")",
-        "label": "Prohibited drugs before visit",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Having received any prohibited medications, supplements or herbal products including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
-            "page": 8
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 40,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a history of a seizure disorder?\")",
-        "label": "Ever had a seizure disorder",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "History of seizure disorder;",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "13",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 41,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\")",
-        "label": "Sudden withdrawal from alcohol or drugs",
-        "topic": "habits",
-        "quotes": [
-          {
-            "text": "undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs;",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "14",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 48,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Do you have any other condition that increases the risk of seizure?\")",
-        "label": "Other condition raising seizure risk",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "or any other condition that increases the risk of seizure",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "15",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 42,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "stroke_ever",
-        "label": "Ever had a stroke",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "any other condition that increases the risk of seizure such as stroke,",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "16",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 43,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a head injury?\") and vague(\"The head injury was significant\")",
-        "label": "Ever had a serious head injury",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "any other condition that increases the risk of seizure such as stroke, significant head injury,",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "17",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 44,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a tumor or infection of the central nervous system?\")",
-        "label": "Brain or spinal tumor or infection",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "tumor or infection of the central nervous system,",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "18",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 45,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Do you have an arteriovenous malformation?\")",
-        "label": "Has an arteriovenous malformation",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "arteriovenous malformation,",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "19",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 46,
-      "b_index": null,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Have you had neuroleptic malignant syndrome or serotonin syndrome?\")",
-        "label": "Ever had NMS or serotonin syndrome",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "neuroleptic malignant syndrome/serotonin syndrome,",
-            "page": 8
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 8 rules no pair used",
+      "a_index": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+      ],
+      "b_index": [
+        34
+      ],
+      "a": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a history of a seizure disorder?\")",
+          "label": "Ever had a seizure disorder",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "History of seizure disorder;",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\")",
+          "label": "Sudden withdrawal from alcohol or drugs",
+          "topic": "habits",
+          "quotes": [
+            {
+              "text": "undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs;",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "stroke_ever",
+          "label": "Ever had a stroke",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "any other condition that increases the risk of seizure such as stroke,",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a head injury?\") and vague(\"The head injury was significant\")",
+          "label": "Ever had a serious head injury",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "any other condition that increases the risk of seizure such as stroke, significant head injury,",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a tumor or infection of the central nervous system?\")",
+          "label": "Brain or spinal tumor or infection",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "tumor or infection of the central nervous system,",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Do you have an arteriovenous malformation?\")",
+          "label": "Has an arteriovenous malformation",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "arteriovenous malformation,",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Have you had neuroleptic malignant syndrome or serotonin syndrome?\")",
+          "label": "Ever had NMS or serotonin syndrome",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "neuroleptic malignant syndrome/serotonin syndrome,",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "judge(\"Has a clinically significant metabolic disorder (such as clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia)\")",
+          "label": "Serious metabolic or severe liver disorder",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
+              "page": 8
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Do you have any other condition that increases the risk of seizure?\")",
+          "label": "Other condition raising seizure risk",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "or any other condition that increases the risk of seizure",
+              "page": 8
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a history of seizure disorder, abrupt withdrawal from alcohol or sedative drugs, or another condition that raises seizure risk?\")",
+          "label": "Seizure risk",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure such as stroke, significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome, or clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
+              "page": 8
+            }
+          ]
+        }
+      ]
     }
   ]
 }

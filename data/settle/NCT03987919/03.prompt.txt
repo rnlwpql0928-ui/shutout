@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 33: "Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization"
@@ -122,16 +123,58 @@ p. 33: "levelsconsistentwithapostmenopausalstate(FSH≥40mIU/mL"
 p. 33: "andestradiol<30pg/mL)."
 p. 33: "Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization(hysterectomyorbilateraloophorectomyortuballigation),congenitalanomaly(thatis,Mullerianagenesis),ormenopause"
 p. 34: "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand"
+p. 34: "testnegativeforpregnancyatVisit1basedonaserumpregnancy"
+p. 34: "test"
+p. 34: "notbebreastfeeding"
 p. 34: "ifsexuallyactive,agreetouse2formsofeffectivecontraception,"
 p. 34: "whereatleast1formishighlyeffectiveforthedurationofthetrial"
 p. 34: "andfor30daysthereafter)."
 p. 34: "Femalepatientsofchildbearingpotential(notsurgicallysterilizedandbetweenmenarcheand1-yearpostmenopausal)must"
 p. 34: "testnegativeforpregnancyatVisit1basedonaserumpregnancytest"
 p. 34: "ifsexuallyactive,agreetouse2formsofeffectivecontraception,whereatleast1formishighlyeffectiveforthedurationofthetrialandfor30daysthereafter"
-p. 34: "notbebreastfeeding"
 
 READING 1
-{
+1. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "pregnant",
+  "label": "Currently pregnant",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand",
+      "page": 34
+    },
+    {
+      "text": "testnegativeforpregnancyatVisit1basedonaserumpregnancy",
+      "page": 34
+    },
+    {
+      "text": "test",
+      "page": 34
+    }
+  ]
+}
+
+2. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "breastfeeding",
+  "label": "Currently breastfeeding",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand",
+      "page": 34
+    },
+    {
+      "text": "notbebreastfeeding",
+      "page": 34
+    }
+  ]
+}
+
+3. {
   "item": "6",
   "side": "admit",
   "expr": "male or (past_menopause and age >= 45 and ask(\"Have you had at least 1 year without periods and without hormones or birth control pills, or 6 to 12 months without periods with postmenopausal FSH and estradiol levels?\")) or ask(\"Are you unable to have children due to hysterectomy, removal of both ovaries, tubal ligation, or a congenital anomaly such as Mullerian agenesis?\") or promise(\"If sexually active, use 2 forms of effective contraception, at least 1 highly effective, during the trial and for 30 days after\")",
@@ -202,7 +245,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "6b",
   "side": "admit",
   "expr": "male or (not ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1 year after menopause)?\") or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1 year after menopause)?\") and ask(\"Did your serum pregnancy test at Visit 1 test negative?\") and (not ask(\"Are you sexually active?\") or promise(\"I will use 2 forms of effective contraception during the trial and for 30 days afterward, with at least 1 highly effective form.\")) and not breastfeeding))",
@@ -232,6 +275,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

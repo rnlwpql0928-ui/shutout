@@ -35,8 +35,8 @@
     "id": "NCT02540993-03",
     "item": "3",
     "side": "admit",
-    "expr": "male or (ask(\"Have you had 12 months of natural (spontaneous) amenorrhea?\") and judge(\"Is the clinical profile appropriate (e.g. age appropriate)?\")) or ask(\"Have you had 6 months of spontaneous amenorrhea with serum FSH levels > 40 mIU/mL?\") or ask(\"Have you had surgical treatment such as bilateral tubal ligation, bilateral ovarectomy, or hysterectomy?\") or (ask(\"Was your pregnancy test negative at the Screening Visit?\") and promise(\"I agree to use at least 2 effective methods of birth control, including at least one physical barrier.\"))",
-    "label": "Childbearing potential and contraception",
+    "expr": "male or (ask(\"Have you had 12 months of natural (spontaneous) amenorrhea?\") and judge(\"The clinical profile is appropriate (e.g. age appropriate).\")) or ask(\"Have you had 6 months of spontaneous amenorrhea with serum FSH levels > 40 mIU/mL?\") or ask(\"Have you had surgical treatment that makes you not of child-bearing potential, such as bilateral tubal ligation, bilateral ovarectomy, or hysterectomy?\") or (ask(\"Was your pregnancy test negative at the Screening Visit?\") and promise(\"I agree to use a combination of at least 2 effective methods of birth control, of which at least one is a physical barrier.\"))",
+    "label": "Pregnancy testing and contraception",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -88,7 +88,23 @@
         "page": 34
       },
       {
-        "text": "Persistent high albuminuria defined as UACR of  30 mg/g ( 3.4 mg/mmol) but < 300 mg/g (< 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR  25 but < 60 mL/min/1.73 m2 (CKD-EPI) (36, 37) and presence of diabetic retinopathy in the medical history",
+        "text": "Persistent high albuminuria defined as UACR of",
+        "page": 34
+      },
+      {
+        "text": "30 mg/g",
+        "page": 34
+      },
+      {
+        "text": "but < 300 mg/g",
+        "page": 34
+      },
+      {
+        "text": "25 but < 60 mL/min/1.73 m2",
+        "page": 34
+      },
+      {
+        "text": "presence of diabetic retinopathy in the medical history",
         "page": 34
       },
       {
@@ -96,7 +112,19 @@
         "page": 34
       },
       {
-        "text": "Persistent very high albuminuria defined as UACR of ≥ 300 mg/g (≥ 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR ≥ 25 but < 75 mL/min/1.73 m2 (CKD-EPI) (36, 37)",
+        "text": "Persistent very high albuminuria defined as UACR of",
+        "page": 34
+      },
+      {
+        "text": "≥ 300 mg/g",
+        "page": 34
+      },
+      {
+        "text": "25 but < 75 mL/min/1.73 m2",
+        "page": 34
+      },
+      {
+        "text": "in 2 out of 3 first morning void samples",
         "page": 34
       }
     ],
@@ -188,11 +216,11 @@
     "item": "2",
     "side": "refuse",
     "expr": "urine_albumin_ratio > 5000",
-    "label": "Urine albumin too high",
+    "label": "Urine albumin ratio over 5000",
     "topic": "kidney",
     "quotes": [
       {
-        "text": "UACR > 5000 mg/g (> 565 mg/mmol)",
+        "text": "UACR > 5000 mg/g (> 565 mg/mmol) at the Run-in Visit or Screening Visit",
         "page": 35
       }
     ],
@@ -201,26 +229,6 @@
   },
   {
     "id": "NCT02540993-11",
-    "item": "3",
-    "side": "refuse",
-    "expr": "a1c > 12",
-    "label": "HbA1c too high",
-    "topic": "diabetes",
-    "quotes": [
-      {
-        "text": "HbA1c > 12% (> 108 mmol/mol)",
-        "page": 35
-      },
-      {
-        "text": "at the Run-in Visit or Screening Visit",
-        "page": 35
-      }
-    ],
-    "kind": "stage",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02540993-12",
     "item": "3",
     "side": "refuse",
     "expr": "a1c > 12",
@@ -236,7 +244,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02540993-13",
+    "id": "NCT02540993-12",
     "item": "4",
     "side": "refuse",
     "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
@@ -252,7 +260,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-14",
+    "id": "NCT02540993-13",
     "item": "5",
     "side": "refuse",
     "expr": "systolic_bp < 90",
@@ -268,7 +276,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-15",
+    "id": "NCT02540993-14",
     "item": "6",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Do you have chronic heart failure with reduced ejection fraction (HFrEF) and persistent symptoms (New York Heart Association class II to IV)?\")",
@@ -284,7 +292,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-16",
+    "id": "NCT02540993-15",
     "item": "7",
     "side": "refuse",
     "expr": "stroke_ever and ask(\"Have you had a stroke in the last 30 days?\")",
@@ -304,7 +312,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-17",
+    "id": "NCT02540993-16",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Have you had a transient ischemic cerebral attack (mini-stroke) in the last 30 days?\")",
@@ -324,7 +332,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-18",
+    "id": "NCT02540993-17",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Did you have acute coronary syndrome in the last 30 days prior to the Screening Visit?\")",
@@ -332,7 +340,7 @@
     "topic": "heart",
     "quotes": [
       {
-        "text": "acute coronary syndrome,",
+        "text": "acute coronary syndrome",
         "page": 35
       },
       {
@@ -344,7 +352,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02540993-19",
+    "id": "NCT02540993-18",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Were you hospitalized for worsening heart failure in the last 30 days prior to the Screening Visit?\")",
@@ -360,11 +368,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02540993-20",
+    "id": "NCT02540993-19",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Have you had dialysis for acute renal failure within 12 weeks before the Run-in Visit?\")",
-    "label": "Dialysis for acute renal failure",
+    "label": "Recent dialysis for acute renal failure",
     "topic": "kidney",
     "quotes": [
       {
@@ -376,7 +384,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02540993-21",
+    "id": "NCT02540993-20",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Do you have a transplanted kidney in place?\") or ask(\"Do you have a kidney transplant scheduled within the next 12 months?\")",
@@ -392,7 +400,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-22",
+    "id": "NCT02540993-21",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you have a known allergy or hypersensitivity to the study treatment or its ingredients?\")",
@@ -408,7 +416,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-23",
+    "id": "NCT02540993-22",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Do you have Addison's disease?\")",
@@ -424,11 +432,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-24",
+    "id": "NCT02540993-23",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
-    "label": "Child-Pugh C liver insufficiency",
+    "label": "Child-Pugh C hepatic insufficiency",
     "topic": "liver",
     "quotes": [
       {
@@ -440,7 +448,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02540993-25",
+    "id": "NCT02540993-24",
     "item": "13",
     "side": "refuse",
     "expr": "(on_mineralocorticoid_blocker or takes(\"eplerenone\", \"spironolactone\") or ask(\"Do you take any renin inhibitor?\") or (on_diuretic and ask(\"Do you take a potassium-sparing diuretic?\"))) and ask(\"Are you unable to stop taking this medicine at least 4 weeks before the screening visit?\")",
@@ -456,19 +464,15 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-26",
+    "id": "NCT02540993-25",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Do you take both an ACE inhibitor (ACEI) and an ARB?\") and ask(\"Can this therapy not be discontinued for the purpose of the study?\")",
-    "label": "Both ACE inhibitor and ARB",
+    "label": "ACEI and ARB therapy cannot stop",
     "topic": "other_drugs",
     "quotes": [
       {
-        "text": "Concomitant therapy with both ACEI and ARBs which cannot be discontinued for the",
-        "page": 36
-      },
-      {
-        "text": "purpose of the study",
+        "text": "Concomitant therapy with both ACEI and ARBs which cannot be discontinued for the purpose of the study",
         "page": 36
       }
     ],
@@ -476,7 +480,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02540993-27",
+    "id": "NCT02540993-26",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Do you take a potent CYP3A4 inhibitor or inducer that cannot be stopped at least 7 days before randomization?\")",
@@ -492,7 +496,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-28",
+    "id": "NCT02540993-27",
     "item": "16",
     "side": "refuse",
     "expr": "judge(\"Does the person have any other condition or therapy that makes them unsuitable for the study and prevents participation for the full planned study period (such as active malignancy or life expectancy under 12 months)?\")",
@@ -506,6 +510,22 @@
     ],
     "kind": "who",
     "settled_by": "both"
+  },
+  {
+    "id": "NCT02540993-28",
+    "item": "17",
+    "side": "refuse",
+    "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant during the study?\")",
+    "label": "Pregnancy, breastfeeding, or intended pregnancy",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Pregnant or breast-feeding or intention to become pregnant during the study",
+        "page": 36
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
   },
   {
     "id": "NCT02540993-29",
@@ -525,38 +545,6 @@
   },
   {
     "id": "NCT02540993-30",
-    "item": "17",
-    "side": "refuse",
-    "expr": "breastfeeding",
-    "label": "Breastfeeding",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "breast-feeding",
-        "page": 36
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02540993-31",
-    "item": "17",
-    "side": "refuse",
-    "expr": "ask(\"Do you intend to become pregnant during the study?\")",
-    "label": "Intends pregnancy during study",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "intention to become pregnant during the study",
-        "page": 36
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02540993-32",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you previously been assigned to treatment during this study or Study 17530?\")",
@@ -572,7 +560,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-33",
+    "id": "NCT02540993-31",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another clinical study with an investigational medicinal product within 30 days prior to randomization, or are you participating in one now?\") and not ask(\"Was that participation only in the Run-in and Screening period of Study 17530?\")",
@@ -596,7 +584,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02540993-34",
+    "id": "NCT02540993-32",
     "item": "20",
     "side": "refuse",
     "expr": "ask(\"Do you have a close affiliation with the study site, such as being a close relative of the investigator or an employee or student of the site?\")",

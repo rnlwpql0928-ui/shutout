@@ -107,40 +107,156 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 36: "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years"
+p. 37: "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss"
+p. 37: "Saxenda (liraglutide 3.0 mg)"
+p. 37: "Xenical®/Alli® (orlistat)"
+p. 37: "Meridia® (sibutramine)"
+p. 37: "Acutrim® (phenylpropanolamine)"
+p. 37: "Sanorex® (mazindol)"
+p. 37: "Apidex® (phentermine)"
+p. 37: "BELVIQ® (lorcaserin)"
+p. 37: "Bontril® (phendimetrazine)"
+p. 37: "QsymiaTM(phentermine/topiramate combination)"
+p. 37: "Contrave® (naltrexone/bupropion)"
+p. 37: "Have taken, within 3 months prior to Visit 2"
+p. 37: "Note: Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted."
+p. 37: "Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted."
 
 READING 1
-{
-  "item": "26",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "(cancer_ever and ask(\"Do you have an active or untreated malignancy?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ carcinoma of the cervix, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
-  "label": "Active or recent serious cancer",
-  "topic": "cancer",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription, over-the-counter, or alternative medication or remedy that promotes weight loss within the last 3 months?\")",
+  "label": "Recent weight-loss drugs or remedies",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-      "page": 36
+      "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+      "page": 37
+    },
+    {
+      "text": "Saxenda (liraglutide 3.0 mg)",
+      "page": 37
+    },
+    {
+      "text": "Xenical®/Alli® (orlistat)",
+      "page": 37
+    },
+    {
+      "text": "Meridia® (sibutramine)",
+      "page": 37
+    },
+    {
+      "text": "Acutrim® (phenylpropanolamine)",
+      "page": 37
+    },
+    {
+      "text": "Sanorex® (mazindol)",
+      "page": 37
+    },
+    {
+      "text": "Apidex® (phentermine)",
+      "page": 37
+    },
+    {
+      "text": "BELVIQ® (lorcaserin)",
+      "page": 37
+    },
+    {
+      "text": "Bontril® (phendimetrazine)",
+      "page": 37
+    },
+    {
+      "text": "QsymiaTM(phentermine/topiramate combination)",
+      "page": 37
+    },
+    {
+      "text": "Contrave® (naltrexone/bupropion)",
+      "page": 37
+    }
+  ]
+}
+
+2. {
+  "item": "34",
+  "side": "refuse",
+  "expr": "on_metformin or on_any_diabetes_drug or ask(\"Have you used metformin or any other glucose-lowering medication within the last 3 months?\")",
+  "label": "Uses metformin or diabetes drugs",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "Have taken, within 3 months prior to Visit 2",
+      "page": 37
+    },
+    {
+      "text": "Note: Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted.",
+      "page": 37
     }
   ]
 }
 
 READING 2
-{
-  "item": "26",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active or untreated, or in remission for less than 5 years, and not an in situ carcinoma of the cervix or in situ prostate cancer?\")",
-  "label": "Active or recent cancer",
-  "topic": "cancer",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"Have you taken within 3 months before Visit 2 any medication or alternative remedy that promotes weight loss?\") or on_any_diabetes_drug or on_metformin",
+  "label": "Weight-loss or glucose drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-      "page": 36
+      "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+      "page": 37
+    },
+    {
+      "text": "Saxenda (liraglutide 3.0 mg)",
+      "page": 37
+    },
+    {
+      "text": "Xenical®/Alli® (orlistat)",
+      "page": 37
+    },
+    {
+      "text": "Meridia® (sibutramine)",
+      "page": 37
+    },
+    {
+      "text": "Acutrim® (phenylpropanolamine)",
+      "page": 37
+    },
+    {
+      "text": "Sanorex® (mazindol)",
+      "page": 37
+    },
+    {
+      "text": "Apidex® (phentermine)",
+      "page": 37
+    },
+    {
+      "text": "BELVIQ® (lorcaserin)",
+      "page": 37
+    },
+    {
+      "text": "Bontril® (phendimetrazine)",
+      "page": 37
+    },
+    {
+      "text": "QsymiaTM(phentermine/topiramate combination)",
+      "page": 37
+    },
+    {
+      "text": "Contrave® (naltrexone/bupropion)",
+      "page": 37
+    },
+    {
+      "text": "Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted.",
+      "page": 37
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

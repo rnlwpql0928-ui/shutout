@@ -1,20 +1,20 @@
+```json
 {
-  "why": "The words exclude CHF hospitalization within 2 months before Visit 1, without requiring a separate heart_failure fact.",
-  "rule": {
-    "item": "17",
-    "side": "refuse",
-    "expr": "ask(\"Have you been hospitalized for congestive heart failure within 2 months prior to Visit 1?\")",
-    "label": "Recent heart failure hospitalization",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
-        "page": 37
-      },
-      {
-        "text": "hospitalization for CHF",
-        "page": 37
-      }
-    ]
-  }
+  "why": "The exclusion requires chronic therapy lasting more than 14 days, so being on steroid pills cannot be an automatic refusal without confirming duration.",
+  "rules": [
+    {
+      "item": "31",
+      "side": "refuse",
+      "expr": "(on_steroid_pills and ask(\"Have you been taking steroid pills for more than 14 days?\")) or ask(\"Are you taking injected systemic steroids for more than 14 days, or did you receive systemic steroid therapy lasting more than 14 days within the last month?\")",
+      "label": "Recent chronic systemic steroid use",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
+          "page": 38
+        }
+      ]
+    }
+  ]
 }
+```

@@ -107,33 +107,47 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)"
-p. 35: "unstable angina leading to hospitalization,"
+p. 35: "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes."
+p. 35: "If the systolic or the diastolic values continue to meet or exceed the threshold, the patient may not continue screening."
+p. 35: "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "7.2.6",
+1. {
+  "item": "7",
   "side": "refuse",
-  "expr": "angina and ask(\"Have you had unstable angina leading to hospitalization within the last 3 months?\")",
-  "label": "Hospitalized for unstable angina recently",
-  "topic": "heart",
+  "expr": "systolic_bp>=160 and diastolic_bp>=100",
+  "label": "Blood pressure too high",
+  "topic": "blood_pressure",
   "quotes": [
     {
-      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)",
-      "page": 35
-    },
-    {
-      "text": "unstable angina leading to hospitalization,",
+      "text": "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg",
       "page": 35
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "7.2.7",
+  "side": "refuse",
+  "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+  "label": "Blood pressure 160/100 or higher",
+  "topic": "blood_pressure",
+  "quotes": [
+    {
+      "text": "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes.",
+      "page": 35
+    },
+    {
+      "text": "If the systolic or the diastolic values continue to meet or exceed the threshold, the patient may not continue screening.",
+      "page": 35
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

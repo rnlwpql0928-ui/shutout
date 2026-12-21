@@ -107,46 +107,52 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "Haveanestimatedglomerularfiltrationrate<45mL/min/1.73m2(orlowerthan"
-p. 35: "label),calculatedbyChronicKidneyDisease-Epidemiologyasdeterminedby"
-p. 35: "Haveanestimatedglomerularfiltrationrate<45mL/min/1.73m2(orlowerthanthecountry-specificthresholdfordiscontinuingmetformintherapyperlocallabel)"
+p. 37: "Areinvestigatorsitepersonneldirectlyaffiliatedwiththisstudyand/ortheir"
+p. 37: "immediatefamilies.Immediatefamilyisdefinedasaspouse,parent,child,or"
+p. 37: "sibling,whetherbiologicalorlegallyadopted"
+p. 37: "Areinvestigatorsitepersonneldirectlyaffiliatedwiththisstudyand/ortheimmediatefamilies.Immediatefamilyisdefinedasaspouse,parent,child,orsibling,whetherbiologicalorlegallyadopted"
 
 READING 1
-{
-  "item": "18",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "egfr < 45 or ask(\"Is your eGFR lower than the country-specific threshold for discontinuing metformin therapy per the local label?\")",
-  "label": "Kidneys too weak",
-  "topic": "kidney",
+  "expr": "ask(\"Are you an investigator site staff member directly affiliated with this study, or an immediate family member (spouse, parent, child, or sibling, biological or legally adopted) of such a person?\")",
+  "label": "Site staff or family",
+  "topic": "other",
   "quotes": [
     {
-      "text": "Haveanestimatedglomerularfiltrationrate<45mL/min/1.73m2(orlowerthanthecountry-specificthresholdfordiscontinuingmetformintherapyperlocallabel)",
-      "page": 35
+      "text": "Areinvestigatorsitepersonneldirectlyaffiliatedwiththisstudyand/ortheimmediatefamilies.Immediatefamilyisdefinedasaspouse,parent,child,orsibling,whetherbiologicalorlegallyadopted",
+      "page": 37
     }
   ]
 }
 
 READING 2
-{
-  "item": "18",
+1. {
+  "item": "34",
   "side": "refuse",
-  "expr": "egfr < 45",
-  "label": "Kidneys too weak",
-  "topic": "kidney",
+  "expr": "ask(\"Are you study site staff directly affiliated with this study, or a spouse, parent, child, or sibling (biological or legally adopted) of one?\")",
+  "label": "Study site staff or family",
+  "topic": "paperwork",
   "quotes": [
     {
-      "text": "Haveanestimatedglomerularfiltrationrate<45mL/min/1.73m2(orlowerthan",
-      "page": 35
+      "text": "Areinvestigatorsitepersonneldirectlyaffiliatedwiththisstudyand/ortheir",
+      "page": 37
     },
     {
-      "text": "label),calculatedbyChronicKidneyDisease-Epidemiologyasdeterminedby",
-      "page": 35
+      "text": "immediatefamilies.Immediatefamilyisdefinedasaspouse,parent,child,or",
+      "page": 37
+    },
+    {
+      "text": "sibling,whetherbiologicalorlegallyadopted",
+      "page": 37
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

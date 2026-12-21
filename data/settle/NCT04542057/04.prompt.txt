@@ -107,46 +107,29 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 53: "Patients with an established clinical history of COPD as defined by the American Thoracic Society (ATS)/European Respiratory Society (ERS) guidelines (Celli BR, 2004) with symptoms compatible with COPD."
-p. 53: "Patients with an established clinical history of COPD"
-p. 53: "with symptoms compatible with COPD"
+p. 53: "A score of •2 on the Modified Medical Research Council (mMRC) Dyspnea Scale."
 
 READING 1
-{
-  "item": "5",
+1. {
+  "item": "6",
   "side": "admit",
-  "expr": "copd and ask(\"Do you have symptoms compatible with COPD?\")",
-  "label": "Diagnosed COPD with symptoms",
+  "expr": "ask(\"Is your score 2 or higher on the Modified Medical Research Council (mMRC) Dyspnea Scale?\")",
+  "label": "Shortness of breath score 2+",
   "topic": "lungs",
   "quotes": [
     {
-      "text": "Patients with an established clinical history of COPD as defined by the American Thoracic Society (ATS)/European Respiratory Society (ERS) guidelines (Celli BR, 2004) with symptoms compatible with COPD.",
+      "text": "A score of •2 on the Modified Medical Research Council (mMRC) Dyspnea Scale.",
       "page": 53
     }
   ]
 }
 
 READING 2
-{
-  "item": "5",
-  "side": "admit",
-  "expr": "copd",
-  "label": "Established COPD",
-  "topic": "lungs",
-  "quotes": [
-    {
-      "text": "Patients with an established clinical history of COPD",
-      "page": 53
-    },
-    {
-      "text": "with symptoms compatible with COPD",
-      "page": 53
-    }
-  ]
-}
+This reader wrote no rule that overlaps these words.
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

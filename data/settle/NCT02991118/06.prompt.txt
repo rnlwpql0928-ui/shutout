@@ -107,48 +107,110 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 36: "Diagnosis of HeFH."
-p. 36: "Diagnosis must be made by either genotyping or by clinical assessment"
-p. 36: "Dutch Lipid Clinical Network Criteria with a score that is >8 points"
-p. 36: "Simon Broome Register Diagnostic Criteria"
-p. 36: "Definite HeFH"
+p. 37: "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates"
+p. 37: "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented."
+p. 37: "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy."
+p. 37: "however, gemfibrozil is not allowed as per co-administration instructions defined in the statin label"
+p. 37: "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening"
+p. 37: "gemfibrozil is not allowed"
+p. 37: "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment"
+p. 38: "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day."
+p. 38: "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses."
+p. 38: "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1."
 
 READING 1
-{
-  "item": "6a",
+1. {
+  "item": "7",
   "side": "admit",
-  "expr": "ask(\"Have you been diagnosed with HeFH by genotyping or by clinical assessment using WHO/Dutch Lipid Clinical Network criteria with a score >8 points or Simon Broome criteria with an assessment of Definite HeFH?\")",
-  "label": "High CV risk: HeFH",
-  "topic": "other_illness",
+  "expr": "judge(\"Is the patient on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin, at stable doses and regimens for at least 4 weeks prior to screening?\") and not takes(\"gemfibrozil\") and not (ask(\"Are you taking a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) and not (ask(\"Have you stopped taking an investigational or commercial PCSK9 inhibitor?\") and ask(\"Was your last dose less than 4 months before Screening Visit S1?\"))",
+  "label": "On maximal lipid-lowering therapy",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Diagnosis of HeFH.",
-      "page": 36
+      "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening",
+      "page": 37
     },
     {
-      "text": "Diagnosis must be made by either genotyping or by clinical assessment",
-      "page": 36
+      "text": "gemfibrozil is not allowed",
+      "page": 37
     },
     {
-      "text": "Dutch Lipid Clinical Network Criteria with a score that is >8 points",
-      "page": 36
+      "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment",
+      "page": 37
     },
     {
-      "text": "Simon Broome Register Diagnostic Criteria",
-      "page": 36
+      "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
+      "page": 38
     },
     {
-      "text": "Definite HeFH",
-      "page": 36
+      "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
+      "page": 38
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "7",
+  "side": "admit",
+  "expr": "judge(\"on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin alone or in combination with other lipid-lowering therapies\") and ask(\"Have your lipid-modifying therapy doses and regimens been stable for at least 4 weeks (6 weeks for fibrates) and taken at a consistent time each day?\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are your reasons for not using high-intensity statin dosing documented?\"))",
+  "label": "Stable on best tolerated cholesterol drugs",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates",
+      "page": 37
+    },
+    {
+      "text": "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented.",
+      "page": 37
+    },
+    {
+      "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy.",
+      "page": 37
+    },
+    {
+      "text": "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day.",
+      "page": 38
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "takes(\"gemfibrozil\")",
+  "label": "Takes gemfibrozil",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "however, gemfibrozil is not allowed as per co-administration instructions defined in the statin label",
+      "page": 37
+    }
+  ]
+}
+
+3. {
+  "item": "7",
+  "side": "refuse",
+  "expr": "(ask(\"Are you currently using a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of your PCSK9 inhibitor?\")) or ask(\"Did you discontinue an investigational or commercial PCSK9 inhibitor less than 4 months ago?\")",
+  "label": "Unstable or recently stopped PCSK9 drug",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
+      "page": 38
+    },
+    {
+      "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
+      "page": 38
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

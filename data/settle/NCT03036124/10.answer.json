@@ -1,16 +1,18 @@
 {
-  "why": "Appendix B's categories are not defined in the supplied words, so Reading 1 could wrongly refuse people with diseases outside those categories.",
-  "rule": {
-    "item": "14",
-    "side": "refuse",
-    "expr": "vague(\"Known blood-borne disease in Appendix B category A or B\")",
-    "label": "Blood-borne disease",
-    "topic": "infection",
-    "quotes": [
-      {
-        "text": "Known blood-borne diseases such as specified in Appendix B (category A and B)",
-        "page": 34
-      }
-    ]
-  }
+  "why": "The words exclude known blood-borne diseases; the available hepatitis facts and a question for other such diseases express this better than declaring the criterion vague.",
+  "rules": [
+    {
+      "item": "14",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known blood-borne disease?\")",
+      "label": "Known blood-borne infection",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "Known blood-borne diseases such as specified in Appendix B (category A and B)",
+          "page": 34
+        }
+      ]
+    }
+  ]
 }

@@ -1,16 +1,33 @@
+```json
 {
-  "why": "The words exclude T1DM or T2DM and ketoacidosis or hyperosmolar state/coma, not merely probable type 2 diabetes.",
-  "rule": {
-    "item": "6b",
-    "side": "refuse",
-    "expr": "ask(\"type 1 or type 2 diabetes mellitus\") or ask(\"history of ketoacidosis\") or ask(\"history of hyperosmolar state/coma\")",
-    "label": "Diabetes or hyperglycemic emergency history",
-    "topic": "diabetes",
-    "quotes": [
-      {
-        "text": "Have type 1 diabetes mellitus (T1DM) or T2DM, history of ketoacidosis, or hyperosmolar state/coma",
-        "page": 51
-      }
-    ]
-  }
+  "why": "Reading 1 lets in patients with abnormal TSH as long as their thyroid hormone replacement dose is stable, whereas the words exclude anyone with TSH outside 0.4 to 6.0 mIU/L.",
+  "rules": [
+    {
+      "item": "14",
+      "side": "refuse",
+      "expr": "ask(\"Is your thyroid-stimulating hormone (TSH) below 0.4 mIU/L or above 6.0 mIU/L?\")",
+      "label": "TSH out of normal range",
+      "topic": "other_illness",
+      "quotes": [
+        {
+          "text": "Have thyroid-stimulating hormone (TSH) outside of the range of 0.4 to 6.0 mIU/L at screening visit",
+          "page": 51
+        }
+      ]
+    },
+    {
+      "item": "14",
+      "side": "refuse",
+      "expr": "on_thyroid_hormone and not ask(\"Has your thyroid hormone replacement dose been stable for at least 3 months?\")",
+      "label": "Thyroid hormone dose not stable",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Note: Patients receiving treatment for hypothyroidism may be included, provided their thyroid hormone replacement dose has been stable for at least 3 months.",
+          "page": 51
+        }
+      ]
+    }
+  ]
 }
+```

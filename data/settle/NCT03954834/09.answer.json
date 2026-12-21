@@ -1,1 +1,28 @@
-{"why":"Reading 2 ignores both the defined childbearing-potential population and the required Visit 1 serum test result.","rule":{"item":"5","side":"refuse","expr":"not male and ask(\"Are you not surgically sterilized and between menarche and 1 year postmenopausal?\") and not ask(\"Did you test negative for pregnancy at Visit 1 based on a serum pregnancy test?\")","label":"Pregnancy test not negative","topic":"pregnancy","quotes":[{"text":"Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must","page":32},{"text":"testnegativeforpregnancyatVisit1basedonaserum\npregnancytest,","page":32}]}}
+```json
+{
+  "why": "Item 15 lists alternative exclusion criteria within a single numbered item, so under Rule 6 they must be combined into one refuse rule with 'or' rather than split into multiple rules.",
+  "rules": [
+    {
+      "item": "15",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\") or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\") or cirrhosis or alt_x_upper_limit > 3.0",
+      "label": "Liver disease or high ALT",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Have acute or chronic hepatitis",
+          "page": 33
+        },
+        {
+          "text": "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+          "page": 33
+        },
+        {
+          "text": "alanine aminotransferase (ALT) level >3.0 times the upper limit of normal (ULN)",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

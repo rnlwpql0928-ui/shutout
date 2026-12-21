@@ -1,16 +1,28 @@
+```json
 {
-  "why": "The quoted exclusion is real, and an affirmative answer about this surgery history correctly triggers refusal.",
-  "rule": {
-    "item": "15",
-    "side": "refuse",
-    "expr": "ask(\"Have you had gastric bypass or restrictive weight-loss surgery, such as a Lap-Band?\")",
-    "label": "Had weight-loss stomach surgery",
-    "topic": "gut",
-    "quotes": [
-      {
-        "text": "have undergone gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band®)",
-        "page": 37
-      }
-    ]
-  }
+  "why": "The three conditions are alternative exclusion criteria under a single numbered item, so they belong together in one refuse rule joined by or.",
+  "rules": [
+    {
+      "item": "15",
+      "side": "refuse",
+      "expr": "ask(\"Have you been told you have a significant gastric emptying abnormality, such as severe diabetic gastroparesis or gastric outlet obstruction?\") or ask(\"Have you had gastric bypass or restrictive bariatric surgery, such as Lap-Band?\") or ask(\"Do you regularly take medicines that directly affect gut movement?\")",
+      "label": "Stomach or gut problems",
+      "topic": "gut",
+      "quotes": [
+        {
+          "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)",
+          "page": 37
+        },
+        {
+          "text": "have undergone gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band®)",
+          "page": 37
+        },
+        {
+          "text": "chronically take drugs that directly affect GI motility",
+          "page": 37
+        }
+      ]
+    }
+  ]
 }
+```

@@ -3,12 +3,12 @@
     "id": "NCT04039503-01",
     "item": "1",
     "side": "admit",
-    "expr": "diabetes and ask(\"Have you been diagnosed with T2DM based on the World Health Organization?\") and takes(\"insulin glargine\") and ask(\"Have you been treated with insulin glargine (U100), once daily with or without metformin, for at least 3 months prior to Visit 1?\")",
-    "label": "Type 2 diabetes on glargine",
+    "expr": "diabetes and not likely_type1_diabetes and takes(\"insulin glargine\") and ask(\"Have you been treated with once-daily insulin glargine (U100), with or without metformin, for at least 3 months prior to Visit 1?\")",
+    "label": "Type 2 diabetes on insulin glargine",
     "topic": "diabetes",
     "quotes": [
       {
-        "text": "HavebeendiagnosedwithT2DMbasedontheWorldHealthOrganization",
+        "text": "Have been diagnosed with T2DM",
         "page": 37
       },
       {
@@ -196,8 +196,8 @@
     "id": "NCT04039503-10",
     "item": "7b",
     "side": "admit",
-    "expr": "male or ask(\"Are you not of childbearing potential because of surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (Mullerian agenesis)?\") or (age >= 45 and ask(\"Do you have an intact uterus?\") and (ask(\"Have you not taken hormones or oral contraceptives within the last year and had cessation of menses for at least 1 year?\") or ask(\"Have you had at least 6 months and less than 12 months of spontaneous amenorrhea, with FSH >= 40 mIU/mL and estradiol < 30 pg/mL?\"))) or (ask(\"Did you test negative for pregnancy at Visit 1 based on a serum pregnancy test?\") and (not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, at least one highly effective, for the duration of the trial and for 30 days thereafter\")))",
-    "label": "Female pregnancy and contraception",
+    "expr": "male or ask(\"Have you had surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly (Mullerian agenesis)?\") or (age >= 45 and ((past_menopause and ask(\"Have you not taken hormones or oral contraceptives within the last year and had cessation of menses for at least 1 year?\")) or ask(\"Have you had at least 6 months and less than 12 months of spontaneous amenorrhea with FSH >= 40 mIU/mL and estradiol < 30 pg/mL?\"))) or (ask(\"Did you test negative for pregnancy at Visit 1 based on a serum pregnancy test?\") and (not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, where at least one form is highly effective for the duration of the trial and for 30 days thereafter\")))",
+    "label": "Pregnancy and contraception requirements",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -244,26 +244,6 @@
     "id": "NCT04039503-11",
     "item": "7b",
     "side": "refuse",
-    "expr": "pregnant",
-    "label": "Currently pregnant",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "testnegativeforpregnancyatVisit1basedonaserumpregnancy",
-        "page": 38
-      },
-      {
-        "text": "test",
-        "page": 38
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04039503-12",
-    "item": "7b",
-    "side": "refuse",
     "expr": "breastfeeding",
     "label": "Currently breastfeeding",
     "topic": "pregnancy",
@@ -277,7 +257,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-13",
+    "id": "NCT04039503-12",
     "item": "8",
     "side": "admit",
     "expr": "judge(\"the patient is well-motivated and capable of performing fingerstick blood sugar monitoring, learning and giving study drug injections with trained assistance if visually or physically limited, keeping a study diary, and completing questionnaires\") and promise(\"perform fingerstick blood sugar monitoring up to 7 times a day, learn and perform study drug injections or have a trained helper inject them, and maintain a study diary\") and ask(\"Do you understand one of the provided study languages well enough to complete the patient questionnaires?\")",
@@ -321,7 +301,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-14",
+    "id": "NCT04039503-13",
     "item": "9",
     "side": "admit",
     "expr": "promise(\"give written informed consent to participate in the study\")",
@@ -337,7 +317,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-15",
+    "id": "NCT04039503-14",
     "item": "10",
     "side": "refuse",
     "expr": "likely_type1_diabetes",
@@ -353,7 +333,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-16",
+    "id": "NCT04039503-15",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Have you ever had acute or chronic pancreatitis?\")",
@@ -369,7 +349,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-17",
+    "id": "NCT04039503-16",
     "item": "12",
     "side": "refuse",
     "expr": "diabetic_eye_disease and ask(\"Have you had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy that requires acute treatment?\")",
@@ -393,7 +373,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-18",
+    "id": "NCT04039503-17",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you had severe low blood sugar or been unable to feel low blood sugar in the past 6 months?\")",
@@ -413,7 +393,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-19",
+    "id": "NCT04039503-18",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Have you ever had diabetic ketoacidosis or hyperosmolar state or coma?\")",
@@ -429,7 +409,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-20",
+    "id": "NCT04039503-19",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Do you have a known clinically significant gastric emptying abnormality, such as severe diabetic gastroparesis or gastric outlet obstruction?\") or ask(\"Have you had or do you plan to have gastric bypass or restrictive bariatric surgery during the study?\") or ask(\"Do you chronically take drugs that directly affect GI motility?\")",
@@ -450,58 +430,14 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT04039503-21",
-    "item": "15",
-    "side": "refuse",
-    "expr": "ask(\"Have you undergone, or do you plan to have during the course of the study, gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band)?\")",
-    "label": "Prior or planned bariatric surgery",
-    "topic": "gut",
-    "quotes": [
-      {
-        "text": "haveundergoneor",
-        "page": 39
-      },
-      {
-        "text": "plantohaveduringthecourseofthestudy:agastricbypass(bariatric)surgery",
-        "page": 39
-      },
-      {
-        "text": "orrestrictivebariatricsurgery(forexample,Lap-Band®)",
-        "page": 39
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-22",
-    "item": "15",
-    "side": "refuse",
-    "expr": "ask(\"Do you chronically take drugs that directly affect GI motility?\")",
-    "label": "Chronic drugs affecting GI motility",
-    "topic": "other_drugs",
-    "quotes": [
-      {
-        "text": "orchronicallytake",
-        "page": 39
-      },
-      {
-        "text": "drugsthatdirectlyaffectGImotility",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04039503-23",
+    "id": "NCT04039503-20",
     "item": "16",
     "side": "refuse",
     "expr": "(heart_attack_ever and ask(\"Was your heart attack within 2 months prior to Visit 1?\")) or (stroke_ever and ask(\"Was your stroke within 2 months prior to Visit 1?\")) or ask(\"Were you hospitalized for congestive heart failure within 2 months prior to Visit 1?\")",
-    "label": "Recent infarction, stroke, or CHF hospitalization",
+    "label": "Recent heart attack stroke or CHF",
     "topic": "heart",
     "quotes": [
       {
@@ -513,50 +449,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-24",
-    "item": "16",
-    "side": "refuse",
-    "expr": "ask(\"Have you had an acute myocardial infarction within 2 months prior to Visit 1?\")",
-    "label": "Recent acute myocardial infarction",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "within2monthsprior",
-        "page": 39
-      },
-      {
-        "text": "toVisit1:acutemyocardialinfarction",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04039503-25",
-    "item": "16",
-    "side": "refuse",
-    "expr": "stroke_ever and ask(\"Have you had a stroke within the past 2 months?\")",
-    "label": "Stroke in past 2 months",
-    "topic": "stroke",
-    "quotes": [
-      {
-        "text": "within2monthsprior",
-        "page": 39
-      },
-      {
-        "text": "orcerebrovascularaccident(stroke)",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04039503-26",
+    "id": "NCT04039503-21",
     "item": "17",
     "side": "refuse",
-    "expr": "ask(\"Do you have New York Heart Association Functional Classification III or IV congestive heart failure?\")",
+    "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association Class III or IV?\")",
     "label": "Severe heart failure",
     "topic": "heart",
     "quotes": [
@@ -569,27 +465,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-27",
+    "id": "NCT04039503-22",
     "item": "18",
     "side": "refuse",
-    "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\")",
-    "label": "Acute or chronic hepatitis",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Haveacuteorchronichepatitis",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04039503-28",
-    "item": "18",
-    "side": "refuse",
-    "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis?\") or ask(\"Do you have signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)?\") or alt_x_upper_limit > 3.0",
-    "label": "Hepatitis, liver symptoms, or high ALT",
+    "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and not ask(\"Is your liver disease nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have acute or chronic hepatitis, or signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)?\") or alt_x_upper_limit > 3.0",
+    "label": "Liver disease or high ALT",
     "topic": "liver",
     "quotes": [
       {
@@ -609,30 +489,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-29",
-    "item": "18",
-    "side": "refuse",
-    "expr": "alt_x_upper_limit > 3.0",
-    "label": "Liver enzyme ALT too high",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "oralanineaminotransferase",
-        "page": 39
-      },
-      {
-        "text": "(ALT)level>3.0timestheupperlimitofthereferencerange",
-        "page": 39
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04039503-30",
+    "id": "NCT04039503-23",
     "item": "19",
     "side": "refuse",
-    "expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"Is your eGFR below the country-specific threshold for using the protocol-required dose of metformin per the local label?\")))",
+    "expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"Is your eGFR below the local label threshold for taking your metformin dose?\")))",
     "label": "Kidneys too weak",
     "topic": "kidney",
     "quotes": [
@@ -657,7 +517,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-31",
+    "id": "NCT04039503-24",
     "item": "20",
     "side": "refuse",
     "expr": "(thyroid_problem_now or ask(\"Do you have another hormone or endocrine abnormality, such as an adrenal disorder?\")) and judge(\"the patient has a significant, uncontrolled endocrine abnormality\")",
@@ -677,7 +537,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-32",
+    "id": "NCT04039503-25",
     "item": "21",
     "side": "refuse",
     "expr": "(cancer_other_than_skin_ever and ask(\"Have you personally had medullary thyroid carcinoma?\")) or ask(\"Has anyone in your family had medullary thyroid carcinoma, or have you or your family had multiple endocrine neoplasia syndrome type 2?\")",
@@ -697,7 +557,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-33",
+    "id": "NCT04039503-26",
     "item": "22",
     "side": "refuse",
     "expr": "ask(\"Is your blood calcitonin level 35 ng/L or higher?\")",
@@ -713,7 +573,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-34",
+    "id": "NCT04039503-27",
     "item": "23",
     "side": "refuse",
     "expr": "ask(\"Do you have a known or suspected allergy or hypersensitivity to the study drug or related products?\")",
@@ -729,7 +589,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-35",
+    "id": "NCT04039503-28",
     "item": "24",
     "side": "refuse",
     "expr": "(rheumatoid_arthritis or ask(\"Do you have another active autoimmune disorder, such as lupus?\")) and judge(\"the autoimmune abnormality is significant, active, and likely to require systemic glucocorticoids in the next 12 months\")",
@@ -753,7 +613,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-36",
+    "id": "NCT04039503-29",
     "item": "25",
     "side": "refuse",
     "expr": "ask(\"Have you had an organ transplant other than a corneal transplant, or are you waiting for an organ transplant?\")",
@@ -773,7 +633,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-37",
+    "id": "NCT04039503-30",
     "item": "26",
     "side": "refuse",
     "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical cancer or in situ prostate cancer?\") and judge(\"the malignancy is clinically significant\"))",
@@ -789,7 +649,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-38",
+    "id": "NCT04039503-31",
     "item": "27",
     "side": "refuse",
     "expr": "judge(\"the patient has a history of any other condition, such as drug or alcohol abuse or a psychiatric disorder, that may prevent them from following and completing the protocol\")",
@@ -813,7 +673,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-39",
+    "id": "NCT04039503-32",
     "item": "28",
     "side": "refuse",
     "expr": "ask(\"Do you have a blood disorder that may interfere with HbA1c testing, such as hemolytic anemia or sickle cell disease?\")",
@@ -833,11 +693,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-40",
+    "id": "NCT04039503-33",
     "item": "30",
     "side": "refuse",
-    "expr": "ask(\"Have you been treated with prescription drugs that promote weight loss or similar other body weight loss medications, including over-the-counter medications, within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)?\")",
-    "label": "Weight-loss drug treatment window",
+    "expr": "ask(\"Have you been treated with prescription or over-the-counter weight-loss medications within 3 months prior to Visit 1 or between Visit 1 and randomization (Visit 3)?\")",
+    "label": "Recent weight-loss medication",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -853,11 +713,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-41",
+    "id": "NCT04039503-34",
     "item": "31",
     "side": "refuse",
-    "expr": "ask(\"Are you receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, or inhaled preparations), or have you received such therapy within 1 month of Visit 1 or between Visits 1 and 3?\")",
-    "label": "Chronic systemic glucocorticoid therapy",
+    "expr": "ask(\"Are you receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, or inhaled preparations) or have you received such therapy within 1 month of Visit 1 or between Visits 1 and 3?\")",
+    "label": "Chronic or recent systemic glucocorticoids",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -869,7 +729,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04039503-42",
+    "id": "NCT04039503-35",
     "item": "32",
     "side": "refuse",
     "expr": "ask(\"Are you currently enrolled in another clinical study involving an investigational product?\") or (ask(\"Are you currently enrolled in any other type of medical research?\") and judge(\"the other medical research is not scientifically or medically compatible with this study\"))",
@@ -893,7 +753,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-43",
+    "id": "NCT04039503-36",
     "item": "33",
     "side": "refuse",
     "expr": "ask(\"Have you participated in a clinical study involving an investigational product within the last 30 days, or within 5 half-lives of that product if longer than 30 days?\")",
@@ -917,28 +777,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-44",
-    "item": "34",
-    "side": "refuse",
-    "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study testing this study drug?\")",
-    "label": "Already in study of this drug",
-    "topic": "paperwork",
-    "quotes": [
-      {
-        "text": "Havepreviouslycompletedorwithdrawnfromthisstudyoranyotherstudy",
-        "page": 41
-      },
-      {
-        "text": "investigating[NAME]",
-        "page": 41
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 41 and the next page"
-  },
-  {
-    "id": "NCT04039503-45",
+    "id": "NCT04039503-37",
     "item": "35",
     "side": "refuse",
     "expr": "ask(\"Are you study site staff directly involved in this study, or their spouse, parent, child, or sibling (biological or legally adopted)?\")",
@@ -962,7 +801,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-46",
+    "id": "NCT04039503-38",
     "item": "36",
     "side": "refuse",
     "expr": "ask(\"Are you an employee of Lilly?\")",
@@ -978,11 +817,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04039503-47",
+    "id": "NCT04039503-39",
     "item": "37",
     "side": "refuse",
-    "expr": "not promise(\"comply with the use of a paper diary to directly record data from the subject\") or ask(\"Are you unable to comply with the use of a paper diary to directly record data from the subject?\")",
-    "label": "Unwilling or unable to keep diary",
+    "expr": "not promise(\"comply with the use of a paper diary to directly record data from the subject\")",
+    "label": "Unable or unwilling to keep diary",
     "topic": "agreement",
     "quotes": [
       {
@@ -992,5 +831,22 @@
     ],
     "kind": "who",
     "settled_by": "third"
+  },
+  {
+    "id": "NCT04039503-40",
+    "item": "34",
+    "side": "refuse",
+    "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study investigating [NAME]?\")",
+    "label": "Prior study of drug",
+    "topic": "other_illness",
+    "quotes": [
+      {
+        "text": "Have previously completed or withdrawn from this study or any other study investigating [NAME]",
+        "page": 41
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: quote 1 absent on page 41 and the next page"
   }
 ]

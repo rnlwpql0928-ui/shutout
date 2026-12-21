@@ -1,16 +1,1 @@
-{
-  "why": "READING 1 faithfully anchors the high-potency opiate washout to the first dose, whereas READING 2 incorrectly measures the one-week window from the present.",
-  "rule": {
-    "item": "8",
-    "side": "admit",
-    "expr": "ask(\"Have you discontinued all high-potency opiates at least 1 week before the first dose?\")",
-    "label": "Stopped high-potency opiates",
-    "topic": "other_drugs",
-    "quotes": [
-      {
-        "text": "Subjects must have discontinued all high-potency opiates at least 1 week prior to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
-        "page": 41
-      }
-    ]
-  }
-}
+{"why":"The words make one admission condition requiring all high-potency opiates to be discontinued at least one week before the first study dose.","rules":[{"item":"8","side":"admit","expr":"ask(\"Have you discontinued all high-potency opiates at least 1 week before the first dose of study drug?\")","label":"Stopped high-potency opiates","topic":"other_drugs","quotes":[{"text":"Subjects must have discontinued all high-potency opiates at least 1 week prior to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).","page":41}]}]}

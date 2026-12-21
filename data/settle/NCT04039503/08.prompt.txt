@@ -107,33 +107,62 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 39: "within2monthsprior"
-p. 39: "toVisit1:acutemyocardialinfarction"
+p. 39: "Haveanestimatedglomerularfiltrationrate<30mL/min/1.73m2"
+p. 39: "forpatientsonmetformin,estimatedglomerularfiltrationrate"
+p. 39: "<45mL/min/1.73m2(orlowerthanthecountry-specificthresholdforusingthe"
+p. 39: "protocol-requireddoseofmetforminperlocallabel)"
+p. 39: "Have an estimated glomerular filtration rate <30 mL/min/1.73m2"
+p. 39: "for patients on metformin, estimated glomerular filtration rate <45 mL/min/1.73m2"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "16",
+1. {
+  "item": "19",
   "side": "refuse",
-  "expr": "heart_attack_ever and ask(\"Have you had a heart attack within the past 2 months?\")",
-  "label": "Heart attack in past 2 months",
-  "topic": "heart",
+  "expr": "egfr < 30 or (on_metformin and egfr < 45)",
+  "label": "Kidneys too weak",
+  "topic": "kidney",
   "quotes": [
     {
-      "text": "within2monthsprior",
+      "text": "Have an estimated glomerular filtration rate <30 mL/min/1.73m2",
       "page": 39
     },
     {
-      "text": "toVisit1:acutemyocardialinfarction",
+      "text": "for patients on metformin, estimated glomerular filtration rate <45 mL/min/1.73m2",
       "page": 39
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "19",
+  "side": "refuse",
+  "expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"Is your eGFR below the local label threshold for taking your metformin dose?\")))",
+  "label": "Kidneys too weak",
+  "topic": "kidney",
+  "quotes": [
+    {
+      "text": "Haveanestimatedglomerularfiltrationrate<30mL/min/1.73m2",
+      "page": 39
+    },
+    {
+      "text": "forpatientsonmetformin,estimatedglomerularfiltrationrate",
+      "page": 39
+    },
+    {
+      "text": "<45mL/min/1.73m2(orlowerthanthecountry-specificthresholdforusingthe",
+      "page": 39
+    },
+    {
+      "text": "protocol-requireddoseofmetforminperlocallabel)",
+      "page": 39
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

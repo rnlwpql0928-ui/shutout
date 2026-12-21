@@ -1,1 +1,20 @@
-{"why":"This is an admission rule requiring the FEV1/FVC ratio to be below 0.70 both before and after albuterol/salbutamol.","rule":{"item":"7a","side":"admit","expr":"ask(\"Is your FEV1/FVC ratio below 0.70 both before and after albuterol/salbutamol?\")","label":"FEV1/FVC ratio below 0.70","topic":"lungs","quotes":[{"text":"Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70.","page":57}]}}
+```json
+{
+  "why": "The entry criterion is narrower than the known fact copd, so copd is qualified with ask.",
+  "rules": [
+    {
+      "item": "3",
+      "side": "refuse",
+      "expr": "copd and ask(\"Have you had a COPD exacerbation requiring oral or parenteral steroids within 3 months of screening?\")",
+      "label": "Recent COPD flare needing steroids",
+      "topic": "lungs",
+      "quotes": [
+        {
+          "text": "COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening.",
+          "page": 57
+        }
+      ]
+    }
+  ]
+}
+```

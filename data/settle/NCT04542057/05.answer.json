@@ -1,1 +1,20 @@
-{"why":"The words state a real admission threshold of at least 2 on the mMRC scale, which must be asked because it is not a listed fact.","rule":{"item":"6","side":"admit","expr":"ask(\"Is your score 2 or higher on the Modified Medical Research Council (mMRC) Dyspnea Scale?\")","label":"Shortness of breath score 2+","topic":"lungs","quotes":[{"text":"A score of •2 on the Modified Medical Research Council (mMRC) Dyspnea Scale.","page":53}]}}
+```json
+{
+  "why": "The words specify an inclusion criterion requiring current or former cigarette smokers with at least 10 pack-years of smoking history, which Reading 2 omitted.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "admit",
+      "expr": "(smoker_now or smoked_ever) and ask(\"Have you smoked at least 10 pack years?\")",
+      "label": "Smoked 10 pack years",
+      "topic": "habits",
+      "quotes": [
+        {
+          "text": "Current or former cigarette smokers with a history of cigarette smoking 10 pack years",
+          "page": 53
+        }
+      ]
+    }
+  ]
+}
+```

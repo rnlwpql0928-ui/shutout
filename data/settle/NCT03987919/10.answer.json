@@ -1,1 +1,28 @@
-{"why":"Both readings capture real alternatives; READING 1 should refuse CHF hospitalization within 2 months before Visit 1 without requiring a separate heart_failure fact.","rule":{"item":"15","side":"refuse","expr":"ask(\"Were you hospitalized due to congestive heart failure within 2 months prior to Visit 1?\")","label":"Recent CHF hospitalization","topic":"heart","quotes":[{"text":"Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthsprior","page":35},{"text":"toVisit1:","page":35},{"text":"hospitalizationduetocongestiveheartfailure(CHF)","page":35}]}}
+```json
+{
+  "why": "Reading 1 correctly separates active or untreated malignancy from cancer in remission under 5 years, preserving the clinical significance judgment and properly scoping the exceptions.",
+  "rules": [
+    {
+      "item": "25",
+      "side": "refuse",
+      "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"Was that malignancy clinically significant?\"))",
+      "label": "Active or recent cancer",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "Haveahistoryofanactiveoruntreatedmalignancyorareinremissionfroma",
+          "page": 36
+        },
+        {
+          "text": "clinicallysignificantmalignancy(otherthanbasalorsquamouscellskincancer,",
+          "page": 36
+        },
+        {
+          "text": "insitucarcinomasofthecervix,orinsituprostatecancer)forlessthan5years",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

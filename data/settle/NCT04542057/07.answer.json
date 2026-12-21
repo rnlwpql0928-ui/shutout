@@ -1,1 +1,24 @@
-{"why":"The words require a score of exactly 2, not a score of at least 2.","rule":{"item":"6","side":"admit","expr":"ask(\"Is your score on the Modified Medical Research Council (mMRC) Dyspnea Scale exactly 2?\")","label":"mMRC dyspnea score equals 2","topic":"lungs","quotes":[{"text":"A score of 2 on the Modified Medical Research Council (mMRC) Dyspnea Scale","page":53}]}}
+```json
+{
+  "why": "Patients not receiving maintenance LAMA or LABA therapy are exempt from withholding it, which Reading 1 overlooks.",
+  "rules": [
+    {
+      "item": "9",
+      "side": "admit",
+      "expr": "ask(\"Are you able to withhold short-acting beta-agonists (SABAs) for 4 hours before spirometry?\") and (ask(\"Are you taking no maintenance LAMA or LABA therapy?\") or ask(\"Are you able to withhold twice-daily maintenance LAMA or LABA for 24 hours, or once-daily for 48 hours, before spirometry?\"))",
+      "label": "Can pause inhalers before testing",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Capable of withholding SABAs for 4 hours prior to initiation of any spirometry.",
+          "page": 54
+        },
+        {
+          "text": "Patients in the maintenance LAMA or LABA therapy stratum must be capable of withholding Twice-Daily maintenance LAMA or LABA for 24 hours and Once-Daily maintenance LAMA or LABA for 48 hours prior to initiation of any spirometry.",
+          "page": 54
+        }
+      ]
+    }
+  ]
+}
+```

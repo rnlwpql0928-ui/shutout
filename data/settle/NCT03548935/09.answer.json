@@ -1,1 +1,18 @@
-{"why":"Both readers found real exclusion clauses; Reading 1's breastfeeding clause applies only to females.","rule":{"item":"30","side":"refuse","expr":"not male and breastfeeding","label":"Breastfeeding","topic":"pregnancy","quotes":[{"text":"Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method","page":27}]}}
+{
+  "why": "Both readings are incomplete; item 30 is one refusal rule covering all four alternatives for females.",
+  "rules": [
+    {
+      "item": "30",
+      "side": "refuse",
+      "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (ask(\"Are you of child-bearing potential?\") and not ask(\"Are you using a highly effective contraceptive method?\")))",
+      "label": "Pregnancy, breastfeeding, intention, or contraception",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+          "page": 27
+        }
+      ]
+    }
+  ]
+}

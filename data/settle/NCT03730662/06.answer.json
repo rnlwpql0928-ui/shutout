@@ -1,1 +1,24 @@
-{"why":"The rule excludes recent myocardial infarction, stroke, or CHF hospitalization, so READING 1 wrongly covers only stroke.","rule":{"item":"17","side":"refuse","expr":"(heart_attack_ever and ask(\"Was your heart attack within 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke within 2 months before Visit 1?\")) or ask(\"Were you hospitalised for heart failure within 2 months before Visit 1?\")","label":"Recent cardiovascular conditions before Visit 1","topic":"heart","quotes":[{"text":"Have any of the following CV conditions within 2 months prior to Visit 1:","page":37},{"text":"acute myocardial infarction, cerebrovascular accident (stroke), or hospitalization for CHF","page":37}]}}
+```json
+{
+  "why": "Item 18 is a single exclusion item with alternatives that must be combined into one rule with or, and patients with NAFLD must not be excluded by an overly broad question.",
+  "rules": [
+    {
+      "item": "18",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit > 3.0 or ((cirrhosis or liver_disease_now) and not (ask(\"Is nonalcoholic fatty liver disease your only liver condition?\") and alt_x_upper_limit <= 3.0)) or ask(\"Do you have acute or chronic hepatitis, or signs or symptoms of any other liver disease?\")",
+      "label": "Liver disease or high ALT",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Have acute or chronic hepatitis, signs or symptoms of any other liver disease, or an alanine aminotransferase (ALT) level >3.0 the upper limit of normal (ULN) for the reference range, as determined by the central laboratory.",
+          "page": 37
+        },
+        {
+          "text": "Patients with nonalcoholic fatty liver disease are eligible to participate only if their ALT level is ≤3.0 the ULN for the reference range",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

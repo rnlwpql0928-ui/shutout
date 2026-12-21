@@ -107,28 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 36: "Have acute or chronic hepatitis"
+p. 37: "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "23",
+1. {
+  "item": "26",
   "side": "refuse",
-  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other acute or chronic hepatitis?\")",
-  "label": "Acute or chronic hepatitis",
-  "topic": "liver",
+  "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active, untreated, or in remission for less than 5 years?\")",
+  "label": "Recent or active cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "Have acute or chronic hepatitis",
-      "page": 36
+      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+      "page": 37
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "26",
+  "side": "refuse",
+  "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
+  "label": "Active cancer or recent cancer remission",
+  "topic": "cancer",
+  "quotes": [
+    {
+      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+      "page": 37
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

@@ -107,29 +107,65 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "arenaïveof
-diabetesinjectabletherapies"
+p. 31: "Areofstableweight(±5%)duringthe3monthsprecedingVisit1"
+p. 31: "andagreeto
+notinitiateadietand/orexerciseprogramduringthestudywiththeintentof
+reducingbodyweightotherthanthelifestyleanddietarymeasuresfordiabetes
+treatment"
+p. 31: "Are of stable weight (±5%) during the 3 months preceding Visit 1"
+p. 31: "agree to not initiate a diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment"
 
 READING 1
-{
-  "item": "1",
-  "side": "refuse",
-  "expr": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
-  "label": "Ever used injectable diabetes drugs",
-  "topic": "diabetes",
+1. {
+  "item": "3",
+  "side": "admit",
+  "expr": "ask(\"Has your body weight stayed stable within 5% during the last 3 months?\")",
+  "label": "Stable weight for 3 months",
+  "topic": "weight",
   "quotes": [
     {
-      "text": "arenaïveof\ndiabetesinjectabletherapies",
+      "text": "Areofstableweight(±5%)duringthe3monthsprecedingVisit1",
+      "page": 31
+    }
+  ]
+}
+
+2. {
+  "item": "3",
+  "side": "admit",
+  "expr": "promise(\"not start a diet or exercise program during the study to lose weight other than diabetes lifestyle measures\")",
+  "label": "Agrees not to start weight-loss program",
+  "topic": "agreement",
+  "quotes": [
+    {
+      "text": "andagreeto\nnotinitiateadietand/orexerciseprogramduringthestudywiththeintentof\nreducingbodyweightotherthanthelifestyleanddietarymeasuresfordiabetes\ntreatment",
       "page": 31
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "3",
+  "side": "admit",
+  "expr": "ask(\"Has your weight stayed within 5% in the 3 months before Visit 1?\") and promise(\"You agree not to start a diet or exercise programme to lose weight during the study, other than lifestyle and dietary measures for diabetes\")",
+  "label": "Stable weight and no diet plan",
+  "topic": "weight",
+  "quotes": [
+    {
+      "text": "Are of stable weight (±5%) during the 3 months preceding Visit 1",
+      "page": 31
+    },
+    {
+      "text": "agree to not initiate a diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment",
+      "page": 31
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

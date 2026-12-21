@@ -1,1 +1,20 @@
-{"why":"The words exclude females who are breast-feeding, so breastfeeding correctly triggers refusal.","rule":{"item":"28","side":"refuse","expr":"breastfeeding","label":"Currently breastfeeding","topic":"pregnancy","quotes":[{"text":"Female who is","page":26},{"text":"breast-feeding","page":26}]}}
+```json
+{
+  "why": "The protocol requires a PHQ-9 score under 15 at baseline as an inclusion criterion.",
+  "rules": [
+    {
+      "item": "6.3.1.2",
+      "side": "admit",
+      "expr": "depression_score < 15",
+      "label": "Depression score under 15",
+      "topic": "mind",
+      "quotes": [
+        {
+          "text": "A PHQ-9 score of < 15 at week 0",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

@@ -107,33 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 37: "Have any of the following CV conditions within 2 months prior to Visit 1:"
-p. 37: "hospitalization for CHF"
+p. 38: "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1"
 
 READING 1
-{
-  "item": "17",
+1. {
+  "item": "31",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Have you been hospitalized for heart failure within the last 2 months?\")",
-  "label": "Heart failure hospital stay recently",
-  "topic": "heart",
+  "expr": "(on_steroid_pills and ask(\"Have you been taking steroid pills for more than 14 days?\")) or ask(\"Are you taking injected systemic steroids for more than 14 days, or did you receive systemic steroid therapy lasting more than 14 days within the last month?\")",
+  "label": "Recent chronic systemic steroid use",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
-      "page": 37
-    },
-    {
-      "text": "hospitalization for CHF",
-      "page": 37
+      "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
+      "page": 38
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "31",
+  "side": "refuse",
+  "expr": "on_steroid_pills or ask(\"Have you taken systemic glucocorticoid steroids for more than 14 days, or received them within 1 month before Visit 1?\")",
+  "label": "Steroid pills recently",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
+      "page": 38
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

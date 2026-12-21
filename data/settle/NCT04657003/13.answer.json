@@ -1,1 +1,24 @@
-{"why":"Current insulin or GLP-1 use alone is broader than the exclusion, which depends on route, T2DM treatment, and current or three-month-prior use.","rule":{"item":"11","side":"refuse","expr":"on_dpp4 or ask(\"Are you currently treated with an oral GLP-1 receptor agonist or any injectable therapy for T2DM, or were you treated within 3 months prior to Visit 1 with a DPP-4 inhibitor, an oral GLP-1 receptor agonist, or any injectable therapy for T2DM?\")","label":"Current or recent excluded diabetes therapy","topic":"diabetes","quotes":[{"text":"Current or prior treatment (within 3 months prior to Visit 1) with DPP-4 inhibitors, oral GLP-1R agonist, or any injectable therapy for T2DM","page":36}]}}
+```json
+{
+  "why": "Hospitalization for heart failure within three months is not captured by having ever been told of heart failure, and Reading 1 preserves the exact timeframe and quotes without extraneous punctuation or conjunctions.",
+  "rules": [
+    {
+      "item": "25d",
+      "side": "refuse",
+      "expr": "ask(\"Were you hospitalized for congestive heart failure within 3 months prior to randomization?\")",
+      "label": "Recent heart failure admission",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "hospitalization due to congestive heart failure (CHF)",
+          "page": 38
+        },
+        {
+          "text": "within 3 months prior to randomization",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

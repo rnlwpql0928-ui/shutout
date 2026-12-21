@@ -1,1 +1,20 @@
-{"why":"The words exclude stroke and other conditions that increase seizure risk, so READING 2 identifies a real but incomplete rule.","rule":{"item":"18","side":"refuse","expr":"stroke_ever or ask(\"any other condition that increases the risk of seizure\")","label":"Condition increasing seizure risk","topic":"seizure risk","quotes":[{"text":"or any other condition that increases the risk of seizure such","page":23},{"text":"as stroke,","page":24}]}}
+```json
+{
+  "why": "Reading 1 is right because the four-week wash-out window requires an ask query, and adding current prescription checks is redundant and changes the word 'four' to '4'.",
+  "rules": [
+    {
+      "item": "26",
+      "side": "refuse",
+      "expr": "ask(\"Have you received dextromethorphan with quinidine within the past four weeks?\")",
+      "label": "Recent dextromethorphan-quinidine",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Patients who have received dextromethorphan co-administered with quinidine (e.g. Nuedexta®) within the past four weeks.",
+          "page": 24
+        }
+      ]
+    }
+  ]
+}
+```

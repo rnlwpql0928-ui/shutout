@@ -1,16 +1,1 @@
-{
-  "why": "Reading 1 preserves the metformin exception and three-month window and, unlike Reading 2, also addresses use during screening and lead-in.",
-  "rule": {
-    "item": "28",
-    "side": "refuse",
-    "expr": "on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin) or ask(\"Have you used any glucose-lowering medication other than metformin (including insulin) in the past 3 months?\") or not promise(\"Avoid using any glucose-lowering medication other than metformin during the screening and lead-in periods\")",
-    "label": "Recent use of other diabetes drugs",
-    "topic": "diabetes",
-    "quotes": [
-      {
-        "text": "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;",
-        "page": 31
-      }
-    ]
-  }
-}
+{"why":"The words require refusal for an actual metformin discontinuation or dose/formulation change between Visits 1 and 3, not for withholding a promise of future stability.","rules":[{"item":"31","side":"refuse","expr":"ask(\"Was metformin therapy discontinued between Visit 1 and Visit 3?\") or ask(\"Was the metformin dose changed between Visit 1 and Visit 3?\") or ask(\"Was the metformin formulation changed between Visit 1 and Visit 3?\")","label":"Metformin stopped or changed between visits","topic":"diabetes","quotes":[{"text":"discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;","page":31}]}]}

@@ -1,1 +1,48 @@
-{"why":"Each reader captures only one disjunct; refusal must cover either a recent stroke or a recent TIA.","rule":{"item":"5.2.8","side":"refuse","expr":"(stroke_ever and ask(\"Was your stroke within 12 weeks prior to enrolment?\")) or ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")","label":"Recent stroke or transient ischemic attack","topic":"stroke","quotes":[{"text":"Stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment.","page":32}]}}
+words on the page, not the readers."
+Notice the user prompt says:
+"Two readers turned the same words of a clinical trial's entry rules into logic, and their logic does not agree. Read the words yourself and settle it."
+"their logic does not agree."
+It specifically highlights that their logic does not agree!
+Which logic is correct according to the instructions?
+Let's re-read instruction 2:
+"2. Is anyone sent home by the logic who is not sent home by the words? That is the worse mistake. If the words are narrower than a fact, add ask."
+
+Wait! Let's read that sentence again very carefully:
+"Is anyone sent home by the logic who is not sent home by the words? That is the worse mistake. If the words are narrower than a fact, add ask."
+
+Let's think:
+Why does it say: "If the words are narrower than a fact, add ask"?
+Suppose a reader wrote:
+`heart_failure`
+Check 2: "Is anyone sent home by the logic who is not sent home by the words? That is the worse mistake."
+Yes, because someone with heart failure NOT due to constrictive pericarditis would be sent home!
+"If the words are narrower than a fact, add ask."
+So you must add ask!
+When you add ask, does it mean:
+`heart_failure and ask(...)`
+OR
+does it mean:
+`ask(...)`?
+
+Wait! Let's think: what happens if you write `heart_failure and ask(...)` vs `ask(...)`?
+Wait, if you write `heart_failure and ask(...)`:
+Is anyone sent home by `heart_failure and ask(...)` who is not sent home by the words?
+To be sent home by `heart_failure and ask(...)`, both must be true:
+1) `heart_failure` is true (person has heart failure told by a doctor).
+2) `ask("Is your heart failure due to constrictive pericarditis?")` is true.
+If both are true, they have HF due to constrictive pericarditis, and they are sent home.
+What about someone who does NOT have heart failure?
+`heart_failure` is false, so they are NOT sent home.
+What about someone who has heart failure, but NOT due to constrictive pericarditis?
+`ask(...)` is false, so they are NOT sent home.
+So NO ONE is sent home who is not sent home by the words!
+
+Now check 3:
+"3. Is anyone let in who is not let in by the words?"
+Wait!
+COULD ANYONE BE LET IN WHO IS NOT LET IN BY THE WORDS?
+Let's test this!
+Suppose a person has HF due to constrictive pericarditis.
+The words say:
+"HF due to any of the following: constrictive pericarditis"
+This is an exclusion criterion (side: refuse). Anyone

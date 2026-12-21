@@ -1,1 +1,44 @@
-{"why":"Reading 1 addresses the applicable cerebrovascular rule, but its carotid question must retain the ultrasound-or-angiogram requirement.","rule":{"item":"6d","side":"admit","expr":"ask(\"Did you have an ischemic stroke occurring greater than 90 days prior to Visit S1?\") or ask(\"Did you have carotid endarterectomy or carotid stenting occurring greater than 90 days prior to Visit S1?\") or ask(\"Did you have more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1?\")","label":"Cerebrovascular atherosclerotic disease","topic":"stroke","quotes":[{"text":"Cerebrovascular atherosclerotic disease defined by:","page":37},{"text":"ischemic stroke occurring greater than 90 days prior to Visit S1","page":37},{"text":"Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.","page":37}]}}
+```json
+{
+  "why": "The entry criteria define alternative ways to meet a single high cardiovascular risk criterion, so they must be combined with 'or' into one admit rule rather than split into separate rules.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "admit",
+      "expr": "ask(\"Have you been diagnosed with heterozygous familial hypercholesterolemia (HeFH) by genotyping, WHO/Dutch Lipid Clinical Network Criteria score >8 points, or Simon Broome Definite HeFH criteria?\") or heart_attack_ever or (angina and ask(\"Have you had unstable angina?\")) or ask(\"Have you had a coronary revascularization procedure such as PCI or CABG?\") or (coronary_disease and ask(\"Was your coronary heart disease diagnosed by invasive or non-invasive testing such as coronary angiography, stress test, stress echocardiography, or nuclear imaging?\") and judge(\"clinically significant CHD\")) or ask(\"Do you have symptomatic peripheral arterial disease with claudication or resting limb ischemia and ankle brachial index <0.9, or angiogram showing ≥50% stenosis, or peripheral arterial revascularization or lower extremity amputation due to peripheral vascular disease more than 90 days ago?\") or (stroke_ever and ask(\"Was your stroke an ischemic stroke occurring more than 90 days ago?\")) or ask(\"Have you had carotid endarterectomy, carotid stenting, or more than 70% carotid artery stenosis on ultrasound or angiogram more than 90 days ago?\")",
+      "label": "High heart or vessel disease risk",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have high CV risk that is defined as either:",
+          "page": 36
+        },
+        {
+          "text": "Diagnosis of HeFH. Diagnosis must be made by either genotyping or by clinical assessment using either the World Health Organization (WHO) criteria/Dutch Lipid Clinical Network Criteria with a score that is >8 points (see Appendix 4) or the Simon Broome Register Diagnostic Criteria with an assessment of ‘Definite HeFH’ (see Appendix 5).",
+          "page": 36
+        },
+        {
+          "text": "Have ASCVD (with established CHD or CHD risk equivalents)",
+          "page": 37
+        },
+        {
+          "text": "Documented history of CHD (includes 1 or more of the following): − Acute MI − Silent MI − Unstable angina − Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery) − Clinically significant CHD diagnosed by invasive or non-invasive testing (such as coronary angiography, stress test using treadmill, stress echocardiography or nuclear imaging)",
+          "page": 37
+        },
+        {
+          "text": "Symptomatic peripheral arterial disease (PAD) defined as ○ Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab or ○ Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis or ○ Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1 or ○ Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
+          "page": 37
+        },
+        {
+          "text": "Cerebrovascular atherosclerotic disease defined by: ○ ischemic stroke occurring greater than 90 days prior to Visit S1 or ○ Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1.",
+          "page": 37
+        },
+        {
+          "text": "Note: Patients with T2DM are allowed in this study; however, for this study T2DM is not considered a CHD risk equivalent",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

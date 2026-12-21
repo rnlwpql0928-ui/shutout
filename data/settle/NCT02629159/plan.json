@@ -196,24 +196,6 @@
       }
     },
     {
-      "source": "b",
-      "a_index": 23,
-      "b_index": 20,
-      "rule": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "ask(\"Have you taken an investigational drug within 30 days or five half-lives of it before the first dose?\") or ask(\"Are you currently enrolled in another clinical study?\")",
-        "label": "Recent study drug or study",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Has been treated with any investigational drug within 30 days or five half-lives of the drug (whichever is longer) prior to the first dose of study drug or is currently enrolled in another clinical study.",
-            "page": 46
-          }
-        ]
-      }
-    },
-    {
       "source": "a",
       "a_index": 28,
       "b_index": 22,
@@ -436,24 +418,6 @@
         "quotes": [
           {
             "text": "History of clinically significant (per Investigator's judgment) drug or alcohol abuse within the last 6 months.",
-            "page": 47
-          }
-        ]
-      }
-    },
-    {
-      "source": "b",
-      "a_index": 40,
-      "b_index": 34,
-      "rule": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had a hole in the bowel other than from appendicitis or injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"Does the Investigator judge you at significantly increased risk for GI perforation?\")",
-        "label": "Bowel perforation or risk",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis or significantly increased risk for GI perforation per investigator judgment.",
             "page": 47
           }
         ]
@@ -858,646 +822,774 @@
     {
       "nn": "01",
       "why": "reading b failed check: quote 1 absent on page 43 and the next page",
-      "a_index": 0,
-      "b_index": 0,
-      "a": {
-        "item": "1",
-        "side": "admit",
-        "expr": "age >= 18",
-        "label": "At least 18 years old",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Adult male or female, at least 18 years old.",
-            "page": 42
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "admit",
-        "expr": "age >= 18",
-        "label": "At least 18 years old",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Adult male or female, at least 18 years old.",
-            "page": 43
-          }
-        ]
-      }
+      "a_index": [
+        0
+      ],
+      "b_index": [
+        0
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "age >= 18",
+          "label": "At least 18 years old",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Adult male or female, at least 18 years old.",
+              "page": 42
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "age >= 18",
+          "label": "At least 18 years old",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Adult male or female, at least 18 years old.",
+              "page": 43
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "reading b failed check: quote 1 absent on page 43 and the next page; the verdicts differ for 0.868 of people",
-      "a_index": 1,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "rheumatoid_arthritis and ask(\"Have you had a diagnosis of rheumatoid arthritis for at least 3 months?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for rheumatoid arthritis?\")",
-        "label": "Diagnosed with rheumatoid arthritis",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Diagnosis of RA for ≥ 3 months who fulfill the 2010 ACR/EULAR classification criteria for RA.",
-            "page": 42
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "ask(\"Have you been diagnosed with rheumatoid arthritis for at least 3 months?\") and ask(\"Do you fulfil the 2010 ACR/EULAR classification criteria for rheumatoid arthritis?\")",
-        "label": "RA for 3 months or more",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Diagnosis of RA for ≥ 3 months who fulfill the 2010 ACR/EULAR classification criteria for RA.",
-            "page": 43
-          }
-        ]
-      }
+      "a_index": [
+        1
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "rheumatoid_arthritis and ask(\"Have you had a diagnosis of rheumatoid arthritis for at least 3 months?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for rheumatoid arthritis?\")",
+          "label": "Diagnosed with rheumatoid arthritis",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Diagnosis of RA for ≥ 3 months who fulfill the 2010 ACR/EULAR classification criteria for RA.",
+              "page": 42
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "ask(\"Have you been diagnosed with rheumatoid arthritis for at least 3 months?\") and ask(\"Do you fulfil the 2010 ACR/EULAR classification criteria for rheumatoid arthritis?\")",
+          "label": "RA for 3 months or more",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Diagnosis of RA for ≥ 3 months who fulfill the 2010 ACR/EULAR classification criteria for RA.",
+              "page": 43
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "reading b failed check: takes name 'methotrexate' is absent from the quotes; the verdicts differ for 0.020 of people",
-      "a_index": 2,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "on_immune_suppressant and ask(\"Have you been on oral or parenteral MTX therapy for at least 3 months and on a stable prescription of 15 to 25 mg/week (or at least 10 mg/week if intolerant of MTX at doses of 12.5 mg/week or more) for at least 4 weeks?\") and promise(\"Take a dietary supplement of folic acid or folinic acid throughout study participation\")",
-        "label": "On stable MTX and folic acid",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have been on oral or parenteral MTX therapy ≥ 3 months and on a stable prescription of 15 to 25 mg/week (or ≥ 10 mg/week in subjects intolerant of MTX at doses ≥ 12.5 mg/week) for ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 43
-          },
-          {
-            "text": "In addition, all subjects should take a dietary supplement of folic acid or folinic acid throughout the study participation.",
-            "page": 43
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "takes(\"methotrexate\",\"methotrexate\") and ask(\"Have you been on oral or parenteral methotrexate for at least 3 months, at a stable prescription of 15 to 25 mg/week (or at least 10 mg/week if intolerant of methotrexate at doses of at least 12.5 mg/week) for at least 4 weeks?\") and promise(\"I will take a folic acid or folinic acid supplement throughout the study\")",
-        "label": "Stable methotrexate and folic acid",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have been on oral or parenteral MTX therapy ≥ 3 months and on a stable prescription of 15 to 25 mg/week (or ≥ 10 mg/week in subjects intolerant of MTX at doses ≥ 12.5 mg/week) for ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 43
-          },
-          {
-            "text": "In addition, all subjects should take a dietary supplement of folic acid or folinic acid throughout the study participation.",
-            "page": 43
-          }
-        ]
-      }
+      "a_index": [
+        2
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "on_immune_suppressant and ask(\"Have you been on oral or parenteral MTX therapy for at least 3 months and on a stable prescription of 15 to 25 mg/week (or at least 10 mg/week if intolerant of MTX at doses of 12.5 mg/week or more) for at least 4 weeks?\") and promise(\"Take a dietary supplement of folic acid or folinic acid throughout study participation\")",
+          "label": "On stable MTX and folic acid",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have been on oral or parenteral MTX therapy ≥ 3 months and on a stable prescription of 15 to 25 mg/week (or ≥ 10 mg/week in subjects intolerant of MTX at doses ≥ 12.5 mg/week) for ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 43
+            },
+            {
+              "text": "In addition, all subjects should take a dietary supplement of folic acid or folinic acid throughout the study participation.",
+              "page": 43
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "takes(\"methotrexate\",\"methotrexate\") and ask(\"Have you been on oral or parenteral methotrexate for at least 3 months, at a stable prescription of 15 to 25 mg/week (or at least 10 mg/week if intolerant of methotrexate at doses of at least 12.5 mg/week) for at least 4 weeks?\") and promise(\"I will take a folic acid or folinic acid supplement throughout the study\")",
+          "label": "Stable methotrexate and folic acid",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have been on oral or parenteral MTX therapy ≥ 3 months and on a stable prescription of 15 to 25 mg/week (or ≥ 10 mg/week in subjects intolerant of MTX at doses ≥ 12.5 mg/week) for ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 43
+            },
+            {
+              "text": "In addition, all subjects should take a dietary supplement of folic acid or folinic acid throughout the study participation.",
+              "page": 43
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "the two sides differ; the verdicts differ for 0.982 of people",
-      "a_index": 6,
-      "b_index": 5,
-      "a": {
-        "item": "6b",
-        "side": "refuse",
-        "expr": "on_steroid_pills and ask(\"Is your oral corticosteroid dose above the equivalent of 10 mg/day of prednisone, not for a stable medical condition, or not at a stable dose for at least 4 weeks?\")",
-        "label": "High or unstable steroid pills",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "oral corticosteroids (equivalent to prednisone ≤ 10 mg/day)",
-            "page": 43
-          },
-          {
-            "text": "for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 43
-          }
-        ]
-      },
-      "b": {
-        "item": "6",
-        "side": "admit",
-        "expr": "ask(\"Have your NSAIDs and acetaminophen/paracetamol been at a stable dose for at least 1 week before the first dose?\") and ask(\"Have your oral corticosteroid (equivalent to prednisone 10 mg/day or less) or inhaled corticosteroid been at a stable dose for at least 4 weeks before the first dose?\")",
-        "label": "Stable pain and steroid medicines",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs) and acetaminophen/paracetamol must have been at a stable dose ≥ 1 week prior to the first dose of study drug; oral corticosteroids (equivalent to prednisone ≤ 10 mg/day) or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 43
-          }
-        ]
-      }
+      "why": "the two sides differ; the verdicts differ for 0.982 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        5,
+        6,
+        7
+      ],
+      "b_index": [
+        5
+      ],
+      "a": [
+        {
+          "item": "6a",
+          "side": "refuse",
+          "expr": "(takes(\"acetaminophen\", \"paracetamol\") or ask(\"Do you take NSAIDs or acetaminophen/paracetamol?\")) and ask(\"Has your dose of NSAIDs or acetaminophen/paracetamol not been stable for at least 1 week?\")",
+          "label": "Unstable NSAID or acetaminophen dose",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs) and acetaminophen/paracetamol must have been at a stable dose ≥ 1 week prior to the first dose of study drug;",
+              "page": 43
+            }
+          ]
+        },
+        {
+          "item": "6b",
+          "side": "refuse",
+          "expr": "on_steroid_pills and ask(\"Is your oral corticosteroid dose above the equivalent of 10 mg/day of prednisone, not for a stable medical condition, or not at a stable dose for at least 4 weeks?\")",
+          "label": "High or unstable steroid pills",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "oral corticosteroids (equivalent to prednisone ≤ 10 mg/day)",
+              "page": 43
+            },
+            {
+              "text": "for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 43
+            }
+          ]
+        },
+        {
+          "item": "6c",
+          "side": "refuse",
+          "expr": "ask(\"Do you take inhaled corticosteroids that are not for a stable medical condition or have not been at a stable dose for at least 4 weeks?\")",
+          "label": "Unstable inhaled steroid dose",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 43
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "ask(\"Have your NSAIDs and acetaminophen/paracetamol been at a stable dose for at least 1 week before the first dose?\") and ask(\"Have your oral corticosteroid (equivalent to prednisone 10 mg/day or less) or inhaled corticosteroid been at a stable dose for at least 4 weeks before the first dose?\")",
+          "label": "Stable pain and steroid medicines",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs) and acetaminophen/paracetamol must have been at a stable dose ≥ 1 week prior to the first dose of study drug; oral corticosteroids (equivalent to prednisone ≤ 10 mg/day) or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 43
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 5,
-      "b_index": null,
-      "a": {
-        "item": "6a",
-        "side": "refuse",
-        "expr": "(takes(\"acetaminophen\", \"paracetamol\") or ask(\"Do you take NSAIDs or acetaminophen/paracetamol?\")) and ask(\"Has your dose of NSAIDs or acetaminophen/paracetamol not been stable for at least 1 week?\")",
-        "label": "Unstable NSAID or acetaminophen dose",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs) and acetaminophen/paracetamol must have been at a stable dose ≥ 1 week prior to the first dose of study drug;",
-            "page": 43
-          }
-        ]
-      },
-      "b": null
+      "why": "the two sides differ",
+      "a_index": [
+        8
+      ],
+      "b_index": [
+        6
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Have you had prior exposure to more than one bDMARD or to ADA?\") or (ask(\"Have you had prior exposure to a bDMARD for 3 months or longer?\") and not ask(\"Were you responding to that bDMARD and only had to discontinue due to intolerability?\"))",
+          "label": "Too much prior biologic use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects with prior exposure to at most one bDMARD (except ADA) may be enrolled (up to 20% of total study population).",
+              "page": 43
+            },
+            {
+              "text": "Patients with limited exposure to a bDMARD (< 3 months), OR",
+              "page": 43
+            },
+            {
+              "text": "Patients who are responding to a bDMARD but had to discontinue due to intolerability (regardless of treatment duration).",
+              "page": 43
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "not ask(\"Have you ever taken a biologic DMARD (bDMARD)?\") or (ask(\"Have you taken at most one bDMARD, other than adalimumab?\") and (ask(\"Was your exposure to that bDMARD less than 3 months?\") or ask(\"Did you stop that bDMARD because of intolerability while still responding to it?\")))",
+          "label": "Little prior biologic use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects with prior exposure to at most one bDMARD (except ADA) may be enrolled",
+              "page": 43
+            },
+            {
+              "text": "Patients with limited exposure to a bDMARD (< 3 months), OR",
+              "page": 43
+            },
+            {
+              "text": "Patients who are responding to a bDMARD but had to discontinue due to intolerability (regardless of treatment duration).",
+              "page": 43
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 7,
-      "b_index": null,
-      "a": {
-        "item": "6c",
-        "side": "refuse",
-        "expr": "ask(\"Do you take inhaled corticosteroids that are not for a stable medical condition or have not been at a stable dose for at least 4 weeks?\")",
-        "label": "Unstable inhaled steroid dose",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 43
-          }
-        ]
-      },
-      "b": null
+      "why": "the two sides differ; the verdicts differ for 0.001 of people",
+      "a_index": [
+        9
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "takes(\"etanercept\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Have you taken etanercept within the past 4 weeks?\") or ask(\"Have you taken infliximab, certolizumab, golimumab, abatacept, or tocilizumab within the past 8 weeks?\") or (ask(\"Have you taken rituximab within the past 1 year?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pre-treatment level or the normal reference range?\"))) or ask(\"Have you taken any other bDMARD without completing a washout of at least 5 terminal elimination half-lives?\")",
+          "label": "Recent biologic drug use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.",
+              "page": 44
+            },
+            {
+              "text": "The washout period for bDMARDs prior to the first dose of study drug is specified below or at least five times the mean terminal elimination half-life of a drug:",
+              "page": 44
+            },
+            {
+              "text": "≥ 4 weeks for etanercept;",
+              "page": 44
+            },
+            {
+              "text": "≥ 8 weeks for infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
+              "page": 44
+            },
+            {
+              "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range (central lab) if pre-treatment levels are not available.",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "admit",
+          "expr": "ask(\"Have you stopped bDMARD therapy at least 4 weeks (etanercept), 8 weeks (infliximab, certolizumab, golimumab, abatacept, tocilizumab), or 1 year (rituximab, or 6 months if your B cells returned to normal) before the first dose?\")",
+          "label": "Washout from biologic drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.",
+              "page": 44
+            },
+            {
+              "text": "≥ 4 weeks for etanercept;",
+              "page": 44
+            },
+            {
+              "text": "≥ 8 weeks for infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
+              "page": 44
+            },
+            {
+              "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "the two sides differ",
-      "a_index": 8,
-      "b_index": 6,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "ask(\"Have you had prior exposure to more than one bDMARD or to ADA?\") or (ask(\"Have you had prior exposure to a bDMARD for 3 months or longer?\") and not ask(\"Were you responding to that bDMARD and only had to discontinue due to intolerability?\"))",
-        "label": "Too much prior biologic use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects with prior exposure to at most one bDMARD (except ADA) may be enrolled (up to 20% of total study population).",
-            "page": 43
-          },
-          {
-            "text": "Patients with limited exposure to a bDMARD (< 3 months), OR",
-            "page": 43
-          },
-          {
-            "text": "Patients who are responding to a bDMARD but had to discontinue due to intolerability (regardless of treatment duration).",
-            "page": 43
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "not ask(\"Have you ever taken a biologic DMARD (bDMARD)?\") or (ask(\"Have you taken at most one bDMARD, other than adalimumab?\") and (ask(\"Was your exposure to that bDMARD less than 3 months?\") or ask(\"Did you stop that bDMARD because of intolerability while still responding to it?\")))",
-        "label": "Little prior biologic use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects with prior exposure to at most one bDMARD (except ADA) may be enrolled",
-            "page": 43
-          },
-          {
-            "text": "Patients with limited exposure to a bDMARD (< 3 months), OR",
-            "page": 43
-          },
-          {
-            "text": "Patients who are responding to a bDMARD but had to discontinue due to intolerability (regardless of treatment duration).",
-            "page": 43
-          }
-        ]
-      }
+      "why": "the two sides differ; reading a only: the other reader found no such rule",
+      "a_index": [
+        11,
+        12
+      ],
+      "b_index": [
+        9
+      ],
+      "a": [
+        {
+          "item": "10a",
+          "side": "refuse",
+          "expr": "(on_opioid and ask(\"Are you currently taking a high-potency opiate?\")) or ask(\"Have you taken a high-potency opiate within the past 1 week?\")",
+          "label": "Recent strong opioid painkillers",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued all high-potency opiates at least 1 week",
+              "page": 44
+            },
+            {
+              "text": "prior to the first dose of study drug",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "10b",
+          "side": "refuse",
+          "expr": "ask(\"Have you taken oral traditional Chinese medicine within the past 4 weeks?\")",
+          "label": "Recent traditional Chinese medicine",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued",
+              "page": 44
+            },
+            {
+              "text": "oral traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "10",
+          "side": "admit",
+          "expr": "ask(\"Have you stopped all high-potency opiates at least 1 week before the first dose?\") and ask(\"Have you stopped oral traditional Chinese medicine at least 4 weeks before the first dose?\")",
+          "label": "Off opiates and Chinese medicine",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued all high-potency opiates at least 1 week and oral traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
       "why": "the two sides differ; the verdicts differ for 0.001 of people",
-      "a_index": 9,
-      "b_index": 7,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "takes(\"etanercept\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Have you taken etanercept within the past 4 weeks?\") or ask(\"Have you taken infliximab, certolizumab, golimumab, abatacept, or tocilizumab within the past 8 weeks?\") or (ask(\"Have you taken rituximab within the past 1 year?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pre-treatment level or the normal reference range?\"))) or ask(\"Have you taken any other bDMARD without completing a washout of at least 5 terminal elimination half-lives?\")",
-        "label": "Recent biologic drug use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.",
-            "page": 44
-          },
-          {
-            "text": "The washout period for bDMARDs prior to the first dose of study drug is specified below or at least five times the mean terminal elimination half-life of a drug:",
-            "page": 44
-          },
-          {
-            "text": "≥ 4 weeks for etanercept;",
-            "page": 44
-          },
-          {
-            "text": "≥ 8 weeks for infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
-            "page": 44
-          },
-          {
-            "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range (central lab) if pre-treatment levels are not available.",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "admit",
-        "expr": "ask(\"Have you stopped bDMARD therapy at least 4 weeks (etanercept), 8 weeks (infliximab, certolizumab, golimumab, abatacept, tocilizumab), or 1 year (rituximab, or 6 months if your B cells returned to normal) before the first dose?\")",
-        "label": "Washout from biologic drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.",
-            "page": 44
-          },
-          {
-            "text": "≥ 4 weeks for etanercept;",
-            "page": 44
-          },
-          {
-            "text": "≥ 8 weeks for infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
-            "page": 44
-          },
-          {
-            "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range",
-            "page": 44
-          }
-        ]
-      }
+      "a_index": [
+        10
+      ],
+      "b_index": [
+        8
+      ],
+      "a": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "takes(\"minocycline\", \"penicillamine\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"azathioprine\", \"cyclophosphamide\", \"tacrolimus\", \"cyclosporine\", \"mycophenolate\", \"leflunomide\") or ask(\"Have you taken minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, or mycophenolate within the past 4 weeks?\") or (ask(\"Have you taken leflunomide within the past 8 weeks?\") and not ask(\"Have you completed a leflunomide elimination procedure (11 days with colestyramine, 30 days washout with activated charcoal, or per local label)?\")) or ask(\"Have you taken any other csDMARD (besides MTX) without completing a washout of at least 5 terminal elimination half-lives?\")",
+          "label": "Recent non-MTX arthritis drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Except for MTX, subject must have discontinued all csDMARDs.",
+              "page": 44
+            },
+            {
+              "text": "The washout period for csDMARDs prior to the first dose of study is specified below or should be at least five times the mean terminal elimination half-life of a drug:",
+              "page": 44
+            },
+            {
+              "text": "≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;*",
+              "page": 44
+            },
+            {
+              "text": "≥ 8 weeks prior to first dose of study drug for leflunomide if no elimination procedure was followed, or adhere to an elimination procedure (i.e., 11 days with colestyramine, or 30 days washout with activated charcoal or as per local label).",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "9",
+          "side": "admit",
+          "expr": "not takes(\"minocycline\",\"penicillamine\",\"sulfasalazine\",\"hydroxychloroquine\",\"chloroquine\",\"azathioprine\",\"cyclophosphamide\",\"tacrolimus\",\"cyclosporine\",\"mycophenolate\") and ask(\"If you took leflunomide, was it stopped at least 8 weeks before the first dose or after an elimination procedure?\")",
+          "label": "Off other DMARDs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Except for MTX, subject must have discontinued all csDMARDs.",
+              "page": 44
+            },
+            {
+              "text": "≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;",
+              "page": 44
+            },
+            {
+              "text": "≥ 8 weeks prior to first dose of study drug for leflunomide if no elimination procedure was followed, or adhere to an elimination procedure",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "the two sides differ",
-      "a_index": 12,
-      "b_index": 9,
-      "a": {
-        "item": "10b",
-        "side": "refuse",
-        "expr": "ask(\"Have you taken oral traditional Chinese medicine within the past 4 weeks?\")",
-        "label": "Recent traditional Chinese medicine",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued",
-            "page": 44
-          },
-          {
-            "text": "oral traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "10",
-        "side": "admit",
-        "expr": "ask(\"Have you stopped all high-potency opiates at least 1 week before the first dose?\") and ask(\"Have you stopped oral traditional Chinese medicine at least 4 weeks before the first dose?\")",
-        "label": "Off opiates and Chinese medicine",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued all high-potency opiates at least 1 week and oral traditional Chinese medicine for at least 4 weeks prior to the first dose of study drug",
-            "page": 44
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.267 of people",
+      "a_index": [
+        13
+      ],
+      "b_index": [
+        10
+      ],
+      "a": [
+        {
+          "item": "11",
+          "side": "refuse",
+          "expr": "pregnant or (not male and not past_menopause and ask(\"Are you a woman of childbearing potential who had a positive serum pregnancy test at Screening (or borderline without a non-positive repeat serum test at least 3 days later) or did not have a negative urine pregnancy test at Baseline?\"))",
+          "label": "Positive or missing pregnancy test",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential (refer to Section 5.2.4), must not have a positive serum pregnancy test at the Screening Visit and must have a negative urine pregnancy test at the Baseline Visit prior to study drug dosing.",
+              "page": 44
+            },
+            {
+              "text": "subjects with borderline serum pregnancy test at Screening must have a serum pregnancy test ≥ 3 days later to document continued lack of a positive result.",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "11",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Positive pregnancy test",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential (refer to Section 5.2.4), must not have a positive serum pregnancy test at the Screening Visit and must have a negative urine pregnancy test at the Baseline Visit prior to study drug dosing.",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 11,
-      "b_index": null,
-      "a": {
-        "item": "10a",
-        "side": "refuse",
-        "expr": "(on_opioid and ask(\"Are you currently taking a high-potency opiate?\")) or ask(\"Have you taken a high-potency opiate within the past 1 week?\")",
-        "label": "Recent strong opioid painkillers",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued all high-potency opiates at least 1 week",
-            "page": 44
-          },
-          {
-            "text": "prior to the first dose of study drug",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.000 of people",
+      "a_index": [
+        17
+      ],
+      "b_index": [
+        14
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "takes(\"tofacitinib\", \"baricitinib\", \"filgotinib\") or ask(\"Have you ever been exposed to any JAK inhibitor (such as tofacitinib, baricitinib, or filgotinib)?\")",
+          "label": "Ever took a JAK inhibitor",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+              "page": 45
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever taken a JAK inhibitor such as tofacitinib, baricitinib or filgotinib?\")",
+          "label": "Ever taken a JAK inhibitor",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+              "page": 45
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "the two sides differ; the verdicts differ for 0.001 of people",
-      "a_index": 10,
-      "b_index": 8,
-      "a": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "takes(\"minocycline\", \"penicillamine\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"azathioprine\", \"cyclophosphamide\", \"tacrolimus\", \"cyclosporine\", \"mycophenolate\", \"leflunomide\") or ask(\"Have you taken minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, or mycophenolate within the past 4 weeks?\") or (ask(\"Have you taken leflunomide within the past 8 weeks?\") and not ask(\"Have you completed a leflunomide elimination procedure (11 days with colestyramine, 30 days washout with activated charcoal, or per local label)?\")) or ask(\"Have you taken any other csDMARD (besides MTX) without completing a washout of at least 5 terminal elimination half-lives?\")",
-        "label": "Recent non-MTX arthritis drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Except for MTX, subject must have discontinued all csDMARDs.",
-            "page": 44
-          },
-          {
-            "text": "The washout period for csDMARDs prior to the first dose of study is specified below or should be at least five times the mean terminal elimination half-life of a drug:",
-            "page": 44
-          },
-          {
-            "text": "≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;*",
-            "page": 44
-          },
-          {
-            "text": "≥ 8 weeks prior to first dose of study drug for leflunomide if no elimination procedure was followed, or adhere to an elimination procedure (i.e., 11 days with colestyramine, or 30 days washout with activated charcoal or as per local label).",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "9",
-        "side": "admit",
-        "expr": "not takes(\"minocycline\",\"penicillamine\",\"sulfasalazine\",\"hydroxychloroquine\",\"chloroquine\",\"azathioprine\",\"cyclophosphamide\",\"tacrolimus\",\"cyclosporine\",\"mycophenolate\") and ask(\"If you took leflunomide, was it stopped at least 8 weeks before the first dose or after an elimination procedure?\")",
-        "label": "Off other DMARDs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Except for MTX, subject must have discontinued all csDMARDs.",
-            "page": 44
-          },
-          {
-            "text": "≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;",
-            "page": 44
-          },
-          {
-            "text": "≥ 8 weeks prior to first dose of study drug for leflunomide if no elimination procedure was followed, or adhere to an elimination procedure",
-            "page": 44
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.002 of people",
+      "a_index": [
+        18
+      ],
+      "b_index": [
+        15
+      ],
+      "a": [
+        {
+          "item": "2a",
+          "side": "refuse",
+          "expr": "takes(\"adalimumab\") or ask(\"Have you ever had any exposure to adalimumab?\")",
+          "label": "Ever took adalimumab",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects who have had any exposure to adalimumab",
+              "page": 45
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever been exposed to adalimumab?\")",
+          "label": "Ever had adalimumab",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects who have had any exposure to adalimumab",
+              "page": 45
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "12",
-      "why": "the verdicts differ for 0.267 of people",
-      "a_index": 13,
-      "b_index": 10,
-      "a": {
-        "item": "11",
-        "side": "refuse",
-        "expr": "pregnant or (not male and not past_menopause and ask(\"Are you a woman of childbearing potential who had a positive serum pregnancy test at Screening (or borderline without a non-positive repeat serum test at least 3 days later) or did not have a negative urine pregnancy test at Baseline?\"))",
-        "label": "Positive or missing pregnancy test",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential (refer to Section 5.2.4), must not have a positive serum pregnancy test at the Screening Visit and must have a negative urine pregnancy test at the Baseline Visit prior to study drug dosing.",
-            "page": 44
-          },
-          {
-            "text": "subjects with borderline serum pregnancy test at Screening must have a serum pregnancy test ≥ 3 days later to document continued lack of a positive result.",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "11",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Positive pregnancy test",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential (refer to Section 5.2.4), must not have a positive serum pregnancy test at the Screening Visit and must have a negative urine pregnancy test at the Baseline Visit prior to study drug dosing.",
-            "page": 44
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        23,
+        24
+      ],
+      "b_index": [
+        20
+      ],
+      "a": [
+        {
+          "item": "5a",
+          "side": "refuse",
+          "expr": "ask(\"Have you been treated with any investigational drug within the past 30 days or 5 half-lives of the drug, whichever is longer?\")",
+          "label": "Recent investigational drug",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Has been treated with any investigational drug within 30 days or five half-lives of the drug (whichever is longer) prior to the first dose of study drug",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "5b",
+          "side": "refuse",
+          "expr": "ask(\"Are you currently enrolled in another clinical study?\")",
+          "label": "In another clinical study",
+          "topic": "paperwork",
+          "quotes": [
+            {
+              "text": "is currently enrolled in another clinical study.",
+              "page": 46
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "ask(\"Have you taken an investigational drug within 30 days or five half-lives of it before the first dose?\") or ask(\"Are you currently enrolled in another clinical study?\")",
+          "label": "Recent study drug or study",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Has been treated with any investigational drug within 30 days or five half-lives of the drug (whichever is longer) prior to the first dose of study drug or is currently enrolled in another clinical study.",
+              "page": 46
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "13",
-      "why": "the verdicts differ for 0.000 of people",
-      "a_index": 17,
-      "b_index": 14,
-      "a": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "takes(\"tofacitinib\", \"baricitinib\", \"filgotinib\") or ask(\"Have you ever been exposed to any JAK inhibitor (such as tofacitinib, baricitinib, or filgotinib)?\")",
-        "label": "Ever took a JAK inhibitor",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
-            "page": 45
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever taken a JAK inhibitor such as tofacitinib, baricitinib or filgotinib?\")",
-        "label": "Ever taken a JAK inhibitor",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
-            "page": 45
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.498 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        25,
+        26,
+        27
+      ],
+      "b_index": [
+        21
+      ],
+      "a": [
+        {
+          "item": "6a",
+          "side": "refuse",
+          "expr": "not male and pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "6b",
+          "side": "refuse",
+          "expr": "not male and breastfeeding",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is",
+              "page": 46
+            },
+            {
+              "text": "breastfeeding",
+              "page": 46
+            }
+          ]
+        },
+        {
+          "item": "6c",
+          "side": "refuse",
+          "expr": "not male and ask(\"Are you considering becoming pregnant during the study or for approximately 150 days after the last subcutaneous dose and 30 days after the last oral dose?\")",
+          "label": "Planning to become pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is",
+              "page": 46
+            },
+            {
+              "text": "considering becoming pregnant during the study or for approximately 150 days after the last dose of subcutaneous study drug and 30 days after the last dose of oral study drug.",
+              "page": 46
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for approximately 150 days after the last subcutaneous dose and 30 days after the last oral dose?\")",
+          "label": "Pregnant, breastfeeding or planning",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 150 days after the last dose of subcutaneous study drug and 30 days after the last dose of oral study drug.",
+              "page": 46
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "14",
-      "why": "the verdicts differ for 0.002 of people",
-      "a_index": 18,
-      "b_index": 15,
-      "a": {
-        "item": "2a",
-        "side": "refuse",
-        "expr": "takes(\"adalimumab\") or ask(\"Have you ever had any exposure to adalimumab?\")",
-        "label": "Ever took adalimumab",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects who have had any exposure to adalimumab",
-            "page": 45
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever been exposed to adalimumab?\")",
-        "label": "Ever had adalimumab",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects who have had any exposure to adalimumab",
-            "page": 45
-          }
-        ]
-      }
-    },
-    {
-      "nn": "15",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 24,
-      "b_index": null,
-      "a": {
-        "item": "5b",
-        "side": "refuse",
-        "expr": "ask(\"Are you currently enrolled in another clinical study?\")",
-        "label": "In another clinical study",
-        "topic": "paperwork",
-        "quotes": [
-          {
-            "text": "is currently enrolled in another clinical study.",
-            "page": 46
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "16",
-      "why": "the verdicts differ for 0.498 of people",
-      "a_index": 27,
-      "b_index": 21,
-      "a": {
-        "item": "6c",
-        "side": "refuse",
-        "expr": "not male and ask(\"Are you considering becoming pregnant during the study or for approximately 150 days after the last subcutaneous dose and 30 days after the last oral dose?\")",
-        "label": "Planning to become pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is",
-            "page": 46
-          },
-          {
-            "text": "considering becoming pregnant during the study or for approximately 150 days after the last dose of subcutaneous study drug and 30 days after the last dose of oral study drug.",
-            "page": 46
-          }
-        ]
-      },
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for approximately 150 days after the last subcutaneous dose and 30 days after the last oral dose?\")",
-        "label": "Pregnant, breastfeeding or planning",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 150 days after the last dose of subcutaneous study drug and 30 days after the last dose of oral study drug.",
-            "page": 46
-          }
-        ]
-      }
-    },
-    {
-      "nn": "17",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 25,
-      "b_index": null,
-      "a": {
-        "item": "6a",
-        "side": "refuse",
-        "expr": "not male and pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant",
-            "page": 46
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "18",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 26,
-      "b_index": null,
-      "a": {
-        "item": "6b",
-        "side": "refuse",
-        "expr": "not male and breastfeeding",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is",
-            "page": 46
-          },
-          {
-            "text": "breastfeeding",
-            "page": 46
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "19",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 41,
-      "b_index": null,
-      "a": {
-        "item": "14b",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had diverticulitis?\")",
-        "label": "History of diverticulitis",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "History of",
-            "page": 47
-          },
-          {
-            "text": "diverticulitis",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "20",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 42,
-      "b_index": null,
-      "a": {
-        "item": "14c",
-        "side": "refuse",
-        "expr": "judge(\"Significantly increased risk for GI perforation per investigator judgment\")",
-        "label": "High risk of bowel perforation",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "significantly increased risk for GI perforation per investigator judgment.",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 2 rules no pair used",
+      "a_index": [
+        40,
+        41,
+        42
+      ],
+      "b_index": [
+        34
+      ],
+      "a": [
+        {
+          "item": "14a",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had a gastrointestinal perforation (other than from appendicitis or penetrating injury)?\")",
+          "label": "Past stomach or bowel perforation",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury)",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "14b",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had diverticulitis?\")",
+          "label": "History of diverticulitis",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "History of",
+              "page": 47
+            },
+            {
+              "text": "diverticulitis",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "14c",
+          "side": "refuse",
+          "expr": "judge(\"Significantly increased risk for GI perforation per investigator judgment\")",
+          "label": "High risk of bowel perforation",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "significantly increased risk for GI perforation per investigator judgment.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had a hole in the bowel other than from appendicitis or injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"Does the Investigator judge you at significantly increased risk for GI perforation?\")",
+          "label": "Bowel perforation or risk",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis or significantly increased risk for GI perforation per investigator judgment.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     }
   ]
 }

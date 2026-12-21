@@ -1,1 +1,36 @@
-{"why":"The words exclude anyone who is currently pregnant, and Reading 2 correctly expresses that refusal.","rule":{"item":"7","side":"refuse","expr":"pregnant","label":"Currently pregnant","topic":"pregnancy","quotes":[{"text":"is not currently pregnant","page":6}]}}
+```json
+{
+  "why": "The alternatives under one exclusion item must be combined with 'or' into a single refuse rule, and the risk of harm to self or others cannot be omitted.",
+  "rules": [
+    {
+      "item": "8",
+      "side": "refuse",
+      "expr": "judge(\"Clinically significant risk of harm to self or others\") or judge(\"In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the C-SSRS at Visit 1 or Visit 2\") or ask(\"Have you attempted suicide within the current depressive episode?\") or ask(\"Was your MADRS Item 10 score 5 or more at Visit 1 or Visit 2?\")",
+      "label": "Risk of suicide or harm",
+      "topic": "mind",
+      "quotes": [
+        {
+          "text": "Clinically significant risk of suicide or harm to self or others.",
+          "page": 7
+        },
+        {
+          "text": "Risk of suicide is determined by meeting any of the following criteria:",
+          "page": 7
+        },
+        {
+          "text": "In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia-Suicide Severity Rating Scale (C-SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C-SSRS, and the most recent episode occurred within the current depressive episode).",
+          "page": 7
+        },
+        {
+          "text": "The subject has attempted suicide within the current depressive episode.",
+          "page": 7
+        },
+        {
+          "text": "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
+          "page": 7
+        }
+      ]
+    }
+  ]
+}
+```

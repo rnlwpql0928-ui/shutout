@@ -133,26 +133,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03619213-08",
-    "item": "5.2.1",
-    "side": "refuse",
-    "expr": "ask(\"Have you ever had an intolerance to an SGLT2 inhibitor?\")",
-    "label": "Intolerant to SGLT2 inhibitors",
-    "topic": "other_drugs",
-    "quotes": [
-      {
-        "text": "previous intolerance to an SGLT2 inhibitor.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-09",
+    "id": "NCT03619213-08",
     "item": "5.2.2",
     "side": "refuse",
     "expr": "likely_type1_diabetes",
@@ -168,7 +152,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-10",
+    "id": "NCT03619213-09",
     "item": "5.2.3",
     "side": "refuse",
     "expr": "egfr < 25",
@@ -184,7 +168,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-11",
+    "id": "NCT03619213-10",
     "item": "5.2.4",
     "side": "refuse",
     "expr": "systolic_bp < 95",
@@ -200,7 +184,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-12",
+    "id": "NCT03619213-11",
     "item": "5.2.5",
     "side": "refuse",
     "expr": "(systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180",
@@ -216,19 +200,15 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-13",
+    "id": "NCT03619213-12",
     "item": "5.2.6",
     "side": "refuse",
-    "expr": "heart_attack_ever and ask(\"Was your heart attack within 12 weeks before enrolment?\")",
-    "label": "Heart attack within 12 weeks",
+    "expr": "(heart_attack_ever and ask(\"Was your heart attack within 12 weeks prior to enrolment?\")) or (angina and ask(\"Have you had unstable angina within 12 weeks prior to enrolment?\")) or ask(\"Have you had coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, or valve repair/replacement within 12 weeks prior to enrolment?\")",
+    "label": "Recent cardiovascular event or procedure",
     "topic": "heart",
     "quotes": [
       {
-        "text": "MI,",
-        "page": 32
-      },
-      {
-        "text": "within 12 weeks prior to enrolment.",
+        "text": "MI, unstable angina, coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)), ablation of atrial flutter/fibrillation, valve repair/replacement within 12 weeks prior to enrolment.",
         "page": 32
       }
     ],
@@ -236,10 +216,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-14",
+    "id": "NCT03619213-13",
     "item": "5.2.6",
     "side": "refuse",
-    "expr": "(heart_attack_ever or (angina and ask(\"Have you ever had unstable angina?\")) or ask(\"Have you ever had coronary revascularization (PCI or CABG), ablation of atrial flutter/fibrillation, or valve repair/replacement?\")) and not ask(\"Was your qualifying echocardiography and/or cardiac MRI examination done at least 12 weeks after that event?\")",
+    "expr": "(heart_attack_ever or (angina and ask(\"Have you ever had unstable angina?\")) or ask(\"Have you ever had coronary revascularization (PCI or CABG), ablation of atrial flutter/fibrillation, or valve repair/replacement?\")) and not ask(\"Was your qualifying echocardiography and/or cardiac MRI examination performed at least 12 weeks after the event?\")",
     "label": "Heart scan too soon after event",
     "topic": "heart",
     "quotes": [
@@ -256,47 +236,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-15",
-    "item": "5.2.6",
-    "side": "refuse",
-    "expr": "angina and ask(\"Have you had unstable angina within the 12 weeks prior to enrolment?\")",
-    "label": "Unstable angina within 12 weeks",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "unstable angina,",
-        "page": 32
-      },
-      {
-        "text": "within 12 weeks prior to enrolment.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03619213-16",
-    "item": "5.2.6",
-    "side": "refuse",
-    "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) within 12 weeks before enrolment?\")",
-    "label": "Recent coronary revascularization",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "coronary revascularization (percutaneous coronary intervention (PCI) or coronary artery bypass grafting (CABG)),",
-        "page": 32
-      },
-      {
-        "text": "within 12 weeks prior to enrolment.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03619213-17",
+    "id": "NCT03619213-14",
     "item": "5.2.6",
     "side": "refuse",
     "expr": "ask(\"Have you had an ablation of atrial flutter or fibrillation within the last 12 weeks?\")",
@@ -316,7 +256,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-18",
+    "id": "NCT03619213-15",
     "item": "5.2.7",
     "side": "refuse",
     "expr": "ask(\"Do you have a planned ablation of atrial flutter or fibrillation?\")",
@@ -336,7 +276,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-19",
+    "id": "NCT03619213-16",
     "item": "5.2.6",
     "side": "refuse",
     "expr": "ask(\"Have you had heart valve repair or replacement within the last 12 weeks?\")",
@@ -352,7 +292,28 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-20",
+    "id": "NCT03619213-17",
+    "item": "5.2.8",
+    "side": "refuse",
+    "expr": "stroke_ever and ask(\"Was your stroke within the last 12 weeks?\")",
+    "label": "Stroke within 12 weeks",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "Stroke",
+        "page": 32
+      },
+      {
+        "text": "within 12 weeks prior to enrolment.",
+        "page": 32
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the answer holds no list of rules"
+  },
+  {
+    "id": "NCT03619213-18",
     "item": "5.2.7",
     "side": "refuse",
     "expr": "ask(\"Do you have a planned coronary revascularization procedure?\")",
@@ -368,7 +329,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-21",
+    "id": "NCT03619213-19",
     "item": "5.2.7",
     "side": "refuse",
     "expr": "ask(\"Do you have a planned heart valve repair or replacement?\")",
@@ -388,39 +349,24 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-22",
+    "id": "NCT03619213-20",
     "item": "5.2.8",
     "side": "refuse",
-    "expr": "(stroke_ever and ask(\"Was your stroke within 12 weeks prior to enrolment?\")) or ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
-    "label": "Recent stroke or transient ischemic attack",
+    "expr": "ask(\"Have you had a transient ischemic attack (TIA) within the last 12 weeks?\")",
+    "label": "Mini-stroke within 12 weeks",
     "topic": "stroke",
     "quotes": [
       {
-        "text": "Stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
+        "text": "transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
         "page": 32
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the answer holds no list of rules"
   },
   {
-    "id": "NCT03619213-23",
-    "item": "8",
-    "side": "refuse",
-    "expr": "(stroke_ever and ask(\"Was your stroke within 12 weeks prior to enrolment?\")) or ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
-    "label": "Recent stroke or TIA",
-    "topic": "stroke",
-    "quotes": [
-      {
-        "text": "Stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03619213-24",
+    "id": "NCT03619213-21",
     "item": "5.2.9",
     "side": "refuse",
     "expr": "judge(\"Investigator thinks another diagnosis (such as anaemia or hypothyroidism) could explain the heart failure symptoms and signs\")",
@@ -436,7 +382,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-25",
+    "id": "NCT03619213-22",
     "item": "5.2.10",
     "side": "refuse",
     "expr": "bmi > 50",
@@ -452,7 +398,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-26",
+    "id": "NCT03619213-23",
     "item": "5.2.11",
     "side": "refuse",
     "expr": "ask(\"Do you have primary pulmonary hypertension?\")",
@@ -468,7 +414,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-27",
+    "id": "NCT03619213-24",
     "item": "5.2.11",
     "side": "refuse",
     "expr": "ask(\"Do you have chronic pulmonary embolism?\")",
@@ -484,7 +430,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-28",
+    "id": "NCT03619213-25",
     "item": "5.2.11",
     "side": "refuse",
     "expr": "((copd or asthma_now or ask(\"Do you have another lung disease?\")) and (ask(\"Do you require home oxygen for your lung disease?\") or ask(\"Do you require chronic nebulizer therapy for your lung disease?\") or (on_steroid_pills and ask(\"Do you take oral steroids chronically for your lung disease?\")))) or (copd and ask(\"Were you hospitalised for a COPD exacerbation requiring ventilatory assist within the last 12 months?\"))",
@@ -500,7 +446,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-29",
+    "id": "NCT03619213-26",
     "item": "5.2.12",
     "side": "refuse",
     "expr": "ask(\"Have you ever had a heart transplant?\")",
@@ -516,7 +462,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-30",
+    "id": "NCT03619213-27",
     "item": "5.2.12",
     "side": "refuse",
     "expr": "ask(\"Do you have complex congenital heart disease?\")",
@@ -532,7 +478,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-31",
+    "id": "NCT03619213-28",
     "item": "5.2.12",
     "side": "refuse",
     "expr": "ask(\"Do you have planned cardiac resynchronisation therapy?\")",
@@ -548,7 +494,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-32",
+    "id": "NCT03619213-29",
     "item": "5.2.13",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to known infiltrative cardiomyopathy (such as amyloid, sarcoid, lymphoma, or endomyocardial fibrosis)?\")",
@@ -568,7 +514,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-33",
+    "id": "NCT03619213-30",
     "item": "5.2.13",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to active myocarditis?\")",
@@ -588,7 +534,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-34",
+    "id": "NCT03619213-31",
     "item": "5.2.13",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to constrictive pericarditis?\")",
@@ -605,10 +551,11 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03619213-35",
+    "id": "NCT03619213-32",
     "item": "5.2.13",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to cardiac tamponade?\")",
@@ -628,7 +575,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-36",
+    "id": "NCT03619213-33",
     "item": "5.2.13",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to known genetic or obstructive hypertrophic cardiomyopathy?\")",
@@ -648,7 +595,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-37",
+    "id": "NCT03619213-34",
     "item": "5.2.13",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to arrhythmogenic right ventricular cardiomyopathy/dysplasia (ARVC/D)?\")",
@@ -668,7 +615,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-38",
+    "id": "NCT03619213-35",
     "item": "5.2.13",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to uncorrected primary valvular disease?\")",
@@ -685,10 +632,11 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03619213-39",
+    "id": "NCT03619213-36",
     "item": "5.2.14",
     "side": "refuse",
     "expr": "judge(\"Investigator judges life expectancy is less than 2 years due to a non-cardiovascular condition\")",
@@ -704,31 +652,19 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-40",
-    "item": "5.2.15",
+    "id": "NCT03619213-37",
+    "item": "15",
     "side": "refuse",
-    "expr": "judge(\"Investigator thinks patient cannot understand or comply with study medications, procedures, or follow-up\")",
-    "label": "Cannot follow study rules",
+    "expr": "judge(\"In the investigator's opinion, is the patient unable to understand or comply with study medications, procedures or follow-up, or unable to complete the study?\")",
+    "label": "Investigator says cannot comply",
     "topic": "opinion",
     "quotes": [
       {
         "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up",
         "page": 33
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03619213-41",
-    "item": "5.2.15",
-    "side": "refuse",
-    "expr": "judge(\"Investigator thinks patient has a condition that may prevent completing the study\")",
-    "label": "Condition prevents finishing study",
-    "topic": "opinion",
-    "quotes": [
+      },
       {
-        "text": "any conditions that, in the opinion of the investigator, may render the patient unable to complete the study.",
+        "text": "OR any conditions that, in the opinion of the investigator, may render the patient unable to complete the study.",
         "page": 33
       }
     ],
@@ -736,7 +672,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-42",
+    "id": "NCT03619213-38",
     "item": "5.2.16",
     "side": "refuse",
     "expr": "cancer_other_than_skin_ever and ask(\"Is your cancer active and requiring treatment?\")",
@@ -752,7 +688,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-43",
+    "id": "NCT03619213-39",
     "item": "5.2.17",
     "side": "refuse",
     "expr": "(liver_disease_now or cirrhosis or hepatitis_b_now or hepatitis_c_now or ask(\"Do you have another acute or chronic liver disease?\")) and ask(\"Does your liver disease cause severe impairment of liver function (such as ascites, oesophageal varices, or coagulopathy)?\")",
@@ -768,11 +704,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-44",
-    "item": "18",
+    "id": "NCT03619213-40",
+    "item": "5.2.18",
     "side": "refuse",
-    "expr": "not male and not (past_menopause or ask(\"Have you been chemically or surgically sterilised?\")) and not (promise(\"use a medically accepted method of contraception\") and judge(\"Is that method of contraception considered reliable in the judgment of the investigator?\"))",
-    "label": "Unwilling to use reliable contraception",
+    "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not promise(\"Use a medically accepted method of contraception considered reliable by the investigator\")",
+    "label": "Won't use reliable birth control",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -784,7 +720,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03619213-45",
+    "id": "NCT03619213-41",
     "item": "5.2.18",
     "side": "refuse",
     "expr": "pregnant",
@@ -800,7 +736,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-46",
+    "id": "NCT03619213-42",
     "item": "5.2.18",
     "side": "refuse",
     "expr": "breastfeeding",
@@ -816,7 +752,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-47",
+    "id": "NCT03619213-43",
     "item": "5.2.19",
     "side": "refuse",
     "expr": "ask(\"Are you involved in planning or conducting this study (as AstraZeneca or study site personnel)?\")",
@@ -832,7 +768,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-48",
+    "id": "NCT03619213-44",
     "item": "5.2.20",
     "side": "refuse",
     "expr": "ask(\"Have you previously been randomised in this study?\")",
@@ -848,7 +784,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03619213-49",
+    "id": "NCT03619213-45",
     "item": "5.2.21",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another clinical study with an investigational product or device during the last month?\")",

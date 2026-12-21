@@ -1,1 +1,28 @@
-{"why":"The words require a negative serum pregnancy test at Visit 1, so current pregnancy is grounds for refusal.","rule":{"item":"7b","side":"refuse","expr":"pregnant","label":"Currently pregnant","topic":"pregnancy","quotes":[{"text":"testnegativeforpregnancyatVisit1basedonaserumpregnancy","page":38},{"text":"test","page":38}]}}
+```json
+{
+  "why": "Alternatives within a single exclusion criterion must be combined into one rule using or.",
+  "rules": [
+    {
+      "item": "15",
+      "side": "refuse",
+      "expr": "ask(\"Do you have a known clinically significant gastric emptying abnormality, such as severe diabetic gastroparesis or gastric outlet obstruction?\") or ask(\"Have you had or do you plan to have gastric bypass or restrictive bariatric surgery during the study?\") or ask(\"Do you chronically take drugs that directly affect GI motility?\")",
+      "label": "Gastric problem or surgery",
+      "topic": "gut",
+      "quotes": [
+        {
+          "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)",
+          "page": 39
+        },
+        {
+          "text": "have undergone or plan to have during the course of the study: a gastric bypass (bariatric) surgery or restrictive bariatric surgery",
+          "page": 39
+        },
+        {
+          "text": "chronically take drugs that directly affect GI motility",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,20 @@
-{"why":"The words require neither current pregnancy nor breastfeeding, so either condition sends the person home.","rule":{"item":"7","side":"refuse","expr":"pregnant or breastfeeding","label":"Currently pregnant or breastfeeding","topic":"pregnancy","quotes":[{"text":"is not currently pregnant or breastfeeding","page":6}]}}
+```json
+{
+  "why": "The text spells the drug as ticlopidene, which must match the exact name standing in the words.",
+  "rules": [
+    {
+      "item": "10",
+      "side": "refuse",
+      "expr": "takes(\"clopidogrel\", \"ticlopidene\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you take any other inhibitor or inducer of CYP2B6?\")",
+      "label": "CYP2B6 inhibitors or inducers",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz). Please refer to the Wellbutrin SR (bupropion) FDA package insert.",
+          "page": 7
+        }
+      ]
+    }
+  ]
+}
+```

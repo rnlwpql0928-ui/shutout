@@ -1,1 +1,20 @@
-{"why":"This is a real exclusion, but its general condition clause is undefined and PHQ-9 death thoughts cannot safely be equated with suicidal ideation or behavior.","rule":{"item":"12","side":"refuse","expr":"vague(\"Other medical or psychiatric condition\") or ask(\"Have you had suicidal ideation or behavior within the past year, or do you currently have active suicidal ideation or behavior?\")","label":"Other conditions and recent suicidality","topic":"mind","quotes":[{"text":"Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior","page":38}]}}
+```json
+{
+  "why": "The phrase regarding suicidal ideation is an illustrative example of a medical or psychiatric condition subject to the investigator's judgment, making the entire criterion a single judgment rule.",
+  "rules": [
+    {
+      "item": "12",
+      "side": "refuse",
+      "expr": "judge(\"Does the investigator judge that another medical or psychiatric condition, recent (past year) or active suicidal thoughts or behavior, or a laboratory abnormality increases risk or makes the person inappropriate for the study?\")",
+      "label": "Investigator judges unsuitable",
+      "topic": "opinion",
+      "quotes": [
+        {
+          "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

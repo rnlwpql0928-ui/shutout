@@ -1,1 +1,24 @@
-{"why":"READING 2 captures the missed exclusion without adding conditions or changing its direction.","rule":{"item":"15","side":"refuse","expr":"ask(\"Do you chronically take drugs that directly affect GI motility?\")","label":"Chronic gut-motility drug use","topic":"other_drugs","quotes":[{"text":"chronically take drugs that directly affect GI motility","page":37}]}}
+```json
+{
+  "why": "The alternatives within this single exclusion item must be combined into one rule with or rather than split into multiple rules.",
+  "rules": [
+    {
+      "item": "17",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Was your heart attack within 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke within 2 months before Visit 1?\")) or ask(\"Were you hospitalised for heart failure within 2 months before Visit 1?\")",
+      "label": "Recent heart attack or stroke",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have any of the following CV conditions within 2 months prior to Visit 1:",
+          "page": 37
+        },
+        {
+          "text": "acute myocardial infarction, cerebrovascular accident (stroke), or hospitalization for CHF",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

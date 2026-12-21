@@ -963,271 +963,317 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 6,
-      "a": null,
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "male or not male",
-        "label": "Not male or female",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Male or female.",
-            "page": 32
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        6
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "male or not male",
+          "label": "Not male or female",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Male or female.",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.986 of people",
-      "a_index": 6,
-      "b_index": 7,
-      "a": {
-        "item": "7",
-        "side": "admit",
-        "expr": "male or past_menopause or not ask(\"Are you a woman of childbearing potential?\") or (not pregnant and promise(\"use adequate contraception consistent with local clinical trial regulations\"))",
-        "label": "Negative pregnancy test and birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential can only be included in the study if a pregnancy test",
-            "page": 32
-          },
-          {
-            "text": "is negative at screening and baseline and if they agree to use adequate contraception",
-            "page": 32
-          },
-          {
-            "text": "which is consistent with local regulations regarding the methods for contraception for",
-            "page": 32
-          },
-          {
-            "text": "those participating in clinical trials.",
-            "page": 32
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "not ask(\"Are you a woman of childbearing potential?\") or (ask(\"Did you have a negative pregnancy test at screening and baseline?\") and promise(\"use adequate contraception consistent with local regulations\"))",
-        "label": "Contraception if fertile",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential can only be included in the study if a pregnancy test is negative at screening and baseline and if they agree to use adequate contraception which is consistent with local regulations regarding the methods for contraception for those participating in clinical trials.",
-            "page": 32
-          }
-        ]
-      }
+      "a_index": [
+        6
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "male or past_menopause or not ask(\"Are you a woman of childbearing potential?\") or (not pregnant and promise(\"use adequate contraception consistent with local clinical trial regulations\"))",
+          "label": "Negative pregnancy test and birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential can only be included in the study if a pregnancy test",
+              "page": 32
+            },
+            {
+              "text": "is negative at screening and baseline and if they agree to use adequate contraception",
+              "page": 32
+            },
+            {
+              "text": "which is consistent with local regulations regarding the methods for contraception for",
+              "page": 32
+            },
+            {
+              "text": "those participating in clinical trials.",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "not ask(\"Are you a woman of childbearing potential?\") or (ask(\"Did you have a negative pregnancy test at screening and baseline?\") and promise(\"use adequate contraception consistent with local regulations\"))",
+          "label": "Contraception if fertile",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential can only be included in the study if a pregnancy test is negative at screening and baseline and if they agree to use adequate contraception which is consistent with local regulations regarding the methods for contraception for those participating in clinical trials.",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 7,
-      "b_index": 8,
-      "a": {
-        "item": "8",
-        "side": "admit",
-        "expr": "promise(\"give signed informed consent and comply with the requirements and restrictions in the informed consent form and protocol\")",
-        "label": "Sign consent and follow study rules",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Capable of giving signed informed consent as described in Section 10.1.3 which",
-            "page": 32
-          },
-          {
-            "text": "includes compliance with the requirements and restrictions listed in the informed",
-            "page": 32
-          },
-          {
-            "text": "consent form (ICF) and in this protocol.",
-            "page": 32
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "admit",
-        "expr": "ask(\"Are you capable of giving signed informed consent?\") and promise(\"comply with the requirements and restrictions in the informed consent form and this protocol\")",
-        "label": "Consent and compliance",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Capable of giving signed informed consent as described in Section 10.1.3 which includes compliance with the requirements and restrictions listed in the informed consent form (ICF) and in this protocol.",
-            "page": 32
-          }
-        ]
-      }
+      "a_index": [
+        7
+      ],
+      "b_index": [
+        8
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "admit",
+          "expr": "promise(\"give signed informed consent and comply with the requirements and restrictions in the informed consent form and protocol\")",
+          "label": "Sign consent and follow study rules",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Capable of giving signed informed consent as described in Section 10.1.3 which",
+              "page": 32
+            },
+            {
+              "text": "includes compliance with the requirements and restrictions listed in the informed",
+              "page": 32
+            },
+            {
+              "text": "consent form (ICF) and in this protocol.",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "admit",
+          "expr": "ask(\"Are you capable of giving signed informed consent?\") and promise(\"comply with the requirements and restrictions in the informed consent form and this protocol\")",
+          "label": "Consent and compliance",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Capable of giving signed informed consent as described in Section 10.1.3 which includes compliance with the requirements and restrictions listed in the informed consent form (ICF) and in this protocol.",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.017 of people",
-      "a_index": 16,
-      "b_index": 17,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Do you have severe lung disease requiring home oxygen?\") or (on_steroid_pills and ask(\"Do you require chronic oral steroid therapy for severe lung disease?\"))",
-        "label": "Severe lung disease",
-        "topic": "lungs",
-        "quotes": [
-          {
-            "text": "Severe pulmonary disease requiring home oxygen, or chronic oral steroid therapy",
-            "page": 32
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Do you have severe pulmonary disease requiring home oxygen?\") or on_steroid_pills",
-        "label": "Severe lung disease or steroids",
-        "topic": "lungs",
-        "quotes": [
-          {
-            "text": "Severe pulmonary disease requiring home oxygen, or chronic oral steroid therapy",
-            "page": 32
-          }
-        ]
-      }
+      "a_index": [
+        16
+      ],
+      "b_index": [
+        17
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Do you have severe lung disease requiring home oxygen?\") or (on_steroid_pills and ask(\"Do you require chronic oral steroid therapy for severe lung disease?\"))",
+          "label": "Severe lung disease",
+          "topic": "lungs",
+          "quotes": [
+            {
+              "text": "Severe pulmonary disease requiring home oxygen, or chronic oral steroid therapy",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Do you have severe pulmonary disease requiring home oxygen?\") or on_steroid_pills",
+          "label": "Severe lung disease or steroids",
+          "topic": "lungs",
+          "quotes": [
+            {
+              "text": "Severe pulmonary disease requiring home oxygen, or chronic oral steroid therapy",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the verdicts differ for 0.041 of people",
-      "a_index": 34,
-      "b_index": 35,
-      "a": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding",
-        "label": "Pregnant or breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant or nursing (lactating) women",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant or nursing (lactating) women",
-            "page": 33
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.041 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        34
+      ],
+      "b_index": [
+        35,
+        36
+      ],
+      "a": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding",
+          "label": "Pregnant or breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant or nursing (lactating) women",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant or nursing (lactating) women",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "16",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Pregnant or nursing (lactating) women",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 36,
-      "a": null,
-      "b": {
-        "item": "16",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Pregnant or nursing (lactating) women",
-            "page": 33
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.938 of people",
+      "a_index": [
+        36
+      ],
+      "b_index": [
+        38
+      ],
+      "a": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "(liver_disease_now or cirrhosis) and ask(\"Do you have liver insufficiency classified as Child-Pugh C?\")",
+          "label": "Severe liver failure",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
+          "label": "Severe liver failure",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "the verdicts differ for 0.938 of people",
-      "a_index": 36,
-      "b_index": 38,
-      "a": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "(liver_disease_now or cirrhosis) and ask(\"Do you have liver insufficiency classified as Child-Pugh C?\")",
-        "label": "Severe liver failure",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
-        "label": "Severe liver failure",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "nn": "08",
       "why": "the verdicts differ for 0.010 of people",
-      "a_index": 40,
-      "b_index": 42,
-      "a": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "on_mineralocorticoid_blocker or takes(\"spironolactone\", \"eplerenone\", \"canrenone\", \"esaxerenone\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) continuously for at least 90 days within the past 12 months?\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) within the past 30 days?\")",
-        "label": "Recent or long-term MRA medicine",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone,",
-            "page": 33
-          },
-          {
-            "text": "canrenone, esaxerenone) within 12 months prior to screening. Last intake at least",
-            "page": 33
-          },
-          {
-            "text": "30 days before randomization. Treatment with MRA should not be interrupted with the",
-            "page": 33
-          },
-          {
-            "text": "purpose of enrollment into the study",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "(on_mineralocorticoid_blocker or ask(\"Do you take canrenone or esaxerenone?\")) and (ask(\"Have you taken an MRA continuously for at least 90 days within 12 months prior to screening?\") or ask(\"Was your last MRA intake less than 30 days before randomization?\"))",
-        "label": "Recent long MRA use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone, canrenone, esaxerenone) within 12 months prior to screening.",
-            "page": 33
-          },
-          {
-            "text": "Last intake at least 30 days before randomization.",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        40
+      ],
+      "b_index": [
+        42
+      ],
+      "a": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "on_mineralocorticoid_blocker or takes(\"spironolactone\", \"eplerenone\", \"canrenone\", \"esaxerenone\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) continuously for at least 90 days within the past 12 months?\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) within the past 30 days?\")",
+          "label": "Recent or long-term MRA medicine",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone,",
+              "page": 33
+            },
+            {
+              "text": "canrenone, esaxerenone) within 12 months prior to screening. Last intake at least",
+              "page": 33
+            },
+            {
+              "text": "30 days before randomization. Treatment with MRA should not be interrupted with the",
+              "page": 33
+            },
+            {
+              "text": "purpose of enrollment into the study",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "(on_mineralocorticoid_blocker or ask(\"Do you take canrenone or esaxerenone?\")) and (ask(\"Have you taken an MRA continuously for at least 90 days within 12 months prior to screening?\") or ask(\"Was your last MRA intake less than 30 days before randomization?\"))",
+          "label": "Recent long MRA use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone, canrenone, esaxerenone) within 12 months prior to screening.",
+              "page": 33
+            },
+            {
+              "text": "Last intake at least 30 days before randomization.",
+              "page": 33
+            }
+          ]
+        }
+      ]
     }
   ]
 }

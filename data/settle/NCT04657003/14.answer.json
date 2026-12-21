@@ -1,16 +1,20 @@
+```json
 {
-  "why": "The words state a real exclusion for obesity caused by another endocrine disorder, and READING 1 correctly uses a direct question to refuse such people.",
-  "rule": {
-    "item": "19a",
-    "side": "refuse",
-    "expr": "ask(\"Do you have obesity caused by another endocrine disorder, such as Cushing syndrome?\")",
-    "label": "Obesity from endocrine disease",
-    "topic": "weight",
-    "quotes": [
-      {
-        "text": "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome)",
-        "page": 37
-      }
-    ]
-  }
+  "why": "Heart failure is a known fact, and the narrower NYHA class IV requirement is qualified with ask().",
+  "rules": [
+    {
+      "item": "26",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Do you have NYHA Class IV congestive heart failure?\")",
+      "label": "Severe Class IV heart failure",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have NYHA Functional Classification class IV CHF",
+          "page": 38
+        }
+      ]
+    }
+  ]
 }
+```

@@ -43,28 +43,6 @@
     },
     {
       "source": "a",
-      "a_index": 16,
-      "b_index": 6,
-      "rule": {
-        "item": "6e",
-        "side": "admit",
-        "expr": "judge(\"investigator considers patient has sufficient understanding of a provided language to complete questionnaires\") and ask(\"Do you understand one of the provided languages well enough to complete the patient questionnaires?\")",
-        "label": "Understands language for questionnaires",
-        "topic": "paperwork",
-        "quotes": [
-          {
-            "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
-            "page": 32
-          },
-          {
-            "text": "(e)haveasufficientunderstandingofoneoftheprovidedlanguagesofthecountry\nsuchthattheywillbeabletocompletethepatientquestionnaires",
-            "page": 32
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 17,
       "b_index": 7,
       "rule": {
@@ -485,851 +463,923 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 0,
-      "b_index": null,
-      "a": {
-        "item": "1",
-        "side": "admit",
-        "expr": "diabetes and not likely_type1_diabetes",
-        "label": "Has type 2 diabetes",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "HavebeendiagnosedwithT2DMbasedontheWorldHealthOrganization\nclassificationorotherlocallyapplicablediagnosticstandards",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "the two sides differ; the verdicts differ for 0.947 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        0,
+        1,
+        2
+      ],
+      "b_index": [
+        0
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "diabetes and not likely_type1_diabetes",
+          "label": "Has type 2 diabetes",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "HavebeendiagnosedwithT2DMbasedontheWorldHealthOrganization\nclassificationorotherlocallyapplicablediagnosticstandards",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
+          "label": "Ever used injectable diabetes drugs",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "arenaïveof\ndiabetesinjectabletherapies",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+          "label": "Used diabetes pills recently",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "andhavenotusedanyOAMduringthe3months\nprecedingVisit1",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "diabetes and not likely_type1_diabetes and not on_insulin and not on_glp1 and not ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+          "label": "Type 2 diabetes, no recent oral drugs",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have been diagnosed with T2DM",
+              "page": 31
+            },
+            {
+              "text": "are naïve of diabetes injectable therapies",
+              "page": 31
+            },
+            {
+              "text": "have not used any OAM during the 3 months preceding Visit 1",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "the two sides differ; the verdicts differ for 0.947 of people",
-      "a_index": 2,
-      "b_index": 0,
-      "a": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
-        "label": "Used diabetes pills recently",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "andhavenotusedanyOAMduringthe3months\nprecedingVisit1",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "admit",
-        "expr": "diabetes and not likely_type1_diabetes and not on_insulin and not on_glp1 and not ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
-        "label": "Type 2 diabetes, no recent oral drugs",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have been diagnosed with T2DM",
-            "page": 31
-          },
-          {
-            "text": "are naïve of diabetes injectable therapies",
-            "page": 31
-          },
-          {
-            "text": "have not used any OAM during the 3 months preceding Visit 1",
-            "page": 31
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.047 of people",
+      "a_index": [
+        3
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "a1c >= 7.0 and a1c <= 9.5 and ask(\"Have you been treating your diabetes with diet and exercise?\")",
+          "label": "HbA1c between 7.0% and 9.5%",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "HaveHbA1c≥7.0%(≥53mmol/mol)to≤9.5%(≤80mmol/mol)despitedietand\nexercisetreatment,asdeterminedbythecentrallaboratoryatVisit1",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "a1c >= 7.0 and a1c <= 9.5",
+          "label": "HbA1c in range",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have HbA1c ≥7.0%",
+              "page": 31
+            },
+            {
+              "text": "to ≤9.5%",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 1,
-      "b_index": null,
-      "a": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
-        "label": "Ever used injectable diabetes drugs",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "arenaïveof\ndiabetesinjectabletherapies",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 1.000 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        4,
+        5
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "ask(\"Has your body weight stayed stable within 5% during the last 3 months?\")",
+          "label": "Stable weight for 3 months",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Areofstableweight(±5%)duringthe3monthsprecedingVisit1",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "promise(\"not start a diet or exercise program during the study to lose weight other than diabetes lifestyle measures\")",
+          "label": "Agrees not to start weight-loss program",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "andagreeto\nnotinitiateadietand/orexerciseprogramduringthestudywiththeintentof\nreducingbodyweightotherthanthelifestyleanddietarymeasuresfordiabetes\ntreatment",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "ask(\"Has your weight stayed within 5% in the 3 months before Visit 1?\") and promise(\"You agree not to start a diet or exercise programme to lose weight during the study, other than lifestyle and dietary measures for diabetes\")",
+          "label": "Stable weight and no diet plan",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Are of stable weight (±5%) during the 3 months preceding Visit 1",
+              "page": 31
+            },
+            {
+              "text": "agree to not initiate a diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "the verdicts differ for 0.047 of people",
-      "a_index": 3,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "a1c >= 7.0 and a1c <= 9.5 and ask(\"Have you been treating your diabetes with diet and exercise?\")",
-        "label": "HbA1c between 7.0% and 9.5%",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "HaveHbA1c≥7.0%(≥53mmol/mol)to≤9.5%(≤80mmol/mol)despitedietand\nexercisetreatment,asdeterminedbythecentrallaboratoryatVisit1",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "a1c >= 7.0 and a1c <= 9.5",
-        "label": "HbA1c in range",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have HbA1c ≥7.0%",
-            "page": 31
-          },
-          {
-            "text": "to ≤9.5%",
-            "page": 31
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.281 of people; reading a only: 3 rules no pair used",
+      "a_index": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "b_index": [
+        5
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "not male or promise(\"use reliable contraceptive methods throughout the study and for at least 3 months after the last injection\")",
+          "label": "Men agree to use contraception",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Malepatientsshouldbewillingtousereliablecontraceptivemethodsthroughout\nthestudyandforatleast3monthsafterlastinjection",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
+              "page": 32
+            },
+            {
+              "text": "testnegativeforpregnancyatVisit1basedonaserum\npregnancytest,",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
+              "page": 32
+            },
+            {
+              "text": "notbebreastfeeding",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "male or (past_menopause and age >= 45 and ask(\"Have you had no periods for at least 1 year without taking hormones or birth control pills in the last year, or 6 to 12 months without periods with postmenopausal FSH (>=40 mIU/mL) and estradiol (<30 pg/mL) levels?\")) or ask(\"Have you had surgical sterilization (hysterectomy, both ovaries removed, or tubal ligation) or Mullerian agenesis, or have you not started having periods yet?\") or not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, including at least 1 highly effective form, for the duration of the trial and for 30 days after\")",
+          "label": "Women agree to use contraception",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization\n(hysterectomyorbilateraloophorectomyortuballigation),congenitalanomaly\n(thatis,Mullerianagenesis),ormenopause",
+              "page": 31
+            },
+            {
+              "text": "Womenwithanintactuterusaredeemedpostmenopausaliftheyareat\nleast45yearsoldand",
+              "page": 31
+            },
+            {
+              "text": "havenottakenhormonesororalcontraceptiveswithinthelast\nyearandhadcessationofmensesforatleast1year",
+              "page": 31
+            },
+            {
+              "text": "havehadatleast6monthsandlessthan12monthsof\nspontaneousamenorrheawithfollicle-stimulatinghormone",
+              "page": 31
+            },
+            {
+              "text": "(FSH)andestradiollevelsconsistentwithapostmenopausal\nstate(FSH≥40mIU/mLandestradiol<30pg/mL).",
+              "page": 32
+            },
+            {
+              "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
+              "page": 32
+            },
+            {
+              "text": "ifsexuallyactive,agreetouse2formsofeffective\ncontraception,whereatleast1formishighlyeffectiveforthe\ndurationofthetrialandfor30daysthereafter,",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "(not male or promise(\"You agree to use reliable contraceptive methods throughout the study and for at least 3 months after the last injection\")) and (male or past_menopause or ask(\"Have you been surgically sterilised (hysterectomy, bilateral oophorectomy or tubal ligation) or do you have a congenital anomaly such as Mullerian agenesis?\") or (ask(\"Did the serum pregnancy test at Visit 1 test negative?\") and promise(\"If sexually active, you agree to use 2 forms of effective contraception, at least 1 highly effective, during the trial and for 30 days after\") and not breastfeeding))",
+          "label": "Contraception and pregnancy rules",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Male patients should be willing to use reliable contraceptive methods throughout the study and for at least 3 months after last injection",
+              "page": 31
+            },
+            {
+              "text": "Female patients not of childbearing potential due to surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation), congenital anomaly (that is, Mullerian agenesis), or menopause",
+              "page": 31
+            },
+            {
+              "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
+              "page": 32
+            },
+            {
+              "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial and for 30 days thereafter",
+              "page": 32
+            },
+            {
+              "text": "not be breastfeeding",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 4,
-      "b_index": null,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "ask(\"Has your body weight stayed stable within 5% during the last 3 months?\")",
-        "label": "Stable weight for 3 months",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Areofstableweight(±5%)duringthe3monthsprecedingVisit1",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 4 rules no pair used",
+      "a_index": [
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "b_index": [
+        6
+      ],
+      "a": [
+        {
+          "item": "6a",
+          "side": "admit",
+          "expr": "judge(\"investigator considers patient well motivated and capable of finger-stick blood glucose monitoring\") and promise(\"perform finger-stick blood glucose monitoring, including scheduled profiles with up to 7 measurements in 1 day\")",
+          "label": "Will do finger-stick sugar checks",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+              "page": 32
+            },
+            {
+              "text": "(a)performfinger-stickBGmonitoring,includingscheduledBGprofileswithupto7\nmeasurementsin1day",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "item": "6b",
+          "side": "admit",
+          "expr": "judge(\"investigator considers patient well motivated and capable of learning to self-inject study drugs or using a trained assistant\") and promise(\"learn how to self-inject study drugs, or have a trained assistant inject them if visually impaired or physically limited\")",
+          "label": "Will learn to inject study drug",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+              "page": 32
+            },
+            {
+              "text": "(b)learnhowtoself-injectstudydrugs,asrequiredforthisprotocol(visuallyimpaired\npersonswhoarenotabletoperformtheinjectionsmusthavetheassistanceofa\nsightedindividualtrainedtoinjectthestudydrug;personswithphysicallimitations\nwhoarenotabletoperformtheinjectionsmusthavetheassistanceofanindividual\ntrainedtoinjectthestudydrug)",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "item": "6c",
+          "side": "admit",
+          "expr": "judge(\"investigator considers patient able to inject study drugs\") and promise(\"inject study drugs\")",
+          "label": "Willing and able to inject drug",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+              "page": 32
+            },
+            {
+              "text": "(c)arewillingandabletoinjectstudydrugs",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "item": "6d",
+          "side": "admit",
+          "expr": "judge(\"investigator considers patient well motivated and capable of maintaining study diaries\") and promise(\"maintain study diaries as required\")",
+          "label": "Will keep study diaries",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+              "page": 32
+            },
+            {
+              "text": "(d)maintainstudydiaries,asrequiredforthisprotocol",
+              "page": 32
+            }
+          ]
+        },
+        {
+          "item": "6e",
+          "side": "admit",
+          "expr": "judge(\"investigator considers patient has sufficient understanding of a provided language to complete questionnaires\") and ask(\"Do you understand one of the provided languages well enough to complete the patient questionnaires?\")",
+          "label": "Understands language for questionnaires",
+          "topic": "paperwork",
+          "quotes": [
+            {
+              "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+              "page": 32
+            },
+            {
+              "text": "(e)haveasufficientunderstandingofoneoftheprovidedlanguagesofthecountry\nsuchthattheywillbeabletocompletethepatientquestionnaires",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "judge(\"In the investigator's opinion, is the patient well motivated, capable and willing to do finger-stick blood glucose monitoring, learn and perform study drug injections, keep study diaries and complete questionnaires in a provided language?\")",
+          "label": "Motivated and able to follow",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "In the investigator’s opinion, are well motivated, capable, and willing to",
+              "page": 32
+            },
+            {
+              "text": "perform finger-stick BG monitoring",
+              "page": 32
+            },
+            {
+              "text": "learn how to self-inject study drugs",
+              "page": 32
+            },
+            {
+              "text": "maintain study diaries",
+              "page": 32
+            },
+            {
+              "text": "have a sufficient understanding of one of the provided languages of the country such that they will be able to complete the patient questionnaires",
+              "page": 32
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the verdicts differ for 1.000 of people",
-      "a_index": 5,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "promise(\"not start a diet or exercise program during the study to lose weight other than diabetes lifestyle measures\")",
-        "label": "Agrees not to start weight-loss program",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "andagreeto\nnotinitiateadietand/orexerciseprogramduringthestudywiththeintentof\nreducingbodyweightotherthanthelifestyleanddietarymeasuresfordiabetes\ntreatment",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "ask(\"Has your weight stayed within 5% in the 3 months before Visit 1?\") and promise(\"You agree not to start a diet or exercise programme to lose weight during the study, other than lifestyle and dietary measures for diabetes\")",
-        "label": "Stable weight and no diet plan",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Are of stable weight (±5%) during the 3 months preceding Visit 1",
-            "page": 31
-          },
-          {
-            "text": "agree to not initiate a diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment",
-            "page": 31
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.977 of people",
+      "a_index": [
+        20
+      ],
+      "b_index": [
+        10
+      ],
+      "a": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "diabetic_eye_disease and ask(\"Have you had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
+          "label": "Severe diabetic eye disease",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Havehistoryof",
+              "page": 33
+            },
+            {
+              "text": "proliferativediabeticretinopathy,",
+              "page": 33
+            },
+            {
+              "text": "diabeticmaculopathy,",
+              "page": 33
+            },
+            {
+              "text": "nonproliferativediabeticretinopathythatrequiresacutetreatment",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "10",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy needing acute treatment?\")",
+          "label": "Serious diabetic eye disease",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Have history of",
+              "page": 33
+            },
+            {
+              "text": "proliferative diabetic retinopathy",
+              "page": 33
+            },
+            {
+              "text": "diabetic maculopathy",
+              "page": 33
+            },
+            {
+              "text": "nonproliferative diabetic retinopathy that requires acute treatment",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 8,
-      "b_index": null,
-      "a": {
-        "item": "5",
-        "side": "admit",
-        "expr": "not male or promise(\"use reliable contraceptive methods throughout the study and for at least 3 months after the last injection\")",
-        "label": "Men agree to use contraception",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Malepatientsshouldbewillingtousereliablecontraceptivemethodsthroughout\nthestudyandforatleast3monthsafterlastinjection",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.973 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        25,
+        26,
+        27
+      ],
+      "b_index": [
+        15
+      ],
+      "a": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Did you have an acute heart attack within the last 2 months?\")",
+          "label": "Recent heart attack",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:acutemyocardialinfarction,",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Did you have a stroke within the last 2 months?\")",
+          "label": "Recent stroke",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:",
+              "page": 33
+            },
+            {
+              "text": "cerebrovascularaccident\n(stroke),",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Were you hospitalized for congestive heart failure within the last 2 months?\")",
+          "label": "Recent heart failure hospital stay",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:",
+              "page": 33
+            },
+            {
+              "text": "orhospitalizationduetocongestiveheartfailure(CHF)",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "(heart_attack_ever and ask(\"Was your heart attack in the 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke in the 2 months before Visit 1?\")) or ask(\"Were you hospitalised for congestive heart failure in the 2 months before Visit 1?\")",
+          "label": "Recent heart attack, stroke or heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have any of the following cardiovascular (CV) conditions within 2 months prior to Visit 1",
+              "page": 33
+            },
+            {
+              "text": "acute myocardial infarction",
+              "page": 33
+            },
+            {
+              "text": "cerebrovascular accident (stroke)",
+              "page": 33
+            },
+            {
+              "text": "hospitalization due to congestive heart failure (CHF)",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "the verdicts differ for 0.281 of people",
-      "a_index": 11,
-      "b_index": 5,
-      "a": {
-        "item": "5",
-        "side": "admit",
-        "expr": "male or (past_menopause and age >= 45 and ask(\"Have you had no periods for at least 1 year without taking hormones or birth control pills in the last year, or 6 to 12 months without periods with postmenopausal FSH (>=40 mIU/mL) and estradiol (<30 pg/mL) levels?\")) or ask(\"Have you had surgical sterilization (hysterectomy, both ovaries removed, or tubal ligation) or Mullerian agenesis, or have you not started having periods yet?\") or not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, including at least 1 highly effective form, for the duration of the trial and for 30 days after\")",
-        "label": "Women agree to use contraception",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization\n(hysterectomyorbilateraloophorectomyortuballigation),congenitalanomaly\n(thatis,Mullerianagenesis),ormenopause",
-            "page": 31
-          },
-          {
-            "text": "Womenwithanintactuterusaredeemedpostmenopausaliftheyareat\nleast45yearsoldand",
-            "page": 31
-          },
-          {
-            "text": "havenottakenhormonesororalcontraceptiveswithinthelast\nyearandhadcessationofmensesforatleast1year",
-            "page": 31
-          },
-          {
-            "text": "havehadatleast6monthsandlessthan12monthsof\nspontaneousamenorrheawithfollicle-stimulatinghormone",
-            "page": 31
-          },
-          {
-            "text": "(FSH)andestradiollevelsconsistentwithapostmenopausal\nstate(FSH≥40mIU/mLandestradiol<30pg/mL).",
-            "page": 32
-          },
-          {
-            "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
-            "page": 32
-          },
-          {
-            "text": "ifsexuallyactive,agreetouse2formsofeffective\ncontraception,whereatleast1formishighlyeffectiveforthe\ndurationofthetrialandfor30daysthereafter,",
-            "page": 32
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "admit",
-        "expr": "(not male or promise(\"You agree to use reliable contraceptive methods throughout the study and for at least 3 months after the last injection\")) and (male or past_menopause or ask(\"Have you been surgically sterilised (hysterectomy, bilateral oophorectomy or tubal ligation) or do you have a congenital anomaly such as Mullerian agenesis?\") or (ask(\"Did the serum pregnancy test at Visit 1 test negative?\") and promise(\"If sexually active, you agree to use 2 forms of effective contraception, at least 1 highly effective, during the trial and for 30 days after\") and not breastfeeding))",
-        "label": "Contraception and pregnancy rules",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Male patients should be willing to use reliable contraceptive methods throughout the study and for at least 3 months after last injection",
-            "page": 31
-          },
-          {
-            "text": "Female patients not of childbearing potential due to surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation), congenital anomaly (that is, Mullerian agenesis), or menopause",
-            "page": 31
-          },
-          {
-            "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
-            "page": 32
-          },
-          {
-            "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial and for 30 days thereafter",
-            "page": 32
-          },
-          {
-            "text": "not be breastfeeding",
-            "page": 32
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": [
+        28
+      ],
+      "b_index": [
+        16
+      ],
+      "a": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Have you ever had New York Heart Association Class IV congestive heart failure?\")",
+          "label": "Severe Class IV heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIV\nCHF",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "14",
+          "side": "refuse",
+          "expr": "ask(\"Has a doctor told you that your heart failure is New York Heart Association class IV?\")",
+          "label": "Class IV heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Have a history of New York Heart Association Functional Classification IV CHF",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 9,
-      "b_index": null,
-      "a": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
-            "page": 32
-          },
-          {
-            "text": "testnegativeforpregnancyatVisit1basedonaserum\npregnancytest,",
-            "page": 32
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.011 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        29,
+        30,
+        31
+      ],
+      "b_index": [
+        17
+      ],
+      "a": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis?\")",
+          "label": "Acute or chronic hepatitis",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Haveacuteorchronichepatitis,",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "cirrhosis or (liver_disease_now and not ask(\"Is your liver condition only nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
+          "label": "Liver disease besides fatty liver",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signsandsymptomsofanyliverdisease\notherthannonalcoholicfattyliverdisease(NAFLD),",
+              "page": 33
+            },
+            {
+              "text": "PatientswithNAFLDareeligibletoparticipateinthistrialiftheirALTlevel\nis≤3.0timestheULNforthereferencerange",
+              "page": 33
+            }
+          ]
+        },
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit > 3.0",
+          "label": "ALT liver enzyme too high",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "oralanine\naminotransferase(ALT)level>3.0timestheupperlimitofnormal(ULN)for\nthereferencerange,asdeterminedbythecentrallaboratoryatstudyentry.",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\") or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\") or cirrhosis or alt_x_upper_limit > 3.0",
+          "label": "Liver disease or high ALT",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Have acute or chronic hepatitis",
+              "page": 33
+            },
+            {
+              "text": "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+              "page": 33
+            },
+            {
+              "text": "alanine aminotransferase (ALT) level >3.0 times the upper limit of normal (ULN)",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 10,
-      "b_index": null,
-      "a": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must",
-            "page": 32
-          },
-          {
-            "text": "notbebreastfeeding",
-            "page": 32
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.093 of people",
+      "a_index": [
+        42
+      ],
+      "b_index": [
+        28
+      ],
+      "a": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+          "label": "Used diabetes pills recently",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "UseofanyOAMduringthe3monthsprecedingtoVisit1",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+          "label": "Recent oral diabetes medicine",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Use of any OAM during the 3 months preceding to Visit 1",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 12,
-      "b_index": null,
-      "a": {
-        "item": "6a",
-        "side": "admit",
-        "expr": "judge(\"investigator considers patient well motivated and capable of finger-stick blood glucose monitoring\") and promise(\"perform finger-stick blood glucose monitoring, including scheduled profiles with up to 7 measurements in 1 day\")",
-        "label": "Will do finger-stick sugar checks",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
-            "page": 32
-          },
-          {
-            "text": "(a)performfinger-stickBGmonitoring,includingscheduledBGprofileswithupto7\nmeasurementsin1day",
-            "page": 32
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        43
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "(on_insulin or on_glp1 or ask(\"Have you ever used any injectable therapy for type 2 diabetes?\")) and not ask(\"Was your only injectable diabetes therapy insulin for gestational diabetes or short-term use (14 days or less) for an acute illness, hospitalization, or elective surgery?\")",
+          "label": "Ever used injectable diabetes drugs",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "HaveahistoryofuseofanyinjectabletherapyforT2DMtreatmentexcept\nfortheuseofinsulinfortreatmentofgestationaldiabetes,orshort-termuse\n(14days)foracuteconditionssuchasacuteillness,hospitalization,or\nelectivesurgery",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": []
     },
     {
       "nn": "12",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 13,
-      "b_index": null,
-      "a": {
-        "item": "6b",
-        "side": "admit",
-        "expr": "judge(\"investigator considers patient well motivated and capable of learning to self-inject study drugs or using a trained assistant\") and promise(\"learn how to self-inject study drugs, or have a trained assistant inject them if visually impaired or physically limited\")",
-        "label": "Will learn to inject study drug",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
-            "page": 32
-          },
-          {
-            "text": "(b)learnhowtoself-injectstudydrugs,asrequiredforthisprotocol(visuallyimpaired\npersonswhoarenotabletoperformtheinjectionsmusthavetheassistanceofa\nsightedindividualtrainedtoinjectthestudydrug;personswithphysicallimitations\nwhoarenotabletoperformtheinjectionsmusthavetheassistanceofanindividual\ntrainedtoinjectthestudydrug)",
-            "page": 32
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b failed check: quote 10 absent on page 34 and the next page; takes name 'topiramate' is absent from the quotes; the verdicts differ for 0.006 of people",
+      "a_index": [
+        44
+      ],
+      "b_index": [
+        30
+      ],
+      "a": [
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription or over-the-counter weight-loss medication within the last 3 months?\")",
+          "label": "Recently took weight-loss drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Havebeentreatedwithprescriptiondrugsthatpromoteweightloss(for\nexample,Saxenda[liraglutide3.0mg],Xenical®[orlistat],Meridia®\n[sibutramine],Acutrim®[phenylpropanolamine],Sanorex®[mazindol],\nAdipex®[phentermine],BELVIQ®[lorcaserin],Qsymia™\n[phentermine/topiramatecombination],Contrave®[naltrexone/bupropion],or\nsimilarotherbodyweightlossmedicationsincludingover-the-counter[OTC]\nmedications[forexample,allī®])within3monthspriortoVisit1and/or\nbetweenstudyentry(Visit1)andrandomization(Visit3)",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "(takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"topiramate\") or takes(\"lorcaserin\") or takes(\"naltrexone\") or takes(\"bupropion\") or ask(\"Have you taken any other medicine to lose weight, including over-the-counter medicine?\")) and ask(\"Was that weight-loss medicine taken in the 3 months before Visit 1 or between Visit 1 and Visit 3?\")",
+          "label": "Weight-loss medicines recent",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have been treated with prescription drugs that promote weight loss",
+              "page": 34
+            },
+            {
+              "text": "liraglutide 3.0 mg",
+              "page": 34
+            },
+            {
+              "text": "orlistat",
+              "page": 34
+            },
+            {
+              "text": "sibutramine",
+              "page": 34
+            },
+            {
+              "text": "phenylpropanolamine",
+              "page": 34
+            },
+            {
+              "text": "mazindol",
+              "page": 34
+            },
+            {
+              "text": "phentermine",
+              "page": 34
+            },
+            {
+              "text": "lorcaserin",
+              "page": 34
+            },
+            {
+              "text": "naltrexone/bupropion",
+              "page": 34
+            },
+            {
+              "text": "similar other body weight loss medications including over-the-counter OTC medications",
+              "page": 34
+            },
+            {
+              "text": "within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "13",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 14,
-      "b_index": null,
-      "a": {
-        "item": "6c",
-        "side": "admit",
-        "expr": "judge(\"investigator considers patient able to inject study drugs\") and promise(\"inject study drugs\")",
-        "label": "Willing and able to inject drug",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
-            "page": 32
-          },
-          {
-            "text": "(c)arewillingandabletoinjectstudydrugs",
-            "page": 32
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a failed check: quote 1 absent on page 34 and the next page",
+      "a_index": [
+        48
+      ],
+      "b_index": [
+        34
+      ],
+      "a": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study investigating [NAME]?\")",
+          "label": "Previously in a [NAME] study",
+          "topic": "paperwork",
+          "quotes": [
+            {
+              "text": "Havepreviouslycompletedorwithdrawnfromthisstudyoranyotherstudy\ninvestigating[NAME]",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study investigating the study drug?\")",
+          "label": "Previously in this study",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Have previously completed or withdrawn from this study or any other study investigating",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "14",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 15,
-      "b_index": null,
-      "a": {
-        "item": "6d",
-        "side": "admit",
-        "expr": "judge(\"investigator considers patient well motivated and capable of maintaining study diaries\") and promise(\"maintain study diaries as required\")",
-        "label": "Will keep study diaries",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
-            "page": 32
-          },
-          {
-            "text": "(d)maintainstudydiaries,asrequiredforthisprotocol",
-            "page": 32
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "15",
-      "why": "the verdicts differ for 0.977 of people",
-      "a_index": 20,
-      "b_index": 10,
-      "a": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "diabetic_eye_disease and ask(\"Have you had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
-        "label": "Severe diabetic eye disease",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Havehistoryof",
-            "page": 33
-          },
-          {
-            "text": "proliferativediabeticretinopathy,",
-            "page": 33
-          },
-          {
-            "text": "diabeticmaculopathy,",
-            "page": 33
-          },
-          {
-            "text": "nonproliferativediabeticretinopathythatrequiresacutetreatment",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "10",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy needing acute treatment?\")",
-        "label": "Serious diabetic eye disease",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Have history of",
-            "page": 33
-          },
-          {
-            "text": "proliferative diabetic retinopathy",
-            "page": 33
-          },
-          {
-            "text": "diabetic maculopathy",
-            "page": 33
-          },
-          {
-            "text": "nonproliferative diabetic retinopathy that requires acute treatment",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "nn": "16",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 25,
-      "b_index": null,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Did you have an acute heart attack within the last 2 months?\")",
-        "label": "Recent heart attack",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:acutemyocardialinfarction,",
-            "page": 33
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "17",
-      "why": "the verdicts differ for 0.973 of people",
-      "a_index": 27,
-      "b_index": 15,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Were you hospitalized for congestive heart failure within the last 2 months?\")",
-        "label": "Recent heart failure hospital stay",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:",
-            "page": 33
-          },
-          {
-            "text": "orhospitalizationduetocongestiveheartfailure(CHF)",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "(heart_attack_ever and ask(\"Was your heart attack in the 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke in the 2 months before Visit 1?\")) or ask(\"Were you hospitalised for congestive heart failure in the 2 months before Visit 1?\")",
-        "label": "Recent heart attack, stroke or heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have any of the following cardiovascular (CV) conditions within 2 months prior to Visit 1",
-            "page": 33
-          },
-          {
-            "text": "acute myocardial infarction",
-            "page": 33
-          },
-          {
-            "text": "cerebrovascular accident (stroke)",
-            "page": 33
-          },
-          {
-            "text": "hospitalization due to congestive heart failure (CHF)",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "nn": "18",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 26,
-      "b_index": null,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Did you have a stroke within the last 2 months?\")",
-        "label": "Recent stroke",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2months\npriortoVisit1:",
-            "page": 33
-          },
-          {
-            "text": "cerebrovascularaccident\n(stroke),",
-            "page": 33
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "19",
-      "why": "the verdicts differ for 0.973 of people",
-      "a_index": 28,
-      "b_index": 16,
-      "a": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Have you ever had New York Heart Association Class IV congestive heart failure?\")",
-        "label": "Severe Class IV heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIV\nCHF",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "14",
-        "side": "refuse",
-        "expr": "ask(\"Has a doctor told you that your heart failure is New York Heart Association class IV?\")",
-        "label": "Class IV heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Have a history of New York Heart Association Functional Classification IV CHF",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "nn": "20",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 29,
-      "b_index": null,
-      "a": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis?\")",
-        "label": "Acute or chronic hepatitis",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Haveacuteorchronichepatitis,",
-            "page": 33
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "21",
-      "why": "the verdicts differ for 0.011 of people",
-      "a_index": 30,
-      "b_index": 17,
-      "a": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "cirrhosis or (liver_disease_now and not ask(\"Is your liver condition only nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
-        "label": "Liver disease besides fatty liver",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signsandsymptomsofanyliverdisease\notherthannonalcoholicfattyliverdisease(NAFLD),",
-            "page": 33
-          },
-          {
-            "text": "PatientswithNAFLDareeligibletoparticipateinthistrialiftheirALTlevel\nis≤3.0timestheULNforthereferencerange",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\") or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\") or cirrhosis or alt_x_upper_limit > 3.0",
-        "label": "Liver disease or high ALT",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Have acute or chronic hepatitis",
-            "page": 33
-          },
-          {
-            "text": "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-            "page": 33
-          },
-          {
-            "text": "alanine aminotransferase (ALT) level >3.0 times the upper limit of normal (ULN)",
-            "page": 33
-          }
-        ]
-      }
-    },
-    {
-      "nn": "22",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 31,
-      "b_index": null,
-      "a": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit > 3.0",
-        "label": "ALT liver enzyme too high",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "oralanine\naminotransferase(ALT)level>3.0timestheupperlimitofnormal(ULN)for\nthereferencerange,asdeterminedbythecentrallaboratoryatstudyentry.",
-            "page": 33
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "23",
-      "why": "the verdicts differ for 0.093 of people",
-      "a_index": 42,
-      "b_index": 28,
-      "a": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
-        "label": "Used diabetes pills recently",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "UseofanyOAMduringthe3monthsprecedingtoVisit1",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
-        "label": "Recent oral diabetes medicine",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Use of any OAM during the 3 months preceding to Visit 1",
-            "page": 34
-          }
-        ]
-      }
-    },
-    {
-      "nn": "24",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 43,
-      "b_index": null,
-      "a": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "(on_insulin or on_glp1 or ask(\"Have you ever used any injectable therapy for type 2 diabetes?\")) and not ask(\"Was your only injectable diabetes therapy insulin for gestational diabetes or short-term use (14 days or less) for an acute illness, hospitalization, or elective surgery?\")",
-        "label": "Ever used injectable diabetes drugs",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "HaveahistoryofuseofanyinjectabletherapyforT2DMtreatmentexcept\nfortheuseofinsulinfortreatmentofgestationaldiabetes,orshort-termuse\n(14days)foracuteconditionssuchasacuteillness,hospitalization,or\nelectivesurgery",
-            "page": 34
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "25",
-      "why": "reading b failed check: quote 10 absent on page 34 and the next page; takes name 'topiramate' is absent from the quotes; the verdicts differ for 0.006 of people",
-      "a_index": 44,
-      "b_index": 30,
-      "a": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription or over-the-counter weight-loss medication within the last 3 months?\")",
-        "label": "Recently took weight-loss drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Havebeentreatedwithprescriptiondrugsthatpromoteweightloss(for\nexample,Saxenda[liraglutide3.0mg],Xenical®[orlistat],Meridia®\n[sibutramine],Acutrim®[phenylpropanolamine],Sanorex®[mazindol],\nAdipex®[phentermine],BELVIQ®[lorcaserin],Qsymia™\n[phentermine/topiramatecombination],Contrave®[naltrexone/bupropion],or\nsimilarotherbodyweightlossmedicationsincludingover-the-counter[OTC]\nmedications[forexample,allī®])within3monthspriortoVisit1and/or\nbetweenstudyentry(Visit1)andrandomization(Visit3)",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "(takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"topiramate\") or takes(\"lorcaserin\") or takes(\"naltrexone\") or takes(\"bupropion\") or ask(\"Have you taken any other medicine to lose weight, including over-the-counter medicine?\")) and ask(\"Was that weight-loss medicine taken in the 3 months before Visit 1 or between Visit 1 and Visit 3?\")",
-        "label": "Weight-loss medicines recent",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have been treated with prescription drugs that promote weight loss",
-            "page": 34
-          },
-          {
-            "text": "liraglutide 3.0 mg",
-            "page": 34
-          },
-          {
-            "text": "orlistat",
-            "page": 34
-          },
-          {
-            "text": "sibutramine",
-            "page": 34
-          },
-          {
-            "text": "phenylpropanolamine",
-            "page": 34
-          },
-          {
-            "text": "mazindol",
-            "page": 34
-          },
-          {
-            "text": "phentermine",
-            "page": 34
-          },
-          {
-            "text": "lorcaserin",
-            "page": 34
-          },
-          {
-            "text": "naltrexone/bupropion",
-            "page": 34
-          },
-          {
-            "text": "similar other body weight loss medications including over-the-counter OTC medications",
-            "page": 34
-          },
-          {
-            "text": "within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
-            "page": 34
-          }
-        ]
-      }
-    },
-    {
-      "nn": "26",
-      "why": "reading a failed check: quote 1 absent on page 34 and the next page",
-      "a_index": 48,
-      "b_index": 34,
-      "a": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study investigating [NAME]?\")",
-        "label": "Previously in a [NAME] study",
-        "topic": "paperwork",
-        "quotes": [
-          {
-            "text": "Havepreviouslycompletedorwithdrawnfromthisstudyoranyotherstudy\ninvestigating[NAME]",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study investigating the study drug?\")",
-        "label": "Previously in this study",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Have previously completed or withdrawn from this study or any other study investigating",
-            "page": 34
-          }
-        ]
-      }
-    },
-    {
-      "nn": "27",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 29,
-      "a": null,
-      "b": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever used any injectable diabetes therapy, other than insulin for gestational diabetes or short-term use of 14 days or less for an acute illness, hospitalisation or elective surgery?\")",
-        "label": "Ever used injectable diabetes therapy",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Have a history of use of any injectable therapy for T2DM treatment except for the use of insulin for treatment of gestational diabetes, or short-term use (≤14 days) for acute conditions such as acute illness, hospitalization, or elective surgery",
-            "page": 34
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        29
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever used any injectable diabetes therapy, other than insulin for gestational diabetes or short-term use of 14 days or less for an acute illness, hospitalisation or elective surgery?\")",
+          "label": "Ever used injectable diabetes therapy",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Have a history of use of any injectable therapy for T2DM treatment except for the use of insulin for treatment of gestational diabetes, or short-term use (≤14 days) for acute conditions such as acute illness, hospitalization, or elective surgery",
+              "page": 34
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -107,28 +107,78 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 30: "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation"
+p. 31: "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment)."
+p. 31: "An isolated increase in bilirubin in patients with known Gilbert’s syndrome is not a reason for exclusion."
 
 READING 1
-{
-  "item": "8",
+1. {
+  "item": "11",
   "side": "refuse",
-  "expr": "ask(\"Are you planned to have coronary revascularization or heart valve repair or replacement after randomisation?\")",
-  "label": "Planned heart procedure",
-  "topic": "heart",
+  "expr": "ast_x_upper_limit > 3",
+  "label": "AST over 3 times normal",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
-      "page": 30
+      "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
+      "page": 31
+    }
+  ]
+}
+
+2. {
+  "item": "11",
+  "side": "refuse",
+  "expr": "alt_x_upper_limit > 3",
+  "label": "ALT over 3 times normal",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
+      "page": 31
+    }
+  ]
+}
+
+3. {
+  "item": "11",
+  "side": "refuse",
+  "expr": "bilirubin_x_upper_limit > 2 and not (ask(\"Have you been told you have Gilbert's syndrome?\") and ask(\"Is your bilirubin increase isolated?\"))",
+  "label": "Bilirubin over 2 times normal",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
+      "page": 31
+    },
+    {
+      "text": "An isolated increase in bilirubin in patients with known Gilbert’s syndrome is not a reason for exclusion.",
+      "page": 31
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "11",
+  "side": "refuse",
+  "expr": "ast_x_upper_limit > 3 or alt_x_upper_limit > 3 or (bilirubin_x_upper_limit > 2 and not ask(\"Do you have known Gilbert's syndrome with an isolated increase in bilirubin?\"))",
+  "label": "High liver enzymes or bilirubin",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
+      "page": 31
+    },
+    {
+      "text": "An isolated increase in bilirubin in patients with known Gilbert’s syndrome is not a reason for exclusion.",
+      "page": 31
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

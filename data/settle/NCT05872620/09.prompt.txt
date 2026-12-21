@@ -107,41 +107,46 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 47: "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema"
-p. 47: "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema (for example, laser photocoagulation or intravitreal injections of anti-vascular endothelial growth factor inhibitors)."
+p. 50: "0E4 0=BF4A43 PH4BQ C> 0=H >5 C74 BD82834-A4;0C43 1470E8>AB >= C74 PSuicidal B470E8>AQ"
+p. 50: "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3."
 
 READING 1
-{
-  "item": "11",
+1. {
+  "item": "31",
   "side": "refuse",
-  "expr": "ask(\"Are you receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
-  "label": "Eye treatment for diabetes",
-  "topic": "diabetes",
+  "expr": "ask(\"In the past month, did you answer yes to any part of the Suicidal Behavior section of the C-SSRS?\")",
+  "label": "Recent suicidal behaviour",
+  "topic": "mind",
   "quotes": [
     {
-      "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema (for example, laser photocoagulation or intravitreal injections of anti-vascular endothelial growth factor inhibitors).",
-      "page": 47
+      "text": "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
+      "page": 50
     }
   ]
 }
 
 READING 2
-{
-  "item": "11",
+1. {
+  "item": "31b",
   "side": "refuse",
-  "expr": "diabetic_eye_disease and ask(\"Are you currently receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
-  "label": "Treated diabetic eye disease",
-  "topic": "diabetes",
+  "expr": "ask(\"Have you answered yes to any suicide-related behavior on the Suicidal Behavior portion of the C-SSRS within the past month?\")",
+  "label": "Recent suicidal behavior on C-SSRS",
+  "topic": "mind",
   "quotes": [
     {
-      "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema",
-      "page": 47
+      "text": "0E4 0=BF4A43 PH4BQ C> 0=H >5 C74 BD82834-A4;0C43 1470E8>AB >= C74 PSuicidal B470E8>AQ",
+      "page": 50
+    },
+    {
+      "text": "portion of the C-SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
+      "page": 50
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

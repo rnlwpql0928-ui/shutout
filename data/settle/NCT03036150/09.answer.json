@@ -1,1 +1,18 @@
-{"why":"The exclusion also covers ALT above 3× ULN and total bilirubin above 2× ULN, not AST alone.","rule":{"item":"11","side":"refuse","expr":"ast_x_upper_limit > 3 or alt_x_upper_limit > 3 or bilirubin_x_upper_limit > 2","label":"AST, ALT, or bilirubin elevation","topic":"liver","quotes":[{"text":"Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).","page":31}]}}
+{
+  "why": "The rule covers only women of child-bearing potential, and avoiding refusal requires both the full-period contraception promise and investigator-judged reliability.",
+  "rules": [
+    {
+      "item": "13",
+      "side": "refuse",
+      "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not (promise(\"Use a medically accepted method of contraception from the time of signing the informed consent throughout the study and for 4 weeks thereafter\") and judge(\"Is the contraception method considered reliable in the judgment of the investigator?\"))",
+      "label": "Unwilling to use reliable contraception",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Women of child-bearing potential (i.e., those who are not chemically or surgically sterilised or who are not post-menopausal) who are not willing to use a medically accepted method of contraception that is considered reliable in the judgment of the investigator, from the time of signing the informed consent throughout the study and 4 weeks thereafter",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}

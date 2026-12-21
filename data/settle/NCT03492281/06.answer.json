@@ -1,16 +1,1 @@
-{
-  "why": "The exclusion \"Is pregnant\" sends pregnant people home, and the fact pregnant captures it exactly.",
-  "rule": {
-    "item": "13",
-    "side": "refuse",
-    "expr": "pregnant",
-    "label": "Pregnant",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Is pregnant",
-        "page": 47
-      }
-    ]
-  }
-}
+{"why":"Reading 1 is correct: the words refuse concurrent or recent malignancy with stated exceptions, while Reading 2 wrongly requires a lifetime non-skin cancer history.","rules":[{"item":"14","side":"refuse","expr":"ask(\"Do you have a concurrent malignancy or a history of any malignancy within 5 years prior to signing informed consent?\") and not ask(\"Was it adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer?\")","label":"Concurrent or recent malignancy","topic":"cancer","quotes":[{"text":"Has a concurrent malignancy or history of any malignancy within 5 years prior to signing informed consent, except for adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer.","page":47}]}]}

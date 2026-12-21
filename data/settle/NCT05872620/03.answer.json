@@ -1,1 +1,20 @@
-{"why":"Reading 2 identifies a real exclusion but omits current pregnancy and breastfeeding and the female-only condition.","rule":{"item":"6","side":"refuse","expr":"not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or ask(\"Do you intend to breastfeed?\"))","label":"Female pregnancy and breastfeeding exclusions","topic":"pregnancy","quotes":[{"text":"Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.","page":46}]}}
+```json
+{
+  "why": "Combine the alternatives from item 9 into a single exclusion rule with or.",
+  "rules": [
+    {
+      "item": "9",
+      "side": "refuse",
+      "expr": "likely_type1_diabetes or ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\") or (diabetes and ask(\"Do you have any type of diabetes other than type 2 diabetes?\"))",
+      "label": "T1D, ketoacidosis, or other diabetes",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
+          "page": 47
+        }
+      ]
+    }
+  ]
+}
+```

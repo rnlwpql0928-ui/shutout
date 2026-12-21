@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 39: "Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug."
@@ -117,7 +118,7 @@ p. 40: "≥ 10 mg/week in subjects who are intolerant of MTX at doses ≥ 15 mg/
 p. 40: "A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide."
 
 READING 1
-{
+1. {
   "item": "3",
   "side": "admit",
   "expr": "takes(\"methotrexate\",\"sulfasalazine\",\"leflunomide\",\"hydroxychloroquine\",\"chloroquine\") and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks before the first dose?\") and ask(\"Have you failed at least one of methotrexate, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Are you taking no more than two background csDMARDs and within the allowed dose limits?\")",
@@ -140,7 +141,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "3",
   "side": "admit",
   "expr": "(takes(\"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") or (on_immune_suppressant and ask(\"Are you taking MTX?\"))) and not (takes(\"leflunomide\") and on_immune_suppressant and ask(\"Are you taking MTX?\")) and ask(\"Have you been receiving allowed csDMARD therapy for at least 3 months, on a stable allowed dose of up to two csDMARDs for at least 4 weeks?\") and ask(\"Have you failed treatment with MTX, sulfasalazine, or leflunomide?\")",
@@ -174,6 +175,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

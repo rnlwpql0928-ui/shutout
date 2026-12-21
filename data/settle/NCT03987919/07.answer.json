@@ -1,1 +1,20 @@
-{"open":"The lone fragment “diabeticmaculopathy” states no eligibility condition, so Reading 2’s refusal rule is unsupported."}
+```json
+{
+  "why": "The criterion is narrower than the heart_failure fact, so heart_failure must be combined with ask using the text's specific functional classification wording.",
+  "rules": [
+    {
+      "item": "16",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Have you ever had New York Heart Association Functional Classification IV congestive heart failure?\")",
+      "label": "Severe class IV heart failure",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "HaveahistoryofNewYorkHeartAssociationFunctionalClassificationIVCHF",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

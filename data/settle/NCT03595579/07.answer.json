@@ -1,1 +1,32 @@
-{"why":"Reading 1 has the correct refusal direction and covers the full prohibited-product scope and special T3, MAOI, and lithium requirements that Reading 2 omits.","rule":{"item":"13","side":"refuse","expr":"on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you taken any prohibited medication, supplement, or herbal product (including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, antidepressant augmentation agent, T3 not for a thyroid condition, MAOI, or lithium) within the required washout period prior to Visit 2?\")","label":"Recent prohibited psychiatric or herbal drugs","topic":"other_drugs","quotes":[{"text":"13. Having received any prohibited medications, supplements or herbal products","page":23},{"text":"including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.","page":23},{"text":"Lithium must be tapered and followed by a 1-week washout.","page":23}]}}
+```json
+{
+  "why": "Item 18 is a single exclusion criterion with alternative conditions that must be combined into one refuse rule with 'or', using stroke_ever for stroke, judge for the investigator-assessed metabolic disorders, and ask for facts not in the database.",
+  "rules": [
+    {
+      "item": "18",
+      "side": "refuse",
+      "expr": "ask(\"Do you have a history of seizure disorder?\") or ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\") or stroke_ever or ask(\"Do you have another condition that increases the risk of seizure, such as significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, or neuroleptic malignant syndrome/serotonin syndrome?\") or judge(\"Has clinically significant, as deemed by the investigator, metabolic disorders that increase the risk of seizure (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia)\")",
+      "label": "History or risk of seizures",
+      "topic": "other_illness",
+      "quotes": [
+        {
+          "text": "History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure",
+          "page": 23
+        },
+        {
+          "text": "as stroke,",
+          "page": 24
+        },
+        {
+          "text": "significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome,",
+          "page": 24
+        },
+        {
+          "text": "or clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
+          "page": 24
+        }
+      ]
+    }
+  ]
+}
+```

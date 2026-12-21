@@ -107,46 +107,72 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 47: "or has a resting heart rate (by pulse) > 100 beats per minute."
-p. 47: "100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute."
-p. 47: "180 mmHg"
+p. 47: "Has a history of cerebral vascular accident, transient ischemic attack,"
+p. 47: "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit."
+p. 47: "unstable angina, myocardial infarction, coronary artery interventions (e.g., coronary artery bypass grafting"
+p. 47: "within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit."
+p. 47: "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions"
+p. 47: "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit."
 
 READING 1
-{
-  "item": "15",
+1. {
+  "item": "19",
   "side": "refuse",
-  "expr": "systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100",
-  "label": "Blood pressure or pulse too high",
-  "topic": "blood_pressure",
+  "expr": "ask(\"Have you had a stroke, transient ischemic attack, unstable angina, heart attack, coronary intervention, or neurovascular intervention within 6 months before Screening?\")",
+  "label": "Recent heart or brain event",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
+      "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions",
       "page": 47
     },
     {
-      "text": "180 mmHg",
+      "text": "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.",
       "page": 47
     }
   ]
 }
 
 READING 2
-{
-  "item": "15a",
+1. {
+  "item": "19a",
   "side": "refuse",
-  "expr": "resting_pulse > 100",
-  "label": "Resting heart rate over 100",
-  "topic": "heart",
+  "expr": "(stroke_ever and (ask(\"Was your stroke within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your stroke for at least 3 months?\"))) or (ask(\"Have you had a transient ischemic attack (TIA) or neurovascular intervention such as carotid artery stenting?\") and (ask(\"Was your TIA or neurovascular intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
+  "label": "Recent stroke or brain artery procedure",
+  "topic": "stroke",
   "quotes": [
     {
-      "text": "or has a resting heart rate (by pulse) > 100 beats per minute.",
+      "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
+      "page": 47
+    },
+    {
+      "text": "neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
       "page": 47
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "19b",
+  "side": "refuse",
+  "expr": "(heart_attack_ever and (ask(\"Was your heart attack within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your heart attack for at least 3 months?\"))) or (angina and ask(\"Have you had unstable angina?\") and (ask(\"Was your unstable angina within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for your unstable angina for at least 3 months?\"))) or (ask(\"Have you had a coronary artery intervention such as coronary artery bypass grafting?\") and (ask(\"Was your coronary artery intervention within the past 6 months?\") or not ask(\"Have you been on stable medical therapy for this condition for at least 3 months?\")))",
+  "label": "Recent heart attack or heart procedure",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "unstable angina, myocardial infarction, coronary artery interventions (e.g., coronary artery bypass grafting",
+      "page": 47
+    },
+    {
+      "text": "within 6 months prior to the Screening Visit.  Patients with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+      "page": 47
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

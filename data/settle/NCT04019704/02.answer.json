@@ -1,1 +1,67 @@
-{"why":"Reading 1 follows the conditional rule and treats surgical sterility or being at least 2 years post-menopausal as a pregnancy-test waiver only, while Reading 2 omits binding restrictions.","rule":{"item":"7","side":"admit","expr":"not ask(\"Are you female of childbearing potential?\") or (not pregnant and not breastfeeding and (ask(\"Are you surgically sterile or at least 2 years post-menopausal?\") or ask(\"Did you have a negative urine pregnancy test at Visit 1 and Visit 2?\")) and promise(\"I will practice at least two adequate methods of birth control, or long-term abstinence consistent with my preferred and usual lifestyle, and I do not plan to become pregnant during the study\") and promise(\"If I use a hormonal contraceptive or intrauterine device, I have used it for at least 1 month before Screening and will follow its package insert instructions, including additional protection at times when hormonal contraceptive doses might be missed\"))","label":"Birth control and pregnancy rules","topic":"pregnancy","quotes":[{"text":"If female and of childbearing potential, has a negative urine pregnancy test result at Visit 1 and Visit 2, is practicing at least two adequate methods of birth control (i.e., oral or parenteral contraceptives, intrauterine device, condoms, spermicides), and is not currently pregnant or breastfeeding nor plans to become pregnant during the course of the study.","page":6},{"text":"Long-term abstinence is acceptable when it is in line with the subjects preferred and usual lifestyle.","page":6},{"text":"Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.","page":6},{"text":"Female subjects may be enrolled without a negative urine pregnancy test if they are surgically sterile or at least 2 years post-menopausal.","page":7}]}}
+```json
+{
+  "why": "Past use of contraception is an eligibility fact that must be asked rather than promised, and the criteria apply to females of childbearing potential with sterile or post-menopausal women exempt from the pregnancy test.",
+  "rules": [
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "pregnant",
+      "label": "Currently pregnant",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "is not currently pregnant",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "breastfeeding",
+      "label": "Currently breastfeeding",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "is not currently pregnant or breastfeeding",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "item": "7",
+      "side": "admit",
+      "expr": "male or (past_menopause and ask(\"Have you been post-menopausal for at least 2 years?\")) or ask(\"Are you surgically sterile?\") or (ask(\"Do you have a negative urine pregnancy test result at Visit 1 and Visit 2?\") and promise(\"Practice at least two adequate methods of birth control (or long-term abstinence in line with preferred and usual lifestyle) and not plan to become pregnant during the study\"))",
+      "label": "Negative pregnancy test and birth control",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "If female and of childbearing potential, has a negative urine pregnancy test result at Visit 1 and Visit 2, is practicing at least two adequate methods of birth control (i.e., oral or parenteral contraceptives, intrauterine device, condoms, spermicides), and is not currently pregnant or breastfeeding nor plans to become pregnant during the course of the study.",
+          "page": 6
+        },
+        {
+          "text": "Long-term abstinence is acceptable when it is in line with the subjects preferred and usual lifestyle.",
+          "page": 6
+        },
+        {
+          "text": "Female subjects may be enrolled without a negative urine pregnancy test if they are surgically sterile or at least 2 years post-menopausal.",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "item": "7b",
+      "side": "admit",
+      "expr": "male or not ask(\"Are you using a hormonal contraceptive or intrauterine device?\") or (ask(\"Have you been using your hormonal contraceptive or intrauterine device for at least 1 month before Screening?\") and promise(\"Follow the hormonal contraceptive or intrauterine device package insert instructions, including additional protection at times when doses might be missed\"))",
+      "label": "Hormonal birth control for 1+ month",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.",
+          "page": 6
+        }
+      ]
+    }
+  ]
+}
+```

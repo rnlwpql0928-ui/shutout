@@ -107,13 +107,22 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 48: "including congestive HF New"
 p. 48: "York Heart Association IV"
+p. 48: "any diseases with evidence of malabsorption"
+p. 48: "severe anemia"
+p. 48: "Severe disease or short life expectancy making implementation of the protocol or"
+p. 48: "interpretation of the study results difficult (CV disease"
+p. 48: "respiratory, hepatic, neurological"
+p. 48: "psychiatric"
+p. 48: "other major systemic disease"
+p. 48: "Severe disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult (CV disease [including congestive HF New York Heart Association IV], respiratory, hepatic, neurological [including stroke in 3 months prior to Screening], psychiatric, or active malignant tumor [except for non-melanoma skin cancers, which are not exclusionary] or other major systemic disease [including any diseases with evidence of malabsorption or severe anemia])"
 
 READING 1
-{
+1. {
   "item": "E 18",
   "side": "refuse",
   "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association class IV?\")",
@@ -131,9 +140,79 @@ READING 1
   ]
 }
 
-READING 2
-the other reader found no such rule
+2. {
+  "item": "E 18",
+  "side": "refuse",
+  "expr": "ask(\"Do you have any disease with evidence of malabsorption?\")",
+  "label": "Disease with malabsorption",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "any diseases with evidence of malabsorption",
+      "page": 48
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+3. {
+  "item": "E 18",
+  "side": "refuse",
+  "expr": "vague(\"severe anemia\")",
+  "label": "Severe anemia",
+  "topic": "blood",
+  "quotes": [
+    {
+      "text": "severe anemia",
+      "page": 48
+    }
+  ]
+}
+
+4. {
+  "item": "E 18",
+  "side": "refuse",
+  "expr": "judge(\"Severe cardiovascular, respiratory, hepatic, neurological, psychiatric, or other major systemic disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult\")",
+  "label": "Severe illness or short life expectancy",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Severe disease or short life expectancy making implementation of the protocol or",
+      "page": 48
+    },
+    {
+      "text": "interpretation of the study results difficult (CV disease",
+      "page": 48
+    },
+    {
+      "text": "respiratory, hepatic, neurological",
+      "page": 48
+    },
+    {
+      "text": "psychiatric",
+      "page": 48
+    },
+    {
+      "text": "other major systemic disease",
+      "page": 48
+    }
+  ]
+}
+
+READING 2
+1. {
+  "item": "E 18",
+  "side": "refuse",
+  "expr": "judge(\"In the investigator's opinion, does the patient have a severe disease or short life expectancy that would make carrying out the protocol or interpreting the study results difficult?\")",
+  "label": "Severe disease, short life",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Severe disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult (CV disease [including congestive HF New York Heart Association IV], respiratory, hepatic, neurological [including stroke in 3 months prior to Screening], psychiatric, or active malignant tumor [except for non-melanoma skin cancers, which are not exclusionary] or other major systemic disease [including any diseases with evidence of malabsorption or severe anemia])",
+      "page": 48
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

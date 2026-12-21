@@ -1,1 +1,20 @@
-{"why":"READING 2 identifies a real exclusion because pregnancy prevents the required negative serum pregnancy test before entry.","rule":{"item":"5b","side":"refuse","expr":"pregnant","label":"Currently pregnant","topic":"pregnancy","quotes":[{"text":"women in this category must test negative in pregnancy test prior to study entry","page":35},{"text":"test negative for pregnancy at Visit 1 based on a serum pregnancy test,","page":35}]}}
+```json
+{
+  "why": "Being capable of and providing informed consent along with protocol compliance is an agreement captured by promise, making the separate ask question redundant.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "admit",
+      "expr": "promise(\"Give signed informed consent and comply with the requirements and restrictions listed in the ICF and in this protocol\")",
+      "label": "Signed informed consent",
+      "topic": "agreement",
+      "quotes": [
+        {
+          "text": "Capable of giving signed informed consent as described in Appendix 1 which includes compliance with the requirements and restrictions listed in the ICF and in this protocol",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

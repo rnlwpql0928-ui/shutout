@@ -285,24 +285,6 @@
     },
     {
       "source": "a",
-      "a_index": 25,
-      "b_index": 25,
-      "rule": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Have you had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
-        "label": "Recurrent or widespread shingles",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "recurrent or disseminated (even a single episode) herpes zoster,",
-            "page": 47
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 29,
       "b_index": 27,
       "rule": {
@@ -368,24 +350,6 @@
         "quotes": [
           {
             "text": "History of clinically significant (per Investigator's judgment) drug or alcohol abuse within the last 6 months.",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 34,
-      "b_index": 33,
-      "rule": {
-        "item": "15",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had a gastrointestinal perforation other than from appendicitis or penetrating injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"significantly increased risk for GI perforation\")",
-        "label": "Gut perforation or diverticulitis",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis, or significantly increased risk for GI perforation per investigator judgment.",
             "page": 48
           }
         ]
@@ -658,734 +622,854 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.868 of people",
-      "a_index": 1,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "rheumatoid_arthritis and ask(\"Have you had rheumatoid arthritis symptoms for at least 6 weeks and met the 2010 ACR/EULAR classification criteria?\")",
-        "label": "Rheumatoid arthritis meeting criteria",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Duration of symptoms consistent with RA for ≥ 6 weeks who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "ask(\"Have you had symptoms consistent with RA for 6 weeks or more?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for RA?\")",
-        "label": "RA symptoms and criteria",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Duration of symptoms consistent with RA for ≥ 6 weeks who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
-            "page": 44
-          }
-        ]
-      }
+      "a_index": [
+        1
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "rheumatoid_arthritis and ask(\"Have you had rheumatoid arthritis symptoms for at least 6 weeks and met the 2010 ACR/EULAR classification criteria?\")",
+          "label": "Rheumatoid arthritis meeting criteria",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Duration of symptoms consistent with RA for ≥ 6 weeks who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "ask(\"Have you had symptoms consistent with RA for 6 weeks or more?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for RA?\")",
+          "label": "RA symptoms and criteria",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Duration of symptoms consistent with RA for ≥ 6 weeks who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "reading b failed check: takes name 'methotrexate' is absent from the quotes; the verdicts differ for 0.983 of people",
-      "a_index": 2,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "not ask(\"Have you ever taken MTX?\") or (ask(\"Are you on MTX with no more than 3 weekly doses?\") and promise(\"complete a 4-week MTX washout before the first dose of study drug\"))",
-        "label": "Little or no prior MTX",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Naïve to MTX or, if already on MTX, have received no more than 3 weekly MTX doses with requirement to complete a 4-week MTX washout before the first dose of study drug.",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "not takes(\"methotrexate\") or ask(\"Have you received no more than 3 weekly MTX doses?\")",
-        "label": "Little prior MTX use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Naïve to MTX or, if already on MTX, have received no more than 3 weekly MTX doses",
-            "page": 44
-          }
-        ]
-      }
+      "a_index": [
+        2
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "not ask(\"Have you ever taken MTX?\") or (ask(\"Are you on MTX with no more than 3 weekly doses?\") and promise(\"complete a 4-week MTX washout before the first dose of study drug\"))",
+          "label": "Little or no prior MTX",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Naïve to MTX or, if already on MTX, have received no more than 3 weekly MTX doses with requirement to complete a 4-week MTX washout before the first dose of study drug.",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "not takes(\"methotrexate\") or ask(\"Have you received no more than 3 weekly MTX doses?\")",
+          "label": "Little prior MTX use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Naïve to MTX or, if already on MTX, have received no more than 3 weekly MTX doses",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "the two sides differ; the verdicts differ for 0.009 of people",
-      "a_index": 3,
-      "b_index": 3,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "takes(\"minocycline\", \"penicillamine\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"azathioprine\", \"cyclophosphamide\", \"tacrolimus\", \"cyclosporine\", \"mycophenolate\") or ask(\"Have you taken any of these csDMARDs, gold formulations, or another non-MTX csDMARD within 4 weeks or 5 half-lives before the first dose of study drug?\")",
-        "label": "Recent non-MTX arthritis drug use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below or should be at least five times the mean terminal elimination half-life of a drug:",
-            "page": 44
-          },
-          {
-            "text": "≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;",
-            "page": 45
-          }
-        ]
-      },
-      "b": {
-        "item": "4",
-        "side": "admit",
-        "expr": "ask(\"Have you completed the required washout since any prior csDMARD other than MTX?\")",
-        "label": "csDMARD washout completed",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below",
-            "page": 44
-          }
-        ]
-      }
+      "why": "the two sides differ; the verdicts differ for 0.009 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        3,
+        4
+      ],
+      "b_index": [
+        3
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "takes(\"minocycline\", \"penicillamine\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"azathioprine\", \"cyclophosphamide\", \"tacrolimus\", \"cyclosporine\", \"mycophenolate\") or ask(\"Have you taken any of these csDMARDs, gold formulations, or another non-MTX csDMARD within 4 weeks or 5 half-lives before the first dose of study drug?\")",
+          "label": "Recent non-MTX arthritis drug use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below or should be at least five times the mean terminal elimination half-life of a drug:",
+              "page": 44
+            },
+            {
+              "text": "≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;",
+              "page": 45
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "(takes(\"leflunomide\") or ask(\"Have you taken leflunomide within 8 weeks or 5 half-lives before the first dose of study drug?\")) and not ask(\"Have you completed a leflunomide elimination procedure with colestyramine or activated charcoal?\")",
+          "label": "Recent leflunomide without washout",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below or should be at least five times the mean terminal elimination half-life of a drug:",
+              "page": 44
+            },
+            {
+              "text": "≥ 8 weeks prior to first dose of study drug for leflunomide if no elimination procedures was followed, or adhere to an elimination procedure (i.e., 11 days with colestyramine, or 30 days washout with activated charcoal or as per local label).",
+              "page": 45
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4",
+          "side": "admit",
+          "expr": "ask(\"Have you completed the required washout since any prior csDMARD other than MTX?\")",
+          "label": "csDMARD washout completed",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 4,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "(takes(\"leflunomide\") or ask(\"Have you taken leflunomide within 8 weeks or 5 half-lives before the first dose of study drug?\")) and not ask(\"Have you completed a leflunomide elimination procedure with colestyramine or activated charcoal?\")",
-        "label": "Recent leflunomide without washout",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below or should be at least five times the mean terminal elimination half-life of a drug:",
-            "page": 44
-          },
-          {
-            "text": "≥ 8 weeks prior to first dose of study drug for leflunomide if no elimination procedures was followed, or adhere to an elimination procedure (i.e., 11 days with colestyramine, or 30 days washout with activated charcoal or as per local label).",
-            "page": 45
-          }
-        ]
-      },
-      "b": null
+      "why": "the two sides differ",
+      "a_index": [
+        8
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "(on_steroid_pills and (ask(\"Is your oral corticosteroid dose above the equivalent of 10 mg/day of prednisone?\") or not ask(\"Has your oral corticosteroid dose been stable for at least 1 week before the first dose for a stable medical condition?\"))) or ((takes(\"acetaminophen\") or ask(\"Do you take NSAIDs or inhaled corticosteroids?\")) and not ask(\"Have your NSAIDs, acetaminophen, or inhaled corticosteroids been at a stable dose for at least 1 week before the first dose for a stable medical condition?\"))",
+          "label": "High steroid or unstable pain drug",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug.",
+              "page": 45
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "ask(\"If you take NSAIDs, acetaminophen, oral corticosteroids (prednisone 10 mg/day or less) or inhaled corticosteroids, has the dose been stable for at least 1 week?\")",
+          "label": "Stable allowed pain drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug.",
+              "page": 45
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the two sides differ",
-      "a_index": 8,
-      "b_index": 7,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "(on_steroid_pills and (ask(\"Is your oral corticosteroid dose above the equivalent of 10 mg/day of prednisone?\") or not ask(\"Has your oral corticosteroid dose been stable for at least 1 week before the first dose for a stable medical condition?\"))) or ((takes(\"acetaminophen\") or ask(\"Do you take NSAIDs or inhaled corticosteroids?\")) and not ask(\"Have your NSAIDs, acetaminophen, or inhaled corticosteroids been at a stable dose for at least 1 week before the first dose for a stable medical condition?\"))",
-        "label": "High steroid or unstable pain drug",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug.",
-            "page": 45
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "ask(\"If you take NSAIDs, acetaminophen, oral corticosteroids (prednisone 10 mg/day or less) or inhaled corticosteroids, has the dose been stable for at least 1 week?\")",
-        "label": "Stable allowed pain drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Stable dose of non-steroidal anti-inflammatory drugs (NSAIDs), acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg/day), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 1 week prior to the first dose of study drug.",
-            "page": 45
-          }
-        ]
-      }
+      "why": "the two sides differ; the verdicts differ for 0.945 of people",
+      "a_index": [
+        9
+      ],
+      "b_index": [
+        8
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "on_opioid and ask(\"Have you taken any high-potency opiates within 1 week before the first dose of study drug?\")",
+          "label": "Recent strong opioid painkiller use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued all high-potency opiates prior at least 1 week to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
+              "page": 45
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "admit",
+          "expr": "ask(\"Have you stopped all high-potency opiates at least 1 week before the first dose?\")",
+          "label": "Stopped strong opiates",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued all high-potency opiates prior at least 1 week to the first dose of study drug",
+              "page": 45
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the two sides differ; the verdicts differ for 0.945 of people",
-      "a_index": 9,
-      "b_index": 8,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "on_opioid and ask(\"Have you taken any high-potency opiates within 1 week before the first dose of study drug?\")",
-        "label": "Recent strong opioid painkiller use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued all high-potency opiates prior at least 1 week to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
-            "page": 45
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "admit",
-        "expr": "ask(\"Have you stopped all high-potency opiates at least 1 week before the first dose?\")",
-        "label": "Stopped strong opiates",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued all high-potency opiates prior at least 1 week to the first dose of study drug",
-            "page": 45
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.000 of people",
+      "a_index": [
+        15
+      ],
+      "b_index": [
+        14
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "takes(\"tofacitinib\", \"baricitinib\", \"filgotinib\") or ask(\"Have you ever taken any JAK inhibitor?\")",
+          "label": "Ever took a JAK inhibitor",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+              "page": 46
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E2",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever taken a JAK inhibitor such as tofacitinib, baricitinib or filgotinib?\")",
+          "label": "Prior JAK inhibitor",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+              "page": 46
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "the verdicts differ for 0.000 of people",
-      "a_index": 15,
-      "b_index": 14,
-      "a": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "takes(\"tofacitinib\", \"baricitinib\", \"filgotinib\") or ask(\"Have you ever taken any JAK inhibitor?\")",
-        "label": "Ever took a JAK inhibitor",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
-            "page": 46
-          }
-        ]
-      },
-      "b": {
-        "item": "E2",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever taken a JAK inhibitor such as tofacitinib, baricitinib or filgotinib?\")",
-        "label": "Prior JAK inhibitor",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
-            "page": 46
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.503 of people; reading b only: 2 rules no pair used",
+      "a_index": [
+        21
+      ],
+      "b_index": [
+        20,
+        21,
+        22
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "not male and (pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for about 180 days after the last dose of study drug?\"))",
+          "label": "Pregnant, breastfeeding, or planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E7a",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "E7b",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "E7c",
+          "side": "refuse",
+          "expr": "ask(\"Are you considering becoming pregnant during the study or within about 180 days after the last dose?\")",
+          "label": "Plans pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "the verdicts differ for 0.503 of people",
-      "a_index": 21,
-      "b_index": 20,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "not male and (pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for about 180 days after the last dose of study drug?\"))",
-        "label": "Pregnant, breastfeeding, or planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "E7a",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.008 of people; reading a only: 2 rules no pair used; reading b only: the other reader found no such rule",
+      "a_index": [
+        23,
+        24,
+        28
+      ],
+      "b_index": [
+        24,
+        26
+      ],
+      "a": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with detectable HBV DNA by PCR?\")",
+          "label": "Active hepatitis B infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "hepatitis B virus (HBV)",
+              "page": 47
+            },
+            {
+              "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "hepatitis_c_now",
+          "label": "Active hepatitis C infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "hepatitis C virus (HCV)",
+              "page": 47
+            },
+            {
+              "text": "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab).",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Do you have another active or recurrent viral infection?\") and judge(\"based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study\")",
+          "label": "Other unsuitable viral infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study,",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E9a",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now",
+          "label": "Active hepatitis B or C",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV)",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "E9c",
+          "side": "refuse",
+          "expr": "judge(\"Does an active or recurrent viral infection, based on the Investigator's clinical assessment, make the person an unsuitable candidate?\")",
+          "label": "Viral infection unsuitable",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 21,
-      "a": null,
-      "b": {
-        "item": "E7b",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "reading a only: 2 rules no pair used",
+      "a_index": [
+        25,
+        26,
+        27
+      ],
+      "b_index": [
+        25
+      ],
+      "a": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Have you had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
+          "label": "Recurrent or widespread shingles",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "recurrent or disseminated (even a single episode) herpes zoster,",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had disseminated herpes simplex infection?\")",
+          "label": "Widespread herpes simplex infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "disseminated (even a single episode) herpes simplex,",
+              "page": 47
+            }
+          ]
+        },
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a known history of HIV?\")",
+          "label": "History of HIV",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "known history of human immunodeficiency virus (HIV).",
+              "page": 47
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E9b",
+          "side": "refuse",
+          "expr": "ask(\"Have you had recurrent or disseminated herpes zoster, disseminated herpes simplex, or a known history of HIV?\")",
+          "label": "Herpes zoster, simplex or HIV",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "recurrent or disseminated (even a single episode) herpes zoster, disseminated (even a single episode) herpes simplex, or known history of human immunodeficiency virus (HIV).",
+              "page": 47
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 22,
-      "a": null,
-      "b": {
-        "item": "E7c",
-        "side": "refuse",
-        "expr": "ask(\"Are you considering becoming pregnant during the study or within about 180 days after the last dose?\")",
-        "label": "Plans pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breastfeeding or considering becoming pregnant during the study or for approximately 180 days after the last dose of study drug.",
-            "page": 47
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.033 of people",
+      "a_index": [
+        32
+      ],
+      "b_index": [
+        30
+      ],
+      "a": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "(cancer_other_than_skin_ever and (male or not ask(\"Was your only cancer localized carcinoma in situ of the cervix?\"))) or (cancer_ever and not cancer_other_than_skin_ever and ask(\"Have you had non-melanoma skin cancer that was not successfully treated?\"))",
+          "label": "History of cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "History of any malignancy except for successfully treated NMSC or localized carcinoma in situ of the cervix.",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E13",
+          "side": "refuse",
+          "expr": "cancer_ever and not ask(\"Was your cancer successfully treated non-melanoma skin cancer or localized carcinoma in situ of the cervix?\")",
+          "label": "Past cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "History of any malignancy except for successfully treated NMSC or localized carcinoma in situ of the cervix.",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "the verdicts differ for 0.008 of people",
-      "a_index": 28,
-      "b_index": 24,
-      "a": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Do you have another active or recurrent viral infection?\") and judge(\"based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study\")",
-        "label": "Other unsuitable viral infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study,",
-            "page": 47
-          }
-        ]
-      },
-      "b": {
-        "item": "E9a",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now",
-        "label": "Active hepatitis B or C",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV)",
-            "page": 47
-          }
-        ]
-      }
+      "why": "reading b only: 2 rules no pair used",
+      "a_index": [
+        34
+      ],
+      "b_index": [
+        32,
+        33,
+        34
+      ],
+      "a": [
+        {
+          "item": "15",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had a gastrointestinal perforation other than from appendicitis or penetrating injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"significantly increased risk for GI perforation\")",
+          "label": "Gut perforation or diverticulitis",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis, or significantly increased risk for GI perforation per investigator judgment.",
+              "page": 48
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E15a",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a gastrointestinal perforation (other than from appendicitis or penetrating injury)?\")",
+          "label": "Gut perforation",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury)",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "item": "E15b",
+          "side": "refuse",
+          "expr": "ask(\"Have you had diverticulitis?\")",
+          "label": "Diverticulitis",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "diverticulitis, or significantly increased risk for GI perforation per investigator judgment.",
+              "page": 48
+            }
+          ]
+        },
+        {
+          "item": "E15c",
+          "side": "refuse",
+          "expr": "judge(\"Does the Investigator judge the person to have significantly increased risk for GI perforation?\")",
+          "label": "High gut perforation risk",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "significantly increased risk for GI perforation per investigator judgment.",
+              "page": 48
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "12",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 26,
-      "a": null,
-      "b": {
-        "item": "E9c",
-        "side": "refuse",
-        "expr": "judge(\"Does an active or recurrent viral infection, based on the Investigator's clinical assessment, make the person an unsuitable candidate?\")",
-        "label": "Viral infection unsuitable",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study",
-            "page": 47
-          }
-        ]
-      }
+      "why": "reading b failed check: 2.5 is absent from the quotes; the verdicts differ for 0.960 of people",
+      "a_index": [
+        43
+      ],
+      "b_index": [
+        43
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "ask(\"Is your total white blood cell count below 2,500/µL?\")",
+          "label": "Low white blood cell count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 48
+            },
+            {
+              "text": "Total white blood cell count (WBC) < 2,500/µL",
+              "page": 49
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E21d",
+          "side": "refuse",
+          "expr": "white_cells < 2.5",
+          "label": "White cells below 2,500",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Total white blood cell count (WBC) < 2,500/µL",
+              "page": 49
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "13",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 23,
-      "b_index": null,
-      "a": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with detectable HBV DNA by PCR?\")",
-        "label": "Active hepatitis B infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "hepatitis B virus (HBV)",
-            "page": 47
-          },
-          {
-            "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b failed check: 1.5 is absent from the quotes; the verdicts differ for 0.960 of people",
+      "a_index": [
+        44
+      ],
+      "b_index": [
+        44
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+          "label": "Low neutrophil count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 48
+            },
+            {
+              "text": "Absolute neutrophil count (ANC) < 1,500/µL",
+              "page": 49
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E21e",
+          "side": "refuse",
+          "expr": "neutrophils < 1.5",
+          "label": "Neutrophils below 1,500",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Absolute neutrophil count (ANC) < 1,500/µL",
+              "page": 49
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "14",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 24,
-      "b_index": null,
-      "a": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "hepatitis_c_now",
-        "label": "Active hepatitis C infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "hepatitis C virus (HCV)",
-            "page": 47
-          },
-          {
-            "text": "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab).",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b failed check: 100 is absent from the quotes; the verdicts differ for 0.960 of people",
+      "a_index": [
+        45
+      ],
+      "b_index": [
+        45
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
+          "label": "Low platelet count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 48
+            },
+            {
+              "text": "Platelet count < 100,000/µL",
+              "page": 49
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E21f",
+          "side": "refuse",
+          "expr": "platelets < 100",
+          "label": "Platelets below 100,000",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Platelet count < 100,000/µL",
+              "page": 49
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "15",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 26,
-      "b_index": null,
-      "a": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had disseminated herpes simplex infection?\")",
-        "label": "Widespread herpes simplex infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "disseminated (even a single episode) herpes simplex,",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b failed check: 0.8 is absent from the quotes; the verdicts differ for 0.960 of people",
+      "a_index": [
+        46
+      ],
+      "b_index": [
+        46
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+          "label": "Low lymphocyte count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 48
+            },
+            {
+              "text": "Absolute lymphocyte count < 800/µL",
+              "page": 49
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E21g",
+          "side": "refuse",
+          "expr": "lymphocytes < 0.8",
+          "label": "Lymphocytes below 800",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Absolute lymphocyte count < 800/µL",
+              "page": 49
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "16",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 27,
-      "b_index": null,
-      "a": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a known history of HIV?\")",
-        "label": "History of HIV",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "known history of human immunodeficiency virus (HIV).",
-            "page": 47
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "17",
-      "why": "the verdicts differ for 0.033 of people",
-      "a_index": 32,
-      "b_index": 30,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "(cancer_other_than_skin_ever and (male or not ask(\"Was your only cancer localized carcinoma in situ of the cervix?\"))) or (cancer_ever and not cancer_other_than_skin_ever and ask(\"Have you had non-melanoma skin cancer that was not successfully treated?\"))",
-        "label": "History of cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "History of any malignancy except for successfully treated NMSC or localized carcinoma in situ of the cervix.",
-            "page": 48
-          }
-        ]
-      },
-      "b": {
-        "item": "E13",
-        "side": "refuse",
-        "expr": "cancer_ever and not ask(\"Was your cancer successfully treated non-melanoma skin cancer or localized carcinoma in situ of the cervix?\")",
-        "label": "Past cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "History of any malignancy except for successfully treated NMSC or localized carcinoma in situ of the cervix.",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "18",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 32,
-      "a": null,
-      "b": {
-        "item": "E15a",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a gastrointestinal perforation (other than from appendicitis or penetrating injury)?\")",
-        "label": "Gut perforation",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury)",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "19",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 34,
-      "a": null,
-      "b": {
-        "item": "E15c",
-        "side": "refuse",
-        "expr": "judge(\"Does the Investigator judge the person to have significantly increased risk for GI perforation?\")",
-        "label": "High gut perforation risk",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "significantly increased risk for GI perforation per investigator judgment.",
-            "page": 48
-          }
-        ]
-      }
-    },
-    {
-      "nn": "20",
-      "why": "reading b failed check: 2.5 is absent from the quotes; the verdicts differ for 0.960 of people",
-      "a_index": 43,
-      "b_index": 43,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "ask(\"Is your total white blood cell count below 2,500/µL?\")",
-        "label": "Low white blood cell count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 48
-          },
-          {
-            "text": "Total white blood cell count (WBC) < 2,500/µL",
-            "page": 49
-          }
-        ]
-      },
-      "b": {
-        "item": "E21d",
-        "side": "refuse",
-        "expr": "white_cells < 2.5",
-        "label": "White cells below 2,500",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Total white blood cell count (WBC) < 2,500/µL",
-            "page": 49
-          }
-        ]
-      }
-    },
-    {
-      "nn": "21",
-      "why": "reading b failed check: 1.5 is absent from the quotes; the verdicts differ for 0.960 of people",
-      "a_index": 44,
-      "b_index": 44,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
-        "label": "Low neutrophil count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 48
-          },
-          {
-            "text": "Absolute neutrophil count (ANC) < 1,500/µL",
-            "page": 49
-          }
-        ]
-      },
-      "b": {
-        "item": "E21e",
-        "side": "refuse",
-        "expr": "neutrophils < 1.5",
-        "label": "Neutrophils below 1,500",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Absolute neutrophil count (ANC) < 1,500/µL",
-            "page": 49
-          }
-        ]
-      }
-    },
-    {
-      "nn": "22",
-      "why": "reading b failed check: 100 is absent from the quotes; the verdicts differ for 0.960 of people",
-      "a_index": 45,
-      "b_index": 45,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
-        "label": "Low platelet count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 48
-          },
-          {
-            "text": "Platelet count < 100,000/µL",
-            "page": 49
-          }
-        ]
-      },
-      "b": {
-        "item": "E21f",
-        "side": "refuse",
-        "expr": "platelets < 100",
-        "label": "Platelets below 100,000",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Platelet count < 100,000/µL",
-            "page": 49
-          }
-        ]
-      }
-    },
-    {
-      "nn": "23",
-      "why": "reading b failed check: 0.8 is absent from the quotes; the verdicts differ for 0.960 of people",
-      "a_index": 46,
-      "b_index": 46,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
-        "label": "Low lymphocyte count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 48
-          },
-          {
-            "text": "Absolute lymphocyte count < 800/µL",
-            "page": 49
-          }
-        ]
-      },
-      "b": {
-        "item": "E21g",
-        "side": "refuse",
-        "expr": "lymphocytes < 0.8",
-        "label": "Lymphocytes below 800",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Absolute lymphocyte count < 800/µL",
-            "page": 49
-          }
-        ]
-      }
-    },
-    {
-      "nn": "24",
-      "why": "the verdicts differ for 0.963 of people",
-      "a_index": 49,
-      "b_index": 49,
-      "a": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Was your stroke within the past 6 months?\")",
-        "label": "Stroke in past 6 months",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "History of any of the following cardiovascular conditions:",
-            "page": 49
-          },
-          {
-            "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
-            "page": 49
-          }
-        ]
-      },
-      "b": {
-        "item": "E22b",
-        "side": "refuse",
-        "expr": "(stroke_ever and ask(\"Was your stroke in the past 6 months?\")) or (heart_attack_ever and ask(\"Was your heart attack in the past 6 months?\")) or ask(\"Did you have coronary stenting in the past 6 months?\")",
-        "label": "Recent stroke, attack or stent",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
-            "page": 49
-          }
-        ]
-      }
-    },
-    {
-      "nn": "25",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 50,
-      "b_index": null,
-      "a": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")",
-        "label": "Heart attack in past 6 months",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "History of any of the following cardiovascular conditions:",
-            "page": 49
-          },
-          {
-            "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
-            "page": 49
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "26",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 51,
-      "b_index": null,
-      "a": {
-        "item": "22",
-        "side": "refuse",
-        "expr": "ask(\"Have you had coronary stenting within the past 6 months?\")",
-        "label": "Coronary stent in past 6 months",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "History of any of the following cardiovascular conditions:",
-            "page": 49
-          },
-          {
-            "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
-            "page": 49
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.963 of people; reading a only: 2 rules no pair used",
+      "a_index": [
+        49,
+        50,
+        51
+      ],
+      "b_index": [
+        49
+      ],
+      "a": [
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Was your stroke within the past 6 months?\")",
+          "label": "Stroke in past 6 months",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "History of any of the following cardiovascular conditions:",
+              "page": 49
+            },
+            {
+              "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+              "page": 49
+            }
+          ]
+        },
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")",
+          "label": "Heart attack in past 6 months",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "History of any of the following cardiovascular conditions:",
+              "page": 49
+            },
+            {
+              "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+              "page": 49
+            }
+          ]
+        },
+        {
+          "item": "22",
+          "side": "refuse",
+          "expr": "ask(\"Have you had coronary stenting within the past 6 months?\")",
+          "label": "Coronary stent in past 6 months",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "History of any of the following cardiovascular conditions:",
+              "page": 49
+            },
+            {
+              "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+              "page": 49
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "E22b",
+          "side": "refuse",
+          "expr": "(stroke_ever and ask(\"Was your stroke in the past 6 months?\")) or (heart_attack_ever and ask(\"Was your heart attack in the past 6 months?\")) or ask(\"Did you have coronary stenting in the past 6 months?\")",
+          "label": "Recent stroke, attack or stent",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting;",
+              "page": 49
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,1 +1,34 @@
-{"why":"The quoted exclusion is real, and “and/or” means refusal when either ALT or AST is at least 2.0 × ULN.","rule":{"item":"6b","side":"refuse","expr":"alt_x_upper_limit >= 2.0 or ast_x_upper_limit >= 2.0","label":"High liver enzymes","topic":"liver","quotes":[{"text":"Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≥2.0 × ULN at Week -5 (Visit S1).","page":41}]}}
+An exclusion criterion with multiple bulleted options forms a single refuse rule under Rule 6, rather than three separate rules. Reading 2 correctly combines them into one rule, but omits the explicit statin dose thresholds required by the text.
+
+```json
+{
+  "why": "A single exclusion criterion with multiple bulleted items is one refuse rule, and the specific allowed statin dose limits must be preserved.",
+  "rules": [
+    {
+      "item": "16",
+      "side": "refuse",
+      "expr": "ask(\"Do you plan to initiate or adjust the dose of a statin, other lipid-regulating drug or supplement, or PCSK9 inhibitor prior to screening or during the trial; or take a statin other than stable (at least 4 weeks prior to Week -5 [Visit S1]) rosuvastatin <5 mg, atorvastatin <10 mg, simvastatin <10 mg, lovastatin <20 mg, pravastatin <40 mg, fluvastatin <40 mg, or pitavastatin <2 mg daily; or take other lipid-regulating drugs or supplements not stable for at least 4 weeks prior to Week -5 [Visit S1]; or take a PCSK9 inhibitor not stable for at least 12 weeks prior to Week -5 [Visit S1]?\")",
+      "label": "Unstable or planned lipid medication",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Planned initiation or dose adjustments of these allowed drugs prior to screening and during the clinical trial (stable use of these drugs is permitted):",
+          "page": 42
+        },
+        {
+          "text": "Statins are allowed only at average daily doses of rosuvastatin <5 mg, atorvastatin <10 mg, simvastatin <10 mg, lovastatin <20 mg, pravastatin <40 mg, fluvastatin <40 mg, or pitavastatin <2 mg (must be stable at least 4 weeks prior to Week -5 [Visit S1]) ,",
+          "page": 42
+        },
+        {
+          "text": "Other lipid-regulating drugs or supplements must be stable at least 4 weeks prior to Week -5 [Visit S1]),",
+          "page": 42
+        },
+        {
+          "text": "PCSK9 inhibitors (must be stable at least 12 weeks prior to Week -5 [Visit S1]).",
+          "page": 42
+        }
+      ]
+    }
+  ]
+}
+```

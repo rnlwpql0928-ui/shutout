@@ -107,24 +107,61 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
+p. 35: "women in this category must test negative in pregnancy test prior to study entry"
+p. 35: "test negative for pregnancy at Visit 1 based on a serum pregnancy test,"
+p. 35: "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:"
+p. 35: "not be breastfeeding"
 p. 35: "Female participants not of childbearing potential may participate and include those who are:"
 p. 35: "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Mullerian agenesis; or"
 p. 35: "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥ 40 mIU/mL;"
 p. 35: "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea"
 p. 35: "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy (HRT)"
-p. 35: "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:"
 p. 35: "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection, and"
 p. 35: "Note: Contraceptive use by men or women should be consistent with local regulations regarding the methods of contraception for those participating in clinical studies."
 p. 35: "postmenopausal – defined as either:"
 p. 35: "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause, AND a follicle-stimulating hormone (FSH) ≥ 40 mIU/mL"
-p. 35: "women in this category must test negative in pregnancy test prior to study entry"
-p. 35: "test negative for pregnancy at Visit 1 based on a serum pregnancy test,"
-p. 35: "not be breastfeeding"
 
 READING 1
-{
+1. {
+  "item": "5b",
+  "side": "refuse",
+  "expr": "pregnant",
+  "label": "Currently pregnant",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "women in this category must test negative in pregnancy test prior to study entry",
+      "page": 35
+    },
+    {
+      "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test,",
+      "page": 35
+    }
+  ]
+}
+
+2. {
+  "item": "5b",
+  "side": "refuse",
+  "expr": "not male and breastfeeding and not ask(\"Are you surgically sterilized or at least 1 year past menopause?\")",
+  "label": "Currently breastfeeding",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:",
+      "page": 35
+    },
+    {
+      "text": "not be breastfeeding",
+      "page": 35
+    }
+  ]
+}
+
+3. {
   "item": "5b",
   "side": "admit",
   "expr": "male or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly such as Mullerian agenesis?\") or (past_menopause and ((age >= 40 and not ask(\"Are you on hormone therapy?\") and ask(\"Do you have an intact uterus, at least 1 year without periods without another medical cause, and an FSH of 40 mIU/mL or higher?\")) or (age >= 55 and not ask(\"Are you on hormone therapy?\") and ask(\"Have you had at least 12 months without periods naturally?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\")))) or not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, with at least 1 highly effective form, for the duration of the trial plus 30 days (2 months after the last injection), consistent with local regulations\")",
@@ -167,7 +204,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "5b",
   "side": "admit",
   "expr": "not male or ask(\"Are you infertile due to surgical sterilization or a congenital anomaly?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, and have you had no periods for at least 1 year without another cause?\") and ask(\"Is your FSH at least 40 mIU/mL?\") and not pregnant) or (age >= 55 and ask(\"Are you not on hormone therapy and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\")) or (ask(\"Are you of childbearing potential (not surgically sterilized and between menarche and 1 year postmenopausal)?\") and not pregnant and not breastfeeding and (not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, at least 1 highly effective, throughout the trial and for 2 months after the last injection\")))",
@@ -221,6 +258,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

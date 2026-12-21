@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 32: "Patients should receive background standard of care for HFrEF and be treated according to locally recognized guidelines with both drugs and devices, as appropriate.  Guideline-recommended medications should be used at recommended doses unless contraindicated or not tolerated.  Therapy should have been individually optimized and stable for ≥4 weeks (this does not apply to diuretics – see NB below) before visit 1 and include (unless contraindicated or not tolerated):"
@@ -119,7 +120,7 @@ p. 33: "if considered appropriate by the patient’s treating physician; a miner
 p. 33: "Each patient should, however, be treated with a diuretic regimen aimed at achieving optimal fluid/volume status for that individual."
 
 READING 1
-{
+1. {
   "item": "6",
   "side": "admit",
   "expr": "ask(\"Are you receiving background standard of care for HFrEF according to local guidelines with drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before Visit 1, not counting diuretics?\") and (on_ace_or_arb or takes(\"sacubitril/valsartan\") or ask(\"Is an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated for you or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated for you or not tolerated?\")) and (not ask(\"Did your treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated for you or not tolerated?\")) and on_diuretic and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
@@ -158,7 +159,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "6",
   "side": "admit",
   "expr": "judge(\"Is background HFrEF drug and device therapy guideline-recommended, individually optimized, and stable for at least 4 weeks before visit 1 (excluding diuretics), with a diuretic regimen aimed at optimal fluid status?\") and (on_ace_or_arb or takes(\"sacubitril\", \"valsartan\") or ask(\"Is an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated or not tolerated for you?\")) and (ask(\"Do you take a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated or not tolerated for you?\")) and (on_mineralocorticoid_blocker or not judge(\"Does the treating physician consider a mineralocorticoid receptor antagonist (MRA) appropriate?\") or ask(\"Is a mineralocorticoid receptor antagonist (MRA) contraindicated or not tolerated for you?\"))",
@@ -188,6 +189,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

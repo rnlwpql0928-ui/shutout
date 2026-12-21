@@ -1,1 +1,3 @@
-{"why":"The words exclude both pregnant and nursing women, not only those who are breastfeeding.","rule":{"item":"16","side":"refuse","expr":"pregnant or breastfeeding","label":"Pregnant or nursing women","topic":"pregnancy","quotes":[{"text":"Pregnant or nursing (lactating) women","page":33}]}}
+```json
+{"why": "Child-Pugh C hepatic insufficiency is not in the facts list, so it must be asked directly without restricting it to prior liver disease or cirrhosis facts.", "rules": [{"item": "18", "side": "refuse", "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")", "label": "Severe liver failure", "topic": "liver", "quotes": [{"text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*", "page": 33}]}]}
+```

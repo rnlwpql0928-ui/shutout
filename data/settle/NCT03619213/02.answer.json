@@ -1,1 +1,24 @@
-{"why":"Previous SGLT2 inhibitor intolerance is an exclusion, and ask is needed because no listed fact captures intolerance history.","rule":{"item":"5.2.1","side":"refuse","expr":"ask(\"Have you ever had an intolerance to an SGLT2 inhibitor?\")","label":"Intolerant to SGLT2 inhibitors","topic":"other_drugs","quotes":[{"text":"previous intolerance to an SGLT2 inhibitor.","page":32}]}}
+```json
+{
+  "why": "The two conditions are alternatives separated by 'or' within a single exclusion criterion, so they must be combined into one refuse rule.",
+  "rules": [
+    {
+      "item": "1",
+      "side": "refuse",
+      "expr": "on_sglt2 or ask(\"Did you take an SGLT2 inhibitor within 4 weeks before randomisation?\") or ask(\"Have you ever had intolerance to an SGLT2 inhibitor?\")",
+      "label": "SGLT2 inhibitor use or intolerance",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Receiving therapy with an SGLT2 inhibitor within 4 weeks prior to randomisation",
+          "page": 32
+        },
+        {
+          "text": "or previous intolerance to an SGLT2 inhibitor.",
+          "page": 32
+        }
+      ]
+    }
+  ]
+}
+```

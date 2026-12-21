@@ -1,20 +1,20 @@
+```json
 {
-  "why": "The words support refusal for chronic use of drugs that directly affect GI motility, which requires an ask because no listed fact captures it.",
-  "rule": {
-    "item": "15",
-    "side": "refuse",
-    "expr": "ask(\"Do you chronically take drugs that directly affect GI motility?\")",
-    "label": "Chronic drugs affecting GI motility",
-    "topic": "other_drugs",
-    "quotes": [
-      {
-        "text": "orchronicallytake",
-        "page": 39
-      },
-      {
-        "text": "drugsthatdirectlyaffectGImotility",
-        "page": 39
-      }
-    ]
-  }
+  "why": "The entry criterion specifies a severe subset of heart failure, so the general fact heart_failure is qualified with an ask clause.",
+  "rules": [
+    {
+      "item": "17",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Is your congestive heart failure New York Heart Association Class III or IV?\")",
+      "label": "Severe heart failure",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have New York Heart Association Functional Classification III and IV CHF",
+          "page": 39
+        }
+      ]
+    }
+  ]
 }
+```

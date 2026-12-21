@@ -1,1 +1,20 @@
-{"why":"“Whichever is older” requires both the 18-year floor and the local consent-age threshold, which Reading 2 omits.","rule":{"item":"6","side":"admit","expr":"age >= 18 and ask(\"Are you at least the acceptable age to give informed consent according to local regulations?\")","label":"Old enough to consent","topic":"age","quotes":[{"text":"Are18yearsoldorofanacceptableagetoprovideinformedconsentaccordingtolocalregulations,whicheverisolder","page":33}]}}
+```json
+{
+  "why": "Reading 1 is correct because 'whichever is older' requires participants to be both at least 18 and of legal consent age per local regulations, which necessitates an ask condition.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "admit",
+      "expr": "age >= 18 and ask(\"Are you at least the acceptable age to give informed consent according to local regulations?\")",
+      "label": "Too young",
+      "topic": "age",
+      "quotes": [
+        {
+          "text": "Are18yearsoldorofanacceptableagetoprovideinformedconsentaccordingtolocalregulations,whicheverisolder",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

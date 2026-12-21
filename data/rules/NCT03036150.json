@@ -83,24 +83,8 @@
     "id": "NCT03036150-06",
     "item": "1",
     "side": "refuse",
-    "expr": "ask(\"Do you have autosomal dominant or autosomal recessive polycystic kidney disease?\")",
-    "label": "Polycystic kidney disease",
-    "topic": "kidney",
-    "quotes": [
-      {
-        "text": "Autosomal dominant or autosomal recessive polycystic kidney disease",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03036150-07",
-    "item": "1",
-    "side": "refuse",
     "expr": "ask(\"Do you have autosomal dominant polycystic kidney disease?\") or ask(\"Do you have autosomal recessive polycystic kidney disease?\") or ask(\"Do you have lupus nephritis?\") or ask(\"Do you have ANCA-associated vasculitis?\")",
-    "label": "Listed kidney and autoimmune diseases",
+    "label": "Specified kidney and autoimmune diseases",
     "topic": "kidney",
     "quotes": [
       {
@@ -112,7 +96,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036150-08",
+    "id": "NCT03036150-07",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Do you have lupus nephritis?\")",
@@ -128,7 +112,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-09",
+    "id": "NCT03036150-08",
     "item": "1",
     "side": "refuse",
     "expr": "ask(\"Do you have ANCA-associated vasculitis?\")",
@@ -144,7 +128,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-10",
+    "id": "NCT03036150-09",
     "item": "2",
     "side": "refuse",
     "expr": "ask(\"Have you received cytotoxic therapy, immunosuppressive therapy, or other immunotherapy for primary or secondary kidney disease within the last 6 months?\")",
@@ -160,7 +144,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-11",
+    "id": "NCT03036150-10",
     "item": "3",
     "side": "refuse",
     "expr": "ask(\"Have you ever had an organ transplant?\")",
@@ -176,7 +160,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-12",
+    "id": "NCT03036150-11",
     "item": "4",
     "side": "refuse",
     "expr": "on_sglt2 or ask(\"Have you taken an SGLT2 inhibitor within the last 8 weeks?\")",
@@ -192,7 +176,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-13",
+    "id": "NCT03036150-12",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you ever been unable to tolerate an SGLT2 inhibitor?\")",
@@ -208,7 +192,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-14",
+    "id": "NCT03036150-13",
     "item": "5",
     "side": "refuse",
     "expr": "likely_type1_diabetes",
@@ -224,7 +208,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-15",
+    "id": "NCT03036150-14",
     "item": "6",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Do you currently have New York Heart Association (NYHA) class IV congestive heart failure?\")",
@@ -240,11 +224,27 @@
     "settled_by": "both"
   },
   {
+    "id": "NCT03036150-15",
+    "item": "7",
+    "side": "refuse",
+    "expr": "(heart_attack_ever and ask(\"Have you had a heart attack (MI) within 12 weeks prior to enrolment?\")) or (angina and ask(\"Have you had unstable angina within 12 weeks prior to enrolment?\")) or (stroke_ever and ask(\"Have you had a stroke within 12 weeks prior to enrolment?\")) or ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
+    "label": "Recent MI, unstable angina, stroke, TIA",
+    "topic": "cardiovascular",
+    "quotes": [
+      {
+        "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+        "page": 30
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
     "id": "NCT03036150-16",
     "item": "7",
     "side": "refuse",
-    "expr": "ask(\"Have you had unstable angina within 12 weeks before enrolment?\")",
-    "label": "Unstable angina within 12 weeks",
+    "expr": "ask(\"Have you had an MI within 12 weeks prior to enrolment?\") or ask(\"Have you had unstable angina within 12 weeks prior to enrolment?\") or ask(\"Have you had a stroke within 12 weeks prior to enrolment?\") or ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
+    "label": "Recent MI angina stroke or TIA",
     "topic": "heart",
     "quotes": [
       {
@@ -259,9 +259,9 @@
     "id": "NCT03036150-17",
     "item": "7",
     "side": "refuse",
-    "expr": "(heart_attack_ever and ask(\"Was your heart attack within 12 weeks before enrolment?\")) or (angina and ask(\"Did you have unstable angina within 12 weeks before enrolment?\")) or (stroke_ever and ask(\"Was your stroke within 12 weeks before enrolment?\")) or ask(\"Did you have a transient ischemic attack (TIA) within 12 weeks before enrolment?\")",
-    "label": "Recent MI, unstable angina, stroke, TIA",
-    "topic": "heart",
+    "expr": "(heart_attack_ever and ask(\"Was your MI within 12 weeks prior to enrolment?\")) or (angina and ask(\"Did you have unstable angina within 12 weeks prior to enrolment?\")) or (stroke_ever and ask(\"Was your stroke within 12 weeks prior to enrolment?\")) or ask(\"Did you have a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
+    "label": "Recent MI, angina, stroke or TIA",
+    "topic": "cardiovascular",
     "quotes": [
       {
         "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
@@ -273,26 +273,6 @@
   },
   {
     "id": "NCT03036150-18",
-    "item": "7",
-    "side": "refuse",
-    "expr": "heart_attack_ever and ask(\"Have you had a heart attack (MI) within 12 weeks prior to enrolment?\")",
-    "label": "Heart attack in last 12 weeks",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "MI",
-        "page": 30
-      },
-      {
-        "text": "within 12 weeks prior to enrolment",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036150-19",
     "item": "7",
     "side": "refuse",
     "expr": "stroke_ever and ask(\"Did you have a stroke within the last 12 weeks?\")",
@@ -312,7 +292,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-20",
+    "id": "NCT03036150-19",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) or heart valve repair or replacement within the last 12 weeks, or are you planned to have any of these procedures?\")",
@@ -325,58 +305,11 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "open",
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03036150-21",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Have you had coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks before enrolment?\") or ask(\"Is percutaneous coronary intervention (PCI), coronary artery bypass grafting (CABG), or valvular repair/replacement planned for you after randomisation?\")",
-    "label": "Recent or planned heart procedures",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036150-22",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) or valvular repair or replacement within 12 weeks before enrolment?\") or ask(\"Is coronary revascularization (PCI or CABG) or valvular repair or replacement planned after randomisation?\")",
-    "label": "Recent or planned heart procedures",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036150-23",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) or valvular repair/replacement within 12 weeks before enrolment?\") or ask(\"Is coronary revascularization (PCI or CABG) or valvular repair/replacement planned for you after randomisation?\")",
-    "label": "Recent or planned heart procedures",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036150-24",
+    "id": "NCT03036150-20",
     "item": "9",
     "side": "refuse",
     "expr": "judge(\"Has any condition outside the renal and cardiovascular disease area with a life expectancy of less than 2 years\")",
@@ -392,7 +325,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-25",
+    "id": "NCT03036150-21",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you have an active cancer that requires treatment now?\") and not ask(\"Is that cancer a successfully treated basal cell carcinoma or a treated squamous cell carcinoma?\")",
@@ -408,39 +341,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036150-26",
-    "item": "11",
-    "side": "refuse",
-    "expr": "ast_x_upper_limit > 3 or alt_x_upper_limit > 3 or bilirubin_x_upper_limit > 2",
-    "label": "AST, ALT, or bilirubin elevation",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
-        "page": 31
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036150-27",
-    "item": "11",
-    "side": "refuse",
-    "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2",
-    "label": "Hepatic impairment at enrolment",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
-        "page": 31
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036150-28",
+    "id": "NCT03036150-22",
     "item": "11",
     "side": "refuse",
     "expr": "ast_x_upper_limit > 3 or alt_x_upper_limit > 3 or (bilirubin_x_upper_limit > 2 and not ask(\"Do you have known Gilbert's syndrome with an isolated increase in bilirubin?\"))",
@@ -460,7 +361,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036150-29",
+    "id": "NCT03036150-23",
     "item": "12",
     "side": "refuse",
     "expr": "vague(\"known blood-borne disease listed in Appendix B categories A and B\")",
@@ -476,10 +377,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036150-30",
+    "id": "NCT03036150-24",
     "item": "13",
     "side": "refuse",
-    "expr": "not male and not (ask(\"Have you been chemically or surgically sterilised?\") or past_menopause) and not (promise(\"Use a medically accepted method of contraception from the time of signing the informed consent throughout the study and 4 weeks thereafter\") and judge(\"Is the contraception method considered reliable in the investigator's judgment?\"))",
+    "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not (promise(\"Use a medically accepted method of contraception from the time of signing the informed consent throughout the study and for 4 weeks thereafter\") and judge(\"Is the contraception method considered reliable in the judgment of the investigator?\"))",
     "label": "Unwilling to use reliable contraception",
     "topic": "pregnancy",
     "quotes": [
@@ -492,7 +393,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036150-31",
+    "id": "NCT03036150-25",
     "item": "13",
     "side": "refuse",
     "expr": "not male and pregnant",
@@ -508,7 +409,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-32",
+    "id": "NCT03036150-26",
     "item": "13",
     "side": "refuse",
     "expr": "not male and breastfeeding",
@@ -524,7 +425,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-33",
+    "id": "NCT03036150-27",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Are you involved in the planning or conduct of this study, including sponsor or site personnel?\")",
@@ -540,7 +441,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-34",
+    "id": "NCT03036150-28",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Have you previously been randomised in this study?\")",
@@ -556,7 +457,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-35",
+    "id": "NCT03036150-29",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another clinical study with an investigational product during the last month?\")",
@@ -572,7 +473,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036150-36",
+    "id": "NCT03036150-30",
     "item": "17",
     "side": "refuse",
     "expr": "(judge(\"In the investigator's opinion, is the patient unable to understand or comply with the study drug, procedures or follow-up?\") or judge(\"In the investigator's opinion, does a condition make the patient unable to complete the study?\")) and not ask(\"Is your only problem with taking part that you cannot complete the patient-reported outcome (PRO) assessments?\")",

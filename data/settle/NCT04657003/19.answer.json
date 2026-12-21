@@ -1,1 +1,68 @@
-{"why":"The words exclude class IV CHF directly; adding the separate heart_failure fact can miss someone with that condition.","rule":{"item":"26","side":"refuse","expr":"ask(\"Do you have NYHA Functional Classification class IV congestive heart failure?\")","label":"Class IV heart failure","topic":"heart","quotes":[{"text":"Have NYHA Functional Classification class IV CHF","page":38}]}}
+```json
+{
+  "why": "Reading 2 correctly checks known medications using takes(), quotes all named drug examples and the permission note from the protocol, and explicitly accounts for permitted SSRIs and diabetes medications in the question.",
+  "rules": [
+    {
+      "item": "37",
+      "side": "refuse",
+      "expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"Are you taking, or have you taken within the last 3 months, any other medicine that may cause significant weight gain, such as tricyclic antidepressants, atypical antipsychotics, mood stabilizers, or valproic acid derivatives (not counting SSRIs other than paroxetine or diabetes medicines)?\")",
+      "label": "Takes medicines causing weight gain",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Have a current or history of (within 3 months prior to randomization) treatment with medications that may cause significant weight gain, including but not limited to: tricyclic antidepressants, atypical antipsychotics, and mood stabilizers",
+          "page": 39
+        },
+        {
+          "text": "imipramine",
+          "page": 39
+        },
+        {
+          "text": "amitriptyline",
+          "page": 39
+        },
+        {
+          "text": "mirtazapine",
+          "page": 39
+        },
+        {
+          "text": "paroxetine",
+          "page": 39
+        },
+        {
+          "text": "phenelzine",
+          "page": 39
+        },
+        {
+          "text": "chlorpromazine",
+          "page": 39
+        },
+        {
+          "text": "thioridazine",
+          "page": 39
+        },
+        {
+          "text": "clozapine",
+          "page": 39
+        },
+        {
+          "text": "olanzapine",
+          "page": 39
+        },
+        {
+          "text": "valproic acid (and its derivatives), or",
+          "page": 39
+        },
+        {
+          "text": "lithium",
+          "page": 39
+        },
+        {
+          "text": "Note: Selective serotonin reuptake inhibitors (SSRIs) other than paroxetine are permitted. Antihyperglycemic medications (for example, sulfonylureas, thiazolidinediones) for the management of T2DM are permitted.",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

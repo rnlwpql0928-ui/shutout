@@ -1,1 +1,20 @@
-{"why":"Prior non-MTX csDMARD exposure is allowable after either the specified washout or five half-lives, so only an incomplete washout is grounds for refusal.","rule":{"item":"4","side":"refuse","expr":"ask(\"Have you previously taken a csDMARD other than MTX and not completed, before the first study drug dose, either the specified washout (at least 4 weeks for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, or mycophenolate) or at least five times that drug's mean terminal elimination half-life?\")","label":"Incomplete non-MTX csDMARD washout","topic":"other_drugs","quotes":[{"text":"Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below or should be at least five times the mean terminal elimination half-life of a drug:","page":44},{"text":"≥ 4 weeks prior to first dose of study drug for minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, mycophenolate;","page":45}]}}
+```json
+{
+  "why": "Item 4 is an inclusion criterion that should be a single admit rule rather than split into multiple refuse rules.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "admit",
+      "expr": "ask(\"Have you completed the required washout since any prior csDMARD other than MTX?\")",
+      "label": "csDMARD washout completed",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Subjects with prior exposure to csDMARDs other than MTX may be enrolled if completed the washout period as specified below",
+          "page": 44
+        }
+      ]
+    }
+  ]
+}
+```

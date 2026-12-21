@@ -107,40 +107,67 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit."
+p. 31: "Has a history of cerebral vascular accident, transient ischemic attack,"
+p. 31: "or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit."
+p. 31: "unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]),"
+p. 31: "within 6 months prior to the Screening Visit."
+p. 31: "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]), or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit."
 
 READING 1
-{
-  "item": "25",
+1. {
+  "item": "27",
   "side": "refuse",
-  "expr": "blood_pressure_drug_kinds > 0 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months?\")",
-  "label": "Unstable blood pressure medicine dose",
-  "topic": "blood_pressure",
+  "expr": "(stroke_ever and ask(\"Was your stroke within the past 6 months?\")) or ask(\"Have you had a transient ischemic attack (mini-stroke) or a neurovascular procedure such as carotid artery stenting within the past 6 months?\")",
+  "label": "Recent stroke, mini-stroke, or brain procedure",
+  "topic": "stroke",
   "quotes": [
     {
-      "text": "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.",
+      "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
+      "page": 31
+    },
+    {
+      "text": "or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
+      "page": 31
+    }
+  ]
+}
+
+2. {
+  "item": "27",
+  "side": "refuse",
+  "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")) or (angina and ask(\"Have you had unstable angina within the past 6 months?\")) or ask(\"Have you had a coronary artery procedure such as bypass surgery, angioplasty, or a stent within the past 6 months?\")",
+  "label": "Recent heart attack, angina, or procedure",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]),",
+      "page": 31
+    },
+    {
+      "text": "within 6 months prior to the Screening Visit.",
       "page": 31
     }
   ]
 }
 
 READING 2
-{
-  "item": "25b",
+1. {
+  "item": "27a",
   "side": "refuse",
-  "expr": "blood_pressure_drug_kinds >= 1 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months before screening?\")",
-  "label": "Blood pressure medicine dose not stable",
-  "topic": "blood_pressure",
+  "expr": "(stroke_ever and ask(\"Was your stroke within 6 months before the screening visit?\")) or (heart_attack_ever and ask(\"Was your heart attack within 6 months before the screening visit?\")) or ask(\"Did you have a transient ischemic attack, unstable angina, or a heart artery or brain artery intervention (such as bypass, angioplasty, stent or carotid stenting) within 6 months before the screening visit?\")",
+  "label": "Stroke, heart event or artery procedure recently",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.",
+      "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]), or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
       "page": 31
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

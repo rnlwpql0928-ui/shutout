@@ -283,24 +283,6 @@
     },
     {
       "source": "a",
-      "a_index": 21,
-      "b_index": 21,
-      "rule": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Have you had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
-        "label": "Recurrent or widespread shingles",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "recurrent or disseminated (even a single episode) herpes zoster,",
-            "page": 42
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 25,
       "b_index": 23,
       "rule": {
@@ -520,730 +502,766 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.868 of people",
-      "a_index": 1,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "rheumatoid_arthritis and ask(\"Have you had a diagnosis of rheumatoid arthritis for at least 3 months?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for rheumatoid arthritis?\")",
-        "label": "Rheumatoid arthritis for 3 months",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Diagnosis of RA for ≥ 3 months who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
-            "page": 39
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "ask(\"Have you had a diagnosis of rheumatoid arthritis for at least 3 months and do you fulfill the 2010 ACR/EULAR classification criteria for RA?\")",
-        "label": "RA diagnosis 3 months",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Diagnosis of RA for ≥ 3 months who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
-            "page": 39
-          }
-        ]
-      }
+      "a_index": [
+        1
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "rheumatoid_arthritis and ask(\"Have you had a diagnosis of rheumatoid arthritis for at least 3 months?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for rheumatoid arthritis?\")",
+          "label": "Rheumatoid arthritis for 3 months",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Diagnosis of RA for ≥ 3 months who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "ask(\"Have you had a diagnosis of rheumatoid arthritis for at least 3 months and do you fulfill the 2010 ACR/EULAR classification criteria for RA?\")",
+          "label": "RA diagnosis 3 months",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Diagnosis of RA for ≥ 3 months who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
+              "page": 39
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "reading b failed check: takes name 'methotrexate' is absent from the quotes; takes name 'hydroxychloroquine' is absent from the quotes; and 1 more; the verdicts differ for 0.006 of people",
-      "a_index": 2,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "(takes(\"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") or (on_immune_suppressant and ask(\"Are you taking MTX?\"))) and not (takes(\"leflunomide\") and on_immune_suppressant and ask(\"Are you taking MTX?\")) and ask(\"Have you been receiving allowed csDMARD therapy for at least 3 months, on a stable allowed dose of up to two csDMARDs for at least 4 weeks?\") and ask(\"Have you failed treatment with MTX, sulfasalazine, or leflunomide?\")",
-        "label": "Tried and takes standard RA drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 39
-          },
-          {
-            "text": "Subjects must have failed at least one of the following:  MTX, sulfasalazine, or leflunomide.",
-            "page": 39
-          },
-          {
-            "text": "Subjects with inadequate response to hydroxychloroquine and/or chloroquine can only be included if they have also failed MTX, sulfasalazine, or leflunomide.",
-            "page": 39
-          },
-          {
-            "text": "The following csDMARDs are allowed (stable dose for ≥ 4 weeks prior to the first dose of study drug):  oral or parenteral MTX (15 to 25 mg/week; or",
-            "page": 39
-          },
-          {
-            "text": "≥ 10 mg/week in subjects who are intolerant of MTX at doses ≥ 15 mg/week), sulfasalazine (≤ 3000 mg/day), hydroxychloroquine (≤ 400 mg/day), chloroquine (≤ 250 mg/day), and leflunomide (≤ 20 mg/day).",
-            "page": 40
-          },
-          {
-            "text": "A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide.",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "takes(\"methotrexate\",\"sulfasalazine\",\"leflunomide\",\"hydroxychloroquine\",\"chloroquine\") and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks before the first dose?\") and ask(\"Have you failed at least one of methotrexate, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Are you taking no more than two background csDMARDs and within the allowed dose limits?\")",
-        "label": "Stable csDMARD and failed one",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 39
-          },
-          {
-            "text": "Subjects must have failed at least one of the following:  MTX, sulfasalazine, or leflunomide.",
-            "page": 39
-          },
-          {
-            "text": "A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide.",
-            "page": 40
-          }
-        ]
-      }
+      "a_index": [
+        2
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "(takes(\"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") or (on_immune_suppressant and ask(\"Are you taking MTX?\"))) and not (takes(\"leflunomide\") and on_immune_suppressant and ask(\"Are you taking MTX?\")) and ask(\"Have you been receiving allowed csDMARD therapy for at least 3 months, on a stable allowed dose of up to two csDMARDs for at least 4 weeks?\") and ask(\"Have you failed treatment with MTX, sulfasalazine, or leflunomide?\")",
+          "label": "Tried and takes standard RA drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 39
+            },
+            {
+              "text": "Subjects must have failed at least one of the following:  MTX, sulfasalazine, or leflunomide.",
+              "page": 39
+            },
+            {
+              "text": "Subjects with inadequate response to hydroxychloroquine and/or chloroquine can only be included if they have also failed MTX, sulfasalazine, or leflunomide.",
+              "page": 39
+            },
+            {
+              "text": "The following csDMARDs are allowed (stable dose for ≥ 4 weeks prior to the first dose of study drug):  oral or parenteral MTX (15 to 25 mg/week; or",
+              "page": 39
+            },
+            {
+              "text": "≥ 10 mg/week in subjects who are intolerant of MTX at doses ≥ 15 mg/week), sulfasalazine (≤ 3000 mg/day), hydroxychloroquine (≤ 400 mg/day), chloroquine (≤ 250 mg/day), and leflunomide (≤ 20 mg/day).",
+              "page": 40
+            },
+            {
+              "text": "A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide.",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "takes(\"methotrexate\",\"sulfasalazine\",\"leflunomide\",\"hydroxychloroquine\",\"chloroquine\") and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks before the first dose?\") and ask(\"Have you failed at least one of methotrexate, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Are you taking no more than two background csDMARDs and within the allowed dose limits?\")",
+          "label": "Stable csDMARD and failed one",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 39
+            },
+            {
+              "text": "Subjects must have failed at least one of the following:  MTX, sulfasalazine, or leflunomide.",
+              "page": 39
+            },
+            {
+              "text": "A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide.",
+              "page": 40
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the two sides differ",
-      "a_index": 4,
-      "b_index": 4,
-      "a": {
-        "item": "5",
-        "side": "refuse",
-        "expr": "(on_steroid_pills and ask(\"Is your oral corticosteroid dose above 10 mg prednisone equivalent, not stable for at least 4 weeks, or not for a stable medical condition?\")) or ((takes(\"acetaminophen\") or ask(\"Are you taking over-the-counter acetaminophen, NSAIDs, or inhaled corticosteroids?\")) and ask(\"Has your dose of NSAIDs, acetaminophen, or inhaled corticosteroids been unstable in the last 4 weeks or used for an unstable medical condition?\"))",
-        "label": "Unstable pain or steroid dose",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Stable dose of NSAIDs, acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "admit",
-        "expr": "ask(\"If you take NSAIDs, acetaminophen, oral corticosteroids, or inhaled corticosteroids, have you been on a stable dose for at least 4 weeks before the first dose?\")",
-        "label": "Stable pain or steroid medicines",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Stable dose of NSAIDs, acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
-            "page": 40
-          }
-        ]
-      }
+      "a_index": [
+        4
+      ],
+      "b_index": [
+        4
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "refuse",
+          "expr": "(on_steroid_pills and ask(\"Is your oral corticosteroid dose above 10 mg prednisone equivalent, not stable for at least 4 weeks, or not for a stable medical condition?\")) or ((takes(\"acetaminophen\") or ask(\"Are you taking over-the-counter acetaminophen, NSAIDs, or inhaled corticosteroids?\")) and ask(\"Has your dose of NSAIDs, acetaminophen, or inhaled corticosteroids been unstable in the last 4 weeks or used for an unstable medical condition?\"))",
+          "label": "Unstable pain or steroid dose",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Stable dose of NSAIDs, acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "ask(\"If you take NSAIDs, acetaminophen, oral corticosteroids, or inhaled corticosteroids, have you been on a stable dose for at least 4 weeks before the first dose?\")",
+          "label": "Stable pain or steroid medicines",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Stable dose of NSAIDs, acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
+              "page": 40
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the two sides differ",
-      "a_index": 5,
-      "b_index": 5,
-      "a": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had prior exposure to more than one biologic DMARD (bDMARD)?\") or (ask(\"Have you had prior exposure to a bDMARD for 3 months or longer?\") and not ask(\"Were you responding to that bDMARD therapy and stopped it because of intolerability?\"))",
-        "label": "Too much prior biologic RA therapy",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects with prior exposure to at most one bDMARD may be enrolled (up to 20% of study population).  Specifically, prior to enrollment:",
-            "page": 40
-          },
-          {
-            "text": "Subjects with limited exposure to bDMARD (< 3 months) OR",
-            "page": 40
-          },
-          {
-            "text": "Subjects who are responding to a bDMARD therapy but had to discontinue due to intolerability (regardless of treatment duration).",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "6",
-        "side": "admit",
-        "expr": "ask(\"Have you had prior exposure to at most one bDMARD?\") and (ask(\"Was your bDMARD exposure less than 3 months?\") or ask(\"Were you responding to bDMARD therapy but had to discontinue due to intolerability?\"))",
-        "label": "At most one prior bDMARD",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects with prior exposure to at most one bDMARD may be enrolled (up to 20% of study population).",
-            "page": 40
-          },
-          {
-            "text": "Subjects with limited exposure to bDMARD (< 3 months) OR",
-            "page": 40
-          },
-          {
-            "text": "Subjects who are responding to a bDMARD therapy but had to discontinue due to intolerability (regardless of treatment duration).",
-            "page": 40
-          }
-        ]
-      }
+      "a_index": [
+        5
+      ],
+      "b_index": [
+        5
+      ],
+      "a": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had prior exposure to more than one biologic DMARD (bDMARD)?\") or (ask(\"Have you had prior exposure to a bDMARD for 3 months or longer?\") and not ask(\"Were you responding to that bDMARD therapy and stopped it because of intolerability?\"))",
+          "label": "Too much prior biologic RA therapy",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects with prior exposure to at most one bDMARD may be enrolled (up to 20% of study population).  Specifically, prior to enrollment:",
+              "page": 40
+            },
+            {
+              "text": "Subjects with limited exposure to bDMARD (< 3 months) OR",
+              "page": 40
+            },
+            {
+              "text": "Subjects who are responding to a bDMARD therapy but had to discontinue due to intolerability (regardless of treatment duration).",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "ask(\"Have you had prior exposure to at most one bDMARD?\") and (ask(\"Was your bDMARD exposure less than 3 months?\") or ask(\"Were you responding to bDMARD therapy but had to discontinue due to intolerability?\"))",
+          "label": "At most one prior bDMARD",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects with prior exposure to at most one bDMARD may be enrolled (up to 20% of study population).",
+              "page": 40
+            },
+            {
+              "text": "Subjects with limited exposure to bDMARD (< 3 months) OR",
+              "page": 40
+            },
+            {
+              "text": "Subjects who are responding to a bDMARD therapy but had to discontinue due to intolerability (regardless of treatment duration).",
+              "page": 40
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
       "why": "the two sides differ; the verdicts differ for 0.003 of people",
-      "a_index": 6,
-      "b_index": 6,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Have you taken etanercept within the last 4 weeks?\") or ask(\"Have you taken adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab within the last 8 weeks?\") or (ask(\"Have you taken rituximab within the last year?\") and not ask(\"Was your last rituximab dose at least 6 months ago with B cells returned to pre-treatment or normal levels?\")) or ask(\"Have you taken any other bDMARD within 5 half-lives of the drug?\")",
-        "label": "Recent biologic RA drug use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.  The washout period for bDMARDs prior to the first dose of study is specified below or at least five times the mean terminal elimination half-life of a drug:",
-            "page": 40
-          },
-          {
-            "text": "≥ 4 weeks for etanercept;",
-            "page": 40
-          },
-          {
-            "text": "≥ 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
-            "page": 40
-          },
-          {
-            "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range (central lab) if pre-treatment levels are not available.",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "ask(\"If you have had bDMARD therapy, have you discontinued it for at least 4 weeks for etanercept; at least 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab; at least 1 year for rituximab; or at least 6 months if B cells returned to pre-treatment level?\")",
-        "label": "bDMARD washout before dose",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.",
-            "page": 40
-          },
-          {
-            "text": "≥ 4 weeks for etanercept;",
-            "page": 40
-          },
-          {
-            "text": "≥ 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
-            "page": 40
-          },
-          {
-            "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range (central lab) if pre-treatment levels are not available.",
-            "page": 40
-          }
-        ]
-      }
+      "a_index": [
+        6
+      ],
+      "b_index": [
+        6
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Have you taken etanercept within the last 4 weeks?\") or ask(\"Have you taken adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab within the last 8 weeks?\") or (ask(\"Have you taken rituximab within the last year?\") and not ask(\"Was your last rituximab dose at least 6 months ago with B cells returned to pre-treatment or normal levels?\")) or ask(\"Have you taken any other bDMARD within 5 half-lives of the drug?\")",
+          "label": "Recent biologic RA drug use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.  The washout period for bDMARDs prior to the first dose of study is specified below or at least five times the mean terminal elimination half-life of a drug:",
+              "page": 40
+            },
+            {
+              "text": "≥ 4 weeks for etanercept;",
+              "page": 40
+            },
+            {
+              "text": "≥ 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
+              "page": 40
+            },
+            {
+              "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range (central lab) if pre-treatment levels are not available.",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "ask(\"If you have had bDMARD therapy, have you discontinued it for at least 4 weeks for etanercept; at least 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab; at least 1 year for rituximab; or at least 6 months if B cells returned to pre-treatment level?\")",
+          "label": "bDMARD washout before dose",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.",
+              "page": 40
+            },
+            {
+              "text": "≥ 4 weeks for etanercept;",
+              "page": 40
+            },
+            {
+              "text": "≥ 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
+              "page": 40
+            },
+            {
+              "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range (central lab) if pre-treatment levels are not available.",
+              "page": 40
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
       "why": "the two sides differ",
-      "a_index": 7,
-      "b_index": 7,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "(on_opioid and ask(\"Are you taking a high-potency opiate?\")) or ask(\"Have you taken any high-potency opiate within the last week?\")",
-        "label": "Recent strong opioid painkiller use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued all high-potency opiates at least 1 week prior to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "admit",
-        "expr": "ask(\"Have you discontinued all high-potency opiates at least 1 week before the first dose?\")",
-        "label": "Stopped high-potency opiates",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Subjects must have discontinued all high-potency opiates at least 1 week prior to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
-            "page": 41
-          }
-        ]
-      }
+      "a_index": [
+        7
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "(on_opioid and ask(\"Are you taking a high-potency opiate?\")) or ask(\"Have you taken any high-potency opiate within the last week?\")",
+          "label": "Recent strong opioid painkiller use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued all high-potency opiates at least 1 week prior to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
+              "page": 41
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "admit",
+          "expr": "ask(\"Have you discontinued all high-potency opiates at least 1 week before the first dose?\")",
+          "label": "Stopped high-potency opiates",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Subjects must have discontinued all high-potency opiates at least 1 week prior to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
+              "page": 41
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
       "why": "the two sides differ; the verdicts differ for 0.995 of people",
-      "a_index": 8,
-      "b_index": 8,
-      "a": {
-        "item": "9",
-        "side": "refuse",
-        "expr": "not male and pregnant",
-        "label": "Positive pregnancy test",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "A negative serum pregnancy test for all female subjects at the Screening Visit and a negative urine pregnancy test for all female subjects of childbearing potential at baseline prior to the first dose of study drug.",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "9",
-        "side": "admit",
-        "expr": "ask(\"Did you have a negative serum pregnancy test at Screening and, if of childbearing potential, a negative urine pregnancy test at Baseline before the first dose?\")",
-        "label": "Negative pregnancy tests",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "A negative serum pregnancy test for all female subjects at the Screening Visit and a negative urine pregnancy test for all female subjects of childbearing potential at baseline prior to the first dose of study drug.",
-            "page": 41
-          }
-        ]
-      }
+      "a_index": [
+        8
+      ],
+      "b_index": [
+        8
+      ],
+      "a": [
+        {
+          "item": "9",
+          "side": "refuse",
+          "expr": "not male and pregnant",
+          "label": "Positive pregnancy test",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "A negative serum pregnancy test for all female subjects at the Screening Visit and a negative urine pregnancy test for all female subjects of childbearing potential at baseline prior to the first dose of study drug.",
+              "page": 41
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "9",
+          "side": "admit",
+          "expr": "ask(\"Did you have a negative serum pregnancy test at Screening and, if of childbearing potential, a negative urine pregnancy test at Baseline before the first dose?\")",
+          "label": "Negative pregnancy tests",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "A negative serum pregnancy test for all female subjects at the Screening Visit and a negative urine pregnancy test for all female subjects of childbearing potential at baseline prior to the first dose of study drug.",
+              "page": 41
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
       "why": "the verdicts differ for 0.000 of people",
-      "a_index": 12,
-      "b_index": 12,
-      "a": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "takes(\"tofacitinib\", \"baricitinib\", \"filgotinib\") or ask(\"Have you ever been exposed to any JAK inhibitor, including tofacitinib, baricitinib, or filgotinib?\")",
-        "label": "Ever took a JAK inhibitor",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever taken any JAK inhibitor, including tofacitinib, baricitinib, or filgotinib?\")",
-        "label": "Prior JAK inhibitor",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
-            "page": 41
-          }
-        ]
-      }
+      "a_index": [
+        12
+      ],
+      "b_index": [
+        12
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "takes(\"tofacitinib\", \"baricitinib\", \"filgotinib\") or ask(\"Have you ever been exposed to any JAK inhibitor, including tofacitinib, baricitinib, or filgotinib?\")",
+          "label": "Ever took a JAK inhibitor",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+              "page": 41
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever taken any JAK inhibitor, including tofacitinib, baricitinib, or filgotinib?\")",
+          "label": "Prior JAK inhibitor",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+              "page": 41
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 22,
-      "b_index": null,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had even a single episode of disseminated herpes simplex?\")",
-        "label": "Widespread herpes simplex infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "disseminated (even a single episode) herpes simplex,",
-            "page": 42
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 2 rules no pair used",
+      "a_index": [
+        21,
+        22,
+        23
+      ],
+      "b_index": [
+        21
+      ],
+      "a": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Have you had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
+          "label": "Recurrent or widespread shingles",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "recurrent or disseminated (even a single episode) herpes zoster,",
+              "page": 42
+            }
+          ]
+        },
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had even a single episode of disseminated herpes simplex?\")",
+          "label": "Widespread herpes simplex infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "disseminated (even a single episode) herpes simplex,",
+              "page": 42
+            }
+          ]
+        },
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a known history of HIV?\")",
+          "label": "History of HIV infection",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "or known history of human immunodeficiency virus (HIV).",
+              "page": 42
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Have you had recurrent or disseminated herpes zoster, disseminated herpes simplex, or known human immunodeficiency virus (HIV)?\")",
+          "label": "Herpes or HIV",
+          "topic": "infection",
+          "quotes": [
+            {
+              "text": "recurrent or disseminated (even a single episode) herpes zoster, disseminated (even a single episode) herpes simplex, or known history of human immunodeficiency virus (HIV).",
+              "page": 42
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 23,
-      "b_index": null,
-      "a": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a known history of HIV?\")",
-        "label": "History of HIV infection",
-        "topic": "infection",
-        "quotes": [
-          {
-            "text": "or known history of human immunodeficiency virus (HIV).",
-            "page": 42
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.928 of people; reading a only: 7 rules no pair used",
+      "a_index": [
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43
+      ],
+      "b_index": [
+        34
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ast_x_upper_limit > 2",
+          "label": "High AST liver enzyme",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit > 2",
+          "label": "High ALT liver enzyme",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Serum alanine transaminase (ALT) > 2 × ULN;",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "egfr < 40",
+          "label": "Kidneys too weak",
+          "topic": "kidney",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ask(\"Is your total white blood cell count below 2,500/µL?\")",
+          "label": "Low white blood cell count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Total white blood cell (WBC) count < 2,500/µL;",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+          "label": "Low neutrophil count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Absolute neutrophil count (ANC) < 1,500/µL;",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
+          "label": "Low platelet count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Platelet count < 100,000/µL;",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ask(\"Is your absolute lymphocyte count below 850/µL?\")",
+          "label": "Low lymphocyte count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Absolute lymphocyte count < 850/µL;",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "hemoglobin < 10",
+          "label": "Low blood hemoglobin",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+              "page": 44
+            },
+            {
+              "text": "Hemoglobin < 10 g/dL.",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or egfr < 40 or hemoglobin < 10 or ask(\"Is your total white blood cell count < 2,500/µL, absolute neutrophil count < 1,500/µL, platelet count < 100,000/µL, or absolute lymphocyte count < 850/µL?\")",
+          "label": "Abnormal screening labs",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
+              "page": 44
+            },
+            {
+              "text": "Serum alanine transaminase (ALT) > 2 × ULN;",
+              "page": 44
+            },
+            {
+              "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
+              "page": 44
+            },
+            {
+              "text": "Total white blood cell (WBC) count < 2,500/µL;",
+              "page": 44
+            },
+            {
+              "text": "Absolute neutrophil count (ANC) < 1,500/µL;",
+              "page": 44
+            },
+            {
+              "text": "Platelet count < 100,000/µL;",
+              "page": 44
+            },
+            {
+              "text": "Absolute lymphocyte count < 850/µL;",
+              "page": 44
+            },
+            {
+              "text": "Hemoglobin < 10 g/dL.",
+              "page": 44
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 36,
-      "b_index": null,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ast_x_upper_limit > 2",
-        "label": "High AST liver enzyme",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "12",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 37,
-      "b_index": null,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit > 2",
-        "label": "High ALT liver enzyme",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Serum alanine transaminase (ALT) > 2 × ULN;",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "13",
-      "why": "the verdicts differ for 0.928 of people",
-      "a_index": 38,
-      "b_index": 34,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "egfr < 40",
-        "label": "Kidneys too weak",
-        "topic": "kidney",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or egfr < 40 or hemoglobin < 10 or ask(\"Is your total white blood cell count < 2,500/µL, absolute neutrophil count < 1,500/µL, platelet count < 100,000/µL, or absolute lymphocyte count < 850/µL?\")",
-        "label": "Abnormal screening labs",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
-            "page": 44
-          },
-          {
-            "text": "Serum alanine transaminase (ALT) > 2 × ULN;",
-            "page": 44
-          },
-          {
-            "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
-            "page": 44
-          },
-          {
-            "text": "Total white blood cell (WBC) count < 2,500/µL;",
-            "page": 44
-          },
-          {
-            "text": "Absolute neutrophil count (ANC) < 1,500/µL;",
-            "page": 44
-          },
-          {
-            "text": "Platelet count < 100,000/µL;",
-            "page": 44
-          },
-          {
-            "text": "Absolute lymphocyte count < 850/µL;",
-            "page": 44
-          },
-          {
-            "text": "Hemoglobin < 10 g/dL.",
-            "page": 44
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 39,
-      "b_index": null,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ask(\"Is your total white blood cell count below 2,500/µL?\")",
-        "label": "Low white blood cell count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Total white blood cell (WBC) count < 2,500/µL;",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "15",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 40,
-      "b_index": null,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
-        "label": "Low neutrophil count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Absolute neutrophil count (ANC) < 1,500/µL;",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "16",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 41,
-      "b_index": null,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
-        "label": "Low platelet count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Platelet count < 100,000/µL;",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "17",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 42,
-      "b_index": null,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ask(\"Is your absolute lymphocyte count below 850/µL?\")",
-        "label": "Low lymphocyte count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Absolute lymphocyte count < 850/µL;",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "18",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 43,
-      "b_index": null,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "hemoglobin < 10",
-        "label": "Low blood hemoglobin",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-            "page": 44
-          },
-          {
-            "text": "Hemoglobin < 10 g/dL.",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "19",
-      "why": "the verdicts differ for 0.877 of people",
-      "a_index": 48,
-      "b_index": 35,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "systolic_bp > 160 or diastolic_bp > 100",
-        "label": "Uncontrolled high blood pressure",
-        "topic": "blood_pressure",
-        "quotes": [
-          {
-            "text": "or uncontrolled hypertension as defined by a confirmed systolic blood pressure > 160 mmHg or diastolic blood pressure > 100 mmHg,",
-            "page": 44
-          }
-        ]
-      },
-      "b": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "ask(\"Do you have moderate to severe congestive heart failure (New York Heart Association class III or IV)?\") or (stroke_ever and ask(\"Was your cerebrovascular accident within the past 6 months?\")) or (heart_attack_ever and ask(\"Was your myocardial infarction within the past 6 months?\")) or ask(\"Have you had coronary stenting within the past 6 months?\") or (systolic_bp > 160 or diastolic_bp > 100) or judge(\"Does any other condition put you at risk by participating in the protocol, in the opinion of the Investigator?\")",
-        "label": "Heart, stroke, or BP risk",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "History of moderate to severe congestive heart failure (New York Heart Association class III or IV), recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting, or uncontrolled hypertension as defined by a confirmed systolic blood pressure > 160 mmHg or diastolic blood pressure > 100 mmHg, or any other condition which, in the opinion of the Investigator, would put the subject at risk by participating in the protocol.",
-            "page": 44
-          }
-        ]
-      }
-    },
-    {
-      "nn": "20",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 44,
-      "b_index": null,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "heart_failure and ask(\"Is your congestive heart failure moderate to severe (New York Heart Association class III or IV)?\")",
-        "label": "Moderate to severe heart failure",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "History of moderate to severe congestive heart failure (New York Heart Association class III or IV),",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "21",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 45,
-      "b_index": null,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Was your stroke (cerebrovascular accident) within the past 6 months?\")",
-        "label": "Stroke in past 6 months",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "recent (within past 6 months) cerebrovascular accident,",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "22",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 46,
-      "b_index": null,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack (myocardial infarction) within the past 6 months?\")",
-        "label": "Heart attack in past 6 months",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction,",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "23",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 47,
-      "b_index": null,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "ask(\"Have you had coronary stenting within the past 6 months?\")",
-        "label": "Heart stent in past 6 months",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting,",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "24",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 49,
-      "b_index": null,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "judge(\"has any other condition that would put the subject at risk by participating in the protocol\")",
-        "label": "Other risky condition per investigator",
-        "topic": "opinion",
-        "quotes": [
-          {
-            "text": "or any other condition which, in the opinion of the Investigator, would put the subject at risk by participating in the protocol.",
-            "page": 44
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.877 of people; reading a only: 5 rules no pair used",
+      "a_index": [
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "b_index": [
+        35
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "heart_failure and ask(\"Is your congestive heart failure moderate to severe (New York Heart Association class III or IV)?\")",
+          "label": "Moderate to severe heart failure",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "History of moderate to severe congestive heart failure (New York Heart Association class III or IV),",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Was your stroke (cerebrovascular accident) within the past 6 months?\")",
+          "label": "Stroke in past 6 months",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "recent (within past 6 months) cerebrovascular accident,",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack (myocardial infarction) within the past 6 months?\")",
+          "label": "Heart attack in past 6 months",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction,",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "ask(\"Have you had coronary stenting within the past 6 months?\")",
+          "label": "Heart stent in past 6 months",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting,",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "systolic_bp > 160 or diastolic_bp > 100",
+          "label": "Uncontrolled high blood pressure",
+          "topic": "blood_pressure",
+          "quotes": [
+            {
+              "text": "or uncontrolled hypertension as defined by a confirmed systolic blood pressure > 160 mmHg or diastolic blood pressure > 100 mmHg,",
+              "page": 44
+            }
+          ]
+        },
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "judge(\"has any other condition that would put the subject at risk by participating in the protocol\")",
+          "label": "Other risky condition per investigator",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "or any other condition which, in the opinion of the Investigator, would put the subject at risk by participating in the protocol.",
+              "page": 44
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "ask(\"Do you have moderate to severe congestive heart failure (New York Heart Association class III or IV)?\") or (stroke_ever and ask(\"Was your cerebrovascular accident within the past 6 months?\")) or (heart_attack_ever and ask(\"Was your myocardial infarction within the past 6 months?\")) or ask(\"Have you had coronary stenting within the past 6 months?\") or (systolic_bp > 160 or diastolic_bp > 100) or judge(\"Does any other condition put you at risk by participating in the protocol, in the opinion of the Investigator?\")",
+          "label": "Heart, stroke, or BP risk",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "History of moderate to severe congestive heart failure (New York Heart Association class III or IV), recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting, or uncontrolled hypertension as defined by a confirmed systolic blood pressure > 160 mmHg or diastolic blood pressure > 100 mmHg, or any other condition which, in the opinion of the Investigator, would put the subject at risk by participating in the protocol.",
+              "page": 44
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,1 +1,32 @@
-{"why":"Reading 2 correctly captures a real requirement applying only to males, including the full treatment and follow-up period.","rule":{"item":"5","side":"admit","expr":"not male or promise(\"use reliable contraceptive methods throughout the study and for at least 3 months after the last injection\")","label":"Men agree to use contraception","topic":"agreement","quotes":[{"text":"Malepatientsshouldbewillingtousereliablecontraceptivemethodsthroughout\nthestudyandforatleast3monthsafterlastinjection","page":31}]}}
+```json
+{
+  "why": "The cardiovascular conditions are alternatives within a single exclusion item and must be combined into one refuse rule using 'or'.",
+  "rules": [
+    {
+      "item": "13",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Was your heart attack in the 2 months before Visit 1?\")) or (stroke_ever and ask(\"Was your stroke in the 2 months before Visit 1?\")) or ask(\"Were you hospitalised for congestive heart failure in the 2 months before Visit 1?\")",
+      "label": "Recent heart attack, stroke or heart failure",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have any of the following cardiovascular (CV) conditions within 2 months prior to Visit 1",
+          "page": 33
+        },
+        {
+          "text": "acute myocardial infarction",
+          "page": 33
+        },
+        {
+          "text": "cerebrovascular accident (stroke)",
+          "page": 33
+        },
+        {
+          "text": "hospitalization due to congestive heart failure (CHF)",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

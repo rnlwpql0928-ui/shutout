@@ -117,24 +117,6 @@
     },
     {
       "source": "a",
-      "a_index": 10,
-      "b_index": 11,
-      "rule": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
-        "label": "History of ketoacidosis or hyperosmolar coma",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "history of ketoacidosis, or hyperosmolar state/coma",
-            "page": 35
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 11,
       "b_index": 12,
       "rule": {
@@ -218,24 +200,6 @@
         "quotes": [
           {
             "text": "Have renal impairment measured as estimated glomerular filtration rate (eGFR) <30 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology as determined by central laboratory during screening",
-            "page": 35
-          }
-        ]
-      }
-    },
-    {
-      "source": "b",
-      "a_index": 16,
-      "b_index": 17,
-      "rule": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "ask(\"Do you have a known clinically significant gastric emptying abnormality such as severe gastroparesis or gastric outlet obstruction?\") or ask(\"Do you chronically take drugs that directly affect gastrointestinal motility?\")",
-        "label": "Stomach emptying problem",
-        "topic": "gut",
-        "quotes": [
-          {
-            "text": "Have a known clinically significant gastric emptying abnormality (for example, severe gastroparesis or gastric outlet obstruction) or chronically take drugs that directly affect GI motility",
             "page": 35
           }
         ]
@@ -902,562 +866,698 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.009 of people",
-      "a_index": 0,
-      "b_index": 0,
-      "a": {
-        "item": "1",
-        "side": "admit",
-        "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or systolic_bp >= 130 or diastolic_bp >= 80 or high_cholesterol or on_statin or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50) or ask(\"Have you been diagnosed with obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Have you been diagnosed with any other cardiovascular disease?\")))",
-        "label": "High BMI or weight-related illness",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have a BMI of:",
-            "page": 33
-          },
-          {
-            "text": "≥30 kg/m2 or",
-            "page": 33
-          },
-          {
-            "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities:",
-            "page": 33
-          },
-          {
-            "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
-            "page": 33
-          },
-          {
-            "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
-            "page": 33
-          },
-          {
-            "text": "Obstructive sleep apnea",
-            "page": 33
-          },
-          {
-            "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "admit",
-        "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or systolic_bp >= 130 or diastolic_bp >= 80 or ask(\"Are you treated for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50) or ask(\"Do you have obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other cardiovascular disease, such as ischemic cardiovascular disease or NYHA class I-III heart failure?\")))",
-        "label": "BMI too low without comorbidity",
-        "topic": "weight",
-        "quotes": [
-          {
-            "text": "Have a BMI of:",
-            "page": 33
-          },
-          {
-            "text": "≥30 kg/m2 or",
-            "page": 33
-          },
-          {
-            "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities:",
-            "page": 33
-          },
-          {
-            "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
-            "page": 33
-          },
-          {
-            "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
-            "page": 33
-          },
-          {
-            "text": "Obstructive sleep apnea",
-            "page": 33
-          },
-          {
-            "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        0
+      ],
+      "b_index": [
+        0
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or systolic_bp >= 130 or diastolic_bp >= 80 or high_cholesterol or on_statin or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50) or ask(\"Have you been diagnosed with obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Have you been diagnosed with any other cardiovascular disease?\")))",
+          "label": "High BMI or weight-related illness",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have a BMI of:",
+              "page": 33
+            },
+            {
+              "text": "≥30 kg/m2 or",
+              "page": 33
+            },
+            {
+              "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities:",
+              "page": 33
+            },
+            {
+              "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
+              "page": 33
+            },
+            {
+              "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
+              "page": 33
+            },
+            {
+              "text": "Obstructive sleep apnea",
+              "page": 33
+            },
+            {
+              "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or systolic_bp >= 130 or diastolic_bp >= 80 or ask(\"Are you treated for dyslipidemia?\") or ldl >= 160 or triglycerides >= 150 or (male and hdl < 40) or (not male and hdl < 50) or ask(\"Do you have obstructive sleep apnea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other cardiovascular disease, such as ischemic cardiovascular disease or NYHA class I-III heart failure?\")))",
+          "label": "BMI too low without comorbidity",
+          "topic": "weight",
+          "quotes": [
+            {
+              "text": "Have a BMI of:",
+              "page": 33
+            },
+            {
+              "text": "≥30 kg/m2 or",
+              "page": 33
+            },
+            {
+              "text": "≥27 kg/m2 and previously diagnosed with at least 1 of the following weight-related comorbidities:",
+              "page": 33
+            },
+            {
+              "text": "Hypertension: treated or with systolic blood pressure ≥130 mmHg or diastolic blood pressure ≥80 mmHg",
+              "page": 33
+            },
+            {
+              "text": "Dyslipidemia: treated or with low-density lipoprotein (LDL) ≥160 mg/dL (4.1 mmol/L) or triglycerides ≥150 mg/dL (1.7 mmol/L), or high-density lipoprotein (HDL) <40 mg/dL (1.0 mmol/L) for men or HDL <50 mg/dL (1.3 mmol/L) for women",
+              "page": 33
+            },
+            {
+              "text": "Obstructive sleep apnea",
+              "page": 33
+            },
+            {
+              "text": "Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association [NYHA] Functional Classification Class I-III heart failure)",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 3,
-      "b_index": 3,
-      "a": {
-        "item": "4",
-        "side": "admit",
-        "expr": "age >= 18",
-        "label": "At least 18 years old",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Are at least 18 years of age and age of majority per local laws and regulations",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "4",
-        "side": "admit",
-        "expr": "age >= 18 and ask(\"Are you at least the age of majority according to local laws and regulations?\")",
-        "label": "Under 18 or not age of majority",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Are at least 18 years of age and age of majority per local laws and regulations",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        3
+      ],
+      "b_index": [
+        3
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "admit",
+          "expr": "age >= 18",
+          "label": "At least 18 years old",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Are at least 18 years of age and age of majority per local laws and regulations",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4",
+          "side": "admit",
+          "expr": "age >= 18 and ask(\"Are you at least the age of majority according to local laws and regulations?\")",
+          "label": "Under 18 or not age of majority",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Are at least 18 years of age and age of majority per local laws and regulations",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the two sides differ",
-      "a_index": 4,
-      "b_index": 4,
-      "a": {
-        "item": "4a",
-        "side": "admit",
-        "expr": "not male or not ask(\"Do you have a partner who could become pregnant?\") or promise(\"use reliable contraceptive methods throughout the study and for 4 months after the last injection\")",
-        "label": "Men must use birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "4a",
-        "side": "refuse",
-        "expr": "male and ask(\"Do you have a partner of childbearing potential?\") and not promise(\"Use reliable contraceptive methods throughout the study and for 4 months after the last injection\")",
-        "label": "Male unwilling to use contraception",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection",
-            "page": 34
-          }
-        ]
-      }
+      "a_index": [
+        4
+      ],
+      "b_index": [
+        4
+      ],
+      "a": [
+        {
+          "item": "4a",
+          "side": "admit",
+          "expr": "not male or not ask(\"Do you have a partner who could become pregnant?\") or promise(\"use reliable contraceptive methods throughout the study and for 4 months after the last injection\")",
+          "label": "Men must use birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4a",
+          "side": "refuse",
+          "expr": "male and ask(\"Do you have a partner of childbearing potential?\") and not promise(\"Use reliable contraceptive methods throughout the study and for 4 months after the last injection\")",
+          "label": "Male unwilling to use contraception",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the two sides differ",
-      "a_index": 7,
-      "b_index": 7,
-      "a": {
-        "item": "4b",
-        "side": "admit",
-        "expr": "male or (past_menopause and age >= 55) or ask(\"Are you infertile due to surgical sterilization, congenital anomaly, or menopause at age 40 or older with FSH above 40 mIU/mL?\") or promise(\"if sexually active, use 2 forms of effective contraception, with at least 1 highly effective, for the duration of the trial plus 30 days (2 months after the last injection)\")",
-        "label": "Women must use birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
-            "page": 34
-          },
-          {
-            "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause AND a follicle-stimulating hormone (FSH) >40 mIU/mL",
-            "page": 34
-          },
-          {
-            "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
-            "page": 34
-          },
-          {
-            "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
-            "page": 34
-          },
-          {
-            "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "4b",
-        "side": "refuse",
-        "expr": "not male and ask(\"Are you of childbearing potential, meaning not surgically sterilized and not 1 year past menopause?\") and ask(\"Are you sexually active?\") and not promise(\"Use 2 forms of effective contraception, at least 1 highly effective, during the trial and for 2 months after the last injection\")",
-        "label": "Female unwilling to use contraception",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
-            "page": 34
-          }
-        ]
-      }
+      "a_index": [
+        7
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "4b",
+          "side": "admit",
+          "expr": "male or (past_menopause and age >= 55) or ask(\"Are you infertile due to surgical sterilization, congenital anomaly, or menopause at age 40 or older with FSH above 40 mIU/mL?\") or promise(\"if sexually active, use 2 forms of effective contraception, with at least 1 highly effective, for the duration of the trial plus 30 days (2 months after the last injection)\")",
+          "label": "Women must use birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
+              "page": 34
+            },
+            {
+              "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause AND a follicle-stimulating hormone (FSH) >40 mIU/mL",
+              "page": 34
+            },
+            {
+              "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+              "page": 34
+            },
+            {
+              "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
+              "page": 34
+            },
+            {
+              "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4b",
+          "side": "refuse",
+          "expr": "not male and ask(\"Are you of childbearing potential, meaning not surgically sterilized and not 1 year past menopause?\") and ask(\"Are you sexually active?\") and not promise(\"Use 2 forms of effective contraception, at least 1 highly effective, during the trial and for 2 months after the last injection\")",
+          "label": "Female unwilling to use contraception",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
       "why": "the verdicts differ for 0.006 of people",
-      "a_index": 6,
-      "b_index": 6,
-      "a": {
-        "item": "4b",
-        "side": "refuse",
-        "expr": "breastfeeding and not male and not past_menopause and not ask(\"Have you had surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly causing infertility?\")",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
-            "page": 34
-          },
-          {
-            "text": "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must",
-            "page": 34
-          },
-          {
-            "text": "not be breastfeeding",
-            "page": 34
-          }
-        ]
-      },
-      "b": {
-        "item": "4b",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding now",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "not be breastfeeding",
-            "page": 34
-          }
-        ]
-      }
+      "a_index": [
+        6
+      ],
+      "b_index": [
+        6
+      ],
+      "a": [
+        {
+          "item": "4b",
+          "side": "refuse",
+          "expr": "breastfeeding and not male and not past_menopause and not ask(\"Have you had surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly causing infertility?\")",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
+              "page": 34
+            },
+            {
+              "text": "Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must",
+              "page": 34
+            },
+            {
+              "text": "not be breastfeeding",
+              "page": 34
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4b",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding now",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "not be breastfeeding",
+              "page": 34
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 10,
-      "a": null,
-      "b": {
-        "item": "6",
-        "side": "refuse",
-        "expr": "ask(\"Have you ever had ketoacidosis?\")",
-        "label": "Ever had ketoacidosis",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "history of ketoacidosis",
-            "page": 35
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [
+        10
+      ],
+      "b_index": [
+        10,
+        11
+      ],
+      "a": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
+          "label": "History of ketoacidosis or hyperosmolar coma",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "history of ketoacidosis, or hyperosmolar state/coma",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had ketoacidosis?\")",
+          "label": "Ever had ketoacidosis",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "history of ketoacidosis",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "6",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever had a hyperosmolar state or coma?\")",
+          "label": "Ever had hyperosmolar state",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "or hyperosmolar state/coma",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 17,
-      "b_index": null,
-      "a": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")",
-        "label": "Takes drugs affecting gut movement",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "chronically take drugs that directly affect GI motility",
-            "page": 35
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        16,
+        17
+      ],
+      "b_index": [
+        17
+      ],
+      "a": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a known gastric emptying abnormality, such as severe gastroparesis or gastric outlet obstruction?\") and judge(\"gastric emptying abnormality is clinically significant\")",
+          "label": "Serious stomach emptying problem",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "Have a known clinically significant gastric emptying abnormality (for example, severe gastroparesis or gastric outlet obstruction)",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Do you chronically take medicines that directly affect stomach or gut movement?\")",
+          "label": "Takes drugs affecting gut movement",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "chronically take drugs that directly affect GI motility",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "ask(\"Do you have a known clinically significant gastric emptying abnormality such as severe gastroparesis or gastric outlet obstruction?\") or ask(\"Do you chronically take drugs that directly affect gastrointestinal motility?\")",
+          "label": "Stomach emptying problem",
+          "topic": "gut",
+          "quotes": [
+            {
+              "text": "Have a known clinically significant gastric emptying abnormality (for example, severe gastroparesis or gastric outlet obstruction) or chronically take drugs that directly affect GI motility",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "the verdicts differ for 0.008 of people",
-      "a_index": 32,
-      "b_index": 31,
-      "a": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "cirrhosis or ask(\"Do you have signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
-        "label": "Liver disease other than NAFLD",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-            "page": 36
-          },
-          {
-            "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X ULN for the reference range",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now or cirrhosis or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
-        "label": "Hepatitis or other liver disease",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Have acute or chronic hepatitis, signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-            "page": 36
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.008 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        31,
+        32
+      ],
+      "b_index": [
+        31
+      ],
+      "a": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other acute or chronic hepatitis?\")",
+          "label": "Acute or chronic hepatitis",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Have acute or chronic hepatitis",
+              "page": 36
+            }
+          ]
+        },
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "cirrhosis or ask(\"Do you have signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
+          "label": "Liver disease other than NAFLD",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+              "page": 36
+            },
+            {
+              "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X ULN for the reference range",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "hepatitis_b_now or hepatitis_c_now or cirrhosis or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+          "label": "Hepatitis or other liver disease",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Have acute or chronic hepatitis, signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 31,
-      "b_index": null,
-      "a": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other acute or chronic hepatitis?\")",
-        "label": "Acute or chronic hepatitis",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Have acute or chronic hepatitis",
-            "page": 36
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.025 of people",
+      "a_index": [
+        38
+      ],
+      "b_index": [
+        37
+      ],
+      "a": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
+          "label": "Active cancer or recent cancer remission",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active, untreated, or in remission for less than 5 years?\")",
+          "label": "Recent or active cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "the verdicts differ for 0.025 of people",
-      "a_index": 38,
-      "b_index": 37,
-      "a": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal or squamous cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"malignancy is clinically significant\"))",
-        "label": "Active cancer or recent cancer remission",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active, untreated, or in remission for less than 5 years?\")",
-        "label": "Recent or active cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
-            "page": 37
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.982 of people",
+      "a_index": [
+        44
+      ],
+      "b_index": [
+        43
+      ],
+      "a": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "(on_steroid_pills and ask(\"Have you been taking your oral steroid for more than 14 days?\")) or ask(\"Have you received chronic (more than 14 days) systemic glucocorticoid therapy within the last 3 months, excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations?\")",
+          "label": "Recent long-term systemic steroid use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations)",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "32",
+          "side": "refuse",
+          "expr": "on_steroid_pills and ask(\"Have you received chronic systemic glucocorticoid therapy (more than 2 weeks) within 3 months prior to screening?\")",
+          "label": "Recent systemic steroids",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "the verdicts differ for 0.982 of people",
-      "a_index": 44,
-      "b_index": 43,
-      "a": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "(on_steroid_pills and ask(\"Have you been taking your oral steroid for more than 14 days?\")) or ask(\"Have you received chronic (more than 14 days) systemic glucocorticoid therapy within the last 3 months, excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations?\")",
-        "label": "Recent long-term systemic steroid use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations)",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "32",
-        "side": "refuse",
-        "expr": "on_steroid_pills and ask(\"Have you received chronic systemic glucocorticoid therapy (more than 2 weeks) within 3 months prior to screening?\")",
-        "label": "Recent systemic steroids",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy",
-            "page": 37
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.128 of people; reading a only: the other reader found no such rule",
+      "a_index": [
+        47,
+        48
+      ],
+      "b_index": [
+        46
+      ],
+      "a": [
+        {
+          "item": "34",
+          "side": "refuse",
+          "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or ask(\"Within the last 3 months, have you taken any prescribed or over-the-counter medication or alternative remedy that promotes weight loss?\")",
+          "label": "Recent weight-loss drugs or remedies",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+              "page": 38
+            },
+            {
+              "text": "Saxenda (liraglutide 3.0 mg)",
+              "page": 38
+            },
+            {
+              "text": "Xenical®/Alli® (orlistat)",
+              "page": 38
+            },
+            {
+              "text": "Meridia® (sibutramine)",
+              "page": 38
+            },
+            {
+              "text": "Acutrim® (phenylpropanolamine)",
+              "page": 38
+            },
+            {
+              "text": "Sanorex® (mazindol)",
+              "page": 38
+            },
+            {
+              "text": "Apidex® (phentermine)",
+              "page": 38
+            },
+            {
+              "text": "BELVIQ® (lorcaserin)",
+              "page": 38
+            },
+            {
+              "text": "Bontril® (phendimetrazine)",
+              "page": 38
+            },
+            {
+              "text": "Qsymia™ (phentermine/topiramate combination), or",
+              "page": 38
+            },
+            {
+              "text": "Contrave® (naltrexone/bupropion)",
+              "page": 38
+            }
+          ]
+        },
+        {
+          "item": "34",
+          "side": "refuse",
+          "expr": "on_metformin or on_any_diabetes_drug",
+          "label": "Takes metformin or blood-sugar drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted.",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "34",
+          "side": "refuse",
+          "expr": "takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phendimetrazine\") or takes(\"topiramate\") or takes(\"naltrexone\") or takes(\"bupropion\") or ask(\"Within 3 months prior to Visit 2, did you take any prescribed, over-the-counter or alternative remedy that promotes weight loss?\") or on_any_diabetes_drug or on_metformin",
+          "label": "Weight-loss or glucose drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+              "page": 38
+            },
+            {
+              "text": "Saxenda (liraglutide 3.0 mg)",
+              "page": 38
+            },
+            {
+              "text": "Xenical®/Alli® (orlistat)",
+              "page": 38
+            },
+            {
+              "text": "Meridia® (sibutramine)",
+              "page": 38
+            },
+            {
+              "text": "Acutrim® (phenylpropanolamine)",
+              "page": 38
+            },
+            {
+              "text": "Sanorex® (mazindol)",
+              "page": 38
+            },
+            {
+              "text": "Apidex® (phentermine)",
+              "page": 38
+            },
+            {
+              "text": "BELVIQ® (lorcaserin)",
+              "page": 38
+            },
+            {
+              "text": "Bontril® (phendimetrazine)",
+              "page": 38
+            },
+            {
+              "text": "Qsymia™ (phentermine/topiramate combination), or",
+              "page": 38
+            },
+            {
+              "text": "Contrave® (naltrexone/bupropion)",
+              "page": 38
+            },
+            {
+              "text": "Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted.",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "12",
-      "why": "the verdicts differ for 0.128 of people",
-      "a_index": 47,
-      "b_index": 46,
-      "a": {
-        "item": "34",
-        "side": "refuse",
-        "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or ask(\"Within the last 3 months, have you taken any prescribed or over-the-counter medication or alternative remedy that promotes weight loss?\")",
-        "label": "Recent weight-loss drugs or remedies",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
-            "page": 38
-          },
-          {
-            "text": "Saxenda (liraglutide 3.0 mg)",
-            "page": 38
-          },
-          {
-            "text": "Xenical®/Alli® (orlistat)",
-            "page": 38
-          },
-          {
-            "text": "Meridia® (sibutramine)",
-            "page": 38
-          },
-          {
-            "text": "Acutrim® (phenylpropanolamine)",
-            "page": 38
-          },
-          {
-            "text": "Sanorex® (mazindol)",
-            "page": 38
-          },
-          {
-            "text": "Apidex® (phentermine)",
-            "page": 38
-          },
-          {
-            "text": "BELVIQ® (lorcaserin)",
-            "page": 38
-          },
-          {
-            "text": "Bontril® (phendimetrazine)",
-            "page": 38
-          },
-          {
-            "text": "Qsymia™ (phentermine/topiramate combination), or",
-            "page": 38
-          },
-          {
-            "text": "Contrave® (naltrexone/bupropion)",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "34",
-        "side": "refuse",
-        "expr": "takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phendimetrazine\") or takes(\"topiramate\") or takes(\"naltrexone\") or takes(\"bupropion\") or ask(\"Within 3 months prior to Visit 2, did you take any prescribed, over-the-counter or alternative remedy that promotes weight loss?\") or on_any_diabetes_drug or on_metformin",
-        "label": "Weight-loss or glucose drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
-            "page": 38
-          },
-          {
-            "text": "Saxenda (liraglutide 3.0 mg)",
-            "page": 38
-          },
-          {
-            "text": "Xenical®/Alli® (orlistat)",
-            "page": 38
-          },
-          {
-            "text": "Meridia® (sibutramine)",
-            "page": 38
-          },
-          {
-            "text": "Acutrim® (phenylpropanolamine)",
-            "page": 38
-          },
-          {
-            "text": "Sanorex® (mazindol)",
-            "page": 38
-          },
-          {
-            "text": "Apidex® (phentermine)",
-            "page": 38
-          },
-          {
-            "text": "BELVIQ® (lorcaserin)",
-            "page": 38
-          },
-          {
-            "text": "Bontril® (phendimetrazine)",
-            "page": 38
-          },
-          {
-            "text": "Qsymia™ (phentermine/topiramate combination), or",
-            "page": 38
-          },
-          {
-            "text": "Contrave® (naltrexone/bupropion)",
-            "page": 38
-          },
-          {
-            "text": "Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted.",
-            "page": 38
-          }
-        ]
-      }
-    },
-    {
-      "nn": "13",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 48,
-      "b_index": null,
-      "a": {
-        "item": "34",
-        "side": "refuse",
-        "expr": "on_metformin or on_any_diabetes_drug",
-        "label": "Takes metformin or blood-sugar drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted.",
-            "page": 38
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "14",
       "why": "the verdicts differ for 0.483 of people",
-      "a_index": 49,
-      "b_index": 47,
-      "a": {
-        "item": "35",
-        "side": "refuse",
-        "expr": "not male and ask(\"Have you started an implantable or injectable contraceptive, such as Depo Provera, within the last 18 months?\")",
-        "label": "Started implant or shot birth control",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have started implantable or injectable contraceptives (such as Depo Provera®) within 18 months prior to screening",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "35",
-        "side": "refuse",
-        "expr": "ask(\"Did you start an implantable or injectable contraceptive, such as Depo Provera, within 18 months prior to screening?\")",
-        "label": "Recent injectable contraceptive",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Have started implantable or injectable contraceptives (such as Depo Provera®) within 18 months prior to screening",
-            "page": 38
-          }
-        ]
-      }
+      "a_index": [
+        49
+      ],
+      "b_index": [
+        47
+      ],
+      "a": [
+        {
+          "item": "35",
+          "side": "refuse",
+          "expr": "not male and ask(\"Have you started an implantable or injectable contraceptive, such as Depo Provera, within the last 18 months?\")",
+          "label": "Started implant or shot birth control",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have started implantable or injectable contraceptives (such as Depo Provera®) within 18 months prior to screening",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "35",
+          "side": "refuse",
+          "expr": "ask(\"Did you start an implantable or injectable contraceptive, such as Depo Provera, within 18 months prior to screening?\")",
+          "label": "Recent injectable contraceptive",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Have started implantable or injectable contraceptives (such as Depo Provera®) within 18 months prior to screening",
+              "page": 38
+            }
+          ]
+        }
+      ]
     }
   ]
 }

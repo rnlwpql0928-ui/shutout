@@ -107,33 +107,29 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 42: "Use of, or a plan to initiate, these prohibited therapies/supplements during the study:"
-p. 42: "Mipomersen (must be stopped at least 6 months prior to Week -5 [Visit S1]), lomitapide or apheresis therapy (must be stopped at least 3 months prior to Week -5 [Visit S1]),"
+p. 42: "Lack of tolerance with IMP (single-blind placebo) during the Run-in Period."
 
 READING 1
-{
-  "item": "15",
+1. {
+  "item": "18",
   "side": "refuse",
-  "expr": "takes(\"mipomersen\", \"lomitapide\") or ask(\"Have you used mipomersen within the past 6 months, or lomitapide or apheresis therapy within the past 3 months, or do you plan to start any of them during the study?\")",
-  "label": "Uses mipomersen, lomitapide, or apheresis",
+  "expr": "ask(\"Are you unable to tolerate the single-blind placebo during the Run-in Period?\")",
+  "label": "Cannot tolerate run-in placebo",
   "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Use of, or a plan to initiate, these prohibited therapies/supplements during the study:",
-      "page": 42
-    },
-    {
-      "text": "Mipomersen (must be stopped at least 6 months prior to Week -5 [Visit S1]), lomitapide or apheresis therapy (must be stopped at least 3 months prior to Week -5 [Visit S1]),",
+      "text": "Lack of tolerance with IMP (single-blind placebo) during the Run-in Period.",
       "page": 42
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+This reader wrote no rule that overlaps these words.
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

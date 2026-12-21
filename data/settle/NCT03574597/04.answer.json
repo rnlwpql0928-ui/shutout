@@ -1,1 +1,24 @@
-{"why":"The hospitalisation alone triggers exclusion; requiring a separate angina fact could wrongly admit someone.","rule":{"item":"1","side":"refuse","expr":"ask(\"Were you hospitalised for unstable angina pectoris within the past 60 days?\")","label":"Recent unstable angina stay","topic":"heart","quotes":[{"text":"hospitalisationforunstableanginapectoris","page":26},{"text":"withinthepast60dayspriortothedayofscreening","page":26}]}}
+```json
+{
+  "why": "Intending to become pregnant is a personal plan ascertained by asking the participant rather than a promise, and the rule explicitly applies to females.",
+  "rules": [
+    {
+      "item": "17",
+      "side": "refuse",
+      "expr": "not male and ask(\"Do you intend to become pregnant?\")",
+      "label": "Intends to become pregnant",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Femalewhois",
+          "page": 27
+        },
+        {
+          "text": "intendstobecomepregnant",
+          "page": 27
+        }
+      ]
+    }
+  ]
+}
+```

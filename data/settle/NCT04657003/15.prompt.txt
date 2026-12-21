@@ -107,41 +107,62 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction,"
-p. 38: "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction"
+p. 38: "Have acute or chronic hepatitis, signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD),"
+p. 38: "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range."
+p. 38: "Have acute or chronic hepatitis"
+p. 38: "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)"
 
 READING 1
-{
-  "item": "25a",
+1. {
+  "item": "27a",
   "side": "refuse",
-  "expr": "ask(\"Have you had an acute myocardial infarction within 3 months prior to randomization?\")",
-  "label": "Recent heart attack",
-  "topic": "heart",
+  "expr": "ask(\"Do you have acute or chronic hepatitis?\")",
+  "label": "Acute or chronic hepatitis",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction",
+      "text": "Have acute or chronic hepatitis",
+      "page": 38
+    }
+  ]
+}
+
+2. {
+  "item": "27b",
+  "side": "refuse",
+  "expr": "ask(\"Do you have signs or symptoms of liver disease other than nonalcoholic fatty liver disease?\")",
+  "label": "Liver disease not NAFLD",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)",
       "page": 38
     }
   ]
 }
 
 READING 2
-{
-  "item": "25",
+1. {
+  "item": "27",
   "side": "refuse",
-  "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
-  "label": "Recent heart attack",
-  "topic": "heart",
+  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis, or signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+  "label": "Hepatitis or other liver disease",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction,",
+      "text": "Have acute or chronic hepatitis, signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD),",
+      "page": 38
+    },
+    {
+      "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range.",
       "page": 38
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

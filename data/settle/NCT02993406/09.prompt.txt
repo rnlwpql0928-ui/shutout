@@ -107,28 +107,96 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 41: "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≥2.0 × ULN at Week -5 (Visit S1)."
+p. 42: "Planned initiation or dose adjustments of these allowed drugs prior to screening and during the clinical trial (stable use of these drugs is permitted):"
+p. 42: "Statins are allowed only at average daily doses of rosuvastatin <5 mg, atorvastatin <10 mg, simvastatin <10 mg, lovastatin <20 mg, pravastatin <40 mg, fluvastatin <40 mg, or pitavastatin <2 mg (must be stable at least 4 weeks prior to Week -5 [Visit S1]) ,"
+p. 42: "Other lipid-regulating drugs or supplements must be stable at least 4 weeks prior to Week -5 [Visit S1]),"
+p. 42: "PCSK9 inhibitors (must be stable at least 12 weeks prior to Week -5 [Visit S1])."
 
 READING 1
-{
-  "item": "6b",
+1. {
+  "item": "16",
   "side": "refuse",
-  "expr": "alt_x_upper_limit >= 2.0 or ast_x_upper_limit >= 2.0",
-  "label": "High liver enzymes",
-  "topic": "liver",
+  "expr": "(takes(\"rosuvastatin\", \"atorvastatin\", \"simvastatin\", \"lovastatin\", \"pravastatin\", \"fluvastatin\", \"pitavastatin\") and ask(\"Has your very low dose statin been unstable within the past 4 weeks, or do you plan to adjust its dose prior to screening or during the study?\")) or ask(\"Do you plan to start a very low dose statin prior to screening or during the study?\")",
+  "label": "Unstable or planned low-dose statin",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≥2.0 × ULN at Week -5 (Visit S1).",
-      "page": 41
+      "text": "Planned initiation or dose adjustments of these allowed drugs prior to screening and during the clinical trial (stable use of these drugs is permitted):",
+      "page": 42
+    },
+    {
+      "text": "Statins are allowed only at average daily doses of rosuvastatin <5 mg, atorvastatin <10 mg, simvastatin <10 mg, lovastatin <20 mg, pravastatin <40 mg, fluvastatin <40 mg, or pitavastatin <2 mg (must be stable at least 4 weeks prior to Week -5 [Visit S1]) ,",
+      "page": 42
+    }
+  ]
+}
+
+2. {
+  "item": "16",
+  "side": "refuse",
+  "expr": "ask(\"Have you started or changed the dose of any other lipid-regulating drug or supplement within the past 4 weeks, or do you plan to start or adjust one prior to screening or during the study?\")",
+  "label": "Unstable or planned lipid drugs",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Planned initiation or dose adjustments of these allowed drugs prior to screening and during the clinical trial (stable use of these drugs is permitted):",
+      "page": 42
+    },
+    {
+      "text": "Other lipid-regulating drugs or supplements must be stable at least 4 weeks prior to Week -5 [Visit S1]),",
+      "page": 42
+    }
+  ]
+}
+
+3. {
+  "item": "16",
+  "side": "refuse",
+  "expr": "ask(\"Have you started or changed the dose of a PCSK9 inhibitor within the past 12 weeks, or do you plan to start or adjust one prior to screening or during the study?\")",
+  "label": "Unstable or planned PCSK9 inhibitor",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Planned initiation or dose adjustments of these allowed drugs prior to screening and during the clinical trial (stable use of these drugs is permitted):",
+      "page": 42
+    },
+    {
+      "text": "PCSK9 inhibitors (must be stable at least 12 weeks prior to Week -5 [Visit S1]).",
+      "page": 42
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "7.2-16",
+  "side": "refuse",
+  "expr": "ask(\"Do you plan to start or adjust a statin, another lipid-regulating drug or supplement, or a PCSK9 inhibitor before screening or during the trial, or are you taking one for less than 4 weeks (or less than 12 weeks for a PCSK9 inhibitor)?\")",
+  "label": "Plans to change lipid drugs",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Planned initiation or dose adjustments of these allowed drugs prior to screening and during the clinical trial (stable use of these drugs is permitted):",
+      "page": 42
+    },
+    {
+      "text": "Statins are allowed only at average daily doses of rosuvastatin <5 mg, atorvastatin <10 mg, simvastatin <10 mg, lovastatin <20 mg, pravastatin <40 mg, fluvastatin <40 mg, or pitavastatin <2 mg (must be stable at least 4 weeks prior to Week -5 [Visit S1]) ,",
+      "page": 42
+    },
+    {
+      "text": "Other lipid-regulating drugs or supplements must be stable at least 4 weeks prior to Week -5 [Visit S1]),",
+      "page": 42
+    },
+    {
+      "text": "PCSK9 inhibitors (must be stable at least 12 weeks prior to Week -5 [Visit S1]).",
+      "page": 42
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

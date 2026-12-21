@@ -67,12 +67,12 @@
     "id": "NCT03399370-05",
     "item": "5",
     "side": "refuse",
-    "expr": "ask(\"Are you currently receiving renal dialysis?\") or ask(\"Are you planning to receive renal dialysis?\")",
-    "label": "Current or planned renal dialysis",
+    "expr": "(dialysis and ask(\"Are you currently receiving kidney dialysis?\")) or ask(\"Are you planning to receive kidney dialysis?\") or ask(\"Are you currently having or planning a kidney transplant?\")",
+    "label": "Current or planned dialysis or transplantation",
     "topic": "kidney",
     "quotes": [
       {
-        "text": "No current or planned renal dialysis",
+        "text": "No current or planned renal dialysis or renal transplantation.",
         "page": 30
       }
     ],
@@ -81,26 +81,6 @@
   },
   {
     "id": "NCT03399370-06",
-    "item": "5",
-    "side": "refuse",
-    "expr": "ask(\"Do you currently have a kidney transplant or are you planning renal transplantation?\")",
-    "label": "Current or planned renal transplantation",
-    "topic": "kidney",
-    "quotes": [
-      {
-        "text": "No current or planned",
-        "page": 30
-      },
-      {
-        "text": "renal transplantation.",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03399370-07",
     "item": "6",
     "side": "admit",
     "expr": "not on_statin or (ask(\"Are you taking the maximum dose of a statin that you can take regularly without intolerable side effects?\") and (not ask(\"Have you ever been unable to tolerate any dose of any statin?\") or ask(\"Is your intolerance to that statin dose documented as past side effects in your medical records?\")))",
@@ -120,7 +100,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-08",
+    "id": "NCT03399370-07",
     "item": "7",
     "side": "admit",
     "expr": "on_statin or ask(\"Do you have documented evidence of intolerance to all doses of at least two different statins?\")",
@@ -136,7 +116,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-09",
+    "id": "NCT03399370-08",
     "item": "8",
     "side": "admit",
     "expr": "not (on_statin or takes(\"ezetimibe\") or ask(\"Are you taking any other lipid-lowering therapy?\")) or (ask(\"Have you been on a stable dose of your lipid-lowering therapy for at least 30 days?\") and not ask(\"Is any change to your lipid-lowering medication or dose planned during the study?\"))",
@@ -152,11 +132,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-10",
+    "id": "NCT03399370-09",
     "item": "9",
     "side": "admit",
     "expr": "ask(\"Are you able to give informed consent?\") and promise(\"I will give informed consent before any study-related procedures\") and promise(\"I will comply with all required study procedures\")",
-    "label": "Consent and comply with study",
+    "label": "Consent and study compliance",
     "topic": "agreement",
     "quotes": [
       {
@@ -168,7 +148,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03399370-11",
+    "id": "NCT03399370-10",
     "item": "1",
     "side": "refuse",
     "expr": "judge(\"uncontrolled or serious disease, or any medical or surgical condition, that may interfere with participation in the clinical study or put the subject at significant risk\")",
@@ -184,7 +164,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-12",
+    "id": "NCT03399370-11",
     "item": "2",
     "side": "refuse",
     "expr": "judge(\"underlying known disease, or surgical, physical, or medical condition that might interfere with interpretation of the clinical study results\")",
@@ -200,7 +180,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-13",
+    "id": "NCT03399370-12",
     "item": "3",
     "side": "refuse",
     "expr": "(heart_failure and ask(\"Is your heart failure New York Heart Association (NYHA) class IV?\")) or ask(\"Was your last known left ventricular ejection fraction less than 25%?\")",
@@ -216,7 +196,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-14",
+    "id": "NCT03399370-13",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you had a cardiac arrhythmia within the last 3 months that is not controlled by medication or ablation?\")",
@@ -232,7 +212,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-15",
+    "id": "NCT03399370-14",
     "item": "5",
     "side": "refuse",
     "expr": "(heart_attack_ever and ask(\"Did you have a heart attack within the last 3 months?\")) or (stroke_ever and ask(\"Did you have a stroke within the last 3 months?\")) or ask(\"Have you had any other major adverse cardiovascular event within the last 3 months?\")",
@@ -248,7 +228,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-16",
+    "id": "NCT03399370-15",
     "item": "6",
     "side": "refuse",
     "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
@@ -265,26 +245,10 @@
     "open_reason": "the third reader's rule failed check: 0 is absent from the quotes"
   },
   {
-    "id": "NCT03399370-17",
+    "id": "NCT03399370-16",
     "item": "7",
     "side": "refuse",
-    "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and ask(\"Is your current liver condition an infectious, neoplastic, or metabolic liver disease?\")) or (cancer_other_than_skin_ever and ask(\"Do you currently have cancer in your liver?\"))",
-    "label": "Active liver disease",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
-        "page": 31
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03399370-18",
-    "item": "7",
-    "side": "refuse",
-    "expr": "ask(\"Do you have any known current infectious, neoplastic, or metabolic pathology of the liver?\") or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Are these liver test elevations unexplained?\") and ask(\"Were the abnormal liver tests confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
+    "expr": "ask(\"Do you have any known current infectious, neoplastic, or metabolic pathology of the liver?\") or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Are these screening liver test elevations unexplained?\") and ask(\"Were the abnormal liver tests confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
     "label": "Active liver disease or high tests",
     "topic": "liver",
     "quotes": [
@@ -301,7 +265,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03399370-19",
+    "id": "NCT03399370-17",
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Do you have a severe noncardiovascular disease that carries the risk of reducing your life expectancy to less than 2 years?\")",
@@ -317,7 +281,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-20",
+    "id": "NCT03399370-18",
     "item": "9",
     "side": "refuse",
     "expr": "cancer_ever and ask(\"Did your cancer require surgery other than local or wide-local excision, radiation therapy, or systemic therapy during the last 3 years?\")",
@@ -333,7 +297,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-21",
+    "id": "NCT03399370-19",
     "item": "10",
     "side": "refuse",
     "expr": "pregnant or breastfeeding",
@@ -349,27 +313,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03399370-22",
-    "item": "10",
-    "side": "refuse",
-    "expr": "breastfeeding",
-    "label": "Currently breastfeeding",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Females who are",
-        "page": 31
-      },
-      {
-        "text": "nursing",
-        "page": 31
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03399370-23",
+    "id": "NCT03399370-20",
     "item": "10",
     "side": "refuse",
     "expr": "not male and not (past_menopause and ask(\"Have you been postmenopausal (1 year or longer since your last menstrual period) for more than 2 years?\") and age > 55) and not (past_menopause and ask(\"Has it been 1 year or longer since your last menstrual period?\") and age < 55 and ask(\"Have you had a negative pregnancy test within 24 hours of randomization?\")) and not ask(\"Were you surgically sterilized at least 3 months ago?\") and not promise(\"use at least two methods of highly effective contraception (failure rate less than 1% per year) for the entire duration of the study\")",
@@ -401,7 +345,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-24",
+    "id": "NCT03399370-21",
     "item": "11",
     "side": "refuse",
     "expr": "male and not promise(\"use an acceptable method of birth control (condom with spermicide) during the entire study period\")",
@@ -417,7 +361,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-25",
+    "id": "NCT03399370-22",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Have you had a known history of alcohol or drug abuse within the last 5 years?\")",
@@ -433,7 +377,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-26",
+    "id": "NCT03399370-23",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with another investigational product or device within 30 days or five half-lives of screening, whichever is longer?\")",
@@ -449,7 +393,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-27",
+    "id": "NCT03399370-24",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Do you plan to use any other investigational products or devices during the study?\")",
@@ -465,43 +409,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03399370-28",
-    "item": "15",
-    "side": "refuse",
-    "expr": "judge(\"any condition that could interfere with the conduct of the study\")",
-    "label": "Doctor thinks condition interferes",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03399370-29",
-    "item": "15a",
-    "side": "refuse",
-    "expr": "judge(\"unable to communicate or to cooperate with the investigator\")",
-    "label": "Unable to communicate or cooperate",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
-        "page": 32
-      },
-      {
-        "text": "a. Subjects who are unable to communicate or to cooperate with the investigator.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03399370-30",
+    "id": "NCT03399370-25",
     "item": "15",
     "side": "refuse",
     "expr": "judge(\"According to the investigator, could any condition interfere with the conduct of the study?\") or ask(\"Are you unable to communicate or cooperate with the investigator?\") or ask(\"Are you unable to understand the protocol requirements, instructions, and study-related restrictions, the nature, scope, and possible consequences of the study?\") or ask(\"Are you unlikely to comply with the protocol requirements, instructions, and study-related restrictions?\") or judge(\"In the investigator's opinion, would any medical or surgical condition put you at increased risk from participating in the study?\") or ask(\"Are you directly involved in the conduct of the study?\")",
@@ -534,62 +442,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03399370-31",
-    "item": "15c",
-    "side": "refuse",
-    "expr": "judge(\"unlikely to comply with the protocol requirements, instructions, and study-related restrictions\")",
-    "label": "Unlikely to follow study rules",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "Any condition that according to the investigator could interfere with the conduct of the study, such as but not limited to:",
-        "page": 32
-      },
-      {
-        "text": "c. Unlikely to comply with the protocol requirements, instructions, and study-related restrictions (eg, uncooperative attitude, inability to return for follow-up visits, and improbability of completing the study).",
-        "page": 32
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03399370-32",
-    "item": "15d",
-    "side": "refuse",
-    "expr": "judge(\"medical or surgical condition that would put the subject at increased risk from participating in the study\")",
-    "label": "Doctor thinks condition adds risk",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "d. Have any medical or surgical condition, which in the opinion of the investigator would put the subject at increased risk from participating in the study.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03399370-33",
-    "item": "15e",
-    "side": "refuse",
-    "expr": "ask(\"Are you directly involved in conducting this study?\")",
-    "label": "Directly involved in study conduct",
-    "topic": "paperwork",
-    "quotes": [
-      {
-        "text": "e. Persons directly involved in the conduct of the study.",
-        "page": 32
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03399370-34",
+    "id": "NCT03399370-26",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with monoclonal antibodies directed towards PCSK9 within the last 90 days?\")",

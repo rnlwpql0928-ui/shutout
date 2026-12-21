@@ -107,46 +107,29 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "Renal dysfunction or nephritic syndrome or a history of nephritis, including estimated glomerular filtration rate (eGFR) (using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73m2 at Week -5 (Visit S1)"
-p. 38: "Renal dysfunction or nephritic syndrome or a history of nephritis"
-p. 38: "<30 mL/min/1.73m2 at Week -5 (Visit S1)"
+p. 39: "Liver disease or dysfunction"
 
 READING 1
-{
-  "item": "2",
+1. {
+  "item": "8",
   "side": "refuse",
-  "expr": "egfr < 30 or dialysis or ask(\"Do you have renal dysfunction, nephritic syndrome, or a history of nephritis?\")",
-  "label": "Kidney disease or very low eGFR",
-  "topic": "kidney",
+  "expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
+  "label": "Liver disease or dysfunction",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Renal dysfunction or nephritic syndrome or a history of nephritis, including estimated glomerular filtration rate (eGFR) (using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73m2 at Week -5 (Visit S1)",
-      "page": 38
+      "text": "Liver disease or dysfunction",
+      "page": 39
     }
   ]
 }
 
 READING 2
-{
-  "item": "2",
-  "side": "refuse",
-  "expr": "egfr < 30 or ask(\"Have you been told you have renal dysfunction, nephritic syndrome, or a history of nephritis?\")",
-  "label": "Kidney disease or low eGFR",
-  "topic": "kidney",
-  "quotes": [
-    {
-      "text": "Renal dysfunction or nephritic syndrome or a history of nephritis",
-      "page": 38
-    },
-    {
-      "text": "<30 mL/min/1.73m2 at Week -5 (Visit S1)",
-      "page": 38
-    }
-  ]
-}
+This reader wrote no rule that overlaps these words.
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

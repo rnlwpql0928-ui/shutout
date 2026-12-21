@@ -1,1 +1,20 @@
-{"why":"Reading 2 is a separate real exclusion; for Reading 1, ask directly because the type-1 proxy can falsely exclude type 2 diabetes.","rule":{"item":"9a","side":"refuse","expr":"ask(\"Do you have type 1 diabetes or any type of diabetes other than type 2 diabetes?\")","label":"Type 1 or other diabetes","topic":"diabetes","quotes":[{"text":"Have T1D","page":47},{"text":"or any other types of diabetes except T2D.","page":47}]}}
+```json
+{
+  "why": "Reading 2 accurately captures the full criterion in a single quote and uses an ask clause that naturally evaluates to false for participants not taking an oral diabetes medication.",
+  "rules": [
+    {
+      "item": "17",
+      "side": "refuse",
+      "expr": "egfr < 15 or ask(\"Does your eGFR level forbid you from taking your current oral diabetes medicine according to its label in your country?\")",
+      "label": "Kidneys too weak",
+      "topic": "kidney",
+      "quotes": [
+        {
+          "text": "Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology cystatin-C equation, as determined by central laboratory at Visit 1 or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.",
+          "page": 48
+        }
+      ]
+    }
+  ]
+}
+```

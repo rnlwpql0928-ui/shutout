@@ -107,28 +107,61 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 58: "lack of full recovery from surgery at Screening"
+p. 58: "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism"
+p. 58: "that the Investigator believes are clinically significant."
+p. 58: "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism, neurological, hepatic, gastrointestinal, renal, hematological, urological, immunological, psychiatric, or ophthalmic diseases that the Investigator believes are clinically significant."
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "9",
+1. {
+  "item": "11",
   "side": "refuse",
-  "expr": "ask(\"Are you not fully recovered from a prior surgery?\")",
-  "label": "Not recovered from surgery",
-  "topic": "other_illness",
+  "expr": "judge(\"Does the Investigator believe your chronic uncontrolled disease is clinically significant?\")",
+  "label": "Significant uncontrolled disease",
+  "topic": "opinion",
   "quotes": [
     {
-      "text": "lack of full recovery from surgery at Screening",
+      "text": "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism, neurological, hepatic, gastrointestinal, renal, hematological, urological, immunological, psychiatric, or ophthalmic diseases that the Investigator believes are clinically significant.",
       "page": 58
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "11",
+  "side": "refuse",
+  "expr": "thyroid_problem_now and ask(\"Do you have active hyperthyroidism?\") and judge(\"Does the Investigator believe this is clinically significant?\")",
+  "label": "Significant active overactive thyroid",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism",
+      "page": 58
+    },
+    {
+      "text": "that the Investigator believes are clinically significant.",
+      "page": 58
+    }
+  ]
+}
+
+2. {
+  "item": "11",
+  "side": "refuse",
+  "expr": "ask(\"Do you have any chronic uncontrolled endocrine, neurological, liver, digestive, kidney, blood, urological, immune, psychiatric, eye, or other disease?\") and judge(\"Does the Investigator believe this chronic uncontrolled disease is clinically significant?\")",
+  "label": "Other uncontrolled chronic disease",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism, neurological, hepatic, gastrointestinal, renal, hematological, urological, immunological, psychiatric, or ophthalmic diseases that the Investigator believes are clinically significant.",
+      "page": 58
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

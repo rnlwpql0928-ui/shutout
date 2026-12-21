@@ -107,33 +107,52 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 47: "Has 0 mmHg and/or diastolic"
-p. 47: "100 mmHg)"
+p. 47: "160 mmHg but < 180 mmHg are excluded, unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol; these patients must be on stable hypertension medication for at least 90 days."
+p. 47: "160 mmHg but < 180 mmHg are excluded"
+p. 47: "unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol"
+p. 47: "these patients must be on stable hypertension medication for at least 90 days."
 
 READING 1
-{
-  "item": "15b",
+1. {
+  "item": "16",
   "side": "refuse",
-  "expr": "diastolic_bp >= 100 or vague(\"Systolic blood pressure limit is incomplete in the text ('Has 0 mmHg')\")",
-  "label": "Very high blood pressure",
+  "expr": "systolic_bp >= 160 and systolic_bp < 180 and (not judge(\"Investigator and/or Medical Monitor deem it safe to proceed and patient able to complete the study per protocol\") or not (blood_pressure_drug_kinds >= 1 and ask(\"Have you been on stable hypertension medication for at least 90 days?\")))",
+  "label": "High blood pressure not cleared",
   "topic": "blood_pressure",
   "quotes": [
     {
-      "text": "Has 0 mmHg and/or diastolic",
-      "page": 47
-    },
-    {
-      "text": "100 mmHg)",
+      "text": "160 mmHg but < 180 mmHg are excluded, unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol; these patients must be on stable hypertension medication for at least 90 days.",
       "page": 47
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "16",
+  "side": "refuse",
+  "expr": "systolic_bp >= 160 and systolic_bp < 180 and not (judge(\"Is it safe for the patient to proceed and able to complete the study?\") and ask(\"Have you been on stable hypertension medication for at least 90 days?\"))",
+  "label": "Systolic 160 to under 180",
+  "topic": "blood_pressure",
+  "quotes": [
+    {
+      "text": "160 mmHg but < 180 mmHg are excluded",
+      "page": 47
+    },
+    {
+      "text": "unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol",
+      "page": 47
+    },
+    {
+      "text": "these patients must be on stable hypertension medication for at least 90 days.",
+      "page": 47
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

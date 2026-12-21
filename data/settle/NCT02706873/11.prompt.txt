@@ -107,41 +107,72 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 47: "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study,"
-p. 47: "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV)"
+p. 48: "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis, or significantly increased risk for GI perforation per investigator judgment."
+p. 48: "History of gastrointestinal perforation (other than appendicitis or penetrating injury)"
+p. 48: "diverticulitis, or significantly increased risk for GI perforation per investigator judgment."
+p. 48: "significantly increased risk for GI perforation per investigator judgment."
 
 READING 1
-{
-  "item": "E9a",
+1. {
+  "item": "E15a",
   "side": "refuse",
-  "expr": "hepatitis_b_now or hepatitis_c_now",
-  "label": "Active hepatitis B or C",
-  "topic": "infection",
+  "expr": "ask(\"Have you had a gastrointestinal perforation (other than from appendicitis or penetrating injury)?\")",
+  "label": "Gut perforation",
+  "topic": "gut",
   "quotes": [
     {
-      "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study, including hepatitis B virus (HBV) or hepatitis C virus (HCV)",
-      "page": 47
+      "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury)",
+      "page": 48
+    }
+  ]
+}
+
+2. {
+  "item": "E15b",
+  "side": "refuse",
+  "expr": "ask(\"Have you had diverticulitis?\")",
+  "label": "Diverticulitis",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "diverticulitis, or significantly increased risk for GI perforation per investigator judgment.",
+      "page": 48
+    }
+  ]
+}
+
+3. {
+  "item": "E15c",
+  "side": "refuse",
+  "expr": "judge(\"Does the Investigator judge the person to have significantly increased risk for GI perforation?\")",
+  "label": "High gut perforation risk",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "significantly increased risk for GI perforation per investigator judgment.",
+      "page": 48
     }
   ]
 }
 
 READING 2
-{
-  "item": "9",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "ask(\"Do you have another active or recurrent viral infection?\") and judge(\"based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study\")",
-  "label": "Other unsuitable viral infection",
-  "topic": "infection",
+  "expr": "ask(\"Have you ever had a gastrointestinal perforation other than from appendicitis or penetrating injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"significantly increased risk for GI perforation\")",
+  "label": "Gut perforation or diverticulitis",
+  "topic": "gut",
   "quotes": [
     {
-      "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study,",
-      "page": 47
+      "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis, or significantly increased risk for GI perforation per investigator judgment.",
+      "page": 48
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

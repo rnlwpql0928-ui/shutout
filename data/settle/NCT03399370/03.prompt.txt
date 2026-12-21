@@ -107,28 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 30: "No current or planned renal dialysis"
+p. 30: "Subjects must be willing and able to give informed consent before initiation of any study-related procedures and willing to comply with all required study procedures."
 
 READING 1
-{
-  "item": "5",
-  "side": "refuse",
-  "expr": "(dialysis and ask(\"Are you currently receiving kidney dialysis?\")) or ask(\"Are you planning to receive kidney dialysis?\")",
-  "label": "Current or planned kidney dialysis",
-  "topic": "kidney",
+1. {
+  "item": "9",
+  "side": "admit",
+  "expr": "promise(\"give informed consent before any study-related procedures\") and promise(\"comply with all required study procedures\")",
+  "label": "Consent and follow study procedures",
+  "topic": "agreement",
   "quotes": [
     {
-      "text": "No current or planned renal dialysis",
+      "text": "Subjects must be willing and able to give informed consent before initiation of any study-related procedures and willing to comply with all required study procedures.",
       "page": 30
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "9",
+  "side": "admit",
+  "expr": "ask(\"Are you able to give informed consent?\") and promise(\"I will give informed consent before any study-related procedures\") and promise(\"I will comply with all required study procedures\")",
+  "label": "Consent and comply with study",
+  "topic": "agreement",
+  "quotes": [
+    {
+      "text": "Subjects must be willing and able to give informed consent before initiation of any study-related procedures and willing to comply with all required study procedures.",
+      "page": 30
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

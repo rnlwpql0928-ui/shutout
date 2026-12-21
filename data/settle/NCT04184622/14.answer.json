@@ -1,1 +1,60 @@
-{"why":"Reading 1 correctly narrows the heart-failure fact to NYHA Functional Class IV CHF rather than excluding heart failure generally.","rule":{"item":"22","side":"refuse","expr":"heart_failure and ask(\"Is your congestive heart failure NYHA Functional Class IV?\")","label":"NYHA Class IV heart failure","topic":"heart","quotes":[{"text":"Have NYHA Functional Classification IV CHF","page":52}]}}
+```json
+{
+  "why": "Item 34 is a single exclusion criterion that encompasses both recent weight-loss remedies and glucose-lowering medications.",
+  "rules": [
+    {
+      "item": "34",
+      "side": "refuse",
+      "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or ask(\"In the last 3 months, have you taken any medicine (prescribed or over-the-counter) or alternative remedy intended to promote weight loss, for example Qsymia or Contrave?\") or on_metformin or on_any_diabetes_drug",
+      "label": "Took weight-loss medicine",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Have taken within 3 months prior to randomization, medications (prescribed or over-the-counter) or alternative remedies intended to promote weight loss. Examples include, but are not limited to",
+          "page": 54
+        },
+        {
+          "text": "Saxenda® (liraglutide 3.0 mg)",
+          "page": 54
+        },
+        {
+          "text": "Xenical®/Alli® (orlistat)",
+          "page": 54
+        },
+        {
+          "text": "Meridia® (sibutramine)",
+          "page": 54
+        },
+        {
+          "text": "Acutrim® (phenylpropanolamine)",
+          "page": 54
+        },
+        {
+          "text": "Sanorex® (mazindol)",
+          "page": 54
+        },
+        {
+          "text": "Adipex® (phentermine)",
+          "page": 54
+        },
+        {
+          "text": "BELVIQ® (lorcaserin)",
+          "page": 54
+        },
+        {
+          "text": "Qsymia® (phentermine/topiramate combination)",
+          "page": 54
+        },
+        {
+          "text": "Contrave® (naltrexone/bupropion)",
+          "page": 54
+        },
+        {
+          "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome or diabetes prevention is not permitted.",
+          "page": 54
+        }
+      ]
+    }
+  ]
+}
+```

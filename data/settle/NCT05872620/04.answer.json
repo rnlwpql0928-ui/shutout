@@ -1,1 +1,20 @@
-{"why":"This is a real female-only refusal rule, but READING 2 omits pregnancy, intended pregnancy, and current breastfeeding.","rule":{"item":"6","side":"refuse","expr":"not male and (pregnant or ask(\"Are you intending to be pregnant?\") or breastfeeding or ask(\"Are you intending to breastfeed?\"))","label":"Pregnancy and breastfeeding restrictions","topic":"pregnancy","quotes":[{"text":"Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.","page":46}]}}
+```json
+{
+  "why": "The alternatives belong to a single exclusion item and must be combined into one refuse rule using 'or'.",
+  "rules": [
+    {
+      "item": "9",
+      "side": "refuse",
+      "expr": "likely_type1_diabetes or ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\") or ask(\"Do you have any type of diabetes other than type 2?\")",
+      "label": "T1D, ketoacidosis, or other diabetes",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have T1D, history of ketoacidosis or hyperosmolar state/coma, or any other types of diabetes except T2D.",
+          "page": 47
+        }
+      ]
+    }
+  ]
+}
+```

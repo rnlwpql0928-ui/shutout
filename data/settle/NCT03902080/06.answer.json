@@ -1,1 +1,20 @@
-{"why":"Both readings are logically equivalent, but Reading 2 more clearly anchors the three-month stability requirement to screening.","rule":{"item":"25b","side":"refuse","expr":"blood_pressure_drug_kinds >= 1 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months before screening?\")","label":"Blood pressure medicine dose not stable","topic":"blood_pressure","quotes":[{"text":"All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.","page":31}]}}
+```json
+{
+  "why": "The entry criterion is a single exclusion item with alternatives that must be represented as one refuse rule rather than split into two.",
+  "rules": [
+    {
+      "item": "27a",
+      "side": "refuse",
+      "expr": "(stroke_ever and ask(\"Was your stroke within 6 months before the screening visit?\")) or (heart_attack_ever and ask(\"Was your heart attack within 6 months before the screening visit?\")) or ask(\"Did you have a transient ischemic attack, unstable angina, or a heart artery or brain artery intervention (such as bypass, angioplasty, stent or carotid stenting) within 6 months before the screening visit?\")",
+      "label": "Stroke, heart event or artery procedure recently",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]), or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}
+```

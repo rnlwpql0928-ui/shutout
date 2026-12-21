@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 34: "Subjects with a clinical diagnosis of DKD based on either of the following criteria at the Run-in and Screening Visit:"
@@ -124,7 +125,7 @@ p. 34: "25 but < 75 mL/min/1.73 m2"
 p. 34: "in 2 out of 3 first morning void samples"
 
 READING 1
-{
+1. {
   "item": "5",
   "side": "admit",
   "expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr < 60 and diabetic_eye_disease) or (urine_albumin_ratio >= 300 and egfr >= 25 and egfr < 75)) and ask(\"Has your urine albumin ratio been at this level in 2 out of 3 first morning void samples?\")",
@@ -171,7 +172,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "5",
   "side": "admit",
   "expr": "(urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr < 60 and diabetic_eye_disease) or (urine_albumin_ratio >= 300 and egfr >= 25 and egfr < 75)",
@@ -197,6 +198,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

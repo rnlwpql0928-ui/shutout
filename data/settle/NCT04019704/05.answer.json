@@ -1,1 +1,20 @@
-{"why":"READING 1 captures a real entry rule, exempting males and nonusers while requiring users to meet the one-month minimum and agree to follow the product instructions.","rule":{"item":"7b","side":"admit","expr":"male or not ask(\"Are you using a hormonal contraceptive or intrauterine device?\") or (ask(\"Have you been using your hormonal contraceptive or intrauterine device for at least 1 month before Screening?\") and promise(\"Follow the hormonal contraceptive or intrauterine device package insert instructions, including additional protection if doses might be missed\"))","label":"Hormonal contraception timing and adherence","topic":"pregnancy","quotes":[{"text":"Female subjects using a hormonal contraceptive or intrauterine device must have been doing so for at least 1 month before Screening and must follow that product’s package insert instructions including additional protection at times when hormonal contraceptive doses might be missed.","page":6}]}}
+```json
+{
+  "why": "The criterion specifies a 14-day time window relative to Visit 1 that does not map directly to on_opioid, the named drugs are merely examples, and takes() cannot accept multiple arguments.",
+  "rules": [
+    {
+      "item": "12",
+      "side": "refuse",
+      "expr": "ask(\"Have you used opioids within 14 days before Visit 1?\")",
+      "label": "Recent opioid use",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Use of opioids (e.g., codeine, oxycodone, morphine) within 14 days before Visit 1.",
+          "page": 8
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,24 @@
-{"why":"Reading 1 preserves the exact condition and randomization-anchored window, while Reading 2 shifts the time reference and adds an unnecessary heart_attack_ever gate.","rule":{"item":"25a","side":"refuse","expr":"ask(\"Have you had an acute myocardial infarction within 3 months prior to randomization?\")","label":"Recent heart attack","topic":"heart","quotes":[{"text":"Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction","page":38}]}}
+```json
+{
+  "why": "Item 27 is a single exclusion rule covering acute or chronic hepatitis, liver disease other than NAFLD, and NAFLD when ALT exceeds 3.0 times the ULN.",
+  "rules": [
+    {
+      "item": "27",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis, or signs and symptoms of any liver disease other than nonalcoholic fatty liver disease?\") or (ask(\"Do you have nonalcoholic fatty liver disease?\") and alt_x_upper_limit > 3.0)",
+      "label": "Hepatitis or other liver disease",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Have acute or chronic hepatitis, signs and symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD),",
+          "page": 38
+        },
+        {
+          "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X the ULN for the reference range.",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

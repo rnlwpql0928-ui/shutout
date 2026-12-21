@@ -1,1 +1,20 @@
-{"why":"The criterion turns on lifetime insulin use outside the two exceptions, not merely current insulin use.","rule":{"item":"3","side":"refuse","expr":"ask(\"Have you ever used insulin, other than for gestational diabetes or for 14 days or less for an acute condition?\")","label":"Non-exempt insulin use ever","topic":"diabetes","quotes":[{"text":"Are insulin-naive (except for the use of insulin for treatment of gestational diabetes or short-term use [14 days] for acute conditions)","page":35}]}}
+```json
+{
+  "why": "The entry rule is an inclusion criterion requiring patients to be insulin-naive, which belongs on the admit side and cannot admit patients simply for not taking insulin currently.",
+  "rules": [
+    {
+      "item": "3",
+      "side": "admit",
+      "expr": "not on_insulin and ask(\"Have you never used insulin, except for gestational diabetes or short-term use (14 days or less) for acute conditions?\")",
+      "label": "Insulin naive",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Are insulin-naive (except for the use of insulin for treatment of gestational diabetes or short-term use [14 days] for acute conditions)",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

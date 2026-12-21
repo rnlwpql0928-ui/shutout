@@ -578,42 +578,6 @@
       }
     },
     {
-      "source": "a",
-      "a_index": 37,
-      "b_index": 36,
-      "rule": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "(on_insulin or ask(\"Have you ever used insulin?\")) and ask(\"Was any of your insulin use longer than 14 consecutive days or not for an acute condition?\")",
-        "label": "Used insulin in the past",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;",
-            "page": 31
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 40,
-      "b_index": 38,
-      "rule": {
-        "item": "29",
-        "side": "refuse",
-        "expr": "((on_steroid_pills or ask(\"Have you used any excluded glucocorticoid in the past month?\")) and ask(\"Did you use an excluded glucocorticoid for more than 14 days in the past month?\")) or not promise(\"Avoid using excluded glucocorticoids for more than 14 days between Visit 1 and Visit 3\")",
-        "label": "Recent prolonged steroid use",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "excluded glucocorticoids must not have been used for >14 days within 1 month prior to Visit 1 or between Visits 1 and 3;",
-            "page": 31
-          }
-        ]
-      }
-    },
-    {
       "source": "b",
       "a_index": 41,
       "b_index": 39,
@@ -788,438 +752,574 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.040 of people",
-      "a_index": 0,
-      "b_index": 0,
-      "a": {
-        "item": "1",
-        "side": "admit",
-        "expr": "diabetes and not likely_type1_diabetes and ask(\"Have you had type 2 diabetes for at least 6 months?\")",
-        "label": "Type 2 diabetes for 6 months",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Patients with T2D for ≥6 months according to the World Health Organization (WHO) classification (Appendix 5) or other locally applicable diagnostic standards",
-            "page": 28
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "admit",
-        "expr": "diabetes and not likely_type1_diabetes and ask(\"Were you told you have type 2 diabetes at least 6 months ago?\") and on_metformin and ask(\"Have you taken the same metformin dose for at least the last 3 months?\")",
-        "label": "Type 2 diabetes, on metformin",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "Patients with T2D for ≥6 months",
-            "page": 28
-          },
-          {
-            "text": "treated with stable doses of metformin (as defined in [4] below) for at least 3 months",
-            "page": 28
-          }
-        ]
-      }
+      "a_index": [
+        0
+      ],
+      "b_index": [
+        0
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "diabetes and not likely_type1_diabetes and ask(\"Have you had type 2 diabetes for at least 6 months?\")",
+          "label": "Type 2 diabetes for 6 months",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Patients with T2D for ≥6 months according to the World Health Organization (WHO) classification (Appendix 5) or other locally applicable diagnostic standards",
+              "page": 28
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "admit",
+          "expr": "diabetes and not likely_type1_diabetes and ask(\"Were you told you have type 2 diabetes at least 6 months ago?\") and on_metformin and ask(\"Have you taken the same metformin dose for at least the last 3 months?\")",
+          "label": "Type 2 diabetes, on metformin",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "Patients with T2D for ≥6 months",
+              "page": 28
+            },
+            {
+              "text": "treated with stable doses of metformin (as defined in [4] below) for at least 3 months",
+              "page": 28
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "the two sides differ",
-      "a_index": 2,
-      "b_index": 1,
-      "a": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "men or nonpregnant women",
-            "page": 28
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "admit",
-        "expr": "age >= 18 and (male or not pregnant)",
-        "label": "Adult, not pregnant woman",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "men or nonpregnant women aged ≥18 years;",
-            "page": 28
-          }
-        ]
-      }
+      "why": "the two sides differ; reading a only: the other reader found no such rule",
+      "a_index": [
+        1,
+        2
+      ],
+      "b_index": [
+        1
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "age >= 18",
+          "label": "At least 18 years old",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "aged ≥18 years;",
+              "page": 28
+            }
+          ]
+        },
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "men or nonpregnant women",
+              "page": 28
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "admit",
+          "expr": "age >= 18 and (male or not pregnant)",
+          "label": "Adult, not pregnant woman",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "men or nonpregnant women aged ≥18 years;",
+              "page": 28
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 1,
-      "b_index": null,
-      "a": {
-        "item": "2",
-        "side": "admit",
-        "expr": "age >= 18",
-        "label": "At least 18 years old",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "aged ≥18 years;",
-            "page": 28
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 1.000 of people",
+      "a_index": [
+        8
+      ],
+      "b_index": [
+        7
+      ],
+      "a": [
+        {
+          "item": "7b",
+          "side": "admit",
+          "expr": "judge(\"In the investigator's opinion, is the person well-motivated and capable of performing daily finger-stick blood glucose monitoring?\") and promise(\"Perform finger-stick blood glucose monitoring at least once daily and up to 6 times one day per week\")",
+          "label": "Willing to test blood sugar daily",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "in the investigator’s opinion, are well-motivated, capable, and willing to:",
+              "page": 28
+            },
+            {
+              "text": "perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial",
+              "page": 28
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7b",
+          "side": "admit",
+          "expr": "promise(\"Perform finger stick PG monitoring at least once daily every day, and up to 6 times one day per week, throughout the trial\")",
+          "label": "Will do finger stick checks",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial",
+              "page": 28
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 1.000 of people",
-      "a_index": 8,
-      "b_index": 7,
-      "a": {
-        "item": "7b",
-        "side": "admit",
-        "expr": "judge(\"In the investigator's opinion, is the person well-motivated and capable of performing daily finger-stick blood glucose monitoring?\") and promise(\"Perform finger-stick blood glucose monitoring at least once daily and up to 6 times one day per week\")",
-        "label": "Willing to test blood sugar daily",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "in the investigator’s opinion, are well-motivated, capable, and willing to:",
-            "page": 28
-          },
-          {
-            "text": "perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial",
-            "page": 28
-          }
-        ]
-      },
-      "b": {
-        "item": "7b",
-        "side": "admit",
-        "expr": "promise(\"Perform finger stick PG monitoring at least once daily every day, and up to 6 times one day per week, throughout the trial\")",
-        "label": "Will do finger stick checks",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "perform finger stick PG monitoring at least once daily every day and up to 6 times one day per week at designated times throughout the trial",
-            "page": 28
-          }
-        ]
-      }
+      "a_index": [
+        9
+      ],
+      "b_index": [
+        8
+      ],
+      "a": [
+        {
+          "item": "7c",
+          "side": "admit",
+          "expr": "judge(\"In the investigator's opinion, is the person well-motivated and capable of maintaining a study diary?\") and promise(\"Maintain a study diary as required\")",
+          "label": "Willing to keep a study diary",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "in the investigator’s opinion, are well-motivated, capable, and willing to:",
+              "page": 28
+            },
+            {
+              "text": "maintain a study diary as required for this protocol;",
+              "page": 29
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7c",
+          "side": "admit",
+          "expr": "promise(\"Maintain a study diary as required for this protocol\")",
+          "label": "Will keep study diary",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "maintain a study diary as required for this protocol;",
+              "page": 29
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the verdicts differ for 1.000 of people",
-      "a_index": 9,
-      "b_index": 8,
-      "a": {
-        "item": "7c",
-        "side": "admit",
-        "expr": "judge(\"In the investigator's opinion, is the person well-motivated and capable of maintaining a study diary?\") and promise(\"Maintain a study diary as required\")",
-        "label": "Willing to keep a study diary",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "in the investigator’s opinion, are well-motivated, capable, and willing to:",
-            "page": 28
-          },
-          {
-            "text": "maintain a study diary as required for this protocol;",
-            "page": 29
-          }
-        ]
-      },
-      "b": {
-        "item": "7c",
-        "side": "admit",
-        "expr": "promise(\"Maintain a study diary as required for this protocol\")",
-        "label": "Will keep study diary",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "maintain a study diary as required for this protocol;",
-            "page": 29
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.267 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        11
+      ],
+      "b_index": [
+        10,
+        12
+      ],
+      "a": [
+        {
+          "item": "8a",
+          "side": "admit",
+          "expr": "male or (past_menopause and age >= 50 and ask(\"Do you have an intact uterus, are not on hormone therapy, and have had no periods for at least 1 year, or at least 6 months with FSH > 40 mIU/mL?\")) or (past_menopause and age >= 55 and ask(\"Have you had at least 6 months without periods off hormone therapy, or a diagnosis of menopause before starting hormone replacement therapy?\")) or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly such as Müllerian agenesis?\") or (not pregnant and promise(\"Take a serum pregnancy test at screening and a urine pregnancy test within 24 hours before first dose\"))",
+          "label": "Negative pregnancy tests before starting",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "women of childbearing potential participating must test negative for pregnancy as indicated by negative serum pregnancy test at screening (Visit 1) followed by a negative urine pregnancy test within 24 hours prior to exposure (Visit 3).",
+              "page": 29
+            },
+            {
+              "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis;",
+              "page": 29
+            },
+            {
+              "text": "A woman ≥50 years of age with an intact uterus, not on hormone therapy who has had either",
+              "page": 29
+            },
+            {
+              "text": "A woman 55 or older not on hormone therapy, who has had at least 6 months of spontaneous amenorrhea;",
+              "page": 29
+            },
+            {
+              "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy.",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8a",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "women of childbearing potential participating must test negative for pregnancy",
+              "page": 29
+            }
+          ]
+        },
+        {
+          "item": "9",
+          "side": "admit",
+          "expr": "male or past_menopause or ask(\"Are you infertile due to surgical sterilization, such as hysterectomy, bilateral oophorectomy or tubal ligation, or a congenital anomaly such as Müllerian agenesis?\")",
+          "label": "Not able to have children",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "women not of childbearing potential may participate and include those who are:",
+              "page": 29
+            },
+            {
+              "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis; or",
+              "page": 29
+            },
+            {
+              "text": "postmenopausal – defined as either",
+              "page": 29
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 10,
-      "a": null,
-      "b": {
-        "item": "8a",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "women of childbearing potential participating must test negative for pregnancy",
-            "page": 29
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.941 of people",
+      "a_index": [
+        24
+      ],
+      "b_index": [
+        24
+      ],
+      "a": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "cirrhosis or (liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
+          "label": "Liver disease other than fatty liver",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+              "page": 30
+            },
+            {
+              "text": "patients with NAFLD are eligible for participation in this trial;",
+              "page": 30
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "17b",
+          "side": "refuse",
+          "expr": "(liver_disease_now or cirrhosis) and ask(\"Has a doctor said your liver disease is something other than nonalcoholic fatty liver disease (NAFLD)?\")",
+          "label": "Liver disease other than NAFLD",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+              "page": 30
+            },
+            {
+              "text": "patients with NAFLD are eligible for participation in this trial",
+              "page": 30
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "the verdicts differ for 0.267 of people",
-      "a_index": 11,
-      "b_index": 12,
-      "a": {
-        "item": "8a",
-        "side": "admit",
-        "expr": "male or (past_menopause and age >= 50 and ask(\"Do you have an intact uterus, are not on hormone therapy, and have had no periods for at least 1 year, or at least 6 months with FSH > 40 mIU/mL?\")) or (past_menopause and age >= 55 and ask(\"Have you had at least 6 months without periods off hormone therapy, or a diagnosis of menopause before starting hormone replacement therapy?\")) or ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly such as Müllerian agenesis?\") or (not pregnant and promise(\"Take a serum pregnancy test at screening and a urine pregnancy test within 24 hours before first dose\"))",
-        "label": "Negative pregnancy tests before starting",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "women of childbearing potential participating must test negative for pregnancy as indicated by negative serum pregnancy test at screening (Visit 1) followed by a negative urine pregnancy test within 24 hours prior to exposure (Visit 3).",
-            "page": 29
-          },
-          {
-            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis;",
-            "page": 29
-          },
-          {
-            "text": "A woman ≥50 years of age with an intact uterus, not on hormone therapy who has had either",
-            "page": 29
-          },
-          {
-            "text": "A woman 55 or older not on hormone therapy, who has had at least 6 months of spontaneous amenorrhea;",
-            "page": 29
-          },
-          {
-            "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy.",
-            "page": 30
-          }
-        ]
-      },
-      "b": {
-        "item": "9",
-        "side": "admit",
-        "expr": "male or past_menopause or ask(\"Are you infertile due to surgical sterilization, such as hysterectomy, bilateral oophorectomy or tubal ligation, or a congenital anomaly such as Müllerian agenesis?\")",
-        "label": "Not able to have children",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "women not of childbearing potential may participate and include those who are:",
-            "page": 29
-          },
-          {
-            "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation), congenital anomaly such as Müllerian agenesis; or",
-            "page": 29
-          },
-          {
-            "text": "postmenopausal – defined as either",
-            "page": 29
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.025 of people",
+      "a_index": [
+        32
+      ],
+      "b_index": [
+        32
+      ],
+      "a": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "(cancer_ever and ask(\"Do you currently have active or untreated cancer?\")) or (cancer_other_than_skin_ever and judge(\"Was the cancer clinically significant?\") and ask(\"Have you been in remission from that cancer for less than 5 years?\"))",
+          "label": "Active cancer or recent remission",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "have active or untreated malignancy, or have been in remission from clinically significant malignancy (other than basal cell or squamous cell skin cancer) for less than 5 years;",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "23",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active or untreated, or has it been in remission for less than 5 years?\")",
+          "label": "Active or recent cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "have active or untreated malignancy, or have been in remission from clinically significant malignancy (other than basal cell or squamous cell skin cancer) for less than 5 years;",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "the verdicts differ for 0.941 of people",
-      "a_index": 24,
-      "b_index": 24,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "cirrhosis or (liver_disease_now and ask(\"Is your liver disease something other than nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")",
-        "label": "Liver disease other than fatty liver",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-            "page": 30
-          },
-          {
-            "text": "patients with NAFLD are eligible for participation in this trial;",
-            "page": 30
-          }
-        ]
-      },
-      "b": {
-        "item": "17b",
-        "side": "refuse",
-        "expr": "(liver_disease_now or cirrhosis) and ask(\"Has a doctor said your liver disease is something other than nonalcoholic fatty liver disease (NAFLD)?\")",
-        "label": "Liver disease other than NAFLD",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
-            "page": 30
-          },
-          {
-            "text": "patients with NAFLD are eligible for participation in this trial",
-            "page": 30
-          }
-        ]
-      }
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        36,
+        37
+      ],
+      "b_index": [
+        36
+      ],
+      "a": [
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "on_glp1 or ask(\"Have you ever used any GLP-1 receptor agonist, including investigational agents with GLP-1 RA activity?\")",
+          "label": "Ever used a GLP-1 drug",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity)",
+              "page": 31
+            },
+            {
+              "text": "at any time in the past",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "(on_insulin or ask(\"Have you ever used insulin?\")) and ask(\"Was any of your insulin use longer than 14 consecutive days or not for an acute condition?\")",
+          "label": "Used insulin in the past",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "ask(\"Have you ever used a GLP-1 receptor agonist or insulin?\") and not ask(\"Was that only short-term insulin, for 14 consecutive days or less, for an acute condition?\")",
+          "label": "Ever used GLP-1 or insulin",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity) or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "the verdicts differ for 0.025 of people",
-      "a_index": 32,
-      "b_index": 32,
-      "a": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "(cancer_ever and ask(\"Do you currently have active or untreated cancer?\")) or (cancer_other_than_skin_ever and judge(\"Was the cancer clinically significant?\") and ask(\"Have you been in remission from that cancer for less than 5 years?\"))",
-        "label": "Active cancer or recent remission",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "have active or untreated malignancy, or have been in remission from clinically significant malignancy (other than basal cell or squamous cell skin cancer) for less than 5 years;",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "23",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active or untreated, or has it been in remission for less than 5 years?\")",
-        "label": "Active or recent cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "have active or untreated malignancy, or have been in remission from clinically significant malignancy (other than basal cell or squamous cell skin cancer) for less than 5 years;",
-            "page": 31
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.002 of people",
+      "a_index": [
+        38
+      ],
+      "b_index": [
+        37
+      ],
+      "a": [
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin) or ask(\"Have you used any glucose-lowering medication other than metformin (including insulin) in the past 3 months?\") or not promise(\"Avoid using any glucose-lowering medication other than metformin during the screening and lead-in periods\")",
+          "label": "Recent use of other diabetes drugs",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or ask(\"Have you used any other glucose-lowering medicine besides metformin in the last 3 months?\")",
+          "label": "Other sugar-lowering drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 36,
-      "b_index": null,
-      "a": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "on_glp1 or ask(\"Have you ever used any GLP-1 receptor agonist, including investigational agents with GLP-1 RA activity?\")",
-        "label": "Ever used a GLP-1 drug",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity)",
-            "page": 31
-          },
-          {
-            "text": "at any time in the past",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        39,
+        40
+      ],
+      "b_index": [
+        38
+      ],
+      "a": [
+        {
+          "item": "29",
+          "side": "refuse",
+          "expr": "vague(\"Treated with any other excluded medication from Section 7.7 within 3 months prior to screening or between screening and randomization\")",
+          "label": "Recent use of excluded medications",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "have been treated with any other excluded medication (Section 7.7) within 3 months prior to screening (Visit 1) and/or between study entry and randomization (Visit 3);",
+              "page": 31
+            }
+          ]
+        },
+        {
+          "item": "29",
+          "side": "refuse",
+          "expr": "((on_steroid_pills or ask(\"Have you used any excluded glucocorticoid in the past month?\")) and ask(\"Did you use an excluded glucocorticoid for more than 14 days in the past month?\")) or not promise(\"Avoid using excluded glucocorticoids for more than 14 days between Visit 1 and Visit 3\")",
+          "label": "Recent prolonged steroid use",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "excluded glucocorticoids must not have been used for >14 days within 1 month prior to Visit 1 or between Visits 1 and 3;",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "29",
+          "side": "refuse",
+          "expr": "ask(\"Have you taken any excluded medication within the last 3 months?\") or (on_steroid_pills and ask(\"Have you taken an oral corticosteroid for more than 14 days in the last month?\"))",
+          "label": "Excluded medicines used",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "have been treated with any other excluded medication (Section 7.7) within 3 months prior to screening (Visit 1)",
+              "page": 31
+            },
+            {
+              "text": "excluded glucocorticoids must not have been used for >14 days within 1 month prior to Visit 1 or between Visits 1 and 3;",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "11",
-      "why": "the verdicts differ for 0.002 of people",
-      "a_index": 38,
-      "b_index": 37,
-      "a": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin) or ask(\"Have you used any glucose-lowering medication other than metformin (including insulin) in the past 3 months?\") or not promise(\"Avoid using any glucose-lowering medication other than metformin during the screening and lead-in periods\")",
-        "label": "Recent use of other diabetes drugs",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or ask(\"Have you used any other glucose-lowering medicine besides metformin in the last 3 months?\")",
-        "label": "Other sugar-lowering drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "have used any other glucose-lowering medications other than metformin (including insulin) 3 months prior to study entry or during the Screening/Lead-In Periods;",
-            "page": 31
-          }
-        ]
-      }
+      "why": "the two sides differ",
+      "a_index": [
+        42
+      ],
+      "b_index": [
+        40
+      ],
+      "a": [
+        {
+          "item": "31",
+          "side": "refuse",
+          "expr": "not promise(\"Continue taking the same metformin dose and formulation without stopping between Visit 1 and Visit 3\")",
+          "label": "Stops or changes metformin dose",
+          "topic": "diabetes",
+          "quotes": [
+            {
+              "text": "discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;",
+              "page": 31
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "31",
+          "side": "admit",
+          "expr": "promise(\"Keep taking metformin at the same dose and formulation between Visit 1 and Visit 3\")",
+          "label": "No metformin change",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;",
+              "page": 31
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "12",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 39,
-      "b_index": null,
-      "a": {
-        "item": "29",
-        "side": "refuse",
-        "expr": "vague(\"Treated with any other excluded medication from Section 7.7 within 3 months prior to screening or between screening and randomization\")",
-        "label": "Recent use of excluded medications",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "have been treated with any other excluded medication (Section 7.7) within 3 months prior to screening (Visit 1) and/or between study entry and randomization (Visit 3);",
-            "page": 31
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "13",
-      "why": "the two sides differ",
-      "a_index": 42,
-      "b_index": 40,
-      "a": {
-        "item": "31",
-        "side": "refuse",
-        "expr": "not promise(\"Continue taking the same metformin dose and formulation without stopping between Visit 1 and Visit 3\")",
-        "label": "Stops or changes metformin dose",
-        "topic": "diabetes",
-        "quotes": [
-          {
-            "text": "discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;",
-            "page": 31
-          }
-        ]
-      },
-      "b": {
-        "item": "31",
-        "side": "admit",
-        "expr": "promise(\"Keep taking metformin at the same dose and formulation between Visit 1 and Visit 3\")",
-        "label": "No metformin change",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "discontinuation of metformin therapy, or change in metformin dose or formulation, between Visit 1 and Visit 3;",
-            "page": 31
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 51,
-      "b_index": null,
-      "a": {
-        "item": "6.4",
-        "side": "refuse",
-        "expr": "ask(\"Have you previously failed screening for this study?\")",
-        "label": "Previously failed study screening",
-        "topic": "paperwork",
-        "quotes": [
-          {
-            "text": "Individuals who do not meet the criteria for participation in this study (screen failure) must not be rescreened.",
-            "page": 32
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        51
+      ],
+      "b_index": [],
+      "a": [
+        {
+          "item": "6.4",
+          "side": "refuse",
+          "expr": "ask(\"Have you previously failed screening for this study?\")",
+          "label": "Previously failed study screening",
+          "topic": "paperwork",
+          "quotes": [
+            {
+              "text": "Individuals who do not meet the criteria for participation in this study (screen failure) must not be rescreened.",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": []
     }
   ]
 }

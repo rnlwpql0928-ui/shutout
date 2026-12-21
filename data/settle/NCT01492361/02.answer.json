@@ -1,1 +1,55 @@
-{"why":"Reading 1 wrongly refuses exempt women and men, while Reading 2 adds a pregnancy condition and omits required timing and definitions.","rule":{"item":"5","side":"admit","expr":"male or ask(\"Before signing the informed consent form, had you had a hysterectomy, tubal ligation or bilateral oophorectomy?\") or ask(\"Has it been at least 1 year since your last menstrual period, or do you have a follicle-stimulating hormone level in a menopausal range?\") or ask(\"Was your urine pregnancy test negative before randomization?\")","label":"Pregnancy test if childbearing potential","topic":"pregnancy","quotes":[{"text":"Women of child-bearing potential must have a negative urine pregnancy test before randomization.","page":41},{"text":"Women are not considered to be of childbearing potential if they meet one of the following criteria","page":41},{"text":"They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;","page":41},{"text":"They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.","page":41}]}}
+{
+  "why": "Reading 2 is closer, but the exemptions need the full surgical and post-menopausal definitions, and item 5 must not add a current-pregnancy requirement.",
+  "rules": [
+    {
+      "item": "5",
+      "side": "admit",
+      "expr": "male or ask(\"Did you have a hysterectomy, tubal ligation or bilateral oophorectomy before signing the informed consent form?\") or ask(\"Has it been at least 1 year since your last menstrual period, or is your follicle-stimulating hormone (FSH) level in a menopausal range?\") or ask(\"Was your urine pregnancy test negative before randomization?\")",
+      "label": "Negative urine pregnancy test",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Women of child-bearing potential must have a negative urine pregnancy test before randomization.",
+          "page": 41
+        },
+        {
+          "text": "Women are not considered to be of childbearing potential if they meet one of the following criteria",
+          "page": 41
+        },
+        {
+          "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
+          "page": 41
+        },
+        {
+          "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
+          "page": 41
+        }
+      ]
+    },
+    {
+      "item": "6",
+      "side": "admit",
+      "expr": "male or ask(\"Did you have a hysterectomy, tubal ligation or bilateral oophorectomy before signing the informed consent form?\") or ask(\"Has it been at least 1 year since your last menstrual period, or is your follicle-stimulating hormone (FSH) level in a menopausal range?\") or promise(\"Use an effective method of avoiding pregnancy from screening to the end of the study\") or ask(\"Is/are your sexual partner(s) surgically sterile?\") or ask(\"Are you abstinent?\")",
+      "label": "Pregnancy prevention agreement",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
+          "page": 41
+        },
+        {
+          "text": "Women are not considered to be of childbearing potential if they meet one of the following criteria",
+          "page": 41
+        },
+        {
+          "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
+          "page": 41
+        },
+        {
+          "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
+          "page": 41
+        }
+      ]
+    }
+  ]
+}

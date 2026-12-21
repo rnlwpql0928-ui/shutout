@@ -107,28 +107,57 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "hypertrophic obstructive cardiomyopathy"
+p. 36: "Chronic alcohol or drug abuse"
+p. 36: "any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial"
+p. 36: "26. Chronic alcohol or drug abuse or any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial"
 
 READING 1
-{
-  "item": "4",
+1. {
+  "item": "26",
   "side": "refuse",
-  "expr": "ask(\"Do you have hypertrophic obstructive cardiomyopathy?\")",
-  "label": "Hypertrophic obstructive cardiomyopathy",
-  "topic": "heart",
+  "expr": "ask(\"Do you have chronic alcohol or drug abuse?\")",
+  "label": "Chronic alcohol or drug abuse",
+  "topic": "habits",
   "quotes": [
     {
-      "text": "hypertrophic obstructive cardiomyopathy",
-      "page": 35
+      "text": "Chronic alcohol or drug abuse",
+      "page": 36
+    }
+  ]
+}
+
+2. {
+  "item": "26",
+  "side": "refuse",
+  "expr": "judge(\"Does the person have any condition that makes them an unreliable trial subject or unlikely to complete the trial?\")",
+  "label": "Unlikely to complete the trial",
+  "topic": "opinion",
+  "quotes": [
+    {
+      "text": "any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial",
+      "page": 36
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "26",
+  "side": "refuse",
+  "expr": "ask(\"Do you have chronic alcohol or drug abuse?\") or judge(\"Is there any condition that makes the person an unreliable trial subject or unlikely to complete the trial?\")",
+  "label": "Alcohol or drug abuse",
+  "topic": "habits",
+  "quotes": [
+    {
+      "text": "26. Chronic alcohol or drug abuse or any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial",
+      "page": 36
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

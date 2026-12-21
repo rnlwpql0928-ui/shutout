@@ -107,16 +107,44 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 31: "HavebeendiagnosedwithT2DMbasedontheWorldHealthOrganization
 classificationorotherlocallyapplicablediagnosticstandards"
+p. 31: "arenaïveof
+diabetesinjectabletherapies"
+p. 31: "andhavenotusedanyOAMduringthe3months
+precedingVisit1"
+p. 31: "Have been diagnosed with T2DM"
+p. 31: "are naïve of diabetes injectable therapies"
+p. 31: "have not used any OAM during the 3 months preceding Visit 1"
 
 READING 1
-the other reader found no such rule
+1. {
+  "item": "1",
+  "side": "admit",
+  "expr": "diabetes and not likely_type1_diabetes and not on_insulin and not on_glp1 and not ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+  "label": "Type 2 diabetes, no recent oral drugs",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "Have been diagnosed with T2DM",
+      "page": 31
+    },
+    {
+      "text": "are naïve of diabetes injectable therapies",
+      "page": 31
+    },
+    {
+      "text": "have not used any OAM during the 3 months preceding Visit 1",
+      "page": 31
+    }
+  ]
+}
 
 READING 2
-{
+1. {
   "item": "1",
   "side": "admit",
   "expr": "diabetes and not likely_type1_diabetes",
@@ -130,6 +158,34 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "1",
+  "side": "refuse",
+  "expr": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
+  "label": "Ever used injectable diabetes drugs",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "arenaïveof\ndiabetesinjectabletherapies",
+      "page": 31
+    }
+  ]
+}
+
+3. {
+  "item": "1",
+  "side": "refuse",
+  "expr": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+  "label": "Used diabetes pills recently",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "andhavenotusedanyOAMduringthe3months\nprecedingVisit1",
+      "page": 31
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

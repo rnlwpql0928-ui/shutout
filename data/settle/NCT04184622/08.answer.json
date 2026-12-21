@@ -1,1 +1,24 @@
-{"why":"The exclusion is real, but READING 1 omits type 1 or type 2 diabetes and history of ketoacidosis.","rule":{"item":"6d","side":"refuse","expr":"ask(\"Do you have type 1 or type 2 diabetes mellitus?\") or ask(\"Have you ever had ketoacidosis?\") or ask(\"Have you ever had a hyperosmolar state or hyperosmolar coma?\")","label":"Diabetes, ketoacidosis, or hyperosmolar coma","topic":"diabetes","quotes":[{"text":"Have type 1 diabetes mellitus (T1DM) or T2DM, history of ketoacidosis, or hyperosmolar state/coma","page":51}]}}
+```json
+{
+  "why": "Unstable angina is narrower than the known fact angina, so angina should be checked first and narrowed with ask.",
+  "rules": [
+    {
+      "item": "21",
+      "side": "refuse",
+      "expr": "angina and ask(\"Did you have unstable angina within the last 3 months?\")",
+      "label": "Unstable angina in last 3 months",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization:",
+          "page": 52
+        },
+        {
+          "text": "unstable angina",
+          "page": 52
+        }
+      ]
+    }
+  ]
+}
+```

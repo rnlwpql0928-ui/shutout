@@ -35,8 +35,8 @@
     "id": "NCT02675426-03",
     "item": "3",
     "side": "admit",
-    "expr": "(takes(\"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") or (on_immune_suppressant and ask(\"Are you taking MTX?\"))) and not (takes(\"leflunomide\") and on_immune_suppressant and ask(\"Are you taking MTX?\")) and ask(\"Have you been receiving allowed csDMARD therapy for at least 3 months, on a stable allowed dose of up to two csDMARDs for at least 4 weeks?\") and ask(\"Have you failed treatment with MTX, sulfasalazine, or leflunomide?\")",
-    "label": "Tried and takes standard RA drugs",
+    "expr": "(takes(\"methotrexate\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"leflunomide\")) and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks prior to the first dose of study drug?\") and ask(\"Have you failed at least one of MTX, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Is your background csDMARD regimen limited to no more than two drugs, using only these allowed drugs and doses: oral or parenteral MTX at 15 to 25 mg/week, or at least 10 mg/week if you are intolerant of MTX at doses of at least 15 mg/week; sulfasalazine at no more than 3000 mg/day; hydroxychloroquine at no more than 400 mg/day; chloroquine at no more than 250 mg/day; and leflunomide at no more than 20 mg/day?\")",
+    "label": "Stable csDMARD therapy and prior failure",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -65,7 +65,8 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: takes name 'methotrexate' is absent from the quotes"
   },
   {
     "id": "NCT02675426-04",
@@ -95,8 +96,8 @@
     "id": "NCT02675426-05",
     "item": "5",
     "side": "refuse",
-    "expr": "ask(\"Are you taking NSAIDs, acetaminophen, or inhaled corticosteroids without a stable dose for at least 4 weeks before the first dose of study drug, or for a medical condition that is not stable?\") or (on_steroid_pills and ask(\"Is your oral corticosteroid dose above 10 mg prednisone equivalent, not stable for at least 4 weeks before the first dose of study drug, or for a medical condition that is not stable?\"))",
-    "label": "Disallowed pain or steroid use",
+    "expr": "ask(\"Are you taking NSAIDs, acetaminophen, oral corticosteroids, or inhaled corticosteroids?\") and (ask(\"Do you take oral corticosteroids at a dose above 10 mg prednisone equivalent?\") or ask(\"Have any of these medicines not been at a stable dose for at least 4 weeks before the first dose of study drug?\") or ask(\"Are any of these medicines taken for a medical condition that is not stable?\"))",
+    "label": "Disallowed pain or steroid treatment",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -135,8 +136,8 @@
     "id": "NCT02675426-07",
     "item": "7",
     "side": "refuse",
-    "expr": "ask(\"Are you taking etanercept now, or has it been less than 4 weeks since your last dose?\") or ask(\"Are you taking adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab now, or has it been less than 8 weeks since your last dose of any of them?\") or takes(\"rituximab\") or (ask(\"Has it been less than 1 year since your last rituximab dose?\") and not (ask(\"Has it been at least 6 months since your last rituximab dose, and have your B cells returned to the pre-treatment level?\") or ask(\"Has it been at least 6 months since your last rituximab dose, are pre-treatment levels unavailable, and have your B cells returned to the normal reference range at the central lab?\"))) or ask(\"Are you taking any other bDMARD now, or has it been less than five times that drug's mean terminal elimination half-life since your last dose?\")",
-    "label": "Inadequate bDMARD washout before dosing",
+    "expr": "ask(\"Are you still taking etanercept, or was your last etanercept dose less than 4 weeks ago?\") or ask(\"Are you still taking adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab, or was your last dose of any of them less than 8 weeks ago?\") or (ask(\"Are you still taking rituximab, or was your last rituximab dose less than 1 year ago?\") and not ask(\"Was your last rituximab dose at least 6 months ago, and have B cells returned either to the pre-treatment level or, if pre-treatment levels are not available, to the normal reference range by central lab?\")) or ask(\"For any other bDMARD you have taken, are you still taking it or has less than five times its mean terminal elimination half-life passed since your last dose?\")",
+    "label": "Inadequate bDMARD washout",
     "topic": "other_drugs",
     "quotes": [
       {
@@ -163,7 +164,7 @@
     "id": "NCT02675426-08",
     "item": "8",
     "side": "admit",
-    "expr": "ask(\"Have you discontinued all high-potency opiates at least 1 week before the first dose?\")",
+    "expr": "ask(\"Have you discontinued all high-potency opiates at least 1 week before the first dose of study drug?\")",
     "label": "Stopped high-potency opiates",
     "topic": "other_drugs",
     "quotes": [
@@ -179,8 +180,8 @@
     "id": "NCT02675426-09",
     "item": "9",
     "side": "admit",
-    "expr": "male or ask(\"Did you have a negative serum pregnancy test at the Screening Visit and, if of childbearing potential, a negative urine pregnancy test at baseline before the first dose of study drug?\")",
-    "label": "Required negative pregnancy tests",
+    "expr": "male or ask(\"If female, did you have a negative serum pregnancy test at the Screening Visit and, if of childbearing potential, a negative urine pregnancy test at baseline before the first dose of study drug?\")",
+    "label": "Negative pregnancy tests",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -243,7 +244,7 @@
     "id": "NCT02675426-13",
     "item": "1",
     "side": "refuse",
-    "expr": "ask(\"Have you ever been exposed to any JAK inhibitor, including but not limited to tofacitinib, baricitinib, and filgotinib?\")",
+    "expr": "ask(\"Have you ever been exposed to any JAK inhibitor, including but not limited to tofacitinib, baricitinib, or filgotinib?\")",
     "label": "Prior JAK inhibitor exposure",
     "topic": "other_drugs",
     "quotes": [
@@ -419,52 +420,20 @@
     "id": "NCT02675426-23",
     "item": "8",
     "side": "refuse",
-    "expr": "ask(\"Have you had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
-    "label": "Recurrent or widespread shingles",
+    "expr": "ask(\"Have you had recurrent herpes zoster?\") or ask(\"Have you had disseminated herpes zoster, even a single episode?\") or ask(\"Have you had disseminated herpes simplex, even a single episode?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\")",
+    "label": "Herpes infections or known HIV history",
     "topic": "infection",
     "quotes": [
       {
-        "text": "recurrent or disseminated (even a single episode) herpes zoster,",
+        "text": "recurrent or disseminated (even a single episode) herpes zoster, disseminated (even a single episode) herpes simplex, or known history of human immunodeficiency virus (HIV).",
         "page": 42
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "third"
   },
   {
     "id": "NCT02675426-24",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Have you ever had even a single episode of disseminated herpes simplex?\")",
-    "label": "Disseminated herpes simplex infection",
-    "topic": "infection",
-    "quotes": [
-      {
-        "text": "disseminated (even a single episode) herpes simplex,",
-        "page": 42
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-25",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have a known history of HIV?\")",
-    "label": "History of HIV infection",
-    "topic": "infection",
-    "quotes": [
-      {
-        "text": "or known history of human immunodeficiency virus (HIV).",
-        "page": 42
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-26",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Do you have active tuberculosis (TB) or meet the study's TB exclusion criteria?\")",
@@ -480,7 +449,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-27",
+    "id": "NCT02675426-25",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Are you using or will you use systemic strong CYP3A inhibitors or strong CYP3A inducers from screening through the end of the study?\")",
@@ -496,7 +465,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-28",
+    "id": "NCT02675426-26",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Have you received any live vaccine within the last 4 weeks?\") or ask(\"Are you expected to need a live vaccine during the study or within at least 4 weeks after the last dose?\")",
@@ -512,7 +481,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-29",
+    "id": "NCT02675426-27",
     "item": "12",
     "side": "refuse",
     "expr": "(cancer_other_than_skin_ever and not ask(\"Was your only cancer localized carcinoma in situ of the cervix?\")) or (cancer_ever and not cancer_other_than_skin_ever and ask(\"Was your skin cancer something other than successfully treated non-melanoma skin cancer?\"))",
@@ -528,7 +497,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-30",
+    "id": "NCT02675426-28",
     "item": "13",
     "side": "refuse",
     "expr": "judge(\"history of clinically significant drug or alcohol abuse within the last 6 months\")",
@@ -544,7 +513,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-31",
+    "id": "NCT02675426-29",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Have you ever had a gastrointestinal perforation or an associated gastrointestinal disease such as diverticulitis or gastroduodenal ulcers?\")",
@@ -560,7 +529,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-32",
+    "id": "NCT02675426-30",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Do you have any condition that could interfere with drug absorption, such as short bowel syndrome?\")",
@@ -576,7 +545,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-33",
+    "id": "NCT02675426-31",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you ever received an organ transplant?\")",
@@ -592,7 +561,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-34",
+    "id": "NCT02675426-32",
     "item": "17",
     "side": "refuse",
     "expr": "judge(\"history of clinically significant medical conditions or any other reason that would interfere with participation or make the subject unsuitable to receive study drug\")",
@@ -608,7 +577,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-35",
+    "id": "NCT02675426-33",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you had an infection requiring injected or IV anti-infective treatment within the last 30 days?\") or ask(\"Have you had an infection requiring oral anti-infective treatment within the last 14 days?\")",
@@ -624,7 +593,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-36",
+    "id": "NCT02675426-34",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Have you ever had an allergic reaction or significant sensitivity to ingredients of the study drug or other products in the same class?\")",
@@ -640,30 +609,10 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT02675426-37",
+    "id": "NCT02675426-35",
     "item": "20",
     "side": "refuse",
-    "expr": "ast_x_upper_limit > 2",
-    "label": "High AST liver enzyme",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-        "page": 44
-      },
-      {
-        "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-38",
-    "item": "20",
-    "side": "refuse",
-    "expr": "ask(\"Is your estimated GFR by the simplified 4-variable MDRD formula < 40 mL/min/1.73 m2?\") or ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or ask(\"Is your total white blood cell count < 2,500/µL, absolute neutrophil count < 1,500/µL, platelet count < 100,000/µL, or absolute lymphocyte count < 850/µL?\") or hemoglobin < 10",
+    "expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or ask(\"Is your estimated glomerular filtration rate by the simplified 4-variable MDRD formula < 40 mL/min/1.73 m2?\") or ask(\"Is your total white blood cell count < 2,500/µL?\") or ask(\"Is your absolute neutrophil count < 1,500/µL?\") or ask(\"Is your platelet count < 100,000/µL?\") or ask(\"Is your absolute lymphocyte count < 850/µL?\") or hemoglobin < 10",
     "label": "Abnormal screening laboratory values",
     "topic": "laboratory",
     "quotes": [
@@ -672,10 +621,6 @@
         "page": 44
       },
       {
-        "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
-        "page": 44
-      },
-      {
         "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
         "page": 44
       },
@@ -684,6 +629,10 @@
         "page": 44
       },
       {
+        "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
+        "page": 44
+      },
+      {
         "text": "Total white blood cell (WBC) count < 2,500/µL;",
         "page": 44
       },
@@ -708,131 +657,10 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02675426-39",
-    "item": "20",
-    "side": "refuse",
-    "expr": "alt_x_upper_limit > 2",
-    "label": "High ALT liver enzyme",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-        "page": 44
-      },
-      {
-        "text": "Serum alanine transaminase (ALT) > 2 × ULN;",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-40",
-    "item": "20",
-    "side": "refuse",
-    "expr": "ask(\"Is your total white blood cell count below 2,500/µL?\")",
-    "label": "Low white blood cell count",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-        "page": 44
-      },
-      {
-        "text": "Total white blood cell (WBC) count < 2,500/µL;",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 2.5 is absent from the quotes"
-  },
-  {
-    "id": "NCT02675426-41",
-    "item": "20",
-    "side": "refuse",
-    "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
-    "label": "Low neutrophil count",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-        "page": 44
-      },
-      {
-        "text": "Absolute neutrophil count (ANC) < 1,500/µL;",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-42",
-    "item": "20",
-    "side": "refuse",
-    "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
-    "label": "Low platelet count",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-        "page": 44
-      },
-      {
-        "text": "Platelet count < 100,000/µL;",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-43",
-    "item": "20",
-    "side": "refuse",
-    "expr": "ask(\"Is your absolute lymphocyte count below 850/µL?\")",
-    "label": "Low lymphocyte count",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-        "page": 44
-      },
-      {
-        "text": "Absolute lymphocyte count < 850/µL;",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-44",
-    "item": "20",
-    "side": "refuse",
-    "expr": "hemoglobin < 10",
-    "label": "Low blood hemoglobin",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
-        "page": 44
-      },
-      {
-        "text": "Hemoglobin < 10 g/dL.",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-45",
+    "id": "NCT02675426-36",
     "item": "21",
     "side": "refuse",
-    "expr": "ask(\"Do you have a history of moderate to severe congestive heart failure (New York Heart Association class III or IV)?\") or (stroke_ever and ask(\"Was your cerebrovascular accident within the past 6 months?\")) or (heart_attack_ever and ask(\"Was your myocardial infarction within the past 6 months?\")) or ask(\"Have you had coronary stenting within the past 6 months?\") or (systolic_bp > 160 or diastolic_bp > 100) or judge(\"Does any other condition put you at risk by participating in the protocol, in the opinion of the Investigator?\")",
+    "expr": "ask(\"Have you ever had moderate to severe congestive heart failure (New York Heart Association class III or IV)?\") or (stroke_ever and ask(\"Was your cerebrovascular accident within the past 6 months?\")) or (heart_attack_ever and ask(\"Was your myocardial infarction within the past 6 months?\")) or ask(\"Have you had coronary stenting within the past 6 months?\") or (systolic_bp > 160 or diastolic_bp > 100) or judge(\"Does any other condition put you at risk by participating in the protocol, in the opinion of the Investigator?\")",
     "label": "Heart, stroke, or BP risk",
     "topic": "heart",
     "quotes": [
@@ -845,87 +673,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT02675426-46",
-    "item": "21",
-    "side": "refuse",
-    "expr": "heart_failure and ask(\"Has your congestive heart failure ever been moderate to severe (New York Heart Association class III or IV)?\")",
-    "label": "Moderate to severe heart failure",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "History of moderate to severe congestive heart failure (New York Heart Association class III or IV),",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-47",
-    "item": "21",
-    "side": "refuse",
-    "expr": "stroke_ever and ask(\"Was your stroke (cerebrovascular accident) within the past 6 months?\")",
-    "label": "Stroke in past 6 months",
-    "topic": "stroke",
-    "quotes": [
-      {
-        "text": "recent (within past 6 months) cerebrovascular accident,",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-48",
-    "item": "21",
-    "side": "refuse",
-    "expr": "(stroke_ever and ask(\"Was your cerebrovascular accident within the past 6 months?\")) or (heart_attack_ever and ask(\"Was your myocardial infarction within the past 6 months?\"))",
-    "label": "Recent stroke or heart attack",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction,",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-49",
-    "item": "21",
-    "side": "refuse",
-    "expr": "ask(\"Have you had a cerebrovascular accident within the past 6 months?\") or ask(\"Have you had a myocardial infarction within the past 6 months?\") or ask(\"Have you had coronary stenting within the past 6 months?\")",
-    "label": "Recent stroke, heart attack, or stent",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting,",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-50",
-    "item": "21",
-    "side": "refuse",
-    "expr": "judge(\"has any other condition that would put the subject at risk by participating in the protocol\")",
-    "label": "Other risky condition per investigator",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "or any other condition which, in the opinion of the Investigator, would put the subject at risk by participating in the protocol.",
-        "page": 44
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT02675426-51",
+    "id": "NCT02675426-37",
     "item": "22",
     "side": "refuse",
     "expr": "judge(\"has clinically relevant or significant ECG abnormalities\") or (male and ask(\"Is your ECG QTcF interval greater than 450 msec?\")) or (not male and ask(\"Is your ECG QTcF interval greater than 470 msec?\"))",

@@ -1,0 +1,46 @@
+{
+  "why": "Reading 2 wrongly substitutes current nonpregnancy for the required Screening and baseline tests; the corrected admit rule also encodes the protocol's childbearing-potential exemptions.",
+  "rules": [
+    {
+      "item": "7",
+      "side": "admit",
+      "expr": "male or ask(\"Have you previously had bilateral salpingectomy, bilateral salpingo-oophorectomy, or hysterectomy?\") or ask(\"Are you postmenopausal, defined as 12 consecutive months with no menses without an alternative medical cause?\") or ask(\"Do you have specialist-confirmed premature ovarian failure, XY genotype, Turner syndrome, or uterine agenesis?\") or (ask(\"Did you have a negative pregnancy test at Screening and at baseline?\") and promise(\"I will undertake pregnancy tests during the study and up to 30 days after randomized study treatment discontinuation.\") and promise(\"I will use methods of birth control as described in Section 4.5 from Screening up to at least 30 days after randomized study treatment discontinuation.\"))",
+      "label": "Pregnancy testing and birth control",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "A woman of childbearing potential [see definition in Section 4.5.1] is eligible only if the following applies:",
+          "page": 50
+        },
+        {
+          "text": "Negative pregnancy test at Screening and at baseline (i.e., end of RI period).",
+          "page": 50
+        },
+        {
+          "text": "Agreement to undertake pregnancy tests during the study and up to 30 days after randomized study treatment discontinuation.",
+          "page": 50
+        },
+        {
+          "text": "Agreement to use methods of birth control as described in Section 4.5 from Screening up to at least 30 days after randomized study treatment discontinuation.",
+          "page": 50
+        },
+        {
+          "text": "A woman is considered to be of childbearing potential unless she meets at least one of the following criteria:",
+          "page": 52
+        },
+        {
+          "text": "Previous bilateral salpingectomy, bilateral salpingo-oophorectomy or hysterectomy,",
+          "page": 52
+        },
+        {
+          "text": "Postmenopausal (defined as 12 consecutive months with no menses without an alternative medical cause [ICH M3 definition]),",
+          "page": 53
+        },
+        {
+          "text": "Premature ovarian failure (confirmed by a specialist), XY genotype, Turner syndrome, uterine agenesis,",
+          "page": 53
+        }
+      ]
+    }
+  ]
+}

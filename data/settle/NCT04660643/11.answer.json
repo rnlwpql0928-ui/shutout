@@ -1,1 +1,64 @@
-{"why":"The words cover current or recent chronic systemic glucocorticoid therapy, not only current oral steroid use, so the full criterion should preserve its route exclusions.","rule":{"item":"32","side":"refuse","expr":"ask(\"Are you receiving, or have you received within 3 months prior to screening, chronic systemic glucocorticoid therapy for more than 14 days, excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations?\")","label":"Recent chronic systemic glucocorticoid therapy","topic":"other_drugs","quotes":[{"text":"Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intra-articular, or inhaled preparations)","page":37}]}}
+```json
+{
+  "why": "Item 34 is a single exclusion rule combining weight-loss remedies within 3 months and glucose-lowering medications, and combination weight-loss drugs must not be split into individual agents like bupropion or topiramate alone.",
+  "rules": [
+    {
+      "item": "34",
+      "side": "refuse",
+      "expr": "takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phendimetrazine\") or takes(\"phentermine/topiramate\") or takes(\"naltrexone/bupropion\") or ask(\"Within 3 months prior to Visit 2, did you take any prescribed or over-the-counter medication or alternative remedy that promotes weight loss?\") or on_metformin or on_any_diabetes_drug",
+      "label": "Weight-loss or glucose-lowering drugs",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+          "page": 38
+        },
+        {
+          "text": "Saxenda (liraglutide 3.0 mg)",
+          "page": 38
+        },
+        {
+          "text": "Xenical®/Alli® (orlistat)",
+          "page": 38
+        },
+        {
+          "text": "Meridia® (sibutramine)",
+          "page": 38
+        },
+        {
+          "text": "Acutrim® (phenylpropanolamine)",
+          "page": 38
+        },
+        {
+          "text": "Sanorex® (mazindol)",
+          "page": 38
+        },
+        {
+          "text": "Apidex® (phentermine)",
+          "page": 38
+        },
+        {
+          "text": "BELVIQ® (lorcaserin)",
+          "page": 38
+        },
+        {
+          "text": "Bontril® (phendimetrazine)",
+          "page": 38
+        },
+        {
+          "text": "Qsymia™ (phentermine/topiramate combination), or",
+          "page": 38
+        },
+        {
+          "text": "Contrave® (naltrexone/bupropion)",
+          "page": 38
+        },
+        {
+          "text": "Note: Use of metformin or any other glucose-lowering medication, whether prescribed for polycystic ovary syndrome (PCOS) or diabetes prevention, is not permitted.",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

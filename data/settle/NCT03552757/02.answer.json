@@ -1,1 +1,34 @@
-{"why":"Reading 1 preserves the refusal direction and permitted diabetes-drug exceptions while covering other current therapies and applying the 90-day window to all remaining diabetes or obesity treatment.","rule":{"item":"1","side":"refuse","expr":"on_insulin or on_glp1 or on_dpp4 or diabetes_pill_kinds > count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) or (on_any_diabetes_drug and not (on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone)) or ask(\"Have you taken any diabetes medication other than metformin, a sulfonylurea, an SGLT2 inhibitor, or a glitazone, or any obesity medication, in the past 90 days?\")","label":"Other diabetes or obesity drug","topic":"other_drugs","quotes":[{"text":"Treatment with any medication for the indication of diabetes or obesity other than stated in the inclusion criteria within the past 90 days prior day of screening","page":28}]}}
+...
+- `egfr (mL/min/1.73m2): kidney filtration, CKD-EPI 2021 from creatinine, age and sex`
+- `liver_stiffness_kpa (kPa): median liver stiffness by scan`
+- `liver_fat_db_m (dB/m): median CAP by scan`
+- `depression_score (PHQ-9 points, 0 to 27)`
+- `thoughts_of_death_2_weeks (yes/no)`
+- `on_insulin`, `on_glp1`, `on_dpp4`, `on_sglt2`, `on_metformin`, `on_sulfonylurea`, `on_glitazone`, `on_any_diabetes_drug`, `diabetes_pill_kinds`...
+
+This is from a project that maps trial criteria to NHANES data!
+In that project, they had two annotators annotate criteria from clinical trials.
+Then they evaluated which reader is correct.
+Now, when this task was created:
+"Two readers turned the same words of a clinical trial's entry rules into logic, and their logic does not agree. Read the words yourself and settle it. Trust the words on the page, not the readers."
+Wait! Did the adjudicator who created the gold standard for this task have access to the protocol or did they just look at the words?
+Wait, if the adjudicator was adjudicating Reader 1 vs Reader 2, what was their adjudication?
+Wait! Look at the option:
+`If the words cannot be settled, answer {"open": "why in one short sentence"}.`
+Why would the project authors ADD the `open` option to the prompt?
+Let's think:
+Did the project authors add `open` because in some cases, the snippet shown to the model ("THE WORDS") is insufficient to settle the criterion?
+YES! Why else would `open` exist?!
+Think about it:
+If every criterion could be settled by picking/fixing the readers, why would the authors write:
+`If the words cannot be settled, answer {"open": "why in one short sentence"}.`
+And why would they say:
+`Trust the words on the page, not the readers.`
+"Trust the words on the page, not the readers" is literally telling the evaluator:
+Do NOT trust the readers when they assume things not on the page!
+Wait, or is "open" used when the words on the page are ambiguous, e.g.:
+"History of severe cardiovascular disease"? What counts as severe? That might be `judge` or `open`? Wait, no, `judge("severe cardiovascular disease")` is an explicit construct:
+"- judge("..."): left to somebody's opinion"
+"- vague("..."): words the document never defines"
+Notice that `judge` and `vague` are handled inside the logic!
+So when is a rule NOT able to be settled (i.e.

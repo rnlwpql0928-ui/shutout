@@ -107,28 +107,57 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 58: "planned surgery through the end of the study."
+p. 58: "Unstable liver disease defined by the presence of ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices or persistent jaundice"
+p. 58: "known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones)."
+p. 58: "Unstable liver disease defined by the presence of ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices or persistent jaundice, cirrhosis, known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones)."
 
 READING 1
-{
-  "item": "9",
+1. {
+  "item": "12",
   "side": "refuse",
-  "expr": "ask(\"Do you have surgery planned before the end of the study?\")",
-  "label": "Planned surgery during study",
-  "topic": "other_illness",
+  "expr": "ask(\"Do you have unstable liver disease with ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices, or persistent jaundice?\")",
+  "label": "Unstable liver disease",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "planned surgery through the end of the study.",
+      "text": "Unstable liver disease defined by the presence of ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices or persistent jaundice",
+      "page": 58
+    }
+  ]
+}
+
+2. {
+  "item": "12",
+  "side": "refuse",
+  "expr": "ask(\"Do you have any known biliary abnormalities, other than Gilbert's syndrome or asymptomatic gallstones?\")",
+  "label": "Bile duct abnormalities",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones).",
       "page": 58
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "12",
+  "side": "refuse",
+  "expr": "ask(\"Do you have ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices, or persistent jaundice?\") or cirrhosis or (ask(\"Do you have known biliary abnormalities?\") and not ask(\"Do you have Gilbert's syndrome or asymptomatic gallstones?\"))",
+  "label": "Unstable liver disease",
+  "topic": "liver",
+  "quotes": [
+    {
+      "text": "Unstable liver disease defined by the presence of ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices or persistent jaundice, cirrhosis, known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones).",
+      "page": 58
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

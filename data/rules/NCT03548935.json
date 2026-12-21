@@ -184,12 +184,16 @@
     "item": "8",
     "side": "refuse",
     "expr": "ask(\"Is your thyroid stimulating hormone (TSH) above 6.0 mIU/L or below 0.4 mIU/L?\")",
-    "label": "Uncontrolled thyroid hormone level",
+    "label": "Uncontrolled thyroid disease",
     "topic": "other_illness",
     "quotes": [
       {
-        "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L as measured by the central laboratory at screening",
+        "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or <",
         "page": 26
+      },
+      {
+        "text": "0.4 mIU/L as measured by the central laboratory at screening",
+        "page": 27
       }
     ],
     "kind": "who",
@@ -408,9 +412,9 @@
     "id": "NCT03548935-26",
     "item": "22",
     "side": "refuse",
-    "expr": "ask(\"Did you have a transient ischaemic attack (TIA) in the past 60 days?\")",
-    "label": "Mini-stroke in last 60 days",
-    "topic": "stroke",
+    "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 60 days before screening?\")) or (stroke_ever and ask(\"Was your stroke within the past 60 days before screening?\")) or ask(\"Were you hospitalised for unstable angina within the past 60 days before screening?\") or ask(\"Did you have a transient ischaemic attack within the past 60 days before screening?\")",
+    "label": "Recent cardiovascular events",
+    "topic": "heart",
     "quotes": [
       {
         "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
@@ -424,9 +428,9 @@
     "id": "NCT03548935-27",
     "item": "22",
     "side": "refuse",
-    "expr": "stroke_ever and ask(\"Was your stroke in the past 60 days prior to screening?\")",
-    "label": "Stroke in last 60 days",
-    "topic": "stroke",
+    "expr": "(heart_attack_ever and ask(\"Was your myocardial infarction within the past 60 days prior to screening?\")) or (stroke_ever and ask(\"Was your stroke within the past 60 days prior to screening?\")) or ask(\"Were you hospitalised for unstable angina within the past 60 days prior to screening?\") or ask(\"Did you have a transient ischaemic attack within the past 60 days prior to screening?\")",
+    "label": "Recent cardiovascular or cerebrovascular events",
+    "topic": "recent cardiovascular events",
     "quotes": [
       {
         "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
@@ -438,22 +442,14 @@
   },
   {
     "id": "NCT03548935-28",
-    "item": "22c",
+    "item": "22",
     "side": "refuse",
-    "expr": "angina and ask(\"Were you hospitalised for unstable angina within the past 60 days?\")",
-    "label": "Recent hospitalised unstable angina",
+    "expr": "(heart_attack_ever and ask(\"Was any myocardial infarction within the past 60 days prior to screening?\")) or (stroke_ever and ask(\"Was any stroke within the past 60 days prior to screening?\")) or ask(\"Were you hospitalised for unstable angina within the past 60 days prior to screening?\") or ask(\"Did you have a transient ischaemic attack within the past 60 days prior to screening?\")",
+    "label": "Recent cardiovascular or cerebrovascular events",
     "topic": "heart",
     "quotes": [
       {
-        "text": "Any of the following:",
-        "page": 27
-      },
-      {
-        "text": "hospitalisation for unstable angina",
-        "page": 27
-      },
-      {
-        "text": "within the past 60 days prior to screening",
+        "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
         "page": 27
       }
     ],
@@ -462,18 +458,14 @@
   },
   {
     "id": "NCT03548935-29",
-    "item": "22a",
+    "item": "22",
     "side": "refuse",
-    "expr": "heart_attack_ever and ask(\"Was your heart attack within the 60 days before screening?\")",
-    "label": "Heart attack in past 60 days",
-    "topic": "heart",
+    "expr": "(heart_attack_ever and ask(\"Was your myocardial infarction within the past 60 days prior to screening?\")) or (stroke_ever and ask(\"Was your stroke within the past 60 days prior to screening?\")) or ask(\"Have you been hospitalised for unstable angina within the past 60 days prior to screening?\") or ask(\"Have you had a transient ischaemic attack within the past 60 days prior to screening?\")",
+    "label": "Recent cardiovascular or cerebrovascular events",
+    "topic": "cardiovascular",
     "quotes": [
       {
-        "text": "Any of the following: myocardial infarction,",
-        "page": 27
-      },
-      {
-        "text": "within the past 60 days prior to screening",
+        "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
         "page": 27
       }
     ],
@@ -485,7 +477,7 @@
     "item": "23",
     "side": "refuse",
     "expr": "ask(\"Are you presently in New York Heart Association (NYHA) Class IV?\")",
-    "label": "Present NYHA Class IV",
+    "label": "Severe heart failure NYHA IV",
     "topic": "heart",
     "quotes": [
       {
@@ -594,14 +586,14 @@
   },
   {
     "id": "NCT03548935-37",
-    "item": "30a",
+    "item": "30",
     "side": "refuse",
-    "expr": "not male and pregnant",
-    "label": "Currently pregnant",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (ask(\"Are you of child-bearing potential?\") and not promise(\"Use a highly effective contraceptive method\")))",
+    "label": "Pregnancy or inadequate contraception",
     "topic": "pregnancy",
     "quotes": [
       {
-        "text": "Female who is pregnant,",
+        "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
         "page": 27
       }
     ],
@@ -612,8 +604,8 @@
     "id": "NCT03548935-38",
     "item": "30",
     "side": "refuse",
-    "expr": "not male and breastfeeding",
-    "label": "Breastfeeding",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not ask(\"Are you using a highly effective contraceptive method?\")))",
+    "label": "Pregnancy, breastfeeding, or inadequate contraception",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -626,18 +618,14 @@
   },
   {
     "id": "NCT03548935-39",
-    "item": "30b",
+    "item": "30",
     "side": "refuse",
-    "expr": "not male and breastfeeding",
-    "label": "Currently breastfeeding",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (ask(\"Are you of child-bearing potential?\") and not ask(\"Are you using a highly effective contraceptive method?\")))",
+    "label": "Pregnancy, breastfeeding, intention, or contraception",
     "topic": "pregnancy",
     "quotes": [
       {
-        "text": "Female who is",
-        "page": 27
-      },
-      {
-        "text": "breast-feeding",
+        "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
         "page": 27
       }
     ],
@@ -646,18 +634,14 @@
   },
   {
     "id": "NCT03548935-40",
-    "item": "30d",
+    "item": "30",
     "side": "refuse",
-    "expr": "not male and ask(\"Are you of child-bearing potential?\") and not ask(\"Are you using a highly effective contraceptive method?\")",
-    "label": "Not using effective birth control",
+    "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and ask(\"Are you of child-bearing potential?\") and not promise(\"Use a highly effective contraceptive method\")))",
+    "label": "Pregnant breastfeeding or lacking contraception",
     "topic": "pregnancy",
     "quotes": [
       {
-        "text": "Female who is",
-        "page": 27
-      },
-      {
-        "text": "is of child-bearing potential and not using a highly effective contraceptive method",
+        "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
         "page": 27
       }
     ],

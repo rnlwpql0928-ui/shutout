@@ -1,1 +1,20 @@
-{"why":"The words exclude a history of any listed eye condition; Reading 1 adds an unsupported requirement, while Reading 2 covers only one alternative.","rule":{"item":"11","side":"refuse","expr":"ask(\"Have you ever had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")","label":"Severe diabetic eye disease","topic":"diabetes","quotes":[{"text":"Haveahistoryofanyofthefollowing:","page":34},{"text":"proliferativediabeticretinopathy,","page":34},{"text":"diabeticmaculopathy,","page":34},{"text":"nonproliferativediabeticretinopathythatrequiresacutetreatment(adilated","page":35}]}}
+```json
+{
+  "why": "The entry rule lists three alternative cardiovascular conditions within 2 months prior to Visit 1 as an exclusion, which must be combined into a single refuse rule using 'or' rather than separated or partially omitted.",
+  "rules": [
+    {
+      "item": "15",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Was your acute myocardial infarction within 2 months prior to Visit 1?\")) or (stroke_ever and ask(\"Was your cerebrovascular accident (stroke) within 2 months prior to Visit 1?\")) or (heart_failure and ask(\"Were you hospitalized due to congestive heart failure within 2 months prior to Visit 1?\"))",
+      "label": "Cardiovascular condition within 2 months",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthspriortoVisit1:acutemyocardialinfarction,cerebrovascularaccident(stroke),orhospitalizationduetocongestiveheartfailure(CHF)",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

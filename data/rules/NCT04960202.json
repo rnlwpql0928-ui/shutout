@@ -75,7 +75,7 @@
     "id": "NCT04960202-05",
     "item": "4",
     "side": "admit",
-    "expr": "age >= 60 or bmi > 25 or (smoked_ever and ask(\"Have you smoked cigarettes within the past 30 days?\")) or ask(\"Do you have an immunosuppressive disease, such as bone marrow or organ transplantation or a primary immune deficiency?\") or ask(\"Have you received corticosteroids equivalent to prednisone at least 20 mg daily for at least 14 consecutive days within 30 days prior to study entry?\") or ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within 90 days prior to study entry?\") or ask(\"Do you have HIV infection with a CD4 cell count below 200 mm3 and a viral load below 400 copies/mL?\") or copd or (asthma_now and ask(\"Does your asthma require daily prescribed therapy?\")) or ask(\"Do you have a chronic lung disease other than asthma?\") or hypertension or heart_attack_ever or stroke_ever or heart_failure or (angina and ask(\"Have you been prescribed nitroglycerin for angina?\")) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy, or aortic bypass?\") or diabetes or (ask(\"Do you have chronic kidney disease?\") and not ask(\"Are you currently receiving dialysis?\") and not ask(\"Have you had a known eGFR below 45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula?\")) or ask(\"Do you have sickle cell disease?\") or ask(\"Do you have a neurodevelopmental disorder, such as cerebral palsy or Down’s syndrome, or another condition that confers medical complexity, such as a genetic or metabolic syndrome or a severe congenital anomaly?\") or (cancer_ever and ask(\"Do you have an active cancer other than localized skin cancer?\") and not ask(\"Is treatment for that cancer a prohibited medication that must be administered or continued during the trial period?\")) or ask(\"Do you have medical-related technological dependence, such as CPAP not related to COVID-19?\") or vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
+    "expr": "age >= 60 or bmi > 25 or ((smoker_now or ask(\"Have you smoked cigarettes within the past 30 days?\")) and smoked_ever) or ask(\"Do you have an immunosuppressive disease, such as bone marrow or organ transplantation or primary immune deficiency?\") or ask(\"Have you received corticosteroids equivalent to at least 20 mg of prednisone daily for at least 14 consecutive days within the past 30 days?\") or on_immune_suppressant or takes(\"infliximab\", \"ustekinumab\", \"methotrexate\", \"azathioprine\") or ask(\"Have you received biologics, immunomodulators, or cancer chemotherapy within the past 90 days?\") or ask(\"Do you have HIV infection with a CD4 cell count below 200/mm3 and a viral load below 400 copies/mL?\") or copd or (asthma_now and ask(\"Do you take daily prescribed therapy for your asthma?\")) or ask(\"Do you have another chronic lung disease?\") or hypertension or heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you been prescribed nitroglycerin for angina?\"))) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy, or aortic bypass?\") or diabetes or (ask(\"Do you have chronic kidney disease?\") and not (dialysis or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within the past 6 months?\"))) or ask(\"Do you have sickle cell disease?\") or ask(\"Do you have a neurodevelopmental disorder or another condition that confers medical complexity?\") or (cancer_other_than_skin_ever and ask(\"Is your cancer active (other than localized skin cancer), and not requiring prohibited medication during the trial?\")) or ask(\"Do you have medical-related technological dependence, such as CPAP not related to COVID-19?\") or vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
     "label": "High risk for severe COVID-19",
     "topic": "other_illness",
     "quotes": [
@@ -239,7 +239,7 @@
     "id": "NCT04960202-11",
     "item": "4",
     "side": "refuse",
-    "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have a known medical history of active liver disease other than nonalcoholic hepatic steatosis, including chronic or active hepatitis B or C infection, primary biliary cirrhosis, Child-Pugh Class B or C, or acute liver failure?\")",
+    "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and ask(\"Is your liver condition active liver disease other than nonalcoholic fatty liver (hepatic steatosis)?\")) or ask(\"Have you ever had acute liver failure or a medical history of chronic hepatitis B or C, primary biliary cirrhosis, or Child-Pugh Class B or C liver disease?\")",
     "label": "Active liver disease",
     "topic": "liver",
     "quotes": [
@@ -255,8 +255,8 @@
     "id": "NCT04960202-12",
     "item": "5",
     "side": "refuse",
-    "expr": "(dialysis and ask(\"Are you receiving dialysis now?\")) or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula?\")",
-    "label": "Dialysis or recent renal impairment",
+    "expr": "dialysis or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within the past 6 months?\")",
+    "label": "Dialysis or weak kidneys",
     "topic": "kidney",
     "quotes": [
       {
@@ -335,32 +335,12 @@
     "id": "NCT04960202-17",
     "item": "10",
     "side": "refuse",
-    "expr": "judge(\"has another medical or psychiatric condition or laboratory abnormality that may increase the risk of study participation or make the participant inappropriate for the study\")",
-    "label": "Condition makes study unsafe",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "Other medical or psychiatric condition",
-        "page": 35
-      },
-      {
-        "text": "or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
-        "page": 35
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT04960202-18",
-    "item": "10",
-    "side": "refuse",
-    "expr": "ask(\"Have you had suicidal ideation or behavior within the past year, or do you have active suicidal ideation or behavior now?\")",
-    "label": "Recent or active suicidal ideation",
+    "expr": "judge(\"Other medical or psychiatric condition, including recent (within the past year) or active suicidal ideation or behavior, or laboratory abnormality that may increase the risk of study participation or make the participant inappropriate for the study\")",
+    "label": "Unsafe for study",
     "topic": "mind",
     "quotes": [
       {
-        "text": "recent (within the past year) or active suicidal ideation/behavior",
+        "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
         "page": 35
       }
     ],
@@ -368,7 +348,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT04960202-19",
+    "id": "NCT04960202-18",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Are you taking or expected to take any medications or substances highly dependent on CYP3A4 for clearance where high levels can cause serious or life-threatening events, during treatment or within 4 days after the last dose?\")",
@@ -384,7 +364,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-20",
+    "id": "NCT04960202-19",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Have you taken within the past 28 days, or will you take during treatment, any medications or substances that are strong CYP3A4 inducers?\")",
@@ -400,7 +380,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-21",
+    "id": "NCT04960202-20",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you received, or are you expected to receive, convalescent COVID-19 plasma?\")",
@@ -416,7 +396,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-22",
+    "id": "NCT04960202-21",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Have you received, or are you expected to receive, any dose of a SARS-CoV-2 vaccine before the Day 34 visit?\")",
@@ -432,7 +412,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-23",
+    "id": "NCT04960202-22",
     "item": "15",
     "side": "refuse",
     "expr": "not promise(\"abstain from participating in another interventional clinical study with an investigational compound or device through the long-term follow-up visit\")",
@@ -448,7 +428,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-24",
+    "id": "NCT04960202-23",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you received any investigational drug or vaccine within the past 30 days or 5 half-lives (whichever is longer)?\")",
@@ -464,7 +444,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-25",
+    "id": "NCT04960202-24",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Have you previously participated in this trial or another trial involving the study drug?\")",
@@ -480,12 +460,12 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-26",
+    "id": "NCT04960202-25",
     "item": "18",
     "side": "refuse",
-    "expr": "ast_x_upper_limit >= 2.5 or alt_x_upper_limit >= 2.5 or ask(\"Within the past 6 months, have you had an AST or ALT level at least 2.5 times the upper limit of normal?\")",
-    "label": "Liver enzymes too high",
-    "topic": "liver",
+    "expr": "ast_x_upper_limit >= 2.5 or alt_x_upper_limit >= 2.5 or (bilirubin_x_upper_limit >= 2 and not ask(\"Do you have Gilbert's syndrome?\")) or bilirubin_x_upper_limit >= 3 or neutrophils < 1 or egfr < 45",
+    "label": "Abnormal lab values",
+    "topic": "blood",
     "quotes": [
       {
         "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
@@ -494,74 +474,26 @@
       {
         "text": "AST or ALT level ≥2.5 X ULN;",
         "page": 36
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04960202-27",
-    "item": "18",
-    "side": "refuse",
-    "expr": "bilirubin_x_upper_limit >= 3 or (bilirubin_x_upper_limit >= 2 and not ask(\"Do you have Gilbert's syndrome?\")) or ask(\"Within the past 6 months, have you had total bilirubin at least 2 times the upper limit of normal (or at least 3 times with Gilbert's syndrome)?\")",
-    "label": "Bilirubin too high",
-    "topic": "liver",
-    "quotes": [
-      {
-        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
-        "page": 36
       },
       {
         "text": "Total bilirubin ≥2 X ULN (≥3 X ULN for Gilbert’s syndrome);",
-        "page": 36
-      }
-    ],
-    "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer's rule is not in reading form"
-  },
-  {
-    "id": "NCT04960202-28",
-    "item": "18",
-    "side": "refuse",
-    "expr": "ask(\"Have you had an absolute neutrophil count below 1000/mm3 within the past 6 months?\")",
-    "label": "Neutrophil count too low",
-    "topic": "blood",
-    "quotes": [
-      {
-        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
         "page": 36
       },
       {
         "text": "Absolute neutrophil count <1000/mm3.",
         "page": 36
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT04960202-29",
-    "item": "18",
-    "side": "refuse",
-    "expr": "egfr < 45 or ask(\"Have you had a GFR below 45 mL/min/1.73 m2 within the past 6 months?\")",
-    "label": "Kidneys too weak",
-    "topic": "kidney",
-    "quotes": [
-      {
-        "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
-        "page": 36
       },
       {
-        "text": "GFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula",
+        "text": "GFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula30",
         "page": 36
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "open",
+    "open_reason": "the third reader's rule failed check: 1 is absent from the quotes"
   },
   {
-    "id": "NCT04960202-30",
+    "id": "NCT04960202-26",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Has your resting oxygen saturation been below 92% within the past 24 hours (on room air, or on your standard home oxygen if you regularly use chronic supplemental oxygen)?\")",
@@ -581,7 +513,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-31",
+    "id": "NCT04960202-27",
     "item": "20",
     "side": "refuse",
     "expr": "not male and (pregnant or breastfeeding)",
@@ -597,7 +529,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT04960202-32",
+    "id": "NCT04960202-28",
     "item": "21",
     "side": "refuse",
     "expr": "ask(\"Are you investigator site staff or a Pfizer employee directly involved in the study, site staff supervised by the investigator, or a family member of one?\")",

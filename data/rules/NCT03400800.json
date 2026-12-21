@@ -233,10 +233,10 @@
   },
   {
     "id": "NCT03400800-15",
-    "item": "6",
+    "item": "4.3.6",
     "side": "refuse",
     "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
-    "label": "Very high uncontrolled blood pressure",
+    "label": "Uncontrolled severe hypertension",
     "topic": "blood_pressure",
     "quotes": [
       {
@@ -298,25 +298,9 @@
   },
   {
     "id": "NCT03400800-19",
-    "item": "10",
-    "side": "refuse",
-    "expr": "pregnant or breastfeeding",
-    "label": "Pregnant or breastfeeding",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Females who are pregnant or nursing",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03400800-20",
     "item": "4.3.10",
     "side": "refuse",
-    "expr": "not male and (pregnant or breastfeeding or (not ((past_menopause and ask(\"Has it been 1 year or longer since your last menstrual period?\") and ((age > 55 and ask(\"Have you been postmenopausal for more than 2 years?\")) or (age < 55 and ask(\"Have you had a negative pregnancy test within 24 hours of randomization?\")))) or ask(\"Were you surgically sterilized at least 3 months before enrollment?\")) and ask(\"Are you of childbearing potential?\") and not promise(\"Use at least two methods of highly effective contraception (failure rate less than 1% per year) for the entire duration of the study\")))",
+    "expr": "pregnant or breastfeeding or (not male and ask(\"Are you of childbearing potential?\") and not promise(\"to use at least two methods of highly effective contraception (failure rate less than 1% per year) for the entire duration of the study\") and not ((past_menopause and ask(\"Have you been postmenopausal for more than 2 years?\") and ask(\"Has it been 1 year or longer since your last menstrual period?\") and age > 55) or (past_menopause and ask(\"Has it been 1 year or longer since your last menstrual period?\") and age < 55 and ask(\"Did you have a negative pregnancy test within 24 hours of randomization?\")) or ask(\"Were you surgically sterilized at least 3 months before enrollment?\")))",
     "label": "Pregnancy, nursing, or contraception refusal",
     "topic": "pregnancy",
     "quotes": [
@@ -341,7 +325,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03400800-21",
+    "id": "NCT03400800-20",
     "item": "11",
     "side": "refuse",
     "expr": "male and not promise(\"Use an acceptable method of birth control (condom with spermicide) during the entire study period\")",
@@ -357,7 +341,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-22",
+    "id": "NCT03400800-21",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Have you had a known history of alcohol or drug abuse within the last 5 years?\")",
@@ -373,7 +357,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-23",
+    "id": "NCT03400800-22",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with another investigational product or device within the last 30 days or five half-lives, whichever is longer?\")",
@@ -389,7 +373,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-24",
+    "id": "NCT03400800-23",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Do you plan to use another investigational product or device during the study?\")",
@@ -405,7 +389,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-25",
+    "id": "NCT03400800-24",
     "item": "15",
     "side": "refuse",
     "expr": "judge(\"Has any condition that could interfere with the conduct of the study\")",
@@ -421,7 +405,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03400800-26",
+    "id": "NCT03400800-25",
     "item": "15a",
     "side": "refuse",
     "expr": "judge(\"Unable to communicate or cooperate with the investigator\")",
@@ -441,7 +425,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-27",
+    "id": "NCT03400800-26",
     "item": "15b",
     "side": "refuse",
     "expr": "judge(\"Unable to understand the protocol requirements, instructions, restrictions, nature, scope, and possible consequences of the study, including doubtful cooperation due to drug abuse or alcohol dependency\")",
@@ -461,7 +445,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-28",
+    "id": "NCT03400800-27",
     "item": "15c",
     "side": "refuse",
     "expr": "judge(\"Unlikely to comply with protocol requirements, instructions, and study-related restrictions\")",
@@ -481,7 +465,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-29",
+    "id": "NCT03400800-28",
     "item": "15d",
     "side": "refuse",
     "expr": "judge(\"Has any medical or surgical condition that would put the subject at increased risk from participating in the study\")",
@@ -497,7 +481,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-30",
+    "id": "NCT03400800-29",
     "item": "15e",
     "side": "refuse",
     "expr": "ask(\"Are you directly involved in the conduct of this study?\")",
@@ -513,7 +497,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03400800-31",
+    "id": "NCT03400800-30",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Have you been treated with monoclonal antibodies directed towards PCSK9 within the last 90 days?\")",

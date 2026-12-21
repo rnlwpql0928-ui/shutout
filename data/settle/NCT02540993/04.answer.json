@@ -1,1 +1,31 @@
-{"why":"Both readings describe valid exclusions; READING 1 correctly encodes the HbA1c exclusion.","rule":{"item":"3","side":"refuse","expr":"a1c > 12","label":"HbA1c too high","topic":"diabetes","quotes":[{"text":"HbA1c > 12% (> 108 mmol/mol)","page":35},{"text":"at the Run-in Visit or Screening Visit","page":35}]}}
+{
+  "why": "Both readings have the correct refusal logic; the complete quotations preserve the run-in or screening visit timing.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "refuse",
+      "expr": "urine_albumin_ratio > 5000",
+      "label": "Urine albumin ratio over 5000",
+      "topic": "kidney",
+      "quotes": [
+        {
+          "text": "UACR > 5000 mg/g (> 565 mg/mmol) at the Run-in Visit or Screening Visit",
+          "page": 35
+        }
+      ]
+    },
+    {
+      "item": "3",
+      "side": "refuse",
+      "expr": "a1c > 12",
+      "label": "HbA1c over 12 percent",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "HbA1c > 12% (> 108 mmol/mol) at the Run-in Visit or Screening Visit",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}

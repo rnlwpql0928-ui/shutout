@@ -107,33 +107,29 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 35: "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)"
-p. 35: "uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening),"
+p. 36: "Liver disease or dysfunction, including:"
 
 READING 1
-{
-  "item": "7.2.6",
+1. {
+  "item": "7.2.10",
   "side": "refuse",
-  "expr": "ask(\"Have you had an uncontrolled, symptomatic cardiac arrhythmia within the last 3 months, or started or changed the dose of an arrhythmia medication within the last 3 months?\")",
-  "label": "Recent unstable heart rhythm problem",
-  "topic": "heart",
+  "expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
+  "label": "Liver disease or liver dysfunction",
+  "topic": "liver",
   "quotes": [
     {
-      "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits)",
-      "page": 35
-    },
-    {
-      "text": "uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening),",
-      "page": 35
+      "text": "Liver disease or dysfunction, including:",
+      "page": 36
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+This reader wrote no rule that overlaps these words.
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

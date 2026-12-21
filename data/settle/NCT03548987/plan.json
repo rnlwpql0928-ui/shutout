@@ -562,362 +562,408 @@
     {
       "nn": "01",
       "why": "the verdicts differ for 0.872 of people",
-      "a_index": 10,
-      "b_index": 10,
-      "a": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "ask(\"Is your thyroid stimulating hormone (TSH) above 6.0 mIU/L or below 0.4 mIU/L?\")",
-        "label": "Uncontrolled thyroid hormone levels",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L as measured by the central laboratory at screening",
-            "page": 25
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2.7",
-        "side": "refuse",
-        "expr": "thyroid_problem_now and ask(\"Was your thyroid stimulating hormone (TSH) above 6.0 or below 0.4 mIU/L at screening?\")",
-        "label": "Thyroid not controlled",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L",
-            "page": 25
-          }
-        ]
-      }
+      "a_index": [
+        10
+      ],
+      "b_index": [
+        10
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Is your thyroid stimulating hormone (TSH) above 6.0 mIU/L or below 0.4 mIU/L?\")",
+          "label": "Uncontrolled thyroid hormone levels",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L as measured by the central laboratory at screening",
+              "page": 25
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2.7",
+          "side": "refuse",
+          "expr": "thyroid_problem_now and ask(\"Was your thyroid stimulating hormone (TSH) above 6.0 or below 0.4 mIU/L at screening?\")",
+          "label": "Thyroid not controlled",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L",
+              "page": 25
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 23,
-      "b_index": 25,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 60 days?\")",
-        "label": "Heart attack in past 60 days",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "myocardial infarction",
-            "page": 26
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2.20c",
-        "side": "refuse",
-        "expr": "ask(\"Were you hospitalised for unstable angina in the 60 days before screening?\")",
-        "label": "Recent unstable angina",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      }
+      "a_index": [
+        23
+      ],
+      "b_index": [
+        25
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack within the past 60 days?\")",
+          "label": "Heart attack in past 60 days",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "myocardial infarction",
+              "page": 26
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2.20c",
+          "side": "refuse",
+          "expr": "ask(\"Were you hospitalised for unstable angina in the 60 days before screening?\")",
+          "label": "Recent unstable angina",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 24,
-      "b_index": 26,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Was your stroke within the past 60 days?\")",
-        "label": "Stroke in past 60 days",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "stroke",
-            "page": 26
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2.20d",
-        "side": "refuse",
-        "expr": "ask(\"Did you have a transient ischaemic attack in the 60 days before screening?\")",
-        "label": "Recent mini-stroke",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      }
+      "a_index": [
+        24
+      ],
+      "b_index": [
+        26
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Was your stroke within the past 60 days?\")",
+          "label": "Stroke in past 60 days",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "stroke",
+              "page": 26
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2.20d",
+          "side": "refuse",
+          "expr": "ask(\"Did you have a transient ischaemic attack in the 60 days before screening?\")",
+          "label": "Recent mini-stroke",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.039 of people",
-      "a_index": 25,
-      "b_index": 23,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "angina and ask(\"Were you hospitalized for unstable angina within the past 60 days?\")",
-        "label": "Recent unstable angina hospital stay",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "hospitalization for unstable angina",
-            "page": 26
-          },
-          {
-            "text": "within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2.20a",
-        "side": "refuse",
-        "expr": "heart_attack_ever and ask(\"Was your heart attack in the 60 days before screening?\")",
-        "label": "Recent heart attack",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      }
+      "a_index": [
+        25
+      ],
+      "b_index": [
+        23
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "angina and ask(\"Were you hospitalized for unstable angina within the past 60 days?\")",
+          "label": "Recent unstable angina hospital stay",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "hospitalization for unstable angina",
+              "page": 26
+            },
+            {
+              "text": "within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2.20a",
+          "side": "refuse",
+          "expr": "heart_attack_ever and ask(\"Was your heart attack in the 60 days before screening?\")",
+          "label": "Recent heart attack",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
       "why": "the verdicts differ for 0.963 of people",
-      "a_index": 26,
-      "b_index": 24,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a transient ischaemic attack within the past 60 days?\")",
-        "label": "Mini-stroke in past 60 days",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "transient ischaemic attack within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2.20b",
-        "side": "refuse",
-        "expr": "stroke_ever and ask(\"Was your stroke in the 60 days before screening?\")",
-        "label": "Recent stroke",
-        "topic": "stroke",
-        "quotes": [
-          {
-            "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
-            "page": 26
-          }
-        ]
-      }
+      "a_index": [
+        26
+      ],
+      "b_index": [
+        24
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a transient ischaemic attack within the past 60 days?\")",
+          "label": "Mini-stroke in past 60 days",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "transient ischaemic attack within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2.20b",
+          "side": "refuse",
+          "expr": "stroke_ever and ask(\"Was your stroke in the 60 days before screening?\")",
+          "label": "Recent stroke",
+          "topic": "stroke",
+          "quotes": [
+            {
+              "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the verdicts differ for 1.000 of people",
-      "a_index": 37,
-      "b_index": 34,
-      "a": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "not male and not past_menopause and not promise(\"Use a highly effective contraceptive method\")",
-        "label": "Not using effective birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who",
-            "page": 26
-          },
-          {
-            "text": "is of child-bearing potential and not using a highly effective contraceptive method",
-            "page": 26
-          }
-        ]
-      },
-      "b": {
-        "item": "6.2.28",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not promise(\"Use a highly effective contraceptive method\"))",
-        "label": "Pregnant or no contraception",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
-            "page": 26
-          }
-        ]
-      }
+      "why": "the verdicts differ for 1.000 of people; reading a only: 3 rules no pair used",
+      "a_index": [
+        34,
+        35,
+        36,
+        37
+      ],
+      "b_index": [
+        34
+      ],
+      "a": [
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Currently pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant",
+              "page": 26
+            }
+          ]
+        },
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Currently breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is",
+              "page": 26
+            },
+            {
+              "text": "breast-feeding",
+              "page": 26
+            }
+          ]
+        },
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "not male and ask(\"Do you intend to become pregnant?\")",
+          "label": "Plans to become pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who",
+              "page": 26
+            },
+            {
+              "text": "intends to become pregnant",
+              "page": 26
+            }
+          ]
+        },
+        {
+          "item": "28",
+          "side": "refuse",
+          "expr": "not male and not past_menopause and not promise(\"Use a highly effective contraceptive method\")",
+          "label": "Not using effective birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who",
+              "page": 26
+            },
+            {
+              "text": "is of child-bearing potential and not using a highly effective contraceptive method",
+              "page": 26
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "6.2.28",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not promise(\"Use a highly effective contraceptive method\"))",
+          "label": "Pregnant or no contraception",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 34,
-      "b_index": null,
-      "a": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Currently pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is pregnant",
-            "page": 26
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        36
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "6.3.1.1",
+          "side": "admit",
+          "expr": "promise(\"Keep a food diary with at least one entry per day between screening and week 0, missing at most two days\")",
+          "label": "Keeps food diary",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Have kept a food diary with at least one entry per day between screening and week 0.",
+              "page": 26
+            },
+            {
+              "text": "missed entries for a maximum of two days are allowed",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 35,
-      "b_index": null,
-      "a": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Currently breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who is",
-            "page": 26
-          },
-          {
-            "text": "breast-feeding",
-            "page": 26
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        37
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "6.3.1.2",
+          "side": "admit",
+          "expr": "depression_score < 15",
+          "label": "Depression score under 15",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "A PHQ-9 score of < 15 at week 0",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 36,
-      "b_index": null,
-      "a": {
-        "item": "28",
-        "side": "refuse",
-        "expr": "not male and ask(\"Do you intend to become pregnant?\")",
-        "label": "Plans to become pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Female who",
-            "page": 26
-          },
-          {
-            "text": "intends to become pregnant",
-            "page": 26
-          }
-        ]
-      },
-      "b": null
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        38
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "6.3.1.3",
+          "side": "admit",
+          "expr": "not ask(\"Did you show any suicidal behaviour between screening and week 0?\")",
+          "label": "No suicidal behaviour since screening",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "No suicidal behaviour in the period between screening and week 0",
+              "page": 26
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "10",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 36,
-      "a": null,
-      "b": {
-        "item": "6.3.1.1",
-        "side": "admit",
-        "expr": "promise(\"Keep a food diary with at least one entry per day between screening and week 0, missing at most two days\")",
-        "label": "Keeps food diary",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Have kept a food diary with at least one entry per day between screening and week 0.",
-            "page": 26
-          },
-          {
-            "text": "missed entries for a maximum of two days are allowed",
-            "page": 26
-          }
-        ]
-      }
-    },
-    {
-      "nn": "11",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 37,
-      "a": null,
-      "b": {
-        "item": "6.3.1.2",
-        "side": "admit",
-        "expr": "depression_score < 15",
-        "label": "Depression score under 15",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "A PHQ-9 score of < 15 at week 0",
-            "page": 26
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 38,
-      "a": null,
-      "b": {
-        "item": "6.3.1.3",
-        "side": "admit",
-        "expr": "not ask(\"Did you show any suicidal behaviour between screening and week 0?\")",
-        "label": "No suicidal behaviour since screening",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "No suicidal behaviour in the period between screening and week 0",
-            "page": 26
-          }
-        ]
-      }
-    },
-    {
-      "nn": "13",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 39,
-      "a": null,
-      "b": {
-        "item": "6.3.1.4",
-        "side": "admit",
-        "expr": "not ask(\"Did you have suicidal thoughts of type 4 or 5 on the C-SSRS between screening and week 0?\")",
-        "label": "No strong suicidal thoughts since screening",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "No suicidal ideation corresponding to type 4 or 5 on the C-SSRS in the period between screening and week 0",
-            "page": 26
-          }
-        ]
-      }
+      "why": "reading b only: the other reader found no such rule",
+      "a_index": [],
+      "b_index": [
+        39
+      ],
+      "a": [],
+      "b": [
+        {
+          "item": "6.3.1.4",
+          "side": "admit",
+          "expr": "not ask(\"Did you have suicidal thoughts of type 4 or 5 on the C-SSRS between screening and week 0?\")",
+          "label": "No strong suicidal thoughts since screening",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "No suicidal ideation corresponding to type 4 or 5 on the C-SSRS in the period between screening and week 0",
+              "page": 26
+            }
+          ]
+        }
+      ]
     }
   ]
 }

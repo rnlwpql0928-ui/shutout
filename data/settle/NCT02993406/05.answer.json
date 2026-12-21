@@ -1,1 +1,18 @@
-{"why":"The words establish a real admission rule, and the ask preserves all three study-defined disease categories without inventing their missing definitions.","rule":{"item":"7.1-7a","side":"admit","expr":"ask(\"Do you have a documented history of CVD consisting of coronary artery disease, symptomatic peripheral arterial disease, or cerebrovascular atherosclerotic disease as defined by the study?\")","label":"Documented cardiovascular disease","topic":"heart","quotes":[{"text":"Documented history of CVD (ie, secondary prevention)","page":39},{"text":"Coronary artery disease, defined by:","page":39},{"text":"Symptomatic peripheral arterial disease (PAD), defined by","page":39},{"text":"Cerebrovascular atherosclerotic disease defined by:","page":40}]}}
+{
+  "why": "Neither reading is fully correct: Reading 1 omits general renal dysfunction and Reading 2 improperly substitutes the CKD-EPI fact for the required central-laboratory MDRD eGFR at Week -5.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "refuse",
+      "expr": "ask(\"Do you have renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome?\") or ask(\"Was your eGFR, determined by the central laboratory using the MDRD formula, less than 30 mL/min/1.73 m2 at Week -5 (Visit S1)?\")",
+      "label": "Renal dysfunction or low eGFR",
+      "topic": "kidney",
+      "quotes": [
+        {
+          "text": "Renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome, including estimated glomerular filtration rate (eGFR; using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73 m2 at Week -5 (Visit S1).",
+          "page": 40
+        }
+      ]
+    }
+  ]
+}

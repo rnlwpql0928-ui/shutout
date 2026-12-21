@@ -1,1 +1,64 @@
-{"why":"Reading 1 preserves the separate branches and clinical-significance requirement, while cancer_ever on both branches avoids missing non-basal, non-squamous skin malignancies.","rule":{"item":"26","side":"refuse","expr":"cancer_ever and (ask(\"Do you have a history of an active or untreated malignancy?\") or (judge(\"the malignancy is clinically significant\") and ask(\"Have you been in remission for less than 5 years from a malignancy other than basal or squamous cell skin cancer, in situ carcinoma of the cervix, or in situ prostate cancer?\")))","label":"Active or recent serious cancer","topic":"cancer","quotes":[{"text":"Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years","page":36}]}}
+```json
+{
+  "why": "The exclusion criteria are parts of a single numbered item and must be combined into one refuse rule with 'or', without wrongly excluding single-agent topiramate, naltrexone, or bupropion.",
+  "rules": [
+    {
+      "item": "34",
+      "side": "refuse",
+      "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or on_metformin or on_any_diabetes_drug or ask(\"Have you taken within 3 months prior to Visit 2 any medication or alternative remedy that promotes weight loss, or metformin or any other glucose-lowering medication?\")",
+      "label": "Weight-loss or glucose-lowering drugs",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Have taken, within 3 months prior to Visit 2, medications (prescribed or over-the-counter) or alternative remedies that promote weight loss",
+          "page": 37
+        },
+        {
+          "text": "Saxenda (liraglutide 3.0 mg)",
+          "page": 37
+        },
+        {
+          "text": "Xenical®/Alli® (orlistat)",
+          "page": 37
+        },
+        {
+          "text": "Meridia® (sibutramine)",
+          "page": 37
+        },
+        {
+          "text": "Acutrim® (phenylpropanolamine)",
+          "page": 37
+        },
+        {
+          "text": "Sanorex® (mazindol)",
+          "page": 37
+        },
+        {
+          "text": "Apidex® (phentermine)",
+          "page": 37
+        },
+        {
+          "text": "BELVIQ® (lorcaserin)",
+          "page": 37
+        },
+        {
+          "text": "Bontril® (phendimetrazine)",
+          "page": 37
+        },
+        {
+          "text": "QsymiaTM(phentermine/topiramate combination)",
+          "page": 37
+        },
+        {
+          "text": "Contrave® (naltrexone/bupropion)",
+          "page": 37
+        },
+        {
+          "text": "Note: Use of metformin, or any other glucose-lowering medication, whether prescribed for polycystic ovarian syndrome (PCOS) or diabetes prevention is not permitted.",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

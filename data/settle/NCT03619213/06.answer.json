@@ -1,20 +1,24 @@
+```json
 {
-  "why": "The words exclude unstable angina within 12 weeks before enrolment, and the broad angina fact needs an ask for instability and timing.",
-  "rule": {
-    "item": "5.2.6",
-    "side": "refuse",
-    "expr": "angina and ask(\"Have you had unstable angina within the 12 weeks prior to enrolment?\")",
-    "label": "Unstable angina within 12 weeks",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "unstable angina,",
-        "page": 32
-      },
-      {
-        "text": "within 12 weeks prior to enrolment.",
-        "page": 32
-      }
-    ]
-  }
+  "why": "The exclusion is narrower than the known fact heart_failure, so the rule must combine heart_failure with ask.",
+  "rules": [
+    {
+      "item": "5.2.13",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Is your heart failure due to active myocarditis?\")",
+      "label": "Heart failure from active myocarditis",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "HF due to any of the following:",
+          "page": 32
+        },
+        {
+          "text": "active myocarditis,",
+          "page": 32
+        }
+      ]
+    }
+  ]
 }
+```

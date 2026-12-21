@@ -107,28 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 30: "last known left ventricular ejection fraction <25%."
+p. 30: "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy."
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "3",
+1. {
+  "item": "6",
   "side": "refuse",
-  "expr": "ask(\"Was your last known left ventricular ejection fraction below 25%?\")",
-  "label": "Very weak heart pumping",
-  "topic": "heart",
+  "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
+  "label": "Blood pressure very high",
+  "topic": "blood_pressure",
   "quotes": [
     {
-      "text": "last known left ventricular ejection fraction <25%.",
+      "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
       "page": 30
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "6",
+  "side": "refuse",
+  "expr": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
+  "label": "Severe uncontrolled high blood pressure",
+  "topic": "blood_pressure",
+  "quotes": [
+    {
+      "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti-hypertensive therapy.",
+      "page": 30
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

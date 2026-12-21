@@ -1,1 +1,32 @@
-{"why":"A history of proliferative diabetic retinopathy is an exclusion, and the added question properly narrows diabetic eye disease to that condition.","rule":{"item":"12","side":"refuse","expr":"diabetic_eye_disease and ask(\"Was it proliferative diabetic retinopathy?\")","label":"Proliferative eye disease","topic":"other_illness","quotes":[{"text":"proliferative diabetic retinopathy","page":37},{"text":"Have history of:","page":36}]}}
+```json
+{
+  "why": "All three conditions belong to a single exclusion item and should be combined into one rule rather than split into three.",
+  "rules": [
+    {
+      "item": "12",
+      "side": "refuse",
+      "expr": "diabetic_eye_disease and ask(\"Have you had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
+      "label": "Severe diabetic eye disease",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have history of:",
+          "page": 36
+        },
+        {
+          "text": "proliferative diabetic retinopathy",
+          "page": 37
+        },
+        {
+          "text": "diabetic maculopathy",
+          "page": 37
+        },
+        {
+          "text": "nonproliferative diabetic retinopathy that requires acute treatment",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

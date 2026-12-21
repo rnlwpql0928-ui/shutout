@@ -1,1 +1,20 @@
-{"why":"Only OAM use during the 3 months before Visit 1 triggers refusal; current drug facts and Reading 2's other criteria do not belong in this rule.","rule":{"item":"1","side":"refuse","expr":"ask(\"Have you used any oral diabetes medicine during the 3 months preceding Visit 1?\")","label":"Recent oral diabetes medicine use","topic":"diabetes","quotes":[{"text":"andhavenotusedanyOAMduringthe3months\nprecedingVisit1","page":31}]}}
+```json
+{
+  "why": "The entry rule requires HbA1c to be between 7.0% and 9.5% despite diet and exercise treatment, so an ask is necessary.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "admit",
+      "expr": "a1c >= 7.0 and a1c <= 9.5 and ask(\"Have you been treating your diabetes with diet and exercise?\")",
+      "label": "HbA1c between 7.0% and 9.5%",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "HaveHbA1c≥7.0%(≥53mmol/mol)to≤9.5%(≤80mmol/mol)despitedietand\nexercisetreatment,asdeterminedbythecentrallaboratoryatVisit1",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}
+```

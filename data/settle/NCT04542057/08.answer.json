@@ -1,1 +1,24 @@
-{"why":"Both spirometry requirements apply together, so the FEV1/FVC ratio alone would admit people outside the stated FEV1 range.","rule":{"item":"7","side":"admit","expr":"ask(\"Is your pre- and post-albuterol/salbutamol FEV1/FVC ratio <0.70?\") and ask(\"Is your post-albuterol/salbutamol FEV1 30% to 70% of predicted normal?\")","label":"COPD severity on spirometry","topic":"lungs","quotes":[{"text":"Pre- and Post-albuterol/salbutamol FEV1/FVC ratio of <0.70","page":54},{"text":"Post-albuterol/salbutamol FEV1 30 % and 70% of predicted normal","page":54}]}}
+```json
+{
+  "why": "The two parts are alternative conditions of the same numbered exclusion item, so they must be combined into a single refuse rule using 'or'.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "refuse",
+      "expr": "ask(\"Have you been hospitalized for COPD, pneumonia, or COVID-19 in the 12 weeks prior to screening?\") or ask(\"Do you have a positive COVID-19 test result indicating an active infection at screening?\")",
+      "label": "Recent hospitalization or active COVID",
+      "topic": "infection",
+      "quotes": [
+        {
+          "text": "Hospitalizations for COPD, pneumonia, or Corona Virus Disease 2019 (COVID-19) in the 12 weeks prior to Screening",
+          "page": 54
+        },
+        {
+          "text": "a positive COVID-19 test result indicating an active infection at Screening. Patients with COVID-19 antibodies from a previous exposure with no active infection are not excluded.",
+          "page": 54
+        }
+      ]
+    }
+  ]
+}
+```

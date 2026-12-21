@@ -267,28 +267,6 @@
     },
     {
       "source": "a",
-      "a_index": 15,
-      "b_index": 14,
-      "rule": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you have cardiomyopathy caused by an accumulation disease such as hemochromatosis or Fabry disease?\")",
-        "label": "Cardiomyopathy from accumulation disease",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Cardiomyopathy based on",
-            "page": 35
-          },
-          {
-            "text": "accumulation diseases (e.g. haemochromatosis, Fabry disease),",
-            "page": 35
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 20,
       "b_index": 15,
       "rule": {
@@ -426,24 +404,6 @@
         "quotes": [
           {
             "text": "Symptomatic hypotension and/or a SBP < 100 mmHg at Visit 1 or Visit 2",
-            "page": 35
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
-      "a_index": 28,
-      "b_index": 23,
-      "rule": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "(copd or asthma_now or ask(\"Do you have any other chronic lung disease?\")) and (ask(\"Do you require home oxygen for your chronic lung disease?\") or (on_steroid_pills and ask(\"Do you take oral steroids for your chronic lung disease?\")) or ask(\"Have you required oral steroid therapy or hospitalization for a flare-up of your chronic lung disease within the past 12 months?\") or judge(\"Is the chronic pulmonary disease significant?\"))",
-        "label": "Severe chronic lung disease",
-        "topic": "lungs",
-        "quotes": [
-          {
-            "text": "Chronic pulmonary disease requiring home oxygen, oral steroid therapy or hospitalisation for exacerbation within 12 months, or significant chronic pulmonary disease in the opinion of the investigator,",
             "page": 35
           }
         ]
@@ -652,24 +612,6 @@
       }
     },
     {
-      "source": "b",
-      "a_index": 43,
-      "b_index": 36,
-      "rule": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "ask(\"Do you have chronic alcohol or drug abuse?\") or judge(\"Is there any condition that makes the person an unreliable trial subject or unlikely to complete the trial?\")",
-        "label": "Alcohol or drug abuse",
-        "topic": "habits",
-        "quotes": [
-          {
-            "text": "26. Chronic alcohol or drug abuse or any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial",
-            "page": 36
-          }
-        ]
-      }
-    },
-    {
       "source": "a",
       "a_index": 45,
       "b_index": 38,
@@ -710,306 +652,420 @@
     {
       "nn": "01",
       "why": "reading b failed check: quote 2 absent on page 33 and the next page",
-      "a_index": 2,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "heart_failure and ask(\"Were you diagnosed with chronic heart failure at least 3 months ago?\") and ask(\"Are your heart failure symptoms currently NYHA class II, III, or IV?\")",
-        "label": "Chronic heart failure, NYHA II-IV",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Patients with chronic HF diagnosed for at least 3 months before Visit 1, and currently in HF NYHA class II-IV",
-            "page": 32
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "heart_failure and ask(\"Were you diagnosed with heart failure at least 3 months before Visit 1?\") and ask(\"Are you currently in heart failure NYHA class II-IV?\")",
-        "label": "Chronic heart failure, NYHA II-IV",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "3. Patients with chronic HF diagnosed for at least 3 months before Visit 1, and currently",
-            "page": 32
-          },
-          {
-            "text": "in HF NYHA class II-IV",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        2
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "heart_failure and ask(\"Were you diagnosed with chronic heart failure at least 3 months ago?\") and ask(\"Are your heart failure symptoms currently NYHA class II, III, or IV?\")",
+          "label": "Chronic heart failure, NYHA II-IV",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Patients with chronic HF diagnosed for at least 3 months before Visit 1, and currently in HF NYHA class II-IV",
+              "page": 32
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "heart_failure and ask(\"Were you diagnosed with heart failure at least 3 months before Visit 1?\") and ask(\"Are you currently in heart failure NYHA class II-IV?\")",
+          "label": "Chronic heart failure, NYHA II-IV",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "3. Patients with chronic HF diagnosed for at least 3 months before Visit 1, and currently",
+              "page": 32
+            },
+            {
+              "text": "in HF NYHA class II-IV",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.973 of people",
-      "a_index": 3,
-      "b_index": 3,
-      "a": {
-        "item": "4",
-        "side": "admit",
-        "expr": "heart_failure and ask(\"Is your left ventricular ejection fraction (LVEF) 40% or less on echocardiography, radionuclide ventriculography, invasive angiography, MRI, or CT, documented in an official report within the past 6 months or at screening?\") and judge(\"Was the LVEF obtained under stable condition?\")",
-        "label": "Ejection fraction 40% or lower",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Chronic HF with reduced EF defined as LVEF ≤ 40% per local reading (obtained under stableb condition by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT).",
-            "page": 32
-          },
-          {
-            "text": "A historical LVEF may be used if it was measured within 6 months prior to visit 1 or the LVEF may be measured after study consent has been",
-            "page": 32
-          },
-          {
-            "text": "obtained. The LVEF must be documented in an official report prior to randomization.",
-            "page": 33
-          },
-          {
-            "text": "The definition of “stable” is at the discretion of the investigator.",
-            "page": 33
-          }
-        ]
-      },
-      "b": {
-        "item": "4",
-        "side": "admit",
-        "expr": "ask(\"Was your left ventricular ejection fraction (LVEF) 40% or less, measured within 6 months before Visit 1 or after consent, and documented in an official report?\")",
-        "label": "Ejection fraction 40% or less",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "4. Chronic HF with reduced EF defined as LVEF ≤ 40% per local reading",
-            "page": 32
-          },
-          {
-            "text": "A historical LVEF may be used if it was measured within 6 months prior to visit 1 or the LVEF may be measured after study consent has been",
-            "page": 32
-          },
-          {
-            "text": "obtained. The LVEF must be documented in an official report prior to randomization.",
-            "page": 33
-          }
-        ]
-      }
+      "a_index": [
+        3
+      ],
+      "b_index": [
+        3
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "admit",
+          "expr": "heart_failure and ask(\"Is your left ventricular ejection fraction (LVEF) 40% or less on echocardiography, radionuclide ventriculography, invasive angiography, MRI, or CT, documented in an official report within the past 6 months or at screening?\") and judge(\"Was the LVEF obtained under stable condition?\")",
+          "label": "Ejection fraction 40% or lower",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Chronic HF with reduced EF defined as LVEF ≤ 40% per local reading (obtained under stableb condition by echocardiography, radionuclide ventriculography, invasive angiography, MRI or CT).",
+              "page": 32
+            },
+            {
+              "text": "A historical LVEF may be used if it was measured within 6 months prior to visit 1 or the LVEF may be measured after study consent has been",
+              "page": 32
+            },
+            {
+              "text": "obtained. The LVEF must be documented in an official report prior to randomization.",
+              "page": 33
+            },
+            {
+              "text": "The definition of “stable” is at the discretion of the investigator.",
+              "page": 33
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4",
+          "side": "admit",
+          "expr": "ask(\"Was your left ventricular ejection fraction (LVEF) 40% or less, measured within 6 months before Visit 1 or after consent, and documented in an official report?\")",
+          "label": "Ejection fraction 40% or less",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "4. Chronic HF with reduced EF defined as LVEF ≤ 40% per local reading",
+              "page": 32
+            },
+            {
+              "text": "A historical LVEF may be used if it was measured within 6 months prior to visit 1 or the LVEF may be measured after study consent has been",
+              "page": 32
+            },
+            {
+              "text": "obtained. The LVEF must be documented in an official report prior to randomization.",
+              "page": 33
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 14,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you have cardiomyopathy caused by an infiltrative disease such as amyloidosis?\")",
-        "label": "Cardiomyopathy from infiltrative disease",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis),",
-            "page": 35
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: 5 rules no pair used",
+      "a_index": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "b_index": [
+        14
+      ],
+      "a": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have cardiomyopathy caused by an infiltrative disease such as amyloidosis?\")",
+          "label": "Cardiomyopathy from infiltrative disease",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis),",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have cardiomyopathy caused by an accumulation disease such as hemochromatosis or Fabry disease?\")",
+          "label": "Cardiomyopathy from accumulation disease",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Cardiomyopathy based on",
+              "page": 35
+            },
+            {
+              "text": "accumulation diseases (e.g. haemochromatosis, Fabry disease),",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have cardiomyopathy caused by a muscular dystrophy?\")",
+          "label": "Cardiomyopathy from muscular dystrophy",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Cardiomyopathy based on",
+              "page": 35
+            },
+            {
+              "text": "muscular dystrophies,",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have cardiomyopathy with a reversible cause such as stress cardiomyopathy?\")",
+          "label": "Reversible cardiomyopathy",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "cardiomyopathy with reversible causes (e.g. stress cardiomyopathy),",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have hypertrophic obstructive cardiomyopathy?\")",
+          "label": "Hypertrophic obstructive cardiomyopathy",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "hypertrophic obstructive cardiomyopathy",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have known pericardial constriction?\")",
+          "label": "Known pericardial constriction",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "known pericardial constriction",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "4",
+          "side": "refuse",
+          "expr": "ask(\"Do you have cardiomyopathy caused by an infiltrative disease (such as amyloidosis), an accumulation disease (such as haemochromatosis or Fabry disease), muscular dystrophy, a reversible cause (such as stress cardiomyopathy), hypertrophic obstructive cardiomyopathy, or known pericardial constriction?\")",
+          "label": "Certain types of cardiomyopathy",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "4. Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy or known pericardial constriction",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 16,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you have cardiomyopathy caused by a muscular dystrophy?\")",
-        "label": "Cardiomyopathy from muscular dystrophy",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Cardiomyopathy based on",
-            "page": 35
-          },
-          {
-            "text": "muscular dystrophies,",
-            "page": 35
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        28,
+        29
+      ],
+      "b_index": [
+        23
+      ],
+      "a": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "(copd or asthma_now or ask(\"Do you have any other chronic lung disease?\")) and (ask(\"Do you require home oxygen for your chronic lung disease?\") or (on_steroid_pills and ask(\"Do you take oral steroids for your chronic lung disease?\")) or ask(\"Have you required oral steroid therapy or hospitalization for a flare-up of your chronic lung disease within the past 12 months?\") or judge(\"Is the chronic pulmonary disease significant?\"))",
+          "label": "Severe chronic lung disease",
+          "topic": "lungs",
+          "quotes": [
+            {
+              "text": "Chronic pulmonary disease requiring home oxygen, oral steroid therapy or hospitalisation for exacerbation within 12 months, or significant chronic pulmonary disease in the opinion of the investigator,",
+              "page": 35
+            }
+          ]
+        },
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Do you have primary pulmonary arterial hypertension?\")",
+          "label": "Primary pulmonary arterial hypertension",
+          "topic": "lungs",
+          "quotes": [
+            {
+              "text": "primary pulmonary arterial hypertension",
+              "page": 35
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Do you have chronic lung disease and need home oxygen or oral steroid therapy?\") or ask(\"Were you hospitalised for a flare-up of chronic lung disease in the last 12 months?\") or judge(\"Does the person have significant chronic pulmonary disease?\") or ask(\"Do you have primary pulmonary arterial hypertension?\")",
+          "label": "Serious lung disease",
+          "topic": "lungs",
+          "quotes": [
+            {
+              "text": "13. Chronic pulmonary disease requiring home oxygen, oral steroid therapy or hospitalisation for exacerbation within 12 months, or significant chronic pulmonary disease in the opinion of the investigator, or primary pulmonary arterial hypertension",
+              "page": 35
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 17,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you have cardiomyopathy with a reversible cause such as stress cardiomyopathy?\")",
-        "label": "Reversible cardiomyopathy",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "cardiomyopathy with reversible causes (e.g. stress cardiomyopathy),",
-            "page": 35
-          }
-        ]
-      },
-      "b": null
+      "why": "the verdicts differ for 0.915 of people",
+      "a_index": [
+        36
+      ],
+      "b_index": [
+        30
+      ],
+      "a": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "(cancer_other_than_skin_ever and ask(\"Have you had active cancer or a history of cancer within the past 2 years, other than appropriately treated basal cell skin cancer, in situ cervical carcinoma, or low-risk prostate cancer (pre-treatment PSA under 10 ng/mL, Gleason score 6 or less, and stage T1c or T2a)?\")) or ask(\"Do you have a suspected malignancy?\")",
+          "label": "Recent, active, or suspected cancer",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "Any documented active or suspected malignancy or history of malignancy within 2 years prior to screening, except appropriately treated basal cell carcinoma of the skin, in situ carcinoma of uterine cervix, or low risk prostate cancer (patients with pre-",
+              "page": 35
+            },
+            {
+              "text": "treatment PSA < 10 ng/mL, and biopsy Gleason score of ≤ 6 and clinical stage T1c or T2a)",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "20",
+          "side": "refuse",
+          "expr": "cancer_other_than_skin_ever and ask(\"Has your cancer been active or suspected, or was it found, within 2 years before screening?\") and not ask(\"Was it an appropriately treated in situ carcinoma of the uterine cervix?\") and not ask(\"Was it low-risk prostate cancer with pre-treatment PSA under 10 ng/mL, Gleason score 6 or less, and clinical stage T1c or T2a?\")",
+          "label": "Cancer within 2 years",
+          "topic": "cancer",
+          "quotes": [
+            {
+              "text": "20. Any documented active or suspected malignancy or history of malignancy within 2 years prior to screening, except appropriately treated basal cell carcinoma of the skin, in situ carcinoma of uterine cervix, or low risk prostate cancer (patients with pre-",
+              "page": 35
+            },
+            {
+              "text": "treatment PSA < 10 ng/mL, and biopsy Gleason score of ≤ 6 and clinical stage T1c or T2a)",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 18,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you have hypertrophic obstructive cardiomyopathy?\")",
-        "label": "Hypertrophic obstructive cardiomyopathy",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "hypertrophic obstructive cardiomyopathy",
-            "page": 35
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        42,
+        43
+      ],
+      "b_index": [
+        36
+      ],
+      "a": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "ask(\"Do you have chronic alcohol or drug abuse?\")",
+          "label": "Chronic alcohol or drug abuse",
+          "topic": "habits",
+          "quotes": [
+            {
+              "text": "Chronic alcohol or drug abuse",
+              "page": 36
+            }
+          ]
+        },
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "judge(\"Does the person have any condition that makes them an unreliable trial subject or unlikely to complete the trial?\")",
+          "label": "Unlikely to complete the trial",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "26",
+          "side": "refuse",
+          "expr": "ask(\"Do you have chronic alcohol or drug abuse?\") or judge(\"Is there any condition that makes the person an unreliable trial subject or unlikely to complete the trial?\")",
+          "label": "Alcohol or drug abuse",
+          "topic": "habits",
+          "quotes": [
+            {
+              "text": "26. Chronic alcohol or drug abuse or any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial",
+              "page": 36
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 19,
-      "b_index": null,
-      "a": {
-        "item": "4",
-        "side": "refuse",
-        "expr": "ask(\"Do you have known pericardial constriction?\")",
-        "label": "Known pericardial constriction",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "known pericardial constriction",
-            "page": 35
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "08",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 29,
-      "b_index": null,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "ask(\"Do you have primary pulmonary arterial hypertension?\")",
-        "label": "Primary pulmonary arterial hypertension",
-        "topic": "lungs",
-        "quotes": [
-          {
-            "text": "primary pulmonary arterial hypertension",
-            "page": 35
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "09",
-      "why": "the verdicts differ for 0.915 of people",
-      "a_index": 36,
-      "b_index": 30,
-      "a": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "(cancer_other_than_skin_ever and ask(\"Have you had active cancer or a history of cancer within the past 2 years, other than appropriately treated basal cell skin cancer, in situ cervical carcinoma, or low-risk prostate cancer (pre-treatment PSA under 10 ng/mL, Gleason score 6 or less, and stage T1c or T2a)?\")) or ask(\"Do you have a suspected malignancy?\")",
-        "label": "Recent, active, or suspected cancer",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "Any documented active or suspected malignancy or history of malignancy within 2 years prior to screening, except appropriately treated basal cell carcinoma of the skin, in situ carcinoma of uterine cervix, or low risk prostate cancer (patients with pre-",
-            "page": 35
-          },
-          {
-            "text": "treatment PSA < 10 ng/mL, and biopsy Gleason score of ≤ 6 and clinical stage T1c or T2a)",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "20",
-        "side": "refuse",
-        "expr": "cancer_other_than_skin_ever and ask(\"Has your cancer been active or suspected, or was it found, within 2 years before screening?\") and not ask(\"Was it an appropriately treated in situ carcinoma of the uterine cervix?\") and not ask(\"Was it low-risk prostate cancer with pre-treatment PSA under 10 ng/mL, Gleason score 6 or less, and clinical stage T1c or T2a?\")",
-        "label": "Cancer within 2 years",
-        "topic": "cancer",
-        "quotes": [
-          {
-            "text": "20. Any documented active or suspected malignancy or history of malignancy within 2 years prior to screening, except appropriately treated basal cell carcinoma of the skin, in situ carcinoma of uterine cervix, or low risk prostate cancer (patients with pre-",
-            "page": 35
-          },
-          {
-            "text": "treatment PSA < 10 ng/mL, and biopsy Gleason score of ≤ 6 and clinical stage T1c or T2a)",
-            "page": 36
-          }
-        ]
-      }
-    },
-    {
-      "nn": "10",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 42,
-      "b_index": null,
-      "a": {
-        "item": "26",
-        "side": "refuse",
-        "expr": "ask(\"Do you have chronic alcohol or drug abuse?\")",
-        "label": "Chronic alcohol or drug abuse",
-        "topic": "habits",
-        "quotes": [
-          {
-            "text": "Chronic alcohol or drug abuse",
-            "page": 36
-          }
-        ]
-      },
-      "b": null
-    },
-    {
-      "nn": "11",
       "why": "the verdicts differ for 0.483 of people",
-      "a_index": 44,
-      "b_index": 37,
-      "a": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding or (not male and ask(\"Do you plan to become pregnant while in the trial?\"))",
-        "label": "Pregnant, nursing, or planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
-            "page": 36
-          }
-        ]
-      },
-      "b": {
-        "item": "27",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding or ask(\"Do you plan to become pregnant while in the trial?\")",
-        "label": "Pregnant, nursing or planning pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "27. Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
-            "page": 36
-          }
-        ]
-      }
+      "a_index": [
+        44
+      ],
+      "b_index": [
+        37
+      ],
+      "a": [
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding or (not male and ask(\"Do you plan to become pregnant while in the trial?\"))",
+          "label": "Pregnant, nursing, or planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
+              "page": 36
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "27",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding or ask(\"Do you plan to become pregnant while in the trial?\")",
+          "label": "Pregnant, nursing or planning pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "27. Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
+              "page": 36
+            }
+          ]
+        }
+      ]
     }
   ]
 }

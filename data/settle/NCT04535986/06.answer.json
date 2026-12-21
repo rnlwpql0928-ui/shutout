@@ -1,1 +1,20 @@
-{"why":"The qualifying history itself triggers exclusion; READING 1 adds an unnecessary separate COPD condition that could miss a past qualifying episode.","rule":{"item":"1","side":"refuse","expr":"ask(\"Have you had life-threatening COPD including Intensive Care Unit admission or requiring intubation?\")","label":"Life-threatening COPD","topic":"lungs","quotes":[{"text":"History of life-threatening COPD including Intensive Care Unit admission and/or requiring intubation.","page":57}]}}
+```json
+{
+  "why": "The provided fact asthma_now directly captures having a current diagnosis of asthma, so an ask expression is unnecessary.",
+  "rules": [
+    {
+      "item": "8",
+      "side": "refuse",
+      "expr": "asthma_now",
+      "label": "Currently has asthma",
+      "topic": "lungs",
+      "quotes": [
+        {
+          "text": "a current diagnosis of asthma",
+          "page": 58
+        }
+      ]
+    }
+  ]
+}
+```

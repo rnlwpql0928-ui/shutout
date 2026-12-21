@@ -261,26 +261,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03902080-17",
-    "item": "4b",
-    "side": "refuse",
-    "expr": "ask(\"Have you had procedural treatment for BPH within 6 months of screening?\") or ask(\"Do you have prostate surgery planned during the study period, including a minimally invasive prostate procedure?\")",
-    "label": "Recent or planned prostate procedure",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
-        "page": 30
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03902080-18",
+    "id": "NCT03902080-17",
     "item": "4",
     "side": "refuse",
     "expr": "ask(\"Have you ever had, or do you plan to have during the study, pelvic radiation, low anterior resection, or abdominoperineal resection?\")",
@@ -296,7 +280,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-19",
+    "id": "NCT03902080-18",
     "item": "5",
     "side": "refuse",
     "expr": "ask(\"Have you had prostatitis in the past 6 months?\")",
@@ -312,7 +296,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-20",
+    "id": "NCT03902080-19",
     "item": "6",
     "side": "refuse",
     "expr": "ask(\"Have you ever had urinary retention that required an intervention such as catheterization?\")",
@@ -328,7 +312,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-21",
+    "id": "NCT03902080-20",
     "item": "7",
     "side": "refuse",
     "expr": "(takes(\"tadalafil\") and ask(\"Do you use tadalafil irregularly to treat erectile dysfunction?\")) or ask(\"Do you irregularly use another long-acting medication to treat erectile dysfunction?\")",
@@ -344,31 +328,15 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-22",
+    "id": "NCT03902080-21",
     "item": "8",
     "side": "refuse",
-    "expr": "ask(\"Do you have any planned procedure to treat erectile dysfunction (such as a penile device implant) during the treatment period?\")",
-    "label": "Planned erectile dysfunction procedure",
+    "expr": "ask(\"Do you have any planned procedures to treat erectile dysfunction (eg, implantation of a penile device) during the treatment period?\") or ask(\"Do you have any planned prostate procedure?\")",
+    "label": "Planned ED or prostate procedure",
     "topic": "other_illness",
     "quotes": [
       {
-        "text": "Subject has any planned procedures to treat ED (eg, implantation of a penile device) during the treatment period,",
-        "page": 30
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03902080-23",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Do you have any planned prostate procedure?\")",
-    "label": "Planned prostate procedure",
-    "topic": "other_illness",
-    "quotes": [
-      {
-        "text": "or has any planned prostate procedure.",
+        "text": "Subject has any planned procedures to treat ED (eg, implantation of a penile device) during the treatment period, or has any planned prostate procedure.",
         "page": 30
       }
     ],
@@ -376,7 +344,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03902080-24",
+    "id": "NCT03902080-22",
     "item": "9",
     "side": "refuse",
     "expr": "ask(\"Have you used any herbal medications to treat overactive bladder, lower urinary tract or BPH symptoms, or erectile dysfunction in the past 28 days?\")",
@@ -392,7 +360,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-25",
+    "id": "NCT03902080-23",
     "item": "10",
     "side": "refuse",
     "expr": "on_diuretic and not ask(\"Have you been taking your diuretic on a stable dose for at least 28 days?\")",
@@ -408,7 +376,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-26",
+    "id": "NCT03902080-24",
     "item": "11",
     "side": "refuse",
     "expr": "ask(\"Is your maximum urinary flow rate (Qmax) less than 5.0 mL/second with a voided volume of at least 125 mL?\")",
@@ -424,7 +392,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-27",
+    "id": "NCT03902080-25",
     "item": "12",
     "side": "refuse",
     "expr": "ask(\"Do you have a history of, or current, nocturnal polyuria (more than one third of your 24-hour urine output occurring at night)?\")",
@@ -440,7 +408,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-28",
+    "id": "NCT03902080-26",
     "item": "13",
     "side": "refuse",
     "expr": "ask(\"Have you undergone bladder training or electrostimulation within the past 28 days, or do you plan to start either during the study?\")",
@@ -456,7 +424,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-29",
+    "id": "NCT03902080-27",
     "item": "14",
     "side": "refuse",
     "expr": "ask(\"Do you have an active urinary tract infection (by symptoms or urine test) that has not been treated and resolved?\") or ask(\"Do you have recurrent urinary tract infections (more than 3 episodes per year)?\")",
@@ -472,7 +440,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-30",
+    "id": "NCT03902080-28",
     "item": "15",
     "side": "refuse",
     "expr": "ask(\"Have you received a bladder or prostate treatment with botulinum toxin, resiniferatoxin, or capsaicin within the past 6 months?\")",
@@ -488,7 +456,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-31",
+    "id": "NCT03902080-29",
     "item": "16",
     "side": "refuse",
     "expr": "ask(\"Do you have an implanted sacral neurostimulation device or use any posterior tibial nerve stimulation device?\")",
@@ -504,7 +472,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-32",
+    "id": "NCT03902080-30",
     "item": "17",
     "side": "refuse",
     "expr": "glucose_mg_dl > 200 or ask(\"Is your fasting blood glucose greater than 150 mg/dL?\") or judge(\"In the opinion of the investigator, has uncontrolled hyperglycemia\")",
@@ -520,7 +488,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-33",
+    "id": "NCT03902080-31",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you ever been diagnosed with diabetes insipidus?\")",
@@ -536,7 +504,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-34",
+    "id": "NCT03902080-32",
     "item": "19",
     "side": "refuse",
     "expr": "(ask(\"Have you been diagnosed with sleep apnea?\") and not ask(\"Has your sleep apnea been stable on treatment for at least 3 months or resolved at least 3 months ago?\")) or ask(\"Do you have self-reported sleep apnea that has not been confirmed or diagnosed by a doctor?\")",
@@ -556,11 +524,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-35",
+    "id": "NCT03902080-33",
     "item": "20",
     "side": "refuse",
-    "expr": "cancer_ever and not ask(\"Was it an adequately treated basal cell or squamous cell skin cancer?\") and ask(\"Is the cancer present now, or was it diagnosed within 5 years before screening?\")",
-    "label": "Current or recent malignancy",
+    "expr": "cancer_other_than_skin_ever and ask(\"Do you currently have this cancer or have you had it within the past 5 years?\")",
+    "label": "Cancer within past 5 years",
     "topic": "cancer",
     "quotes": [
       {
@@ -572,7 +540,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03902080-36",
+    "id": "NCT03902080-34",
     "item": "22",
     "side": "refuse",
     "expr": "((liver_disease_now or cirrhosis or ask(\"Have you had liver disease in the past?\")) and judge(\"The liver disease is clinically relevant\")) or ask(\"Do you have severe hepatic impairment (Child-Pugh Class C)?\")",
@@ -588,7 +556,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-37",
+    "id": "NCT03902080-35",
     "item": "23",
     "side": "refuse",
     "expr": "ask(\"Do you have an electrocardiogram (ECG) abnormality?\") and judge(\"In the opinion of the investigator, the ECG abnormality is clinically significant and exposes the subject to risk by participating in the study\")",
@@ -604,7 +572,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-38",
+    "id": "NCT03902080-36",
     "item": "24",
     "side": "refuse",
     "expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
@@ -620,23 +588,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03902080-39",
-    "item": "24",
-    "side": "refuse",
-    "expr": "resting_pulse > 100",
-    "label": "Resting pulse over 100 beats/min",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "has a resting heart rate (by pulse) > 100 beats per minute.",
-        "page": 31
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03902080-40",
+    "id": "NCT03902080-37",
     "item": "25",
     "side": "refuse",
     "expr": "systolic_bp >= 160 and systolic_bp < 180 and not judge(\"Deemed by the investigator as safe to proceed in this study and able to complete the study per protocol\")",
@@ -652,7 +604,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-41",
+    "id": "NCT03902080-38",
     "item": "25",
     "side": "refuse",
     "expr": "blood_pressure_drug_kinds > 0 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months?\")",
@@ -666,10 +618,10 @@
     ],
     "kind": "who",
     "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 1 is absent from the quotes"
+    "open_reason": "the answer holds no JSON object"
   },
   {
-    "id": "NCT03902080-42",
+    "id": "NCT03902080-39",
     "item": "26",
     "side": "refuse",
     "expr": "ask(\"Do you have any signs or symptoms of uncontrolled high blood pressure, such as neurological symptoms, blood or protein in your urine, eye damage from blood pressure, unstable angina, or acute heart failure?\")",
@@ -685,19 +637,15 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-43",
-    "item": "27",
+    "id": "NCT03902080-40",
+    "item": "27a",
     "side": "refuse",
-    "expr": "(stroke_ever and ask(\"Was your stroke within the past 6 months?\")) or ask(\"Have you had a transient ischemic attack (mini-stroke) or a neurovascular procedure such as carotid artery stenting within the past 6 months?\")",
-    "label": "Recent stroke, mini-stroke, or brain procedure",
-    "topic": "stroke",
+    "expr": "(stroke_ever and ask(\"Was your stroke within 6 months before the screening visit?\")) or (heart_attack_ever and ask(\"Was your heart attack within 6 months before the screening visit?\")) or ask(\"Did you have a transient ischemic attack, unstable angina, or a heart artery or brain artery intervention (such as bypass, angioplasty, stent or carotid stenting) within 6 months before the screening visit?\")",
+    "label": "Stroke, heart event or artery procedure recently",
+    "topic": "heart",
     "quotes": [
       {
-        "text": "Has a history of cerebral vascular accident, transient ischemic attack,",
-        "page": 31
-      },
-      {
-        "text": "or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
+        "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]), or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
         "page": 31
       }
     ],
@@ -705,7 +653,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03902080-44",
+    "id": "NCT03902080-41",
     "item": "27",
     "side": "refuse",
     "expr": "(stroke_ever or heart_attack_ever or angina or ask(\"Have you ever had a transient ischemic attack, coronary artery procedure, or neurovascular procedure?\")) and not ask(\"Have you been on stable medical therapy for these heart or blood vessel conditions for at least 3 months?\")",
@@ -725,27 +673,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-45",
-    "item": "27",
-    "side": "refuse",
-    "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 6 months?\")) or (angina and ask(\"Have you had unstable angina within the past 6 months?\")) or ask(\"Have you had a coronary artery procedure such as bypass surgery, angioplasty, or a stent within the past 6 months?\")",
-    "label": "Recent heart attack, angina, or procedure",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]),",
-        "page": 31
-      },
-      {
-        "text": "within 6 months prior to the Screening Visit.",
-        "page": 31
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03902080-46",
+    "id": "NCT03902080-42",
     "item": "28",
     "side": "refuse",
     "expr": "ask(\"Have you ever had an injury, surgery, or neurodegenerative disease (such as multiple sclerosis or Parkinson's disease) that could affect your lower urinary tract or its nerve supply?\")",
@@ -761,7 +689,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-47",
+    "id": "NCT03902080-43",
     "item": "29",
     "side": "refuse",
     "expr": "ask(\"Do you have blood in your urine (hematuria), including microscopic hematuria over 5 red blood cells per high-power field?\") and not ask(\"Has your hematuria been fully evaluated as benign with documented unremarkable upper urinary tract imaging and cystoscopy?\")",
@@ -777,7 +705,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-48",
+    "id": "NCT03902080-44",
     "item": "30",
     "side": "refuse",
     "expr": "alt_x_upper_limit > 2.0 or ast_x_upper_limit > 2.0 or bilirubin_x_upper_limit > 2.0 or (bilirubin_x_upper_limit > 1.5 and not ask(\"Is your elevated bilirubin due to Gilbert syndrome or a pattern consistent with Gilbert syndrome?\"))",
@@ -793,7 +721,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-49",
+    "id": "NCT03902080-45",
     "item": "31",
     "side": "refuse",
     "expr": "egfr < 30",
@@ -809,7 +737,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-50",
+    "id": "NCT03902080-46",
     "item": "32",
     "side": "refuse",
     "expr": "vague(\"Use of prohibited medications detailed in Section 6.5.1 without required washout\")",
@@ -825,7 +753,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-51",
+    "id": "NCT03902080-47",
     "item": "33",
     "side": "refuse",
     "expr": "vague(\"Changed dose within 28 days, or plans to start or change dose during the study, of medications listed in Section 6.5.2\")",
@@ -841,7 +769,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-52",
+    "id": "NCT03902080-48",
     "item": "34",
     "side": "refuse",
     "expr": "ask(\"Have you ever had a sensitivity to any of the study treatments or their components?\") or (ask(\"Do you have a history of any drug or other allergy?\") and judge(\"In the opinion of the investigator, the allergy contraindicates participation\"))",
@@ -857,7 +785,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-53",
+    "id": "NCT03902080-49",
     "item": "35",
     "side": "refuse",
     "expr": "ask(\"Are you currently participating in, or have you participated within the past 28 days in, a study with an investigational drug, device, or procedure?\")",
@@ -873,7 +801,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-54",
+    "id": "NCT03902080-50",
     "item": "36",
     "side": "refuse",
     "expr": "ask(\"Have you ever taken [NAME] before, either in a clinical trial or commercially?\")",
@@ -889,7 +817,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-55",
+    "id": "NCT03902080-51",
     "item": "37",
     "side": "refuse",
     "expr": "judge(\"Assessed by the investigator as having a history of significant drug or alcohol abuse or dependence within the past year\")",
@@ -905,7 +833,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-56",
+    "id": "NCT03902080-52",
     "item": "38",
     "side": "refuse",
     "expr": "ask(\"Do you have any heart artery or brain blood vessel procedures planned during the study?\")",
@@ -921,7 +849,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-57",
+    "id": "NCT03902080-53",
     "item": "39",
     "side": "refuse",
     "expr": "judge(\"In the opinion of the investigator, has any condition, therapy, laboratory abnormality, or other circumstance that might confound study results, interfere with compliance, or make participation not in the subject's best interest\")",
@@ -937,7 +865,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03902080-58",
+    "id": "NCT03902080-54",
     "item": "40",
     "side": "refuse",
     "expr": "ask(\"During the 2-week run-in period, did you take less than 80% or more than 120% of the study medication?\")",

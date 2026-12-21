@@ -1,1 +1,24 @@
-{"why":"Reading 1 correctly refuses only men with partners of childbearing potential who decline the required contraception; Reading 2 is materially its admission-side complement.","rule":{"item":"4a","side":"refuse","expr":"male and ask(\"Do you have a partner who could become pregnant?\") and not promise(\"Willing to use reliable contraceptive methods throughout the study and for 4 months after the last injection\")","label":"Male not willing to use contraception","topic":"pregnancy","quotes":[{"text":"Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection.","page":50}]}}
+```json
+{
+  "why": "This is an inclusion criterion, so the rule belongs on the admit side and applies conditionally to male participants with partners of childbearing potential.",
+  "rules": [
+    {
+      "item": "4a",
+      "side": "admit",
+      "expr": "not male or not ask(\"Do you have a partner of childbearing potential?\") or promise(\"Use reliable contraceptive methods throughout the study and for 4 months after the last injection\")",
+      "label": "Men must use birth control",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "male participants:",
+          "page": 50
+        },
+        {
+          "text": "Male participants with partners of childbearing potential should be willing to use reliable contraceptive methods throughout the study and for 5 half-lives of study drug plus 90 days, corresponding to 4 months after the last injection.",
+          "page": 50
+        }
+      ]
+    }
+  ]
+}
+```

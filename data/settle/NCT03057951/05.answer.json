@@ -1,1 +1,18 @@
-{"why":"The words state a real exclusion, and answering yes to the factual question correctly triggers refusal.","rule":{"item":"5","side":"refuse","expr":"ask(\"Do you have known pericardial constriction?\")","label":"Known pericardial constriction","topic":"heart","quotes":[{"text":"known pericardial constriction","page":128}]}}
+{
+  "why": "The wording makes one exclusion with alternatives, including known pericardial constriction, and its examples are not exhaustive.",
+  "rules": [
+    {
+      "item": "17",
+      "side": "refuse",
+      "expr": "ask(\"Do you have any of these: cardiomyopathy based on infiltrative diseases (such as amyloidosis); cardiomyopathy based on accumulation diseases (such as haemochromatosis or Fabry disease); cardiomyopathy based on muscular dystrophies; cardiomyopathy with a reversible cause (such as stress cardiomyopathy); hypertrophic obstructive cardiomyopathy; or known pericardial constriction?\")",
+      "label": "Certain cardiomyopathies or pericardial constriction",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy or known pericardial constriction",
+          "page": 128
+        }
+      ]
+    }
+  ]
+}

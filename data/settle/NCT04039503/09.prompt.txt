@@ -107,33 +107,52 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 39: "within2monthsprior"
-p. 39: "orcerebrovascularaccident(stroke)"
+p. 40: "Haveahistoryofanactiveoruntreatedmalignancyorareinremissionfroma"
+p. 40: "clinicallysignificantmalignancy(otherthanbasalorsquamouscellskincancer,"
+p. 40: "insitucarcinomasofthecervix,orinsituprostatecancer)forlessthan5years"
+p. 40: "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years"
 
 READING 1
-{
-  "item": "16",
+1. {
+  "item": "26",
   "side": "refuse",
-  "expr": "stroke_ever and ask(\"Have you had a stroke within the past 2 months?\")",
-  "label": "Stroke in past 2 months",
-  "topic": "stroke",
+  "expr": "(cancer_ever and ask(\"Do you currently have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than in situ cervical cancer or in situ prostate cancer?\") and judge(\"the malignancy is clinically significant\"))",
+  "label": "Active or recent cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "within2monthsprior",
-      "page": 39
+      "text": "Haveahistoryofanactiveoruntreatedmalignancyorareinremissionfroma",
+      "page": 40
     },
     {
-      "text": "orcerebrovascularaccident(stroke)",
-      "page": 39
+      "text": "clinicallysignificantmalignancy(otherthanbasalorsquamouscellskincancer,",
+      "page": 40
+    },
+    {
+      "text": "insitucarcinomasofthecervix,orinsituprostatecancer)forlessthan5years",
+      "page": 40
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "26",
+  "side": "refuse",
+  "expr": "cancer_other_than_skin_ever and not ask(\"Was your cancer in situ carcinoma of the cervix or in situ prostate cancer?\") and ask(\"Was your cancer active or untreated, or in remission for less than 5 years?\")",
+  "label": "Recent or active cancer",
+  "topic": "cancer",
+  "quotes": [
+    {
+      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+      "page": 40
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

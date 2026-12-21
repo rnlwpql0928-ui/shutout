@@ -107,15 +107,44 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
+p. 128: "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy"
 p. 128: "known pericardial constriction"
+p. 128: "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy or known pericardial constriction"
 
 READING 1
-the other reader found no such rule
+1. {
+  "item": "17",
+  "side": "refuse",
+  "expr": "ask(\"Do you have cardiomyopathy from amyloidosis, haemochromatosis, Fabry disease, muscular dystrophy, a reversible cause, hypertrophic obstructive cardiomyopathy, or pericardial constriction?\")",
+  "label": "Certain heart muscle diseases",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy or known pericardial constriction",
+      "page": 128
+    }
+  ]
+}
 
 READING 2
-{
+1. {
+  "item": "5",
+  "side": "refuse",
+  "expr": "ask(\"Do you have cardiomyopathy based on infiltrative diseases (such as amyloidosis), accumulation diseases (such as haemochromatosis or Fabry disease), muscular dystrophies, reversible causes (such as stress cardiomyopathy), or hypertrophic obstructive cardiomyopathy?\")",
+  "label": "Certain rare heart muscle diseases",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy",
+      "page": 128
+    }
+  ]
+}
+
+2. {
   "item": "5",
   "side": "refuse",
   "expr": "ask(\"Do you have known pericardial constriction?\")",
@@ -129,6 +158,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

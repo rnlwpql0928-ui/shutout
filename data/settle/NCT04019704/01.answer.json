@@ -1,1 +1,20 @@
-{"why":"The words require outpatient status as well as ages 18 through 65, so READING 1 is correct.","rule":{"item":"2","side":"admit","expr":"age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")","label":"Outpatient aged 18 to 65","topic":"age","quotes":[{"text":"Male or female outpatients, 18 to 65 years of age, inclusive.","page":6}]}}
+```json
+{
+  "why": "The entry rule specifies outpatients aged 18 to 65 inclusive, so outpatient status must be verified.",
+  "rules": [
+    {
+      "item": "2",
+      "side": "admit",
+      "expr": "age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")",
+      "label": "Outpatient aged 18 to 65",
+      "topic": "age",
+      "quotes": [
+        {
+          "text": "Male or female outpatients, 18 to 65 years of age, inclusive.",
+          "page": 6
+        }
+      ]
+    }
+  ]
+}
+```

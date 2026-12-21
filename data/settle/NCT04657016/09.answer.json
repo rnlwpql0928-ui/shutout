@@ -1,1 +1,24 @@
-{"why":"The words require a CHF hospitalization within 3 months before Visit 2, not a separate recorded heart-failure diagnosis.","rule":{"item":"21d","side":"refuse","expr":"ask(\"Were you hospitalized for congestive heart failure within 3 months prior to Visit 2?\")","label":"Recent heart failure hospitalization","topic":"heart","quotes":[{"text":"Have any of the following cardiovascular conditions within 3 months prior to Visit 2:","page":35},{"text":"hospitalization due to congestive heart failure (CHF)","page":35}]}}
+```json
+{
+  "why": "Participants are excluded if they have signs and symptoms of liver disease other than NAFLD, or if they have NAFLD with ALT exceeding 3.0 times ULN.",
+  "rules": [
+    {
+      "item": "23",
+      "side": "refuse",
+      "expr": "ask(\"Do you have signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)?\") or (ask(\"Do you have nonalcoholic fatty liver disease (NAFLD)?\") and alt_x_upper_limit > 3.0)",
+      "label": "Liver disease other than NAFLD",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+          "page": 36
+        },
+        {
+          "text": "Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X ULN for the reference range.",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

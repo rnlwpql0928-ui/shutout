@@ -1,1 +1,28 @@
-{"why":"The MEN type 2 clause is a genuine exclusion, and ask is needed because no listed fact captures personal or family history.","rule":{"item":"25b","side":"refuse","expr":"ask(\"Do you have a personal or family history of multiple endocrine neoplasia syndrome type 2?\")","label":"MEN type 2 history","topic":"cancer","quotes":[{"text":"or multiple endocrine neoplasia (MEN) syndrome type 2","page":36}]}}
+```json
+{
+  "why": "The clauses are alternatives within a single numbered exclusion criterion and must be combined into a single rule with or.",
+  "rules": [
+    {
+      "item": "32",
+      "side": "refuse",
+      "expr": "ask(\"Have you received systemic glucocorticoid therapy for more than 2 weeks within 3 months before screening, excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations?\") or (ask(\"Do you have an active autoimmune abnormality, such as lupus or rheumatoid arthritis?\") and (ask(\"Has it required systemic glucocorticoids within the last 3 months?\") or judge(\"Is it likely to require systemic glucocorticoid treatment during the study?\")))",
+      "label": "Steroids or autoimmune disease",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations)",
+          "page": 36
+        },
+        {
+          "text": "or have evidence of a significant, active autoimmune abnormality (for example, lupus or rheumatoid arthritis) that has required",
+          "page": 36
+        },
+        {
+          "text": "(within the last 3 months) or is likely to require, in the opinion of the investigator, concurrent treatment with systemic glucocorticoids (excluding topical, intra-ocular, intranasal, intra-articular, or inhaled preparations) during the course of the study",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

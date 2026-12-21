@@ -1,20 +1,20 @@
+```json
 {
-  "why": "READING 1 found a real rule, but the breastfeeding bar applies only to female patients of childbearing potential, not every breastfeeding person.",
-  "rule": {
-    "item": "6",
-    "side": "refuse",
-    "expr": "breastfeeding and ask(\"Do you meet the trial's definition of a female patient of childbearing potential?\")",
-    "label": "Breastfeeding with childbearing potential",
-    "topic": "pregnancy",
-    "quotes": [
-      {
-        "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand",
-        "page": 34
-      },
-      {
-        "text": "notbebreastfeeding",
-        "page": 34
-      }
-    ]
-  }
+  "why": "The words describe three alternative conditions for exclusion under a single item (acute myocardial infarction, stroke, or CHF hospitalization within 2 months), so they must be combined into one refuse rule with or.",
+  "rules": [
+    {
+      "item": "15",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Did you have an acute myocardial infarction within 2 months prior to Visit 1?\")) or (stroke_ever and ask(\"Did you have a stroke within 2 months prior to Visit 1?\")) or (heart_failure and ask(\"Were you hospitalized for congestive heart failure within 2 months prior to Visit 1?\"))",
+      "label": "Cardiovascular conditions within 2 months",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthspriortoVisit1:acutemyocardialinfarction,cerebrovascularaccident(stroke),orhospitalizationduetocongestiveheartfailure(CHF)",
+          "page": 35
+        }
+      ]
+    }
+  ]
 }
+```

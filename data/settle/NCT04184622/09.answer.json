@@ -1,1 +1,24 @@
-{"why":"The words exclude TSH below 0.4 or above 6.0 mIU/L at screening, and ask is needed because TSH is not a listed fact.","rule":{"item":"14","side":"refuse","expr":"ask(\"Is your thyroid-stimulating hormone (TSH) below 0.4 mIU/L or above 6.0 mIU/L at the screening visit?\")","label":"TSH outside screening range","topic":"other_illness","quotes":[{"text":"Have thyroid-stimulating hormone (TSH) outside of the range of 0.4 to 6.0 mIU/L at screening visit","page":51}]}}
+```json
+{
+  "why": "Hospitalization for congestive heart failure within 3 months is narrower than the fact heart_failure, so the logic must combine heart_failure with ask.",
+  "rules": [
+    {
+      "item": "21",
+      "side": "refuse",
+      "expr": "heart_failure and ask(\"Were you hospitalized for congestive heart failure within the last 3 months?\")",
+      "label": "Recent heart failure hospital stay",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "within 3 months prior to randomization:",
+          "page": 52
+        },
+        {
+          "text": "hospitalization due to congestive heart failure (CHF)",
+          "page": 52
+        }
+      ]
+    }
+  ]
+}
+```

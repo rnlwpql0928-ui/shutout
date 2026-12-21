@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 50: "Female participants not of childbearing potential may participate and include those who are:"
@@ -118,7 +119,7 @@ p. 50: "Female participants of child-bearing potential (not surgically sterilize
 p. 50: "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective, for the duration of the trial and for 30 days thereafter"
 
 READING 1
-{
+1. {
   "item": "4b",
   "side": "admit",
   "expr": "male or ask(\"Are you infertile due to surgical sterilization or a congenital anomaly such as Mullerian agenesis?\") or (past_menopause and age >= 40 and ask(\"Do you have an intact uterus, are not on hormone therapy, have had no periods for at least 1 year without another medical cause, and have FSH 40 mIU/mL or higher?\")) or (past_menopause and age >= 55 and ask(\"Are you not on hormone therapy and have had at least 12 months without periods, or were you diagnosed with menopause before starting hormone replacement therapy?\")) or not ask(\"Are you sexually active?\") or promise(\"Use 2 forms of effective contraception, with at least 1 highly effective, for the duration of the trial and 30 days thereafter\")",
@@ -157,7 +158,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "4b",
   "side": "refuse",
   "expr": "not male and not past_menopause and ask(\"Are you sexually active?\") and not promise(\"Willing to use 2 forms of effective contraception, at least 1 of them highly effective, for the duration of the trial and for 30 days after\")",
@@ -175,6 +176,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

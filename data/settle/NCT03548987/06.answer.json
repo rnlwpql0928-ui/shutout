@@ -1,1 +1,20 @@
-{"why":"READING 1 quotes a real contraception exclusion, but menopause status and a contraception promise are not equivalent to child-bearing potential and current use.","rule":{"item":"28","side":"refuse","expr":"not male and ask(\"Are you of child-bearing potential?\") and not ask(\"Are you currently using a highly effective contraceptive method?\")","label":"Childbearing without effective contraception","topic":"pregnancy","quotes":[{"text":"Female who","page":26},{"text":"is of child-bearing potential and not using a highly effective contraceptive method","page":26}]}}
+```json
+{
+  "why": "The entry rule is a single exclusion item consisting of alternatives that must be combined with 'or', and it must be restricted to females so males are not wrongly excluded.",
+  "rules": [
+    {
+      "item": "28",
+      "side": "refuse",
+      "expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not promise(\"Use a highly effective contraceptive method\")))",
+      "label": "Pregnant, breastfeeding, or no contraception",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

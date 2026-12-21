@@ -1,1 +1,20 @@
-{"why":"This is a real exclusion and refusal is correct, but the question should cover surgery planned through the study end, not only before it.","rule":{"item":"9","side":"refuse","expr":"ask(\"Do you have surgery planned at any time through the end of the study?\")","label":"Planned surgery through study end","topic":"other_illness","quotes":[{"text":"planned surgery through the end of the study.","page":58}]}}
+```json
+{
+  "why": "The exclusion criterion is a single item comprising alternatives that includes cirrhosis, which is a known fact.",
+  "rules": [
+    {
+      "item": "12",
+      "side": "refuse",
+      "expr": "ask(\"Do you have ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices, or persistent jaundice?\") or cirrhosis or (ask(\"Do you have known biliary abnormalities?\") and not ask(\"Do you have Gilbert's syndrome or asymptomatic gallstones?\"))",
+      "label": "Unstable liver disease",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Unstable liver disease defined by the presence of ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices or persistent jaundice, cirrhosis, known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones).",
+          "page": 58
+        }
+      ]
+    }
+  ]
+}
+```

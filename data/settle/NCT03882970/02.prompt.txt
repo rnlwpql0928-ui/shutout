@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 35: "Are on stable diabetes treatment with metformin or metformin plus an SGLT-2i (metformin ≥1500 mg/day and no more than the maximum approved dose per country-specific label) for at least 3 months prior to Visit 1 and between Visit 1 and Visit 3"
@@ -114,7 +115,7 @@ p. 35: "Are on stable diabetes treatment with metformin or metformin plus an SGL
 p. 35: "(metformin ≥1500 mg/day and no more than the maximum approved dose per country-specific label) for at least 3 months prior to Visit 1"
 
 READING 1
-{
+1. {
   "item": "4",
   "side": "admit",
   "expr": "on_metformin and ask(\"Have you taken metformin 1500 mg a day or more, no more than the maximum approved dose, for at least 3 months?\")",
@@ -133,7 +134,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "4",
   "side": "admit",
   "expr": "on_metformin and not on_insulin and not on_glp1 and not on_dpp4 and not on_sulfonylurea and not on_glitazone and diabetes_pill_kinds <= count(on_metformin, on_sglt2) and ask(\"Have you been on a stable dose of metformin of at least 1500 mg/day (and not above the maximum approved dose), alone or with an SGLT-2 inhibitor, for at least 3 months?\") and promise(\"stay on your stable diabetes treatment between Visit 1 and Visit 3\")",
@@ -147,6 +148,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

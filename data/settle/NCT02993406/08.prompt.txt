@@ -107,59 +107,96 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 41: "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-ABVivi) at Week -4 (Visit S2), or"
-p. 41: "Also, if test for Hepatitis C antibody is positive, but optional reflexive test for Hepatitis C RNA is negative, patient can be enrolled."
-p. 41: "Liver disease or dysfunction, including:"
-p. 41: "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≥2.0 × ULN at Week -5 (Visit S1)."
+p. 42: "Use of, or a plan to initiate, these prohibited therapies/supplements during the study:"
+p. 42: "Mipomersen (must be stopped at least 6 months prior to Week -5 [Visit S1]), lomitapide or apheresis therapy (must be stopped at least 3 months prior to Week -5 [Visit S1]),"
+p. 42: "Red yeast rice (must be stopped at least 2 weeks prior to Week -5 [Visit S1]),"
+p. 42: "Statins are prohibited at average daily doses of rosuvastatin ≥5 mg, atorvastatin ≥10 mg, simvastatin ≥10 mg, lovastatin ≥20 mg, pravastatin ≥40 mg, fluvastatin ≥40 mg, or pitavastatin ≥2 mg."
 
 READING 1
-{
-  "item": "7.2-6",
+1. {
+  "item": "7.2-15",
   "side": "refuse",
-  "expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2",
-  "label": "Liver disease or enzymes high",
-  "topic": "liver",
+  "expr": "takes(\"mipomersen\") or ask(\"Have you used mipomersen in the last 6 months or do you plan to start it?\") or takes(\"lomitapide\") or ask(\"Have you had apheresis or used lomitapide in the last 3 months or do you plan to start either?\") or ask(\"Have you used red yeast rice in the last 2 weeks or do you plan to start it?\") or ask(\"Do you take rosuvastatin 5 mg or more, atorvastatin 10 mg or more, simvastatin 10 mg or more, lovastatin 20 mg or more, pravastatin 40 mg or more, fluvastatin 40 mg or more, or pitavastatin 2 mg or more daily, or plan to start such a dose?\")",
+  "label": "Prohibited cholesterol drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Liver disease or dysfunction, including:",
-      "page": 41
+      "text": "Use of, or a plan to initiate, these prohibited therapies/supplements during the study:",
+      "page": 42
     },
     {
-      "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-ABVivi) at Week -4 (Visit S2), or",
-      "page": 41
+      "text": "Mipomersen (must be stopped at least 6 months prior to Week -5 [Visit S1]), lomitapide or apheresis therapy (must be stopped at least 3 months prior to Week -5 [Visit S1]),",
+      "page": 42
     },
     {
-      "text": "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≥2.0 × ULN at Week -5 (Visit S1).",
-      "page": 41
+      "text": "Red yeast rice (must be stopped at least 2 weeks prior to Week -5 [Visit S1]),",
+      "page": 42
     },
     {
-      "text": "Also, if test for Hepatitis C antibody is positive, but optional reflexive test for Hepatitis C RNA is negative, patient can be enrolled.",
-      "page": 41
+      "text": "Statins are prohibited at average daily doses of rosuvastatin ≥5 mg, atorvastatin ≥10 mg, simvastatin ≥10 mg, lovastatin ≥20 mg, pravastatin ≥40 mg, fluvastatin ≥40 mg, or pitavastatin ≥2 mg.",
+      "page": 42
     }
   ]
 }
 
 READING 2
-{
-  "item": "6a",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "hepatitis_b_now or hepatitis_c_now",
-  "label": "Active hepatitis B or C",
-  "topic": "infection",
+  "expr": "takes(\"mipomersen\", \"lomitapide\") or ask(\"Have you used mipomersen within the past 6 months, or lomitapide or apheresis therapy within the past 3 months, or do you plan to start any of them during the study?\")",
+  "label": "Uses mipomersen, lomitapide, or apheresis",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV-ABVivi) at Week -4 (Visit S2), or",
-      "page": 41
+      "text": "Use of, or a plan to initiate, these prohibited therapies/supplements during the study:",
+      "page": 42
     },
     {
-      "text": "Also, if test for Hepatitis C antibody is positive, but optional reflexive test for Hepatitis C RNA is negative, patient can be enrolled.",
-      "page": 41
+      "text": "Mipomersen (must be stopped at least 6 months prior to Week -5 [Visit S1]), lomitapide or apheresis therapy (must be stopped at least 3 months prior to Week -5 [Visit S1]),",
+      "page": 42
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "ask(\"Have you used red yeast rice within the past 2 weeks or do you plan to start it during the study?\")",
+  "label": "Uses red yeast rice",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Use of, or a plan to initiate, these prohibited therapies/supplements during the study:",
+      "page": 42
+    },
+    {
+      "text": "Red yeast rice (must be stopped at least 2 weeks prior to Week -5 [Visit S1]),",
+      "page": 42
+    }
+  ]
+}
+
+3. {
+  "item": "15",
+  "side": "refuse",
+  "expr": "(takes(\"rosuvastatin\", \"atorvastatin\", \"simvastatin\", \"lovastatin\", \"pravastatin\", \"fluvastatin\", \"pitavastatin\") and ask(\"Is your average daily statin dose at least 5 mg rosuvastatin, 10 mg atorvastatin, 10 mg simvastatin, 20 mg lovastatin, 40 mg pravastatin, 40 mg fluvastatin, or 2 mg pitavastatin?\")) or ask(\"Do you plan to start a statin at or above those daily doses during the study?\")",
+  "label": "Takes regular or high-dose statin",
+  "topic": "other_drugs",
+  "quotes": [
+    {
+      "text": "Use of, or a plan to initiate, these prohibited therapies/supplements during the study:",
+      "page": 42
+    },
+    {
+      "text": "Statins are prohibited at average daily doses of rosuvastatin ≥5 mg, atorvastatin ≥10 mg, simvastatin ≥10 mg, lovastatin ≥20 mg, pravastatin ≥40 mg, fluvastatin ≥40 mg, or pitavastatin ≥2 mg.",
+      "page": 42
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

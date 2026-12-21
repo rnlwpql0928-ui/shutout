@@ -107,76 +107,61 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 37: "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates"
-p. 37: "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented."
-p. 37: "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy."
-p. 37: "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening"
-p. 37: "gemfibrozil is not allowed"
-p. 37: "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment"
-p. 38: "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day."
-p. 38: "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses."
-p. 38: "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1."
+p. 38: "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI"
+p. 38: "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)"
+p. 38: "CABG, PCI"
 
 READING 1
-{
-  "item": "7",
-  "side": "admit",
-  "expr": "judge(\"on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin alone or in combination with other lipid-lowering therapies\") and ask(\"Have your lipid-modifying therapy doses and regimens been stable for at least 4 weeks (6 weeks for fibrates) and taken at a consistent time each day?\") and (ask(\"Are you on high-intensity statin dosing?\") or ask(\"Are your reasons for not using high-intensity statin dosing documented?\"))",
-  "label": "Stable on best tolerated cholesterol drugs",
-  "topic": "other_drugs",
+1. {
+  "item": "4",
+  "side": "refuse",
+  "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
+  "label": "Recent heart attack",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening (6 weeks for fibrates",
-      "page": 37
+      "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI",
+      "page": 38
+    }
+  ]
+}
+
+2. {
+  "item": "4",
+  "side": "refuse",
+  "expr": "ask(\"Have you had CABG or PCI within the last 3 months?\")",
+  "label": "Recent heart bypass or stent",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits)",
+      "page": 38
     },
     {
-      "text": "Maximally tolerated statin includes statin regimens other than daily dosing, including no to very low doses, but reasons for not using high-intensity statin dosing must be documented.",
-      "page": 37
-    },
-    {
-      "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment and available sources, including the patient’s self-reported history of lipid-modifying therapy.",
-      "page": 37
-    },
-    {
-      "text": "as long as they have been stable for 4 weeks prior to Screening Visit S1 and are taken at a consistent time each day.",
+      "text": "CABG, PCI",
       "page": 38
     }
   ]
 }
 
 READING 2
-{
-  "item": "7",
-  "side": "admit",
-  "expr": "judge(\"Is the patient on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin, at stable doses and regimens for at least 4 weeks prior to screening?\") and not takes(\"gemfibrozil\") and not (ask(\"Are you taking a PCSK9 inhibitor?\") and not ask(\"Have you received 3 stable doses of the PCSK9 inhibitor?\")) and not (ask(\"Have you stopped taking an investigational or commercial PCSK9 inhibitor?\") and ask(\"Was your last dose less than 4 months before Screening Visit S1?\"))",
-  "label": "On maximal lipid-lowering therapy",
-  "topic": "other_drugs",
+1. {
+  "item": "4a",
+  "side": "refuse",
+  "expr": "heart_attack_ever and ask(\"Was your heart attack within 3 months before screening, or between screening and randomization?\")",
+  "label": "Recent heart attack",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Be on maximally tolerated lipid-modifying therapy, including a maximally tolerated statin either alone or in combination with other lipid-lowering therapies, at stable doses and regimens for at least 4 weeks prior to screening",
-      "page": 37
-    },
-    {
-      "text": "gemfibrozil is not allowed",
-      "page": 37
-    },
-    {
-      "text": "A patient’s maximally tolerated lipid-modifying therapy will be determined by the investigator using their medical judgment",
-      "page": 37
-    },
-    {
-      "text": "In the case of PCSK9 inhibitor use, the patient must have received 3 stable doses.",
-      "page": 38
-    },
-    {
-      "text": "Patients who have discontinued investigational or commercial PCSK9 inhibitor must have had their last dose at least 4 months prior to Screening Visit S1.",
+      "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI",
       "page": 38
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

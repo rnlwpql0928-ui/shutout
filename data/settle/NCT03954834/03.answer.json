@@ -1,1 +1,44 @@
-{"why":"The words require naïveté to injectable diabetes therapies, so prior or current injectable use refuses entry; GLP-1 use alone does not prove injectable use.","rule":{"item":"1","side":"refuse","expr":"ask(\"Have you ever used any injectable therapy for diabetes?\")","label":"Prior injectable diabetes therapy","topic":"diabetes","quotes":[{"text":"arenaïveof\ndiabetesinjectabletherapies","page":31}]}}
+..." -> that's one rule.
+What if an inclusion criterion says:
+"Have type 2 diabetes diagnosed at least 180 days before Visit 1 and HbA1c between 7.0% and 10.5%"?
+In this benchmark, is that one rule or two rules?
+Usually it's ONE rule: `diabetes and years_since_diabetes_found >= 180/365.25 and a1c >= 7.0 and a1c <= 10.5`!
+Wait, unless the criteria are listed under separate numbers (e.g. 1. Age... 2. T2D... 3. HbA1c...), they are NOT split! Each numbered item in the protocol is ONE rule!
+Wait, why?
+Because:
+Each numbered item in the protocol's inclusion criteria is an entry rule.
+The protocol numbered them:
+Item 1: ...
+Item 2: ...
+Item 3: Are of stable weight (±5%) during the 3 months preceding Visit 1 and agree to not initiate a diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment.
+Item 4: ...
+The document explicitly made it Item 3!
+In Reading 1, the reader created two rules and gave BOTH of them `"item": "3"`.
+That already indicates that Reading 1 artificially split Item 3 into two rules!
+And Reading 2 kept Item 3 as a single rule:
+`"item": "3"`
+
+Wait, let's check: What if Reading 2 is the intended representation of Item 3?
+Wait, let's compare Reading 2's rule with Reading 1's rules.
+In Reading 2:
+```json
+{
+  "item": "3",
+  "side": "admit",
+  "expr": "ask(\"Has your weight stayed within 5% in the 3 months before Visit 1?\") and promise(\"You agree not to start a diet or exercise programme to lose weight during the study, other than lifestyle and dietary measures for diabetes\")",
+  "label": "Stable weight and no diet plan",
+  "topic": "weight",
+  "quotes": [
+    {
+      "text": "Are of stable weight (±5%) during the 3 months preceding Visit 1",
+      "page": 31
+    },
+    {
+      "text": "agree to not initiate a diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment",
+      "page": 31
+    }
+  ]
+}
+```
+Wait! Look at Reading 2's quotes:
+Quote 1: `{"text": "Are of stable weight (±5%) during the 3 months preceding Visit 

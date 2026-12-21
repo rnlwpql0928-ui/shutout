@@ -107,28 +107,112 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 6: "is not currently pregnant"
+p. 7: "Clinically significant risk of suicide or harm to self or others."
+p. 7: "Risk of suicide is determined by meeting any of the following criteria:"
+p. 7: "In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia-Suicide Severity Rating Scale (C-SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C-SSRS, and the most recent episode occurred within the current depressive episode)."
+p. 7: "The subject has attempted suicide within the current depressive episode."
+p. 7: "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2."
+p. 7: "Clinically significant risk of suicide or harm to self or others.  Risk of suicide is determined by meeting any of the following criteria:"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "7",
+1. {
+  "item": "8",
   "side": "refuse",
-  "expr": "pregnant",
-  "label": "Currently pregnant",
-  "topic": "pregnancy",
+  "expr": "judge(\"In the investigator's judgment, is the subject a significant risk for suicide based on the interview or C-SSRS at Visit 1 or Visit 2?\") or ask(\"Have you attempted suicide within the current depressive episode?\") or ask(\"Was your MADRS Item 10 score 5 or more at Visit 1 or Visit 2?\")",
+  "label": "Suicide risk",
+  "topic": "mind",
   "quotes": [
     {
-      "text": "is not currently pregnant",
-      "page": 6
+      "text": "Clinically significant risk of suicide or harm to self or others.  Risk of suicide is determined by meeting any of the following criteria:",
+      "page": 7
+    },
+    {
+      "text": "In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia-Suicide Severity Rating Scale (C-SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C-SSRS, and the most recent episode occurred within the current depressive episode).",
+      "page": 7
+    },
+    {
+      "text": "The subject has attempted suicide within the current depressive episode.",
+      "page": 7
+    },
+    {
+      "text": "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
+      "page": 7
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+READING 2
+1. {
+  "item": "8",
+  "side": "refuse",
+  "expr": "judge(\"Clinically significant risk of harm to self or others\")",
+  "label": "Risk of harming self or others",
+  "topic": "mind",
+  "quotes": [
+    {
+      "text": "Clinically significant risk of suicide or harm to self or others.",
+      "page": 7
+    }
+  ]
+}
+
+2. {
+  "item": "8a",
+  "side": "refuse",
+  "expr": "judge(\"Subject may be a significant risk for suicide based on psychiatric interview or C-SSRS at Visit 1 or Visit 2\")",
+  "label": "Doctor judges high suicide risk",
+  "topic": "mind",
+  "quotes": [
+    {
+      "text": "Risk of suicide is determined by meeting any of the following criteria:",
+      "page": 7
+    },
+    {
+      "text": "In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia-Suicide Severity Rating Scale (C-SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C-SSRS, and the most recent episode occurred within the current depressive episode).",
+      "page": 7
+    }
+  ]
+}
+
+3. {
+  "item": "8b",
+  "side": "refuse",
+  "expr": "ask(\"Have you attempted suicide within your current depressive episode?\")",
+  "label": "Tried suicide during current episode",
+  "topic": "mind",
+  "quotes": [
+    {
+      "text": "Risk of suicide is determined by meeting any of the following criteria:",
+      "page": 7
+    },
+    {
+      "text": "The subject has attempted suicide within the current depressive episode.",
+      "page": 7
+    }
+  ]
+}
+
+4. {
+  "item": "8c",
+  "side": "refuse",
+  "expr": "ask(\"Is your MADRS Item 10 score 5 or higher at Visit 1 or Visit 2?\")",
+  "label": "High suicide score on depression test",
+  "topic": "mind",
+  "quotes": [
+    {
+      "text": "Risk of suicide is determined by meeting any of the following criteria:",
+      "page": 7
+    },
+    {
+      "text": "MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
+      "page": 7
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

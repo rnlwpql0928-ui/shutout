@@ -1,1 +1,24 @@
-{"open":"The actual WOCBP contraception requirements are cross-referenced to unavailable Section 10.4, so the quoted words cannot settle a self-contained entry rule."}
+```json
+{
+  "why": "The entry criterion excludes patients with unstable angina in the past 90 days, which narrows the known fact angina by asking about the specific timing and type.",
+  "rules": [
+    {
+      "item": "16",
+      "side": "refuse",
+      "expr": "angina and ask(\"Have you had unstable angina within the past 90 days?\")",
+      "label": "Recent unstable angina",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have had any of the following CV conditions within 90 days prior to Visit 1",
+          "page": 74
+        },
+        {
+          "text": "unstable angina or",
+          "page": 74
+        }
+      ]
+    }
+  ]
+}
+```

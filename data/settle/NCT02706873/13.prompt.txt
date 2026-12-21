@@ -107,33 +107,46 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 47: "hepatitis B virus (HBV)"
-p. 47: "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;"
+p. 48: "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:"
+p. 49: "Absolute neutrophil count (ANC) < 1,500/µL"
 
 READING 1
-{
-  "item": "9",
+1. {
+  "item": "21",
   "side": "refuse",
-  "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with detectable HBV DNA by PCR?\")",
-  "label": "Active hepatitis B infection",
-  "topic": "infection",
+  "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+  "label": "Low neutrophil count",
+  "topic": "blood",
   "quotes": [
     {
-      "text": "hepatitis B virus (HBV)",
-      "page": 47
+      "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+      "page": 48
     },
     {
-      "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for Hepatitis B core antibody (HBc Ab) positive (+) subjects;",
-      "page": 47
+      "text": "Absolute neutrophil count (ANC) < 1,500/µL",
+      "page": 49
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "E21e",
+  "side": "refuse",
+  "expr": "neutrophils < 1.5",
+  "label": "Neutrophils below 1,500",
+  "topic": "blood",
+  "quotes": [
+    {
+      "text": "Absolute neutrophil count (ANC) < 1,500/µL",
+      "page": 49
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

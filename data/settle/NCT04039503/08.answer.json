@@ -1,1 +1,32 @@
-{"why":"The words state a real exclusion for acute myocardial infarction within 2 months before Visit 1; a direct question captures the event and time window exactly.","rule":{"item":"16","side":"refuse","expr":"ask(\"Have you had an acute myocardial infarction within 2 months prior to Visit 1?\")","label":"Recent acute myocardial infarction","topic":"heart","quotes":[{"text":"within2monthsprior","page":39},{"text":"toVisit1:acutemyocardialinfarction","page":39}]}}
+```json
+{
+  "why": "Reading 2 includes the country-specific metformin label threshold specified in the exclusion criterion.",
+  "rules": [
+    {
+      "item": "19",
+      "side": "refuse",
+      "expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"Is your eGFR below the local label threshold for taking your metformin dose?\")))",
+      "label": "Kidneys too weak",
+      "topic": "kidney",
+      "quotes": [
+        {
+          "text": "Haveanestimatedglomerularfiltrationrate<30mL/min/1.73m2",
+          "page": 39
+        },
+        {
+          "text": "forpatientsonmetformin,estimatedglomerularfiltrationrate",
+          "page": 39
+        },
+        {
+          "text": "<45mL/min/1.73m2(orlowerthanthecountry-specificthresholdforusingthe",
+          "page": 39
+        },
+        {
+          "text": "protocol-requireddoseofmetforminperlocallabel)",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

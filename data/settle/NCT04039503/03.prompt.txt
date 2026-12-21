@@ -107,8 +107,11 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
+p. 38: "testnegativeforpregnancyatVisit1basedonaserumpregnancy"
+p. 38: "test"
 p. 38: "Femalepatientsnotofchildbearingpotentialduetosurgicalsterilization"
 p. 38: "(hysterectomyorbilateraloophorectomyortuballigation),congenitalanomaly"
 p. 38: "(i.e.,Mullerianagenesis)ormenopause."
@@ -126,7 +129,7 @@ p. 38: "test negative for pregnancy at Visit 1 based on a serum pregnancy test"
 p. 38: "if sexually active, agree to use 2 forms of effective contraception, where at least one form is highly effective for the duration of the trial and for 30 days thereafter"
 
 READING 1
-{
+1. {
   "item": "7b",
   "side": "admit",
   "expr": "male or past_menopause or ask(\"Have you had surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly such as Mullerian agenesis?\") or (ask(\"Did you test negative for pregnancy at Visit 1 on a serum pregnancy test?\") and (not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, at least one highly effective, for the duration of the trial and for 30 days thereafter\")))",
@@ -149,7 +152,25 @@ READING 1
 }
 
 READING 2
-{
+1. {
+  "item": "7b",
+  "side": "refuse",
+  "expr": "pregnant",
+  "label": "Currently pregnant",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "testnegativeforpregnancyatVisit1basedonaserumpregnancy",
+      "page": 38
+    },
+    {
+      "text": "test",
+      "page": 38
+    }
+  ]
+}
+
+2. {
   "item": "7b",
   "side": "admit",
   "expr": "male or ask(\"Have you had surgical sterilization (hysterectomy, both ovaries removed, or tubal ligation) or Mullerian agenesis?\") or (age >= 45 and ((past_menopause and ask(\"Have you avoided hormones and oral contraceptives for the past year and had no periods for at least 1 year?\")) or ask(\"Have you had 6 to 12 months without periods with FSH at least 40 mIU/mL and estradiol under 30 pg/mL?\"))) or not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, at least one highly effective, for the duration of the trial and 30 days after\")",
@@ -207,6 +228,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

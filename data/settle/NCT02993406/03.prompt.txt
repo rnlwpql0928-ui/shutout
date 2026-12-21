@@ -107,15 +107,59 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 38: "Men and nonpregnant, nonlactating women."
+p. 38: "Women must be one of the following:"
+p. 38: "Naturally postmenopausal defined as ≥1 year without menses and:"
+p. 38: "≥55 years, or"
+p. 38: "<55 years with follicle-stimulating hormone (FSH) ≥40.0 IU/L, or"
+p. 38: "Surgically sterile including hysterectomy, bilateral oophorectomy, and/or tubal ligation, or"
+p. 39: "Women of childbearing potential willing to use an acceptable method(s) of birth control during the study and for 30 days after the end of treatment"
+p. 39: "Women of childbearing potential willing to use an acceptable method(s) of birth control during the study and for 30 days after the end of treatment, including:"
 
 READING 1
-the other reader found no such rule
+1. {
+  "item": "7.1-5",
+  "side": "admit",
+  "expr": "male or (not pregnant and not breastfeeding and (ask(\"Are you naturally postmenopausal with at least 1 year without menses and either 55 or older, or under 55 with FSH at least 40.0 IU/L?\") or ask(\"Are you surgically sterile by hysterectomy, bilateral oophorectomy, and/or tubal ligation?\") or promise(\"Use an acceptable method of birth control during the study and for 30 days after the end of treatment.\")))",
+  "label": "Men or eligible women",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Men and nonpregnant, nonlactating women.",
+      "page": 38
+    },
+    {
+      "text": "Women must be one of the following:",
+      "page": 38
+    },
+    {
+      "text": "Naturally postmenopausal defined as ≥1 year without menses and:",
+      "page": 38
+    },
+    {
+      "text": "≥55 years, or",
+      "page": 38
+    },
+    {
+      "text": "<55 years with follicle-stimulating hormone (FSH) ≥40.0 IU/L, or",
+      "page": 38
+    },
+    {
+      "text": "Surgically sterile including hysterectomy, bilateral oophorectomy, and/or tubal ligation, or",
+      "page": 38
+    },
+    {
+      "text": "Women of childbearing potential willing to use an acceptable method(s) of birth control during the study and for 30 days after the end of treatment, including:",
+      "page": 39
+    }
+  ]
+}
 
 READING 2
-{
+1. {
   "item": "5",
   "side": "refuse",
   "expr": "pregnant or breastfeeding",
@@ -129,6 +173,44 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "5",
+  "side": "admit",
+  "expr": "male or (past_menopause and ask(\"Have you had no periods for at least 1 year?\") and (age >= 55 or (age < 55 and ask(\"Is your follicle-stimulating hormone (FSH) at least 40.0 IU/L?\")))) or ask(\"Are you surgically sterile (hysterectomy, bilateral oophorectomy, or tubal ligation)?\") or promise(\"Use an acceptable method of birth control during the study and for 30 days after the end of treatment\")",
+  "label": "Postmenopausal, sterile, or uses birth control",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Men and nonpregnant, nonlactating women.",
+      "page": 38
+    },
+    {
+      "text": "Women must be one of the following:",
+      "page": 38
+    },
+    {
+      "text": "Naturally postmenopausal defined as ≥1 year without menses and:",
+      "page": 38
+    },
+    {
+      "text": "≥55 years, or",
+      "page": 38
+    },
+    {
+      "text": "<55 years with follicle-stimulating hormone (FSH) ≥40.0 IU/L, or",
+      "page": 38
+    },
+    {
+      "text": "Surgically sterile including hysterectomy, bilateral oophorectomy, and/or tubal ligation, or",
+      "page": 38
+    },
+    {
+      "text": "Women of childbearing potential willing to use an acceptable method(s) of birth control during the study and for 30 days after the end of treatment",
+      "page": 39
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

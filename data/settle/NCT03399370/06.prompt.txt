@@ -107,28 +107,62 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 31: "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver"
+p. 31: "Females who are pregnant"
+p. 31: "Females who are"
+p. 31: "nursing"
+p. 31: "Females who are pregnant or nursing"
 
 READING 1
-{
-  "item": "7",
+1. {
+  "item": "10",
   "side": "refuse",
-  "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and ask(\"Is your current liver condition an infectious, neoplastic, or metabolic liver disease?\")) or (cancer_other_than_skin_ever and ask(\"Do you currently have cancer in your liver?\"))",
-  "label": "Active liver disease",
-  "topic": "liver",
+  "expr": "pregnant",
+  "label": "Currently pregnant",
+  "topic": "pregnancy",
   "quotes": [
     {
-      "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver",
+      "text": "Females who are pregnant",
+      "page": 31
+    }
+  ]
+}
+
+2. {
+  "item": "10",
+  "side": "refuse",
+  "expr": "breastfeeding",
+  "label": "Currently breastfeeding",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Females who are",
+      "page": 31
+    },
+    {
+      "text": "nursing",
       "page": 31
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "10",
+  "side": "refuse",
+  "expr": "pregnant or breastfeeding",
+  "label": "Pregnant or breastfeeding",
+  "topic": "pregnancy",
+  "quotes": [
+    {
+      "text": "Females who are pregnant or nursing",
+      "page": 31
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

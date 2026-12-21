@@ -1,1 +1,32 @@
-{"why":"Child-Pugh C hepatic insufficiency alone requires refusal; Reading 1 adds an unjustified liver-disease-or-cirrhosis condition that could admit someone the words exclude.","rule":{"item":"18","side":"refuse","expr":"ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")","label":"Severe liver failure","topic":"liver","quotes":[{"text":"Hepatic insufficiency classified as Child-Pugh C at screening or randomization*","page":33}]}}
+```json
+{
+  "why": "Reading 1 correctly treats continuous past MRA use and intake within 30 days as exclusion criteria, whereas Reading 2 incorrectly requires current MRA use and lets in past users.",
+  "rules": [
+    {
+      "item": "22",
+      "side": "refuse",
+      "expr": "on_mineralocorticoid_blocker or takes(\"spironolactone\", \"eplerenone\", \"canrenone\", \"esaxerenone\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) continuously for at least 90 days within the past 12 months?\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) within the past 30 days?\")",
+      "label": "Recent or long-term MRA medicine",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone,",
+          "page": 33
+        },
+        {
+          "text": "canrenone, esaxerenone) within 12 months prior to screening. Last intake at least",
+          "page": 33
+        },
+        {
+          "text": "30 days before randomization. Treatment with MRA should not be interrupted with the",
+          "page": 33
+        },
+        {
+          "text": "purpose of enrollment into the study",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

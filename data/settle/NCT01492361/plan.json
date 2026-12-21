@@ -269,24 +269,6 @@
     },
     {
       "source": "a",
-      "a_index": 19,
-      "b_index": 20,
-      "rule": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "ask(\"Have you been diagnosed with familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
-        "label": "Rare inherited lipid disorder",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Known familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)].",
-            "page": 42
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 20,
       "b_index": 23,
       "rule": {
@@ -536,28 +518,6 @@
       }
     },
     {
-      "source": "a",
-      "a_index": 35,
-      "b_index": 40,
-      "rule": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\") and ask(\"Are you unable or unwilling to abstain from drug abuse and excessive alcohol consumption (on average more than 2 units of alcohol per day) during the study?\")",
-        "label": "Recent drug or alcohol abuse",
-        "topic": "habits",
-        "quotes": [
-          {
-            "text": "Drug or alcohol abuse within the past 6 months, and unable/unwilling to abstain from drug abuse and excessive alcohol consumption during the study.",
-            "page": 43
-          },
-          {
-            "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
-            "page": 43
-          }
-        ]
-      }
-    },
-    {
       "source": "b",
       "a_index": 36,
       "b_index": 42,
@@ -580,582 +540,682 @@
     {
       "nn": "01",
       "why": "reading a failed check: 0 is absent from the quotes; reading b failed check: 0 is absent from the quotes; the verdicts differ for 0.030 of people",
-      "a_index": 2,
-      "b_index": 2,
-      "a": {
-        "item": "3",
-        "side": "admit",
-        "expr": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
-        "label": "Heart disease or high-risk diabetes",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
-            "page": 39
-          },
-          {
-            "text": "Documented multivessel CAD (one or more >50% stenoses in two major epicardial coronary arteries – with or without antecedent revascularization)",
-            "page": 39
-          },
-          {
-            "text": "Documented prior MI",
-            "page": 39
-          },
-          {
-            "text": "Hospitalization for high-risk NSTE-ACS (with objective evidence of ischemia: ST-segment deviation or biomarker positivity)",
-            "page": 39
-          },
-          {
-            "text": "Documented prior ischemic stroke",
-            "page": 40
-          },
-          {
-            "text": "Symptomatic carotid artery disease with ≥50% carotid arterial stenosis",
-            "page": 40
-          },
-          {
-            "text": "Asymptomatic carotid artery disease with ≥70% carotid arterial stenosis per angiography or duplex ultrasound",
-            "page": 40
-          },
-          {
-            "text": "History of carotid revascularization (catheter-based or surgical)",
-            "page": 40
-          },
-          {
-            "text": "ABI <0.9 with symptoms of intermittent claudication",
-            "page": 40
-          },
-          {
-            "text": "History of aorto-iliac or peripheral arterial intervention (catheter-based or surgical)",
-            "page": 40
-          },
-          {
-            "text": "CV Risk Category 2: defined as patients with:",
-            "page": 40
-          },
-          {
-            "text": "Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication AND",
-            "page": 40
-          },
-          {
-            "text": "Men and women ≥50 years of age AND",
-            "page": 40
-          },
-          {
-            "text": "One of the following at Visit 1 (additional risk factor for CVD):",
-            "page": 40
-          },
-          {
-            "text": "Men ≥55 years of age or women ≥65 years of age;",
-            "page": 40
-          },
-          {
-            "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1;",
-            "page": 40
-          },
-          {
-            "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication;",
-            "page": 40
-          },
-          {
-            "text": "HDL-C ≤40 mg/dL for men or ≤50 mg/dL for women;",
-            "page": 40
-          },
-          {
-            "text": "Hs-CRP >3.0 mg/L;",
-            "page": 40
-          },
-          {
-            "text": "Renal dysfunction: CrCL >30 and <60 mL/min;",
-            "page": 40
-          },
-          {
-            "text": "Retinopathy, defined as any of the following: non-proliferative retinopathy, preproliferative retinopathy, proliferative retinopathy, maculopathy, advanced diabetic eye disease or a history of photocoagulation;",
-            "page": 40
-          },
-          {
-            "text": "Micro- or macroalbuminuria. Microalbuminuria is defined as either a positive micral or other strip test, an albumin creatinine ratio ≥2.5 mg/mmol or an albumin excretion rate on timed collection ≥20 mg/min all on at least two successive occasions; macroalbuminuria, defined as albustix or other dipstick evidence of gross proteinuria, an albumin:creatinine ratio ≥25 mg/mmol or an albumin excretion rate on timed collection ≥200 mg/min all on at least two successive occasions;",
-            "page": 40
-          },
-          {
-            "text": "ABI <0.9 without symptoms of intermittent claudication",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "admit",
-        "expr": "(age >= 45 and (coronary_disease or heart_attack_ever or stroke_ever or ask(\"Have you ever been hospitalised for unstable chest pain or a heart attack with ECG changes or positive blood markers?\") or ask(\"Do you have narrowed carotid arteries, or have you had carotid surgery or stenting?\") or ask(\"Do you have narrowed leg arteries with pain on walking, or have you had leg artery surgery or stenting?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking within 3 months before Visit 1?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Has your high-sensitivity C-reactive protein been above 3.0 mg/L?\") or ask(\"Has your creatinine clearance been measured above 30 and below 60 mL/min?\") or diabetic_eye_disease or ask(\"Has a urine test shown microalbuminuria or macroalbuminuria on at least two successive occasions?\") or ask(\"Is your ankle-brachial index below 0.9 without leg pain on walking?\")))",
-        "label": "Established or high-risk heart disease",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
-            "page": 39
-          },
-          {
-            "text": "Documented coronary artery disease",
-            "page": 39
-          },
-          {
-            "text": "Documented prior MI",
-            "page": 39
-          },
-          {
-            "text": "Hospitalization for high-risk NSTE-ACS",
-            "page": 39
-          },
-          {
-            "text": "Documented cerebrovascular or carotid disease",
-            "page": 40
-          },
-          {
-            "text": "Documented peripheral arterial disease",
-            "page": 40
-          },
-          {
-            "text": "CV Risk Category 2: defined as patients with:",
-            "page": 40
-          },
-          {
-            "text": "Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication",
-            "page": 40
-          },
-          {
-            "text": "Men and women ≥50 years of age",
-            "page": 40
-          },
-          {
-            "text": "Men ≥55 years of age or women ≥65 years of age",
-            "page": 40
-          },
-          {
-            "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1",
-            "page": 40
-          },
-          {
-            "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication",
-            "page": 40
-          },
-          {
-            "text": "HDL-C ≤40 mg/dL for men or ≤50 mg/dL for women",
-            "page": 40
-          },
-          {
-            "text": "Hs-CRP >3.0 mg/L",
-            "page": 40
-          },
-          {
-            "text": "Renal dysfunction: CrCL >30 and <60 mL/min",
-            "page": 40
-          },
-          {
-            "text": "Retinopathy",
-            "page": 40
-          },
-          {
-            "text": "Micro- or macroalbuminuria",
-            "page": 40
-          },
-          {
-            "text": "ABI <0.9 without symptoms of intermittent claudication",
-            "page": 40
-          }
-        ]
-      }
+      "a_index": [
+        2
+      ],
+      "b_index": [
+        2
+      ],
+      "a": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
+          "label": "Heart disease or high-risk diabetes",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
+              "page": 39
+            },
+            {
+              "text": "Documented multivessel CAD (one or more >50% stenoses in two major epicardial coronary arteries – with or without antecedent revascularization)",
+              "page": 39
+            },
+            {
+              "text": "Documented prior MI",
+              "page": 39
+            },
+            {
+              "text": "Hospitalization for high-risk NSTE-ACS (with objective evidence of ischemia: ST-segment deviation or biomarker positivity)",
+              "page": 39
+            },
+            {
+              "text": "Documented prior ischemic stroke",
+              "page": 40
+            },
+            {
+              "text": "Symptomatic carotid artery disease with ≥50% carotid arterial stenosis",
+              "page": 40
+            },
+            {
+              "text": "Asymptomatic carotid artery disease with ≥70% carotid arterial stenosis per angiography or duplex ultrasound",
+              "page": 40
+            },
+            {
+              "text": "History of carotid revascularization (catheter-based or surgical)",
+              "page": 40
+            },
+            {
+              "text": "ABI <0.9 with symptoms of intermittent claudication",
+              "page": 40
+            },
+            {
+              "text": "History of aorto-iliac or peripheral arterial intervention (catheter-based or surgical)",
+              "page": 40
+            },
+            {
+              "text": "CV Risk Category 2: defined as patients with:",
+              "page": 40
+            },
+            {
+              "text": "Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication AND",
+              "page": 40
+            },
+            {
+              "text": "Men and women ≥50 years of age AND",
+              "page": 40
+            },
+            {
+              "text": "One of the following at Visit 1 (additional risk factor for CVD):",
+              "page": 40
+            },
+            {
+              "text": "Men ≥55 years of age or women ≥65 years of age;",
+              "page": 40
+            },
+            {
+              "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1;",
+              "page": 40
+            },
+            {
+              "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication;",
+              "page": 40
+            },
+            {
+              "text": "HDL-C ≤40 mg/dL for men or ≤50 mg/dL for women;",
+              "page": 40
+            },
+            {
+              "text": "Hs-CRP >3.0 mg/L;",
+              "page": 40
+            },
+            {
+              "text": "Renal dysfunction: CrCL >30 and <60 mL/min;",
+              "page": 40
+            },
+            {
+              "text": "Retinopathy, defined as any of the following: non-proliferative retinopathy, preproliferative retinopathy, proliferative retinopathy, maculopathy, advanced diabetic eye disease or a history of photocoagulation;",
+              "page": 40
+            },
+            {
+              "text": "Micro- or macroalbuminuria. Microalbuminuria is defined as either a positive micral or other strip test, an albumin creatinine ratio ≥2.5 mg/mmol or an albumin excretion rate on timed collection ≥20 mg/min all on at least two successive occasions; macroalbuminuria, defined as albustix or other dipstick evidence of gross proteinuria, an albumin:creatinine ratio ≥25 mg/mmol or an albumin excretion rate on timed collection ≥200 mg/min all on at least two successive occasions;",
+              "page": 40
+            },
+            {
+              "text": "ABI <0.9 without symptoms of intermittent claudication",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "admit",
+          "expr": "(age >= 45 and (coronary_disease or heart_attack_ever or stroke_ever or ask(\"Have you ever been hospitalised for unstable chest pain or a heart attack with ECG changes or positive blood markers?\") or ask(\"Do you have narrowed carotid arteries, or have you had carotid surgery or stenting?\") or ask(\"Do you have narrowed leg arteries with pain on walking, or have you had leg artery surgery or stenting?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking within 3 months before Visit 1?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Has your high-sensitivity C-reactive protein been above 3.0 mg/L?\") or ask(\"Has your creatinine clearance been measured above 30 and below 60 mL/min?\") or diabetic_eye_disease or ask(\"Has a urine test shown microalbuminuria or macroalbuminuria on at least two successive occasions?\") or ask(\"Is your ankle-brachial index below 0.9 without leg pain on walking?\")))",
+          "label": "Established or high-risk heart disease",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
+              "page": 39
+            },
+            {
+              "text": "Documented coronary artery disease",
+              "page": 39
+            },
+            {
+              "text": "Documented prior MI",
+              "page": 39
+            },
+            {
+              "text": "Hospitalization for high-risk NSTE-ACS",
+              "page": 39
+            },
+            {
+              "text": "Documented cerebrovascular or carotid disease",
+              "page": 40
+            },
+            {
+              "text": "Documented peripheral arterial disease",
+              "page": 40
+            },
+            {
+              "text": "CV Risk Category 2: defined as patients with:",
+              "page": 40
+            },
+            {
+              "text": "Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication",
+              "page": 40
+            },
+            {
+              "text": "Men and women ≥50 years of age",
+              "page": 40
+            },
+            {
+              "text": "Men ≥55 years of age or women ≥65 years of age",
+              "page": 40
+            },
+            {
+              "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1",
+              "page": 40
+            },
+            {
+              "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication",
+              "page": 40
+            },
+            {
+              "text": "HDL-C ≤40 mg/dL for men or ≤50 mg/dL for women",
+              "page": 40
+            },
+            {
+              "text": "Hs-CRP >3.0 mg/L",
+              "page": 40
+            },
+            {
+              "text": "Renal dysfunction: CrCL >30 and <60 mL/min",
+              "page": 40
+            },
+            {
+              "text": "Retinopathy",
+              "page": 40
+            },
+            {
+              "text": "Micro- or macroalbuminuria",
+              "page": 40
+            },
+            {
+              "text": "ABI <0.9 without symptoms of intermittent claudication",
+              "page": 40
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
-      "why": "the verdicts differ for 0.719 of people",
-      "a_index": 6,
-      "b_index": 6,
-      "a": {
-        "item": "5",
-        "side": "admit",
-        "expr": "male or past_menopause or ask(\"Have you had a tubal ligation or an FSH level in the menopausal range?\") or (not pregnant and ask(\"Have you had a negative urine pregnancy test?\"))",
-        "label": "Negative pregnancy test if fertile",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of child-bearing potential must have a negative urine pregnancy test before randomization.",
-            "page": 41
-          },
-          {
-            "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
-            "page": 41
-          },
-          {
-            "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "5",
-        "side": "admit",
-        "expr": "not male and not past_menopause and ask(\"Was your urine pregnancy test negative before randomization?\")",
-        "label": "Negative pregnancy test",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of child-bearing potential must have a negative urine pregnancy test before randomization.",
-            "page": 41
-          },
-          {
-            "text": "Women are not considered to be of childbearing potential if they meet one of the following criteria",
-            "page": 41
-          },
-          {
-            "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy",
-            "page": 41
-          },
-          {
-            "text": "They are post-menopausal",
-            "page": 41
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.719 of people; the verdicts differ for 0.771 of people",
+      "a_index": [
+        6,
+        7
+      ],
+      "b_index": [
+        6,
+        7
+      ],
+      "a": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "male or past_menopause or ask(\"Have you had a tubal ligation or an FSH level in the menopausal range?\") or (not pregnant and ask(\"Have you had a negative urine pregnancy test?\"))",
+          "label": "Negative pregnancy test if fertile",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of child-bearing potential must have a negative urine pregnancy test before randomization.",
+              "page": 41
+            },
+            {
+              "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
+              "page": 41
+            },
+            {
+              "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
+              "page": 41
+            }
+          ]
+        },
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "male or past_menopause or ask(\"Have you had a tubal ligation or an FSH level in the menopausal range?\") or ask(\"Are your sexual partners surgically sterile or are you abstinent?\") or promise(\"use an effective method of avoiding pregnancy from screening to the end of the study\")",
+          "label": "Agree to use birth control",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
+              "page": 41
+            },
+            {
+              "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
+              "page": 41
+            },
+            {
+              "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
+              "page": 41
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "5",
+          "side": "admit",
+          "expr": "not male and not past_menopause and ask(\"Was your urine pregnancy test negative before randomization?\")",
+          "label": "Negative pregnancy test",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of child-bearing potential must have a negative urine pregnancy test before randomization.",
+              "page": 41
+            },
+            {
+              "text": "Women are not considered to be of childbearing potential if they meet one of the following criteria",
+              "page": 41
+            },
+            {
+              "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy",
+              "page": 41
+            },
+            {
+              "text": "They are post-menopausal",
+              "page": 41
+            }
+          ]
+        },
+        {
+          "item": "6",
+          "side": "admit",
+          "expr": "not male and not past_menopause and (promise(\"Use an effective method of avoiding pregnancy from screening to the end of the study\") or ask(\"Is your sexual partner surgically sterile?\") or ask(\"Are you abstinent?\"))",
+          "label": "Agrees to avoid pregnancy",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
+              "page": 41
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
-      "why": "the verdicts differ for 0.771 of people",
-      "a_index": 7,
-      "b_index": 7,
-      "a": {
-        "item": "6",
-        "side": "admit",
-        "expr": "male or past_menopause or ask(\"Have you had a tubal ligation or an FSH level in the menopausal range?\") or ask(\"Are your sexual partners surgically sterile or are you abstinent?\") or promise(\"use an effective method of avoiding pregnancy from screening to the end of the study\")",
-        "label": "Agree to use birth control",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
-            "page": 41
-          },
-          {
-            "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy prior to signing the informed consent form;",
-            "page": 41
-          },
-          {
-            "text": "They are post-menopausal, defined as ≥1 year since their last menstrual period or have a follicle-stimulating hormone (FSH) level in a menopausal range.",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "6",
-        "side": "admit",
-        "expr": "not male and not past_menopause and (promise(\"Use an effective method of avoiding pregnancy from screening to the end of the study\") or ask(\"Is your sexual partner surgically sterile?\") or ask(\"Are you abstinent?\"))",
-        "label": "Agrees to avoid pregnancy",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
-            "page": 41
-          }
-        ]
-      }
+      "why": "the verdicts differ for 1.000 of people",
+      "a_index": [
+        8
+      ],
+      "b_index": [
+        8
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "promise(\"understand the study procedures, adhere to study schedules, and give written informed consent\")",
+          "label": "Understand study and sign consent",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Understanding of the study procedures, willing to adhere to the study schedules, and agreement to participate in the study by giving written informed consent prior to screening.",
+              "page": 41
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "admit",
+          "expr": "promise(\"Give written informed consent before screening\") and promise(\"Follow the study schedules\") and ask(\"Do you understand the study procedures?\")",
+          "label": "Understands and consents",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Understanding of the study procedures, willing to adhere to the study schedules",
+              "page": 41
+            },
+            {
+              "text": "agreement to participate in the study by giving written informed consent prior to screening",
+              "page": 41
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
-      "why": "the verdicts differ for 1.000 of people",
-      "a_index": 8,
-      "b_index": 8,
-      "a": {
-        "item": "7",
-        "side": "admit",
-        "expr": "promise(\"understand the study procedures, adhere to study schedules, and give written informed consent\")",
-        "label": "Understand study and sign consent",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Understanding of the study procedures, willing to adhere to the study schedules, and agreement to participate in the study by giving written informed consent prior to screening.",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "7",
-        "side": "admit",
-        "expr": "promise(\"Give written informed consent before screening\") and promise(\"Follow the study schedules\") and ask(\"Do you understand the study procedures?\")",
-        "label": "Understands and consents",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Understanding of the study procedures, willing to adhere to the study schedules",
-            "page": 41
-          },
-          {
-            "text": "agreement to participate in the study by giving written informed consent prior to screening",
-            "page": 41
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.004 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        14
+      ],
+      "b_index": [
+        14,
+        15
+      ],
+      "a": [
+        {
+          "item": "3c",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+          "label": "Liver enzymes above 3x normal",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Active severe liver disease (evaluated at Visit 1):",
+              "page": 41
+            },
+            {
+              "text": "ALT or AST >3 x ULN,",
+              "page": 41
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "alt_x_upper_limit > 3",
+          "label": "ALT too high",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "ALT or AST >3 x ULN",
+              "page": 41
+            }
+          ]
+        },
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "ast_x_upper_limit > 3",
+          "label": "AST too high",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "ALT or AST >3 x ULN",
+              "page": 41
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "the verdicts differ for 0.004 of people",
-      "a_index": 14,
-      "b_index": 14,
-      "a": {
-        "item": "3c",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
-        "label": "Liver enzymes above 3x normal",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Active severe liver disease (evaluated at Visit 1):",
-            "page": 41
-          },
-          {
-            "text": "ALT or AST >3 x ULN,",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "alt_x_upper_limit > 3",
-        "label": "ALT too high",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "ALT or AST >3 x ULN",
-            "page": 41
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.001 of people",
+      "a_index": [
+        15
+      ],
+      "b_index": [
+        16
+      ],
+      "a": [
+        {
+          "item": "3d",
+          "side": "refuse",
+          "expr": "bilirubin_x_upper_limit > 2 and ask(\"Do you have biliary obstruction?\")",
+          "label": "Blocked bile duct with high bilirubin",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "Active severe liver disease (evaluated at Visit 1):",
+              "page": 41
+            },
+            {
+              "text": "biliary obstruction with hyperbilirubinemia (total bilirubin >2 x ULN).",
+              "page": 41
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "3",
+          "side": "refuse",
+          "expr": "bilirubin_x_upper_limit > 2",
+          "label": "Bilirubin too high",
+          "topic": "liver",
+          "quotes": [
+            {
+              "text": "biliary obstruction with hyperbilirubinemia (total bilirubin >2 x ULN)",
+              "page": 41
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
-      "why": "the verdicts differ for 0.001 of people",
-      "a_index": 15,
-      "b_index": 16,
-      "a": {
-        "item": "3d",
-        "side": "refuse",
-        "expr": "bilirubin_x_upper_limit > 2 and ask(\"Do you have biliary obstruction?\")",
-        "label": "Blocked bile duct with high bilirubin",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "Active severe liver disease (evaluated at Visit 1):",
-            "page": 41
-          },
-          {
-            "text": "biliary obstruction with hyperbilirubinemia (total bilirubin >2 x ULN).",
-            "page": 41
-          }
-        ]
-      },
-      "b": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "bilirubin_x_upper_limit > 2",
-        "label": "Bilirubin too high",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "biliary obstruction with hyperbilirubinemia (total bilirubin >2 x ULN)",
-            "page": 41
-          }
-        ]
-      }
+      "why": "reading b only: 2 rules no pair used",
+      "a_index": [
+        19
+      ],
+      "b_index": [
+        20,
+        21,
+        22
+      ],
+      "a": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Have you been diagnosed with familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
+          "label": "Rare inherited lipid disorder",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Known familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)].",
+              "page": 42
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Do you have familial lipoprotein lipase deficiency (Fredrickson Type I)?\")",
+          "label": "Familial lipoprotein lipase deficiency",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Known familial lipoprotein lipase deficiency (Fredrickson Type I)",
+              "page": 42
+            }
+          ]
+        },
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Do you have apolipoprotein C-II deficiency?\")",
+          "label": "Apolipoprotein C-II deficiency",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "apolipoprotein C-II deficiency",
+              "page": 42
+            }
+          ]
+        },
+        {
+          "item": "7",
+          "side": "refuse",
+          "expr": "ask(\"Do you have familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
+          "label": "Familial dysbetalipoproteinemia",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "familial dysbetalipoproteinemia (Fredrickson Type III)",
+              "page": 42
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 15,
-      "a": null,
-      "b": {
-        "item": "3",
-        "side": "refuse",
-        "expr": "ast_x_upper_limit > 3",
-        "label": "AST too high",
-        "topic": "liver",
-        "quotes": [
-          {
-            "text": "ALT or AST >3 x ULN",
-            "page": 41
-          }
-        ]
-      }
+      "why": "the two sides differ; the verdicts differ for 1.000 of people",
+      "a_index": [
+        21
+      ],
+      "b_index": [
+        24
+      ],
+      "a": [
+        {
+          "item": "8b",
+          "side": "admit",
+          "expr": "promise(\"not participate in any other investigational medication or medical device trial while participating in this study\")",
+          "label": "No other trials during study",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Patients cannot participate in any other investigational medication or medical device trial while participating in this study.",
+              "page": 42
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "8",
+          "side": "refuse",
+          "expr": "ask(\"Do you plan to join another trial of an investigational medicine or device during this study?\")",
+          "label": "Plans another trial",
+          "topic": "other_illness",
+          "quotes": [
+            {
+              "text": "Patients cannot participate in any other investigational medication or medical device trial while participating in this study.",
+              "page": 42
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 21,
-      "a": null,
-      "b": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "ask(\"Do you have apolipoprotein C-II deficiency?\")",
-        "label": "Apolipoprotein C-II deficiency",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "apolipoprotein C-II deficiency",
-            "page": 42
-          }
-        ]
-      }
+      "why": "reading a failed check: 0 is absent from the quotes; reading b only: the other reader found no such rule",
+      "a_index": [
+        29
+      ],
+      "b_index": [
+        32,
+        33
+      ],
+      "a": [
+        {
+          "item": "13a",
+          "side": "refuse",
+          "expr": "(takes(\"tamoxifen\") or on_thyroid_hormone or on_steroid_pills or blood_pressure_drug_kinds > 0 or ask(\"Do you take estrogens, progestins, injected systemic corticosteroids, or HIV-protease inhibitors?\")) and ask(\"Has your dose of any of these medications changed within the last 28 days?\")",
+          "label": "Unstable dose of certain medicines",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Treatment with tamoxifen, estrogens, progestins, thyroid hormone therapy, systemic corticosteroids (local, topical, inhalation, or nasal corticosteroids are allowed), HIV-protease inhibitors, and antihypertensive that have not been stable for ≥28 days prior",
+              "page": 42
+            },
+            {
+              "text": "to the qualifying lipid measurements (TG and LDL-C) during screening.",
+              "page": 43
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Are you taking tamoxifen, estrogens, progestins, thyroid hormone, a systemic corticosteroid or an HIV protease inhibitor on an unstable dose (changed within 28 days before your lipid measurements)?\")",
+          "label": "Unstable interacting medicines",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Treatment with tamoxifen, estrogens, progestins, thyroid hormone therapy, systemic corticosteroids (local, topical, inhalation, or nasal corticosteroids are allowed), HIV-protease inhibitors, and antihypertensive that have not been stable for ≥28 days prior",
+              "page": 42
+            }
+          ]
+        },
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Has your antihypertensive dose changed within 28 days before your lipid measurements?\")",
+          "label": "Unstable blood pressure medicine",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "antihypertensive that have not been stable for ≥28 days prior",
+              "page": 42
+            },
+            {
+              "text": "to the qualifying lipid measurements (TG and LDL-C) during screening",
+              "page": 43
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 22,
-      "a": null,
-      "b": {
-        "item": "7",
-        "side": "refuse",
-        "expr": "ask(\"Do you have familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
-        "label": "Familial dysbetalipoproteinemia",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "familial dysbetalipoproteinemia (Fredrickson Type III)",
-            "page": 42
-          }
-        ]
-      }
-    },
-    {
-      "nn": "10",
-      "why": "the two sides differ; the verdicts differ for 1.000 of people",
-      "a_index": 21,
-      "b_index": 24,
-      "a": {
-        "item": "8b",
-        "side": "admit",
-        "expr": "promise(\"not participate in any other investigational medication or medical device trial while participating in this study\")",
-        "label": "No other trials during study",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Patients cannot participate in any other investigational medication or medical device trial while participating in this study.",
-            "page": 42
-          }
-        ]
-      },
-      "b": {
-        "item": "8",
-        "side": "refuse",
-        "expr": "ask(\"Do you plan to join another trial of an investigational medicine or device during this study?\")",
-        "label": "Plans another trial",
-        "topic": "other_illness",
-        "quotes": [
-          {
-            "text": "Patients cannot participate in any other investigational medication or medical device trial while participating in this study.",
-            "page": 42
-          }
-        ]
-      }
-    },
-    {
-      "nn": "11",
-      "why": "reading a failed check: 0 is absent from the quotes",
-      "a_index": 29,
-      "b_index": 32,
-      "a": {
-        "item": "13a",
-        "side": "refuse",
-        "expr": "(takes(\"tamoxifen\") or on_thyroid_hormone or on_steroid_pills or blood_pressure_drug_kinds > 0 or ask(\"Do you take estrogens, progestins, injected systemic corticosteroids, or HIV-protease inhibitors?\")) and ask(\"Has your dose of any of these medications changed within the last 28 days?\")",
-        "label": "Unstable dose of certain medicines",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Treatment with tamoxifen, estrogens, progestins, thyroid hormone therapy, systemic corticosteroids (local, topical, inhalation, or nasal corticosteroids are allowed), HIV-protease inhibitors, and antihypertensive that have not been stable for ≥28 days prior",
-            "page": 42
-          },
-          {
-            "text": "to the qualifying lipid measurements (TG and LDL-C) during screening.",
-            "page": 43
-          }
-        ]
-      },
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "ask(\"Are you taking tamoxifen, estrogens, progestins, thyroid hormone, a systemic corticosteroid or an HIV protease inhibitor on an unstable dose (changed within 28 days before your lipid measurements)?\")",
-        "label": "Unstable interacting medicines",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Treatment with tamoxifen, estrogens, progestins, thyroid hormone therapy, systemic corticosteroids (local, topical, inhalation, or nasal corticosteroids are allowed), HIV-protease inhibitors, and antihypertensive that have not been stable for ≥28 days prior",
-            "page": 42
-          }
-        ]
-      }
-    },
-    {
-      "nn": "12",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 33,
-      "a": null,
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "ask(\"Has your antihypertensive dose changed within 28 days before your lipid measurements?\")",
-        "label": "Unstable blood pressure medicine",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "antihypertensive that have not been stable for ≥28 days prior",
-            "page": 42
-          },
-          {
-            "text": "to the qualifying lipid measurements (TG and LDL-C) during screening",
-            "page": 43
-          }
-        ]
-      }
-    },
-    {
-      "nn": "13",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 39,
-      "a": null,
-      "b": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\")",
-        "label": "Recent drug or alcohol abuse",
-        "topic": "habits",
-        "quotes": [
-          {
-            "text": "Drug or alcohol abuse within the past 6 months",
-            "page": 43
-          }
-        ]
-      }
-    },
-    {
-      "nn": "14",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 41,
-      "a": null,
-      "b": {
-        "item": "18",
-        "side": "refuse",
-        "expr": "ask(\"Do you drink on average more than 2 units of alcohol per day?\")",
-        "label": "Drinks too much alcohol",
-        "topic": "habits",
-        "quotes": [
-          {
-            "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
-            "page": 43
-          }
-        ]
-      }
+      "why": "reading b only: 2 rules no pair used",
+      "a_index": [
+        35
+      ],
+      "b_index": [
+        39,
+        40,
+        41
+      ],
+      "a": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\") and ask(\"Are you unable or unwilling to abstain from drug abuse and excessive alcohol consumption (on average more than 2 units of alcohol per day) during the study?\")",
+          "label": "Recent drug or alcohol abuse",
+          "topic": "habits",
+          "quotes": [
+            {
+              "text": "Drug or alcohol abuse within the past 6 months, and unable/unwilling to abstain from drug abuse and excessive alcohol consumption during the study.",
+              "page": 43
+            },
+            {
+              "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
+              "page": 43
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\")",
+          "label": "Recent drug or alcohol abuse",
+          "topic": "habits",
+          "quotes": [
+            {
+              "text": "Drug or alcohol abuse within the past 6 months",
+              "page": 43
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Are you unable or unwilling to abstain from drug abuse and excessive alcohol consumption during the study?\")",
+          "label": "Won't abstain from abuse",
+          "topic": "habits",
+          "quotes": [
+            {
+              "text": "unable/unwilling to abstain from drug abuse and excessive alcohol consumption during the study",
+              "page": 43
+            }
+          ]
+        },
+        {
+          "item": "18",
+          "side": "refuse",
+          "expr": "ask(\"Do you drink on average more than 2 units of alcohol per day?\")",
+          "label": "Drinks too much alcohol",
+          "topic": "habits",
+          "quotes": [
+            {
+              "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
+              "page": 43
+            }
+          ]
+        }
+      ]
     }
   ]
 }

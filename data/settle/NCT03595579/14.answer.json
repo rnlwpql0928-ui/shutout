@@ -1,1 +1,20 @@
-{"why":"The criterion is explicitly limited to female subjects, so Reading 2 correctly avoids refusing males under this item.","rule":{"item":"19a","side":"refuse","expr":"not male and (pregnant or breastfeeding or ask(\"Are you planning to become pregnant or breastfeed during the study?\"))","label":"Pregnant, breastfeeding, or planning to be","topic":"pregnancy","quotes":[{"text":"19. Female subjects who meet either of the following criteria:","page":24},{"text":"a. Pregnant, breastfeeding, or planning to become pregnant or breastfeed during the study.","page":24}]}}
+```json
+{
+  "why": "The text lists bilirubin, AST, and ALT as the screening tests, so adding alkaline phosphatase or other tests incorrectly excludes participants not excluded by the protocol.",
+  "rules": [
+    {
+      "item": "31",
+      "side": "refuse",
+      "expr": "alt_x_upper_limit > 2.0 or ast_x_upper_limit > 2.0 or bilirubin_x_upper_limit > 2.0",
+      "label": "Liver enzymes too high",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Screening liver enzyme test (e.g., bilirubin, aspartate aminotransferase and/or alanine aminotransferase) results > 2.0 x ULN.",
+          "page": 25
+        }
+      ]
+    }
+  ]
+}
+```

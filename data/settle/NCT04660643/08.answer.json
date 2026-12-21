@@ -1,1 +1,20 @@
-{"why":"Cirrhosis alone is not exclusionary; the words cover acute or chronic hepatitis and signs and symptoms of non-NAFLD liver disease, while NAFLD requires ALT ≤3.0×ULN.","rule":{"item":"23","side":"refuse","expr":"hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or hepatitis C?\") or ask(\"Do you have signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)?\") or (ask(\"Do you have nonalcoholic fatty liver disease (NAFLD)?\") and alt_x_upper_limit > 3.0)","label":"Hepatitis or other liver disease","topic":"liver","quotes":[{"text":"Have acute or chronic hepatitis, signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)","page":36},{"text":"Note: Participants with NAFLD are eligible to participate in this trial if their ALT level is ≤3.0X ULN for the reference range","page":37}]}}
+```json
+{
+  "why": "Item 23 is a single exclusion criterion with alternatives and must be represented as one refuse rule rather than split into multiple rules.",
+  "rules": [
+    {
+      "item": "23",
+      "side": "refuse",
+      "expr": "hepatitis_b_now or hepatitis_c_now or cirrhosis or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\")",
+      "label": "Hepatitis or other liver disease",
+      "topic": "liver",
+      "quotes": [
+        {
+          "text": "Have acute or chronic hepatitis, signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

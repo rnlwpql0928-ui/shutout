@@ -1,1 +1,24 @@
-{"why":"The words state a real exclusion, and a targeted present-tense question is needed because the general diabetic-eye-disease fact is broader.","rule":{"item":"10c","side":"refuse","expr":"ask(\"Do you have nonproliferative diabetic retinopathy that requires acute treatment?\")","label":"Retinopathy requiring acute treatment","topic":"other_illness","quotes":[{"text":"nonproliferative diabetic retinopathy that requires acute treatment","page":36}]}}
+```json
+{
+  "why": "The criterion narrows the existing angina fact with an ask question for recent unstable angina and uses the main item number.",
+  "rules": [
+    {
+      "item": "25",
+      "side": "refuse",
+      "expr": "angina and ask(\"Have you had unstable angina within the last 3 months?\")",
+      "label": "Recent unstable angina",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "within 3 months prior to randomization:",
+          "page": 38
+        },
+        {
+          "text": "unstable angina,",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

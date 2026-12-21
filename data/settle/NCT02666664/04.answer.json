@@ -1,1 +1,1 @@
-{"why":"The words expressly prohibit gemfibrozil, so taking it is a valid refusal condition.","rule":{"item":"7.1.5","side":"refuse","expr":"takes(\"gemfibrozil\")","label":"Takes gemfibrozil","topic":"other_drugs","quotes":[{"text":"however, gemfibrozil is not allowed","page":34}]}}
+{"why":"Gemfibrozil is expressly not allowed, so taking it triggers refusal.","rules":[{"item":"7.1.5","side":"refuse","expr":"takes(\"gemfibrozil\")","label":"Takes gemfibrozil","topic":"other_drugs","quotes":[{"text":"however, gemfibrozil is not allowed","page":34}]}]}

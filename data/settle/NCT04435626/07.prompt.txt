@@ -107,40 +107,62 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 33: "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*"
+p. 33: "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone,"
+p. 33: "canrenone, esaxerenone) within 12 months prior to screening. Last intake at least"
+p. 33: "30 days before randomization. Treatment with MRA should not be interrupted with the"
+p. 33: "purpose of enrollment into the study"
+p. 33: "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone, canrenone, esaxerenone) within 12 months prior to screening."
+p. 33: "Last intake at least 30 days before randomization."
 
 READING 1
-{
-  "item": "18",
+1. {
+  "item": "22",
   "side": "refuse",
-  "expr": "(liver_disease_now or cirrhosis) and ask(\"Do you have liver insufficiency classified as Child-Pugh C?\")",
-  "label": "Severe liver failure",
-  "topic": "liver",
+  "expr": "on_mineralocorticoid_blocker or takes(\"spironolactone\", \"eplerenone\", \"canrenone\", \"esaxerenone\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) continuously for at least 90 days within the past 12 months?\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) within the past 30 days?\")",
+  "label": "Recent or long-term MRA medicine",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*",
+      "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone,",
+      "page": 33
+    },
+    {
+      "text": "canrenone, esaxerenone) within 12 months prior to screening. Last intake at least",
+      "page": 33
+    },
+    {
+      "text": "30 days before randomization. Treatment with MRA should not be interrupted with the",
+      "page": 33
+    },
+    {
+      "text": "purpose of enrollment into the study",
       "page": 33
     }
   ]
 }
 
 READING 2
-{
-  "item": "18",
+1. {
+  "item": "22",
   "side": "refuse",
-  "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
-  "label": "Severe liver failure",
-  "topic": "liver",
+  "expr": "(on_mineralocorticoid_blocker or ask(\"Do you take canrenone or esaxerenone?\")) and (ask(\"Have you taken an MRA continuously for at least 90 days within 12 months prior to screening?\") or ask(\"Was your last MRA intake less than 30 days before randomization?\"))",
+  "label": "Recent long MRA use",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*",
+      "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone, canrenone, esaxerenone) within 12 months prior to screening.",
+      "page": 33
+    },
+    {
+      "text": "Last intake at least 30 days before randomization.",
       "page": 33
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

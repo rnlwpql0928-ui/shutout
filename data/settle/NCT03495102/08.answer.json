@@ -1,1 +1,20 @@
-{"why":"The exclusion concerns signs or symptoms of non-NAFLD liver disease, so cirrhosis alone must not exclude and an already diagnosed liver condition must not be required.","rule":{"item":"17","side":"refuse","expr":"ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease (NAFLD)?\")","label":"Liver disease other than NAFLD","topic":"liver","quotes":[{"text":"signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)","page":30},{"text":"patients with NAFLD are eligible for participation in this trial;","page":30}]}}
+```json
+{
+  "why": "Item 27 is a single exclusion criterion with alternatives that must be combined into one rule with 'or', while keeping the acute-use exception specific to insulin.",
+  "rules": [
+    {
+      "item": "27",
+      "side": "refuse",
+      "expr": "on_glp1 or ask(\"Have you ever used any GLP-1 receptor agonist, including investigational agents with GLP-1 RA activity?\") or ((on_insulin or ask(\"Have you ever used insulin?\")) and ask(\"Was any of your insulin use longer than 14 consecutive days or not for an acute condition?\"))",
+      "label": "Ever used GLP-1 or insulin",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "have used any GLP-1 RAs (including investigational agents with GLP-1 RA activity) or insulin at any time in the past, except for short-term (≤14 consecutive days) use of insulin for acute conditions;",
+          "page": 31
+        }
+      ]
+    }
+  ]
+}
+```

@@ -1,1 +1,20 @@
-{"open":"The WOCBP requirements are deferred to Section 10.4 and male contraception depends on unspecified local rules, so these excerpts cannot establish Reading 1's admission logic."}
+```json
+{
+  "why": "The criterion is narrower than the known fact diabetic_eye_disease, so the rule gates on that fact and asks about current or planned treatment.",
+  "rules": [
+    {
+      "item": "11",
+      "side": "refuse",
+      "expr": "diabetic_eye_disease and ask(\"Are you currently receiving or planning to receive treatment for diabetic retinopathy or macular edema?\")",
+      "label": "Treated diabetic eye disease",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Are currently receiving or planning to receive treatment for diabetic retinopathy and/or macular edema (for example, laser photocoagulation or intravitreal injections of anti-vascular endothelial growth factor inhibitors).",
+          "page": 47
+        }
+      ]
+    }
+  ]
+}
+```

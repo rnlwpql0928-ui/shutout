@@ -107,33 +107,57 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 36: "Have had 1 or more episode of severe hypoglycemia"
-p. 36: "within the 6 months prior to Visit 1"
+p. 37: "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome) or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)"
+p. 37: "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome)"
+p. 37: "or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)"
 
 READING 1
-{
-  "item": "8a",
+1. {
+  "item": "19a",
   "side": "refuse",
-  "expr": "ask(\"Have you had severe hypoglycemia within the 6 months prior to Visit 1?\")",
-  "label": "Recent severe hypoglycemia",
-  "topic": "diabetes",
+  "expr": "ask(\"Do you have obesity caused by another endocrine disorder, such as Cushing syndrome?\")",
+  "label": "Obesity from endocrine disease",
+  "topic": "weight",
   "quotes": [
     {
-      "text": "Have had 1 or more episode of severe hypoglycemia",
-      "page": 36
-    },
+      "text": "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome)",
+      "page": 37
+    }
+  ]
+}
+
+2. {
+  "item": "19b",
+  "side": "refuse",
+  "expr": "ask(\"Do you have a diagnosed monogenetic or syndromic form of obesity, such as Melanocortin 4 Receptor deficiency or Prader Willi Syndrome?\")",
+  "label": "Genetic obesity syndrome",
+  "topic": "weight",
+  "quotes": [
     {
-      "text": "within the 6 months prior to Visit 1",
-      "page": 36
+      "text": "or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)",
+      "page": 37
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "19",
+  "side": "refuse",
+  "expr": "ask(\"Is your obesity caused by another hormone disorder (such as Cushing syndrome) or a diagnosed genetic or syndromic form of obesity (such as Melanocortin 4 Receptor deficiency or Prader-Willi syndrome)?\")",
+  "label": "Hormone or genetic cause of obesity",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Have obesity induced by other endocrinologic disorders (for example Cushing syndrome) or diagnosed monogenetic or syndromic forms of obesity (for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome)",
+      "page": 37
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

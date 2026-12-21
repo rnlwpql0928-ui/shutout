@@ -1,16 +1,20 @@
+```json
 {
-  "why": "The words require both capability to give signed consent and agreement to comply, so a promise alone is insufficient.",
-  "rule": {
-    "item": "6",
-    "side": "admit",
-    "expr": "ask(\"Are you capable of giving signed informed consent?\") and promise(\"Give signed informed consent and comply with the requirements and restrictions in the ICF and protocol\")",
-    "label": "Informed consent and compliance",
-    "topic": "agreement",
-    "quotes": [
-      {
-        "text": "Capable of giving signed informed consent as described in Appendix 1 which includes compliance with the requirements and restrictions listed in the ICF and in this protocol",
-        "page": 35
-      }
-    ]
-  }
+  "why": "A single criterion with alternatives should remain a single exclusion rule rather than being split into multiple rules.",
+  "rules": [
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "ask(\"Have you ever had ketosis or a hyperosmolar state or coma?\")",
+      "label": "History of ketosis or coma",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "history of ketosis or hyperosmolar state/coma,",
+          "page": 36
+        }
+      ]
+    }
+  ]
 }
+```

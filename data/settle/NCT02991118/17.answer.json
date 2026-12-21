@@ -1,1 +1,24 @@
-{"why":"The screening sentence expressly excludes patients when either the systolic or the diastolic value continues to meet or exceed its threshold.","rule":{"item":"5","side":"refuse","expr":"systolic_bp >= 160 or diastolic_bp >= 100","label":"Blood pressure remains too high","topic":"blood_pressure","quotes":[{"text":"Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes","page":38},{"text":"If the systolic or the diastolic values continue to meet or exceed the threshold, the patient may not continue screening.","page":38}]}}
+```json
+{
+  "why": "Reading 2 is correct because systemic corticosteroids include non-oral routes and planned use, so gating the rule entirely on current oral steroid pills (as Reading 1 does) lets in ineligible patients.",
+  "rules": [
+    {
+      "item": "17",
+      "side": "refuse",
+      "expr": "(on_steroid_pills and ask(\"Have you been on your oral corticosteroid for less than 4 weeks, or do you plan to change the dose during the study?\")) or ask(\"Have you recently started or changed a systemic corticosteroid (other than a stable dose for at least 4 weeks or topical steroids), or do you plan to start or change one during the study?\")",
+      "label": "New or changing steroid dose",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Use of any of the following drugs or a plan to use these drugs during the study;",
+          "page": 40
+        },
+        {
+          "text": "New or planned dose changes of systemic corticosteroids. Stable doses (≥4 weeks before Visit S1) and topical steroids allowed.",
+          "page": 40
+        }
+      ]
+    }
+  ]
+}
+```

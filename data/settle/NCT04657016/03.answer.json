@@ -1,1 +1,20 @@
-{"why":"READING 1 missed a real rule, and READING 2 is too broad because the breastfeeding bar applies only to female participants of child-bearing potential.","rule":{"item":"4b","side":"refuse","expr":"not male and breastfeeding and ask(\"Are you of child-bearing potential, meaning not surgically sterilized and between menarche and 1-year postmenopausal?\")","label":"Breastfeeding with child-bearing potential","topic":"pregnancy","quotes":[{"text":"Female participants of child-bearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:","page":33},{"text":"not be breastfeeding","page":33}]}}
+```json
+{
+  "why": "Item 6 excludes both type 1 and type 2 diabetes, which corresponds to diabetes rather than type 1 alone.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "refuse",
+      "expr": "diabetes",
+      "label": "Has type 1 or 2 diabetes",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have Type 1 diabetes mellitus (T1DM) or T2DM",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
+```

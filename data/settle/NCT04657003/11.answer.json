@@ -1,1 +1,24 @@
-{"why":"Diabetic macular edema is a named exclusion, requiring a condition-specific question rather than the broader diabetic-eye-disease fact.","rule":{"item":"10b","side":"refuse","expr":"ask(\"Have you ever had diabetic macular edema?\")","label":"Diabetic macular edema","topic":"other_illness","quotes":[{"text":"diabetic macular edema","page":36}]}}
+```json
+{
+  "why": "The existing fact stroke_ever should be narrowed with ask rather than asking about stroke history entirely from scratch.",
+  "rules": [
+    {
+      "item": "25",
+      "side": "refuse",
+      "expr": "stroke_ever and ask(\"Was your stroke within the last 3 months?\")",
+      "label": "Recent stroke",
+      "topic": "stroke",
+      "quotes": [
+        {
+          "text": "within 3 months prior to randomization:",
+          "page": 38
+        },
+        {
+          "text": "cerebrovascular accident (stroke),",
+          "page": 38
+        }
+      ]
+    }
+  ]
+}
+```

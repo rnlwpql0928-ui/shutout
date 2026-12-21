@@ -107,28 +107,42 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 23: "undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs;"
+p. 24: "23. Hypo- or hyperthyroidism, unless stabilized on appropriate pharmacotherapy with no change in dosage for at least 1 month before Visit 1 (Serum TSH must be > 0.75 × the LLN and < 1.25 × ULN)."
+p. 24: "Hypo- or hyperthyroidism, unless stabilized on appropriate pharmacotherapy with no change in dosage for at least 1 month before Visit 1 (Serum TSH must be > 0.75 × the LLN and < 1.25 × ULN)."
 
 READING 1
-{
-  "item": "18",
+1. {
+  "item": "23",
   "side": "refuse",
-  "expr": "ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\")",
-  "label": "Sudden alcohol or drug withdrawal",
-  "topic": "habits",
+  "expr": "thyroid_problem_now and ask(\"Is your thyroid problem hypothyroidism or hyperthyroidism?\") and not ask(\"Is it stabilized on appropriate medication with no dosage change for at least 1 month before Visit 1 and serum TSH above 0.75 times the lower limit of normal and below 1.25 times the upper limit of normal?\")",
+  "label": "Uncontrolled thyroid problem",
+  "topic": "other_illness",
   "quotes": [
     {
-      "text": "undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs;",
-      "page": 23
+      "text": "23. Hypo- or hyperthyroidism, unless stabilized on appropriate pharmacotherapy with no change in dosage for at least 1 month before Visit 1 (Serum TSH must be > 0.75 × the LLN and < 1.25 × ULN).",
+      "page": 24
     }
   ]
 }
 
 READING 2
-the other reader found no such rule
+1. {
+  "item": "23",
+  "side": "refuse",
+  "expr": "ask(\"Have you had hypo- or hyperthyroidism?\") and not (on_thyroid_hormone and ask(\"Has your dose been unchanged for at least 1 month before Visit 1?\") and ask(\"Was your serum TSH > 0.75 times the lower limit and < 1.25 times the upper limit of normal?\"))",
+  "label": "Unstable thyroid disease",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Hypo- or hyperthyroidism, unless stabilized on appropriate pharmacotherapy with no change in dosage for at least 1 month before Visit 1 (Serum TSH must be > 0.75 × the LLN and < 1.25 × ULN).",
+      "page": 24
+    }
+  ]
+}
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

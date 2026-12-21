@@ -107,6 +107,7 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 45: "Age ≥18 years with at least 1 (one) of the major CV risk factors listed below OR"
@@ -159,7 +160,7 @@ p. 46: "Systolic Blood Pressure >140 mmHg and DBP >90 mmHg despite antihypertens
 p. 46: "Family history of premature coronary heart disease (defined as MI or coronary revascularization procedure) in a first degree relative In a male relative <55 years or in a female relative <65 years"
 
 READING 1
-{
+1. {
   "item": "I 04",
   "side": "admit",
   "expr": "(age >= 18 and count(ask(\"Were you in hospital for heart failure in the past 2 years?\"), ask(\"Was your ejection fraction 40% or lower on an imaging scan in the past year?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy on an ECG or echocardiogram?\"), ask(\"Was your coronary artery calcium score 300 Agatston units or higher?\"), ask(\"Was your NT-proBNP 400 pg/mL or higher at screening?\"), (male and ask(\"Was your high-sensitivity troponin T above 15.0 pg/mL at screening?\")) or (not male and ask(\"Was your high-sensitivity troponin T above 10.0 pg/mL at screening?\")), ask(\"Was your high-sensitivity C-reactive protein above 3 mg/L at screening?\"), urine_albumin_ratio >= 300) >= 1) or (age >= 55 and count(ask(\"Were you in hospital for heart failure in the past 2 years?\"), ask(\"Was your ejection fraction 40% or lower on an imaging scan in the past year?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy on an ECG or echocardiogram?\"), ask(\"Was your coronary artery calcium score 300 Agatston units or higher?\"), ask(\"Was your NT-proBNP 400 pg/mL or higher at screening?\"), (male and ask(\"Was your high-sensitivity troponin T above 15.0 pg/mL at screening?\")) or (not male and ask(\"Was your high-sensitivity troponin T above 10.0 pg/mL at screening?\")), ask(\"Was your high-sensitivity C-reactive protein above 3 mg/L at screening?\"), urine_albumin_ratio >= 300) == 0 and count(bmi >= 35, on_statin and (ldl > 130 or (male and hdl < 40) or (not male and hdl < 50)), smoker_now and ask(\"Do you smoke at least 1 cigarette, pipe or cigar a day?\"), ask(\"Was your coronary artery calcium score above 100 and below 300 Agatston units?\"), urine_albumin_ratio >= 30 and urine_albumin_ratio < 300, systolic_bp > 140 and diastolic_bp > 90 and blood_pressure_drug_kinds >= 1, ask(\"Did a first-degree relative have a heart attack or coronary revascularization, a male relative before age 55 or a female relative before age 65?\")) >= 2)",
@@ -246,7 +247,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "I 04",
   "side": "admit",
   "expr": "(age >= 18 and count(heart_failure and ask(\"Were you hospitalized for heart failure during the previous 2 years?\"), ask(\"Is your heart ejection fraction 40% or less?\"), ask(\"Have you been diagnosed with left ventricular hypertrophy by ECG or echocardiogram?\"), ask(\"Is your coronary artery calcium score 300 Agatston Units or higher on a CT scan?\"), ask(\"Is your NT-proBNP level 400 pg/mL or higher?\"), (male and ask(\"Is your high-sensitivity troponin T above 15.0 pg/mL?\")) or (not male and ask(\"Is your high-sensitivity troponin T above 10.0 pg/mL?\")), ask(\"Is your high-sensitivity C-reactive protein above 3 mg/L?\") and not judge(\"Investigator considers high-sensitivity C-reactive protein elevation to be due to an acute inflammatory condition\"), urine_albumin_ratio >= 300) >= 1) or (age >= 55 and count(bmi >= 35, on_statin and ask(\"Is your statin therapy at your maximally-tolerated dose?\") and (ldl > 130 or (male and hdl < 40) or (not male and hdl < 50)), (smoker_now and ask(\"Do you smoke an average of at least 1 cigarette per day?\")) or ask(\"Do you smoke an average of at least 1 pipe or cigar per day?\"), ask(\"Is your coronary artery calcium score above 100 and below 300 Agatston Units on a CT scan?\"), urine_albumin_ratio >= 30 and urine_albumin_ratio < 300, systolic_bp > 140 and diastolic_bp > 90 and blood_pressure_drug_kinds >= 1, ask(\"Did a first-degree male relative under 55 or female relative under 65 have a heart attack or coronary revascularization procedure?\")) >= 2)",
@@ -380,6 +381,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

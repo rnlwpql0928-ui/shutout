@@ -107,21 +107,132 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
 p. 36: "Have high CV risk that is defined as either:"
 p. 36: "Diagnosis of HeFH. Diagnosis must be made by either genotyping or by clinical assessment using either the World Health Organization (WHO) criteria/Dutch Lipid Clinical Network Criteria with a score that is >8 points (see Appendix 4) or the Simon Broome Register Diagnostic Criteria with an assessment of ‘Definite HeFH’ (see Appendix 5)."
+p. 36: "Diagnosis of HeFH."
+p. 36: "Diagnosis must be made by either genotyping or by clinical assessment"
+p. 36: "Dutch Lipid Clinical Network Criteria with a score that is >8 points"
+p. 36: "Simon Broome Register Diagnostic Criteria"
+p. 36: "Definite HeFH"
 p. 37: "Have ASCVD (with established CHD or CHD risk equivalents)"
 p. 37: "Documented history of CHD (includes 1 or more of the following): − Acute MI − Silent MI − Unstable angina − Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery) − Clinically significant CHD diagnosed by invasive or non-invasive testing (such as coronary angiography, stress test using treadmill, stress echocardiography or nuclear imaging)"
 p. 37: "Symptomatic peripheral arterial disease (PAD) defined as ○ Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab or ○ Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis or ○ Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1 or ○ Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1"
 p. 37: "Cerebrovascular atherosclerotic disease defined by: ○ ischemic stroke occurring greater than 90 days prior to Visit S1 or ○ Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1."
 p. 37: "Note: Patients with T2DM are allowed in this study; however, for this study T2DM is not considered a CHD risk equivalent"
+p. 37: "Documented history of CHD (includes 1 or more of the following):"
+p. 37: "Acute MI"
+p. 37: "Silent MI"
+p. 37: "Unstable angina"
+p. 37: "Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery)"
+p. 37: "Clinically significant CHD diagnosed by invasive or non-invasive testing"
+p. 37: "Symptomatic peripheral arterial disease (PAD) defined as"
+p. 37: "Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab"
+p. 37: "Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis"
+p. 37: "Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1"
+p. 37: "Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1"
 p. 37: "Cerebrovascular atherosclerotic disease defined by:"
 p. 37: "ischemic stroke occurring greater than 90 days prior to Visit S1"
 p. 37: "Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram occurring greater than 90 days prior to Visit S1."
 
 READING 1
-{
+1. {
+  "item": "6a",
+  "side": "admit",
+  "expr": "ask(\"Have you been diagnosed with HeFH by genotyping or by clinical assessment using WHO/Dutch Lipid Clinical Network criteria with a score >8 points or Simon Broome criteria with an assessment of Definite HeFH?\")",
+  "label": "High CV risk: HeFH",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Diagnosis of HeFH.",
+      "page": 36
+    },
+    {
+      "text": "Diagnosis must be made by either genotyping or by clinical assessment",
+      "page": 36
+    },
+    {
+      "text": "Dutch Lipid Clinical Network Criteria with a score that is >8 points",
+      "page": 36
+    },
+    {
+      "text": "Simon Broome Register Diagnostic Criteria",
+      "page": 36
+    },
+    {
+      "text": "Definite HeFH",
+      "page": 36
+    }
+  ]
+}
+
+2. {
+  "item": "6b",
+  "side": "admit",
+  "expr": "heart_attack_ever or angina or ask(\"Have you had a coronary revascularization procedure (eg, PCI or CABG)?\") or ask(\"Have you been diagnosed with clinically significant CHD by invasive or non-invasive testing?\")",
+  "label": "High CV risk: CHD",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "Documented history of CHD (includes 1 or more of the following):",
+      "page": 37
+    },
+    {
+      "text": "Acute MI",
+      "page": 37
+    },
+    {
+      "text": "Silent MI",
+      "page": 37
+    },
+    {
+      "text": "Unstable angina",
+      "page": 37
+    },
+    {
+      "text": "Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery)",
+      "page": 37
+    },
+    {
+      "text": "Clinically significant CHD diagnosed by invasive or non-invasive testing",
+      "page": 37
+    }
+  ]
+}
+
+3. {
+  "item": "6c",
+  "side": "admit",
+  "expr": "ask(\"Do you have peripheral vascular disease with symptoms of claudication or resting limb ischemia and an ankle brachial index <0.9?\") or ask(\"Has an angiogram (including CTA) shown ≥50% stenosis?\") or ask(\"Did you have peripheral arterial revascularization more than 90 days before Visit S1?\") or ask(\"Did you have a lower extremity amputation due to peripheral vascular disease more than 90 days before Visit S1?\")",
+  "label": "High CV risk: peripheral artery",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "Symptomatic peripheral arterial disease (PAD) defined as",
+      "page": 37
+    },
+    {
+      "text": "Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 performed by a vascular lab",
+      "page": 37
+    },
+    {
+      "text": "Angiogram (including computed tomographic angiography [CTA]) showing ≥50% stenosis",
+      "page": 37
+    },
+    {
+      "text": "Peripheral arterial revascularization (surgical or percutaneous) occurring greater than 90 days prior to Visit S1",
+      "page": 37
+    },
+    {
+      "text": "Lower extremity amputation due to peripheral vascular disease occurring greater than 90 days prior to Visit S1",
+      "page": 37
+    }
+  ]
+}
+
+4. {
   "item": "6d",
   "side": "admit",
   "expr": "ask(\"Did you have an ischemic stroke more than 90 days before Visit S1?\") or ask(\"Did you have carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery more than 90 days before Visit S1?\")",
@@ -144,7 +255,7 @@ READING 1
 }
 
 READING 2
-{
+1. {
   "item": "6",
   "side": "admit",
   "expr": "ask(\"Have you been diagnosed with heterozygous familial hypercholesterolemia (HeFH) by genotyping, WHO/Dutch Lipid Clinical Network Criteria score >8 points, or Simon Broome Definite HeFH criteria?\") or heart_attack_ever or (angina and ask(\"Have you had unstable angina?\")) or ask(\"Have you had a coronary revascularization procedure such as PCI or CABG?\") or (coronary_disease and ask(\"Was your coronary heart disease diagnosed by invasive or non-invasive testing such as coronary angiography, stress test, stress echocardiography, or nuclear imaging?\") and judge(\"clinically significant CHD\")) or ask(\"Do you have symptomatic peripheral arterial disease with claudication or resting limb ischemia and ankle brachial index <0.9, or angiogram showing ≥50% stenosis, or peripheral arterial revascularization or lower extremity amputation due to peripheral vascular disease more than 90 days ago?\") or (stroke_ever and ask(\"Was your stroke an ischemic stroke occurring more than 90 days ago?\")) or ask(\"Have you had carotid endarterectomy, carotid stenting, or more than 70% carotid artery stenosis on ultrasound or angiogram more than 90 days ago?\")",
@@ -182,6 +293,6 @@ READING 2
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

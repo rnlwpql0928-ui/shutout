@@ -1,1 +1,36 @@
-{"why":"Reading 1 has the right refusal structure, but both readers oversimplify the infertility exemptions and Reading 2 also omits the sexually inactive exemption.","rule":{"item":"4b","side":"refuse","expr":"not male and not (ask(\"Are you infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or a congenital anomaly such as Mullerian agenesis?\") or (age >= 40 and ask(\"Do you have an intact uterus, are you not on hormone therapy, and have your menses ceased for at least 1 year without an alternative medical cause?\") and ask(\"Is your follicle-stimulating hormone (FSH) greater than 40 mIU/mL?\")) or (age >= 55 and ask(\"Are you not on hormone therapy, and have you had at least 12 months of spontaneous amenorrhea?\")) or (age >= 55 and ask(\"Were you diagnosed with menopause before starting hormone replacement therapy?\"))) and ask(\"Are you sexually active?\") and not promise(\"Use 2 forms of effective contraception, at least 1 highly effective, for the duration of the trial plus 30 days, corresponding to 2 months after the last injection\")","label":"Sexually active woman refusing contraception","topic":"pregnancy","quotes":[{"text":"infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)","page":34},{"text":"A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause AND a follicle-stimulating hormone (FSH) >40 mIU/mL","page":34},{"text":"A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea","page":34},{"text":"A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy","page":34},{"text":"if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection","page":34}]}}
+```json
+{
+  "why": "This is an inclusion criterion with alternative paths to eligibility, so it must be an admit rule rather than a refuse rule, and it must account for the specific definitions of non-childbearing potential.",
+  "rules": [
+    {
+      "item": "4b",
+      "side": "admit",
+      "expr": "male or (past_menopause and age >= 55) or ask(\"Are you infertile due to surgical sterilization, congenital anomaly, or menopause at age 40 or older with FSH above 40 mIU/mL?\") or promise(\"if sexually active, use 2 forms of effective contraception, with at least 1 highly effective, for the duration of the trial plus 30 days (2 months after the last injection)\")",
+      "label": "Women must use birth control",
+      "topic": "pregnancy",
+      "quotes": [
+        {
+          "text": "infertile due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (such as Mullerian agenesis)",
+          "page": 34
+        },
+        {
+          "text": "A woman at least 40 years of age with an intact uterus, not on hormone therapy, who has cessation of menses for at least 1 year without an alternative medical cause AND a follicle-stimulating hormone (FSH) >40 mIU/mL",
+          "page": 34
+        },
+        {
+          "text": "A woman 55 or older not on hormone therapy, who has had at least 12 months of spontaneous amenorrhea",
+          "page": 34
+        },
+        {
+          "text": "A woman at least 55 years of age with a diagnosis of menopause prior to starting hormone replacement therapy",
+          "page": 34
+        },
+        {
+          "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial plus 30 days, corresponding to 2 months after the last injection",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
+```

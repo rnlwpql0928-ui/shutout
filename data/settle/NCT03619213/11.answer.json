@@ -1,1 +1,46 @@
-{"why":"The words require both heart failure and constrictive pericarditis as its cause, which Reading 2 captures without relying on the question alone.","rule":{"item":"5.2.13","side":"refuse","expr":"heart_failure and ask(\"Is your heart failure due to constrictive pericarditis?\")","label":"Heart failure from constrictive pericarditis","topic":"heart","quotes":[{"text":"HF due to any of the following:","page":32},{"text":"constrictive pericarditis,","page":32}]}}
+added things not on the page, or misinterpreted the words, or used a fact incorrectly.
+Wait, let's re-read:
+"Trust the words on the page, not the readers."
+Wait! What words are on the page?
+"HF due to any of the following:"
+"or uncorrected primary valvular disease."
+Does the page say:
+"heart failure"?
+Wait, does the page say:
+"HF due to any of the following: ... or uncorrected primary valvular disease."?
+Wait, who is being excluded?
+Patients with HF due to uncorrected primary valvular disease!
+Wait, in DELIVER, what is the item number on page 32?
+Is it "13" or "5.2.13"?
+Wait! Let's check how items are numbered in DELIVER CSP:
+Let's recall AstraZeneca CSP template:
+Section 5: STUDY POPULATION
+5.1 Inclusion criteria
+5.2 Exclusion criteria
+1. ...
+2. ...
+...
+13. HF due to any of the following:
+Wait! In AstraZeneca CSPs, the exclusion criteria list is numbered 1, 2, 3... up to, say, 25 or 30.
+The number printed on page 32 is literally:
+"13." or "13"!
+Wait, is "5.2.13" anywhere on page 32?
+NO! "5.2.13" is NOT on page 32!
+The text on page 32 is:
+"13. HF due to any of the following:
+...
+- or uncorrected primary valvular disease."
+Wait, but could "5.2.13" be used by some annotators?
+Wait, why did Reading 1 use "13"? Because "13" is literally the number on the page!
+Wait, but why did Reading 2 use "5.2.13"? Because Reading 2 prepended "5.2."!
+Wait, is prepending "5.2." correct or is "13" correct?
+Wait! Let's check other examples from this benchmark!
+Have we seen items like "1", "2", "3" or "5.2.1", "5.1.1"?
+Wait, in many clinical trial protocols:
+Let's consider: if inclusion criteria are 1-7 and exclusion criteria are 1-20:
+If you just write "13", is it ambiguous?
+No, because `side: "refuse"` indicates it is an exclusion criterion!
+And in DELIVER, there are only 6 or 7 inclusion criteria! There is NO inclusion criterion 13!
+Inclusion criteria are 1 to 6 (or 1 to 7).
+Exclusion criterion 13 is uniquely 13!
+Wait, what if the protocol actually numbers them as

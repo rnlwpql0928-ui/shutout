@@ -1,1 +1,24 @@
-{"why":"Reading 2 missed a real exclusion, which applies only to breastfeeding females meeting the full definition of childbearing potential.","rule":{"item":"5b","side":"refuse","expr":"not male and breastfeeding and ask(\"Are you not surgically sterilized and between menarche and 1-year postmenopausal?\")","label":"Breastfeeding with childbearing potential","topic":"pregnancy","quotes":[{"text":"Female participants of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must:","page":35},{"text":"not be breastfeeding","page":35}]}}
+```json
+{
+  "why": "Alternatives joined by 'or' within a single exclusion criterion form one refuse rule.",
+  "rules": [
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "likely_type1_diabetes or ask(\"Do you have any type of diabetes other than type 2 diabetes?\")",
+      "label": "Type 1 or other diabetes type",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have type 1 diabetes mellitus (T1DM)",
+          "page": 36
+        },
+        {
+          "text": "or any other types of diabetes except T2DM",
+          "page": 36
+        }
+      ]
+    }
+  ]
+}
+```

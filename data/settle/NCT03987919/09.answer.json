@@ -1,1 +1,24 @@
-{"why":"Both readers capture different valid exclusions; Reading 1 concerns acute myocardial infarction within 2 months before Visit 1.","rule":{"item":"15","side":"refuse","expr":"ask(\"Did you have an acute myocardial infarction within 2 months before Visit 1?\")","label":"Acute myocardial infarction within 2 months","topic":"heart","quotes":[{"text":"Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthspriortoVisit1:acutemyocardialinfarction,cerebrovascularaccident(stroke),orhospitalizationduetocongestiveheartfailure(CHF)","page":35}]}}
+```json
+{
+  "why": "Alternative exclusion conditions within a single numbered item must remain a single refuse rule rather than being split into separate sub-rules.",
+  "rules": [
+    {
+      "item": "24",
+      "side": "refuse",
+      "expr": "ask(\"Have you had an organ transplant other than a corneal transplant, or are you waiting for an organ transplant?\")",
+      "label": "Had or awaiting organ transplant",
+      "topic": "other_illness",
+      "quotes": [
+        {
+          "text": "Havehadatransplantedorgan(cornealtransplants[keratoplasty]allowed)or",
+          "page": 35
+        },
+        {
+          "text": "awaitinganorgantransplant",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

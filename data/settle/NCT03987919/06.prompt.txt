@@ -107,56 +107,52 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 34: "Haveahistoryofanyofthefollowing:"
-p. 34: "proliferativediabeticretinopathy,"
-p. 34: "diabeticmaculopathy,"
-p. 34: "proliferativediabeticretinopathy"
-p. 35: "nonproliferativediabeticretinopathythatrequiresacutetreatment(adilated"
+p. 35: "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthsprior"
+p. 35: "toVisit1:"
+p. 35: "hospitalizationduetocongestiveheartfailure(CHF)"
+p. 35: "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthspriortoVisit1:acutemyocardialinfarction,cerebrovascularaccident(stroke),orhospitalizationduetocongestiveheartfailure(CHF)"
 
 READING 1
-{
-  "item": "11",
+1. {
+  "item": "15",
   "side": "refuse",
-  "expr": "diabetic_eye_disease and ask(\"Have you ever had proliferative diabetic retinopathy, diabetic maculopathy, or nonproliferative diabetic retinopathy requiring acute treatment?\")",
-  "label": "Severe diabetic eye disease",
-  "topic": "diabetes",
+  "expr": "heart_failure and ask(\"Were you hospitalized for congestive heart failure within the last 2 months?\")",
+  "label": "Recent heart failure hospital stay",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Haveahistoryofanyofthefollowing:",
-      "page": 34
+      "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthsprior",
+      "page": 35
     },
     {
-      "text": "proliferativediabeticretinopathy,",
-      "page": 34
+      "text": "toVisit1:",
+      "page": 35
     },
     {
-      "text": "diabeticmaculopathy,",
-      "page": 34
-    },
-    {
-      "text": "nonproliferativediabeticretinopathythatrequiresacutetreatment(adilated",
+      "text": "hospitalizationduetocongestiveheartfailure(CHF)",
       "page": 35
     }
   ]
 }
 
 READING 2
-{
-  "item": "11a",
+1. {
+  "item": "15a",
   "side": "refuse",
-  "expr": "ask(\"Have you had proliferative diabetic retinopathy?\")",
-  "label": "Proliferative eye disease",
-  "topic": "other_illness",
+  "expr": "heart_attack_ever and ask(\"Was your acute myocardial infarction within 2 months before Visit 1?\")",
+  "label": "Heart attack within 2 months",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "proliferativediabeticretinopathy",
-      "page": 34
+      "text": "Haveanyofthefollowingcardiovascular(CV)conditionswithin2monthspriortoVisit1:acutemyocardialinfarction,cerebrovascularaccident(stroke),orhospitalizationduetocongestiveheartfailure(CHF)",
+      "page": 35
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

@@ -1,1 +1,24 @@
-{"why":"Reading 1 correctly captures its quoted exclusion: refusal requires pulmonary hypertension that is judged clinically significant.","rule":{"item":"8","side":"refuse","expr":"ask(\"Do you have pulmonary hypertension?\") and judge(\"pulmonary hypertension is clinically significant\")","label":"Serious high lung blood pressure","topic":"lungs","quotes":[{"text":"clinically significant pulmonary hypertension,","page":55}]}}
+```json
+{
+  "why": "Reading 2 accurately captures the exception for localized basal or squamous cell carcinoma instead of over-relying on cancer_other_than_skin_ever, which would erroneously exempt non-localized skin cancers.",
+  "rules": [
+    {
+      "item": "13",
+      "side": "refuse",
+      "expr": "cancer_ever and ask(\"Was the malignancy treated or untreated within the past 5 years?\") and not ask(\"Was it localized basal or squamous cell carcinoma of the skin?\")",
+      "label": "Cancer within 5 years",
+      "topic": "cancer",
+      "quotes": [
+        {
+          "text": "History of or current malignancy of any organ system, treated or untreated within the past 5 years",
+          "page": 55
+        },
+        {
+          "text": "except for localized basal or squamous cell carcinoma of the skin",
+          "page": 55
+        }
+      ]
+    }
+  ]
+}
+```

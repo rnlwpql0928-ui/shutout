@@ -1,1 +1,24 @@
-{"why":"Reading 2 is closer on U100 and metformin, but both readings can exclude genuine T2DM through likely_type1_diabetes; the exact WHO-based diagnosis and complete regimen should be asked directly.","rule":{"item":"1","side":"admit","expr":"diabetes and ask(\"Have you been diagnosed with T2DM based on the World Health Organization?\") and takes(\"insulin glargine\") and ask(\"Have you been treated with insulin glargine (U100), once daily with or without metformin, for at least 3 months prior to Visit 1?\")","label":"Type 2 diabetes on glargine","topic":"diabetes","quotes":[{"text":"HavebeendiagnosedwithT2DMbasedontheWorldHealthOrganization","page":37},{"text":"treated with insulin glargine (U100), once daily with or without metformin ≥3 months prior to Visit 1","page":37}]}}
+```json
+{
+  "why": "The entry rule requires a diagnosis of type 2 diabetes and treatment with once-daily insulin glargine (U100), with or without metformin, for at least 3 months before Visit 1.",
+  "rules": [
+    {
+      "item": "1",
+      "side": "admit",
+      "expr": "diabetes and not likely_type1_diabetes and takes(\"insulin glargine\") and ask(\"Have you been treated with once-daily insulin glargine (U100), with or without metformin, for at least 3 months prior to Visit 1?\")",
+      "label": "Type 2 diabetes on insulin glargine",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Have been diagnosed with T2DM",
+          "page": 37
+        },
+        {
+          "text": "treated with insulin glargine (U100), once daily with or without metformin ≥3 months prior to Visit 1",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

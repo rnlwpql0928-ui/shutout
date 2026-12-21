@@ -107,51 +107,41 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 52: "within 3 months prior to randomization:"
-p. 52: "hospitalization due to congestive heart failure (CHF)"
-p. 52: "Have any of the following cardiovascular conditions within 3 months prior to randomization:"
-p. 52: "or hospitalization due to congestive heart failure (CHF)"
+p. 53: "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal- or squamous-cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years"
 
 READING 1
-{
-  "item": "21",
+1. {
+  "item": "26",
   "side": "refuse",
-  "expr": "heart_failure and ask(\"Were you hospitalized for congestive heart failure within the last 3 months?\")",
-  "label": "Recent heart failure hospital stay",
-  "topic": "heart",
+  "expr": "(cancer_ever and ask(\"Do you have an active or untreated cancer?\")) or (cancer_other_than_skin_ever and ask(\"Have you been in remission for less than 5 years from a cancer other than basal- or squamous-cell skin cancer, in situ cervical cancer, or in situ prostate cancer?\") and judge(\"Was the malignancy clinically significant?\"))",
+  "label": "Active or recent cancer",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "within 3 months prior to randomization:",
-      "page": 52
-    },
-    {
-      "text": "hospitalization due to congestive heart failure (CHF)",
-      "page": 52
+      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal- or squamous-cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+      "page": 53
     }
   ]
 }
 
 READING 2
-{
-  "item": "21d",
+1. {
+  "item": "26",
   "side": "refuse",
-  "expr": "ask(\"Were you hospitalized for congestive heart failure in the last 3 months?\")",
-  "label": "Heart failure hospital stay recently",
-  "topic": "heart",
+  "expr": "cancer_other_than_skin_ever and (ask(\"Is the cancer active or untreated?\") or ask(\"Have you been in remission from the cancer for less than 5 years?\")) and not ask(\"Was the cancer an in situ carcinoma of the cervix or an in situ prostate cancer?\")",
+  "label": "Cancer active or recent",
+  "topic": "cancer",
   "quotes": [
     {
-      "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization:",
-      "page": 52
-    },
-    {
-      "text": "or hospitalization due to congestive heart failure (CHF)",
-      "page": 52
+      "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal- or squamous-cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+      "page": 53
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

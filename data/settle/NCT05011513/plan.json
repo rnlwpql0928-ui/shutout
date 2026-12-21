@@ -123,28 +123,6 @@
     },
     {
       "source": "a",
-      "a_index": 6,
-      "b_index": 6,
-      "rule": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "age >= 65",
-        "label": "Age 65 or older",
-        "topic": "age",
-        "quotes": [
-          {
-            "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
-            "page": 37
-          },
-          {
-            "text": "≥65 years of age;",
-            "page": 37
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 7,
       "b_index": 7,
       "rule": {
@@ -563,24 +541,6 @@
     },
     {
       "source": "a",
-      "a_index": 33,
-      "b_index": 31,
-      "rule": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "judge(\"has another medical or psychiatric condition or laboratory abnormality that may increase the risk of study participation or make the participant inappropriate for the study\")",
-        "label": "Doctor thinks study is unsafe",
-        "topic": "opinion",
-        "quotes": [
-          {
-            "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
-            "page": 38
-          }
-        ]
-      }
-    },
-    {
-      "source": "a",
       "a_index": 35,
       "b_index": 33,
       "rule": {
@@ -797,307 +757,433 @@
   "disputed": [
     {
       "nn": "01",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 18,
-      "b_index": null,
-      "a": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
-        "label": "Other high-risk COVID-19 condition",
-        "topic": "undefined",
-        "quotes": [
-          {
-            "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
-            "page": 37
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        6,
+        18
+      ],
+      "b_index": [
+        6
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "age >= 65",
+          "label": "Age 65 or older",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+              "page": 37
+            },
+            {
+              "text": "≥65 years of age;",
+              "page": 37
+            }
+          ]
+        },
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
+          "label": "Other high-risk COVID-19 condition",
+          "topic": "undefined",
+          "quotes": [
+            {
+              "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "age >= 65",
+          "label": "Age 65 or older",
+          "topic": "age",
+          "quotes": [
+            {
+              "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19",
+              "page": 37
+            },
+            {
+              "text": "≥65 years of age",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "02",
       "why": "the verdicts differ for 0.000 of people",
-      "a_index": 11,
-      "b_index": 11,
-      "a": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you been prescribed nitroglycerin for angina?\"))) or ask(\"Have you ever had a transient ischemic attack (TIA), CABG, PCI, carotid endarterectomy, or aortic bypass?\")",
-        "label": "History of heart or vessel disease",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
-            "page": 37
-          },
-          {
-            "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass;",
-            "page": 37
-          }
-        ]
-      },
-      "b": {
-        "item": "1",
-        "side": "refuse",
-        "expr": "heart_attack_ever or stroke_ever or heart_failure or (angina and ask(\"Do you take prescribed nitroglycerin for your angina?\")) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy or aortic bypass?\")",
-        "label": "Heart or stroke disease",
-        "topic": "heart",
-        "quotes": [
-          {
-            "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass",
-            "page": 37
-          }
-        ]
-      }
+      "a_index": [
+        11
+      ],
+      "b_index": [
+        11
+      ],
+      "a": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you been prescribed nitroglycerin for angina?\"))) or ask(\"Have you ever had a transient ischemic attack (TIA), CABG, PCI, carotid endarterectomy, or aortic bypass?\")",
+          "label": "History of heart or vessel disease",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "Has at least 1 characteristic or underlying medical condition (self-report is acceptable) associated with an increased risk of developing severe illness from COVID-19, including:",
+              "page": 37
+            },
+            {
+              "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass;",
+              "page": 37
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "1",
+          "side": "refuse",
+          "expr": "heart_attack_ever or stroke_ever or heart_failure or (angina and ask(\"Do you take prescribed nitroglycerin for your angina?\")) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy or aortic bypass?\")",
+          "label": "Heart or stroke disease",
+          "topic": "heart",
+          "quotes": [
+            {
+              "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass",
+              "page": 37
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "03",
       "why": "the verdicts differ for 0.982 of people",
-      "a_index": 20,
-      "b_index": 19,
-      "a": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "ask(\"Have you received corticosteroids equivalent to prednisone 20 mg or more daily for at least 14 consecutive days within the past 30 days?\")",
-        "label": "Recent high-dose steroid treatment",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "OR prolonged use of immune-weakening medications:",
-            "page": 38
-          },
-          {
-            "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry;",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "on_steroid_pills and ask(\"Have you taken corticosteroids equal to prednisone 20 mg or more daily for at least 14 days in a row within the 30 days before study entry?\")",
-        "label": "High-dose steroids recently",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry",
-            "page": 38
-          }
-        ]
-      }
+      "a_index": [
+        20
+      ],
+      "b_index": [
+        19
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "ask(\"Have you received corticosteroids equivalent to prednisone 20 mg or more daily for at least 14 consecutive days within the past 30 days?\")",
+          "label": "Recent high-dose steroid treatment",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "OR prolonged use of immune-weakening medications:",
+              "page": 38
+            },
+            {
+              "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry;",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "on_steroid_pills and ask(\"Have you taken corticosteroids equal to prednisone 20 mg or more daily for at least 14 days in a row within the 30 days before study entry?\")",
+          "label": "High-dose steroids recently",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "04",
       "why": "the verdicts differ for 0.011 of people",
-      "a_index": 21,
-      "b_index": 20,
-      "a": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "on_immune_suppressant or takes(\"infliximab\", \"ustekinumab\", \"methotrexate\", \"azathioprine\") or ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within the past 90 days?\")",
-        "label": "Recent immune-weakening drug or chemo",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "OR prolonged use of immune-weakening medications:",
-            "page": 38
-          },
-          {
-            "text": "Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry’;",
-            "page": 38
-          }
-        ]
-      },
-      "b": {
-        "item": "2",
-        "side": "refuse",
-        "expr": "ask(\"Have you had a biologic, an immunomodulator such as methotrexate, 6MP or azathioprine, or cancer chemotherapy within 90 days before study entry?\")",
-        "label": "Immune-weakening drug recently",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry",
-            "page": 38
-          }
-        ]
-      }
+      "a_index": [
+        21
+      ],
+      "b_index": [
+        20
+      ],
+      "a": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "on_immune_suppressant or takes(\"infliximab\", \"ustekinumab\", \"methotrexate\", \"azathioprine\") or ask(\"Have you received treatment with biologics, immunomodulators, or cancer chemotherapy within the past 90 days?\")",
+          "label": "Recent immune-weakening drug or chemo",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "OR prolonged use of immune-weakening medications:",
+              "page": 38
+            },
+            {
+              "text": "Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry’;",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "2",
+          "side": "refuse",
+          "expr": "ask(\"Have you had a biologic, an immunomodulator such as methotrexate, 6MP or azathioprine, or cancer chemotherapy within 90 days before study entry?\")",
+          "label": "Immune-weakening drug recently",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "05",
-      "why": "reading a only: reading b found no such rule",
-      "a_index": 32,
-      "b_index": null,
-      "a": {
-        "item": "12",
-        "side": "refuse",
-        "expr": "thoughts_of_death_2_weeks or ask(\"Have you had suicidal ideation or behavior within the past year?\")",
-        "label": "Recent or active suicidal thoughts",
-        "topic": "mind",
-        "quotes": [
-          {
-            "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior",
-            "page": 38
-          }
-        ]
-      },
-      "b": null
+      "why": "reading a only: the other reader found no such rule",
+      "a_index": [
+        32,
+        33
+      ],
+      "b_index": [
+        31
+      ],
+      "a": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "thoughts_of_death_2_weeks or ask(\"Have you had suicidal ideation or behavior within the past year?\")",
+          "label": "Recent or active suicidal thoughts",
+          "topic": "mind",
+          "quotes": [
+            {
+              "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior",
+              "page": 38
+            }
+          ]
+        },
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "judge(\"has another medical or psychiatric condition or laboratory abnormality that may increase the risk of study participation or make the participant inappropriate for the study\")",
+          "label": "Doctor thinks study is unsafe",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
+              "page": 38
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "12",
+          "side": "refuse",
+          "expr": "judge(\"Does the investigator judge that another medical or psychiatric condition, recent (past year) or active suicidal thoughts or behavior, or a laboratory abnormality increases risk or makes the person inappropriate for the study?\")",
+          "label": "Investigator judges unsuitable",
+          "topic": "opinion",
+          "quotes": [
+            {
+              "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "06",
       "why": "reading b failed check: quote 1 absent on page 38 and the next page",
-      "a_index": 34,
-      "b_index": 32,
-      "a": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "ask(\"Are you using, or expected to use during treatment or for 4 days after, any medication or substance highly dependent on CYP3A4 for clearance that could cause serious or life-threatening events?\")",
-        "label": "Takes risky CYP3A4-cleared drugs",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Current or expected use of any medications or substances that are highly dependent on CYP3A4 for clearance and for which elevated plasma concentrations may be associated",
-            "page": 38
-          },
-          {
-            "text": "with serious and/or life-threatening events during treatment and for 4 days after the last dose of [NAME]/ritonavir (see Appendix 8).",
-            "page": 39
-          }
-        ]
-      },
-      "b": {
-        "item": "13",
-        "side": "refuse",
-        "expr": "ask(\"Do you take, or expect to take, any medicine or substance that is highly dependent on CYP3A4 for clearance?\")",
-        "label": "Takes CYP3A4-dependent medicine",
-        "topic": "other_drugs",
-        "quotes": [
-          {
-            "text": "Current or expected use of any medications or substances that are highly dependent on CYP3A4 for clearance and for which elevated plasma concentrations may be associated with serious and/or life-threatening events during treatment",
-            "page": 38
-          }
-        ]
-      }
+      "a_index": [
+        34
+      ],
+      "b_index": [
+        32
+      ],
+      "a": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Are you using, or expected to use during treatment or for 4 days after, any medication or substance highly dependent on CYP3A4 for clearance that could cause serious or life-threatening events?\")",
+          "label": "Takes risky CYP3A4-cleared drugs",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Current or expected use of any medications or substances that are highly dependent on CYP3A4 for clearance and for which elevated plasma concentrations may be associated",
+              "page": 38
+            },
+            {
+              "text": "with serious and/or life-threatening events during treatment and for 4 days after the last dose of [NAME]/ritonavir (see Appendix 8).",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "13",
+          "side": "refuse",
+          "expr": "ask(\"Do you take, or expect to take, any medicine or substance that is highly dependent on CYP3A4 for clearance?\")",
+          "label": "Takes CYP3A4-dependent medicine",
+          "topic": "other_drugs",
+          "quotes": [
+            {
+              "text": "Current or expected use of any medications or substances that are highly dependent on CYP3A4 for clearance and for which elevated plasma concentrations may be associated with serious and/or life-threatening events during treatment",
+              "page": 38
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "07",
       "why": "the two sides differ",
-      "a_index": 39,
-      "b_index": 37,
-      "a": {
-        "item": "17",
-        "side": "refuse",
-        "expr": "not promise(\"abstain from participating in another interventional clinical study with an investigational compound or device through the long-term follow-up visit\")",
-        "label": "Unwilling to skip other clinical trials",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Is unwilling to abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit.",
-            "page": 39
-          }
-        ]
-      },
-      "b": {
-        "item": "17",
-        "side": "admit",
-        "expr": "promise(\"not join another interventional clinical study through the long-term follow-up visit\")",
-        "label": "No other study",
-        "topic": "agreement",
-        "quotes": [
-          {
-            "text": "Is unwilling to abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit",
-            "page": 39
-          }
-        ]
-      }
+      "a_index": [
+        39
+      ],
+      "b_index": [
+        37
+      ],
+      "a": [
+        {
+          "item": "17",
+          "side": "refuse",
+          "expr": "not promise(\"abstain from participating in another interventional clinical study with an investigational compound or device through the long-term follow-up visit\")",
+          "label": "Unwilling to skip other clinical trials",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Is unwilling to abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit.",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "17",
+          "side": "admit",
+          "expr": "promise(\"not join another interventional clinical study through the long-term follow-up visit\")",
+          "label": "No other study",
+          "topic": "agreement",
+          "quotes": [
+            {
+              "text": "Is unwilling to abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit",
+              "page": 39
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "08",
       "why": "the verdicts differ for 0.960 of people",
-      "a_index": 45,
-      "b_index": 43,
-      "a": {
-        "item": "19",
-        "side": "refuse",
-        "expr": "ask(\"Is your absolute neutrophil count below 1000/mm3?\")",
-        "label": "Low white blood cell count",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
-            "page": 39
-          },
-          {
-            "text": "Absolute neutrophil count <1000/mm3.",
-            "page": 39
-          }
-        ]
-      },
-      "b": {
-        "item": "19",
-        "side": "refuse",
-        "expr": "neutrophils < 1000",
-        "label": "Neutrophils too low",
-        "topic": "blood",
-        "quotes": [
-          {
-            "text": "Absolute neutrophil count <1000/mm3",
-            "page": 39
-          }
-        ]
-      }
+      "a_index": [
+        45
+      ],
+      "b_index": [
+        43
+      ],
+      "a": [
+        {
+          "item": "19",
+          "side": "refuse",
+          "expr": "ask(\"Is your absolute neutrophil count below 1000/mm3?\")",
+          "label": "Low white blood cell count",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+              "page": 39
+            },
+            {
+              "text": "Absolute neutrophil count <1000/mm3.",
+              "page": 39
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "19",
+          "side": "refuse",
+          "expr": "neutrophils < 1000",
+          "label": "Neutrophils too low",
+          "topic": "blood",
+          "quotes": [
+            {
+              "text": "Absolute neutrophil count <1000/mm3",
+              "page": 39
+            }
+          ]
+        }
+      ]
     },
     {
       "nn": "09",
-      "why": "the verdicts differ for 0.041 of people",
-      "a_index": 47,
-      "b_index": 45,
-      "a": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "pregnant or breastfeeding",
-        "label": "Pregnant or breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Females who are pregnant or breastfeeding.",
-            "page": 40
-          }
-        ]
-      },
-      "b": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "pregnant",
-        "label": "Pregnant",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Females who are pregnant or breastfeeding",
-            "page": 40
-          }
-        ]
-      }
-    },
-    {
-      "nn": "10",
-      "why": "reading b only: reading a found no such rule",
-      "a_index": null,
-      "b_index": 46,
-      "a": null,
-      "b": {
-        "item": "21",
-        "side": "refuse",
-        "expr": "breastfeeding",
-        "label": "Breastfeeding",
-        "topic": "pregnancy",
-        "quotes": [
-          {
-            "text": "Females who are pregnant or breastfeeding",
-            "page": 40
-          }
-        ]
-      }
+      "why": "the verdicts differ for 0.041 of people; reading b only: the other reader found no such rule",
+      "a_index": [
+        47
+      ],
+      "b_index": [
+        45,
+        46
+      ],
+      "a": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "pregnant or breastfeeding",
+          "label": "Pregnant or breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Females who are pregnant or breastfeeding.",
+              "page": 40
+            }
+          ]
+        }
+      ],
+      "b": [
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "pregnant",
+          "label": "Pregnant",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Females who are pregnant or breastfeeding",
+              "page": 40
+            }
+          ]
+        },
+        {
+          "item": "21",
+          "side": "refuse",
+          "expr": "breastfeeding",
+          "label": "Breastfeeding",
+          "topic": "pregnancy",
+          "quotes": [
+            {
+              "text": "Females who are pregnant or breastfeeding",
+              "page": 40
+            }
+          ]
+        }
+      ]
     }
   ]
 }

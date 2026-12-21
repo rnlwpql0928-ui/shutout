@@ -1,1 +1,20 @@
-{"why":"Reading 2 captures the permitted regimens, metformin dose limits, three-month stability, and continuation between visits, while Reading 1 omits key restrictions.","rule":{"item":"4","side":"admit","expr":"on_metformin and not on_insulin and not on_glp1 and not on_dpp4 and not on_sulfonylurea and not on_glitazone and diabetes_pill_kinds <= count(on_metformin, on_sglt2) and ask(\"Have you been on a stable dose of metformin of at least 1500 mg/day (and not above the maximum approved dose), alone or with an SGLT-2 inhibitor, for at least 3 months?\") and promise(\"stay on your stable diabetes treatment between Visit 1 and Visit 3\")","label":"On stable metformin diabetes treatment","topic":"diabetes","quotes":[{"text":"Are on stable diabetes treatment with metformin or metformin plus an SGLT-2i (metformin ≥1500 mg/day and no more than the maximum approved dose per country-specific label) for at least 3 months prior to Visit 1 and between Visit 1 and Visit 3","page":35}]}}
+```json
+{
+  "why": "Reading 2 correctly captures the restriction to metformin alone or with an SGLT-2 inhibitor, excludes other diabetes therapies, and includes the requirement to maintain treatment between Visits 1 and 3.",
+  "rules": [
+    {
+      "item": "4",
+      "side": "admit",
+      "expr": "on_metformin and not on_insulin and not on_glp1 and not on_dpp4 and not on_sulfonylurea and not on_glitazone and diabetes_pill_kinds <= count(on_metformin, on_sglt2) and ask(\"Have you been on a stable dose of metformin of at least 1500 mg/day (and not above the maximum approved dose), alone or with an SGLT-2 inhibitor, for at least 3 months?\") and promise(\"stay on your stable diabetes treatment between Visit 1 and Visit 3\")",
+      "label": "On stable metformin diabetes treatment",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Are on stable diabetes treatment with metformin or metformin plus an SGLT-2i (metformin ≥1500 mg/day and no more than the maximum approved dose per country-specific label) for at least 3 months prior to Visit 1 and between Visit 1 and Visit 3",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

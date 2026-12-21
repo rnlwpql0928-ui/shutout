@@ -83,8 +83,8 @@
     "id": "NCT03036124-05",
     "item": "6",
     "side": "admit",
-    "expr": "ask(\"Are you receiving background standard of care for HFrEF according to local guidelines with drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before Visit 1, not counting diuretics?\") and (on_ace_or_arb or takes(\"sacubitril/valsartan\") or ask(\"Is an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated for you or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated for you or not tolerated?\")) and (not ask(\"Did your treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated for you or not tolerated?\")) and on_diuretic and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
-    "label": "Heart failure standard medicines",
+    "expr": "ask(\"Are you receiving background standard of care for HFrEF according to locally recognized guidelines with both drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before visit 1, with this requirement not applying to diuretics?\") and (on_ace_or_arb or takes(\"sacubitril\", \"valsartan\") or ask(\"Is treatment with an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated or not tolerated?\")) and (not judge(\"Does the patient's treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated or not tolerated?\")) and (on_diuretic or ask(\"Do you not need a diuretic for optimal fluid/volume status?\")) and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
+    "label": "Heart failure background therapy",
     "topic": "heart",
     "quotes": [
       {
@@ -192,7 +192,7 @@
     "item": "3",
     "side": "refuse",
     "expr": "ask(\"Do you have symptomatic hypotension?\") or ask(\"Was your systolic blood pressure below 95 mmHg at 2 out of 3 measurements at either visit 1 or visit 2?\")",
-    "label": "Low blood pressure",
+    "label": "Symptomatic or repeated low blood pressure",
     "topic": "blood_pressure",
     "quotes": [
       {
@@ -223,9 +223,9 @@
     "id": "NCT03036124-12",
     "item": "5",
     "side": "refuse",
-    "expr": "heart_attack_ever and ask(\"Was your heart attack within 12 weeks prior to enrolment?\")",
-    "label": "Heart attack within 12 weeks",
-    "topic": "heart",
+    "expr": "(heart_attack_ever and ask(\"Did you have a heart attack (MI) within 12 weeks prior to enrolment?\")) or ask(\"Have you had unstable angina within 12 weeks prior to enrolment?\") or (stroke_ever and ask(\"Did you have a stroke within 12 weeks prior to enrolment?\")) or ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
+    "label": "Recent MI angina stroke or TIA",
+    "topic": "cardiovascular",
     "quotes": [
       {
         "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
@@ -239,16 +239,16 @@
     "id": "NCT03036124-13",
     "item": "5",
     "side": "refuse",
-    "expr": "ask(\"Have you had an MI within 12 weeks prior to enrolment?\")",
-    "label": "MI within 12 weeks",
+    "expr": "(heart_attack_ever and ask(\"Was your heart attack within 12 weeks prior to enrolment?\")) or ask(\"Did you have unstable angina within 12 weeks prior to enrolment?\") or (stroke_ever and ask(\"Was your stroke within 12 weeks prior to enrolment?\")) or ask(\"Did you have a transient ischemic attack (TIA) within 12 weeks prior to enrolment?\")",
+    "label": "Recent cardiovascular or cerebrovascular events",
     "topic": "heart",
     "quotes": [
       {
-        "text": "MI",
+        "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
         "page": 33
       },
       {
-        "text": "within 12 weeks prior to enrolment",
+        "text": "transient ischemic attack (TIA) within 12 weeks prior to enrolment",
         "page": 33
       }
     ],
@@ -299,23 +299,7 @@
     "id": "NCT03036124-16",
     "item": "6",
     "side": "refuse",
-    "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) within 12 weeks prior to enrolment?\") or ask(\"Are you planned to undergo coronary revascularization (PCI or CABG) after randomisation?\")",
-    "label": "Recent or planned coronary procedure",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or planned to undergo any of these operations after randomisation",
-        "page": 33
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03036124-17",
-    "item": "6",
-    "side": "refuse",
-    "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) within 12 weeks prior to enrolment?\") or ask(\"Have you had valvular repair or replacement within 12 weeks prior to enrolment?\") or ask(\"Are you planned to undergo coronary revascularization (PCI or CABG) after randomisation?\") or ask(\"Are you planned to undergo valvular repair or replacement after randomisation?\")",
+    "expr": "ask(\"Have you had coronary revascularization (PCI or CABG) or valvular repair/replacement within 12 weeks prior to enrolment, or are you planned to undergo any of these operations after randomisation?\")",
     "label": "Recent or planned heart procedures",
     "topic": "heart",
     "quotes": [
@@ -328,7 +312,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036124-18",
+    "id": "NCT03036124-17",
     "item": "7",
     "side": "refuse",
     "expr": "ask(\"Have you had a cardiac resynchronization therapy (CRT) device implanted within 12 weeks prior to enrolment?\") or ask(\"Do you intend to have a CRT device implanted?\")",
@@ -344,27 +328,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-19",
+    "id": "NCT03036124-18",
     "item": "8",
     "side": "refuse",
-    "expr": "ask(\"Have you had a heart transplant or implantation of a ventricular assistance device (VAD) or similar device, or is implantation expected?\")",
+    "expr": "ask(\"Have you had a cardiac transplantation?\") or ask(\"Have you had a ventricular assistance device (VAD) or similar device implanted?\") or ask(\"Is implantation of a ventricular assistance device (VAD) or similar device expected after randomisation?\")",
     "label": "Heart transplant or assist device",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Previous cardiac transplantation or implantation of a ventricular assistance device (VAD) or similar device, or implantation expected after randomisation",
-        "page": 33
-      }
-    ],
-    "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03036124-20",
-    "item": "8",
-    "side": "refuse",
-    "expr": "ask(\"Have you previously had cardiac transplantation?\") or ask(\"Have you previously had implantation of a ventricular assistance device (VAD) or similar device?\") or ask(\"Is implantation of a ventricular assistance device (VAD) or similar device expected after randomisation?\")",
-    "label": "Cardiac transplant or assist device",
     "topic": "heart",
     "quotes": [
       {
@@ -376,7 +344,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036124-21",
+    "id": "NCT03036124-19",
     "item": "9",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to restrictive cardiomyopathy?\")",
@@ -392,7 +360,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-22",
+    "id": "NCT03036124-20",
     "item": "9",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to active myocarditis?\")",
@@ -412,7 +380,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-23",
+    "id": "NCT03036124-21",
     "item": "9",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to constrictive pericarditis?\")",
@@ -432,7 +400,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-24",
+    "id": "NCT03036124-22",
     "item": "9",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to hypertrophic (obstructive) cardiomyopathy?\")",
@@ -452,7 +420,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-25",
+    "id": "NCT03036124-23",
     "item": "9",
     "side": "refuse",
     "expr": "heart_failure and ask(\"Is your heart failure due to uncorrected primary valvular disease?\")",
@@ -472,7 +440,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-26",
+    "id": "NCT03036124-24",
     "item": "10",
     "side": "refuse",
     "expr": "ask(\"Do you have symptomatic bradycardia, or second- or third-degree heart block without a pacemaker?\")",
@@ -485,26 +453,10 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
-  },
-  {
-    "id": "NCT03036124-27",
-    "item": "10",
-    "side": "refuse",
-    "expr": "ask(\"Do you have symptomatic bradycardia?\") or (ask(\"Do you have second or third degree heart block?\") and not ask(\"Do you have a pacemaker?\"))",
-    "label": "Bradycardia or heart block without pacemaker",
-    "topic": "heart",
-    "quotes": [
-      {
-        "text": "Symptomatic bradycardia or second or third degree heart block without a pacemaker",
-        "page": 33
-      }
-    ],
-    "kind": "who",
     "settled_by": "third"
   },
   {
-    "id": "NCT03036124-28",
+    "id": "NCT03036124-25",
     "item": "11",
     "side": "refuse",
     "expr": "judge(\"Does the patient have any condition outside the cardiovascular and renal disease area (such as malignancy) with a life expectancy of less than 2 years?\")",
@@ -520,15 +472,19 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-29",
+    "id": "NCT03036124-26",
     "item": "12",
     "side": "refuse",
-    "expr": "ask(\"Do you have an active malignancy requiring treatment at Visit 1?\") and not ask(\"Is that malignancy successfully treated basal cell carcinoma or treated squamous cell carcinoma?\")",
+    "expr": "cancer_ever and ask(\"Is the cancer active and requiring treatment at Visit 1?\") and not ask(\"Is the active cancer a successfully treated basal cell carcinoma or treated squamous cell carcinoma?\")",
     "label": "Active cancer needing treatment",
     "topic": "cancer",
     "quotes": [
       {
-        "text": "Active malignancy requiring treatment at the time of visit 1(with the exception of successfully treated basal cell or treated squamous cell carcinoma)",
+        "text": "Active malignancy requiring treatment at the time of visit 1",
+        "page": 34
+      },
+      {
+        "text": "with the exception of successfully treated basal cell or treated squamous cell carcinoma",
         "page": 34
       }
     ],
@@ -536,7 +492,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036124-30",
+    "id": "NCT03036124-27",
     "item": "13",
     "side": "refuse",
     "expr": "ast_x_upper_limit > 3 or alt_x_upper_limit > 3 or (bilirubin_x_upper_limit > 2 and not ask(\"Is your high bilirubin an isolated increase due to known Gilbert's syndrome?\"))",
@@ -552,11 +508,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-31",
+    "id": "NCT03036124-28",
     "item": "14",
     "side": "refuse",
-    "expr": "vague(\"Known blood-borne disease in Appendix B category A or B\")",
-    "label": "Blood-borne disease",
+    "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known blood-borne disease?\")",
+    "label": "Known blood-borne infection",
     "topic": "infection",
     "quotes": [
       {
@@ -568,11 +524,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036124-32",
+    "id": "NCT03036124-29",
     "item": "15",
     "side": "refuse",
-    "expr": "egfr < 30 or ask(\"Do you have unstable or rapidly progressing kidney disease?\")",
-    "label": "Severe or worsening kidney disease",
+    "expr": "egfr < 30 or ask(\"At the time of randomisation, do you have unstable or rapidly progressing renal disease?\")",
+    "label": "Severe, unstable or progressing renal disease",
     "topic": "kidney",
     "quotes": [
       {
@@ -584,27 +540,11 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036124-33",
-    "item": "15",
-    "side": "refuse",
-    "expr": "egfr < 30 or ask(\"Do you have unstable or rapidly progressing renal disease at the time of randomisation?\")",
-    "label": "Severe or unstable renal disease",
-    "topic": "kidney",
-    "quotes": [
-      {
-        "text": "Severe (eGFR <30 mL/min/1.73 m2 by CKD-EPI), unstable or rapidly progressing renal disease at the time of randomisation",
-        "page": 34
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036124-34",
+    "id": "NCT03036124-30",
     "item": "16",
     "side": "refuse",
-    "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not promise(\"Use a medically accepted method of contraception considered reliable by the investigator from signing informed consent throughout the study and for 4 weeks thereafter\")",
-    "label": "Unwilling to use birth control",
+    "expr": "not male and not past_menopause and not ask(\"Are you chemically or surgically sterilised?\") and not promise(\"Use a medically accepted method of contraception considered reliable in the judgment of the investigator from signing informed consent throughout the study and for 4 weeks thereafter\")",
+    "label": "Unwilling to use reliable contraception",
     "topic": "pregnancy",
     "quotes": [
       {
@@ -616,7 +556,7 @@
     "settled_by": "third"
   },
   {
-    "id": "NCT03036124-35",
+    "id": "NCT03036124-31",
     "item": "16",
     "side": "refuse",
     "expr": "pregnant",
@@ -632,7 +572,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-36",
+    "id": "NCT03036124-32",
     "item": "16",
     "side": "refuse",
     "expr": "breastfeeding",
@@ -648,7 +588,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-37",
+    "id": "NCT03036124-33",
     "item": "17",
     "side": "refuse",
     "expr": "ask(\"Are you involved in the planning or conduct of this study (including AstraZeneca or study site personnel)?\")",
@@ -664,7 +604,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-38",
+    "id": "NCT03036124-34",
     "item": "18",
     "side": "refuse",
     "expr": "ask(\"Have you previously been randomised in this study?\")",
@@ -680,7 +620,7 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-39",
+    "id": "NCT03036124-35",
     "item": "19",
     "side": "refuse",
     "expr": "ask(\"Have you participated in another clinical study with an investigational product during the last month?\")",
@@ -696,27 +636,11 @@
     "settled_by": "both"
   },
   {
-    "id": "NCT03036124-40",
+    "id": "NCT03036124-36",
     "item": "20",
     "side": "refuse",
-    "expr": "judge(\"In the investigator's opinion, the patient is unable to understand and/or comply with study medications, procedures and/or follow-up\")",
-    "label": "Investigator thinks cannot comply",
-    "topic": "opinion",
-    "quotes": [
-      {
-        "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with study medications, procedures and/or follow-up",
-        "page": 34
-      }
-    ],
-    "kind": "who",
-    "settled_by": "third"
-  },
-  {
-    "id": "NCT03036124-41",
-    "item": "20",
-    "side": "refuse",
-    "expr": "judge(\"In the investigator's opinion, is the patient unable to understand or comply with study medications, procedures, or follow-up (other than inability to complete ePRO assessments), or do they have any condition that may render them unable to complete the study?\")",
-    "label": "Unable to follow or finish study",
+    "expr": "judge(\"In the investigator's opinion, is the patient unable to understand and/or comply with study medications, procedures and/or follow-up, or does the patient have any condition that may render them unable to complete the study, excluding cases where inability to complete electronic patient reported outcome (ePRO) assessments is the sole basis?\")",
+    "label": "Unable to comply or finish",
     "topic": "opinion",
     "quotes": [
       {
@@ -729,6 +653,6 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "third"
   }
 ]

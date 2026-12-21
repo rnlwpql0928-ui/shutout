@@ -1,1 +1,24 @@
-{"why":"Diabetic maculopathy is an exclusion and should be asked about directly, without requiring the broader eye-disease fact.","rule":{"item":"12","side":"refuse","expr":"ask(\"Do you have diabetic maculopathy?\")","label":"Diabetic maculopathy","topic":"other_illness","quotes":[{"text":"diabetic maculopathy","page":37}]}}
+```json
+{
+  "why": "The exclusion criteria constitute a single numbered item with alternative conditions, which must be combined into one rule using 'or'.",
+  "rules": [
+    {
+      "item": "15",
+      "side": "refuse",
+      "expr": "ask(\"Do you have a known clinically significant stomach emptying problem, such as severe gastroparesis or gastric outlet obstruction?\") or ask(\"Have you had, or do you plan to have, gastric bypass or restrictive bariatric surgery?\") or ask(\"Do you take drugs long-term that directly affect stomach or bowel movement?\")",
+      "label": "Stomach emptying or surgery",
+      "topic": "gut",
+      "quotes": [
+        {
+          "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction)",
+          "page": 37
+        },
+        {
+          "text": "have undergone or plan to have during the course of the study:  a gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap-Band®), or chronically take drugs that directly affect GI motility",
+          "page": 37
+        }
+      ]
+    }
+  ]
+}
+```

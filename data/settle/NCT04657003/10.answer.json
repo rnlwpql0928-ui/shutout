@@ -1,28 +1,20 @@
+```json
 {
-  "why": "Refusal applies to any of the three listed histories, not proliferative retinopathy alone or only when the general diabetic-eye-disease fact is true.",
-  "rule": {
-    "item": "10",
-    "side": "refuse",
-    "expr": "ask(\"Have you ever had proliferative diabetic retinopathy, diabetic macular edema, or nonproliferative diabetic retinopathy that requires acute treatment?\")",
-    "label": "Serious diabetic eye disease",
-    "topic": "diabetes",
-    "quotes": [
-      {
-        "text": "Have history of:",
-        "page": 36
-      },
-      {
-        "text": "proliferative diabetic retinopathy OR",
-        "page": 36
-      },
-      {
-        "text": "diabetic macular edema OR",
-        "page": 36
-      },
-      {
-        "text": "nonproliferative diabetic retinopathy that requires acute treatment.",
-        "page": 36
-      }
-    ]
-  }
+  "why": "The entry rule narrows the known fact heart_attack_ever to the past 3 months, so the fact is qualified with ask().",
+  "rules": [
+    {
+      "item": "25",
+      "side": "refuse",
+      "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
+      "label": "Recent heart attack",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction,",
+          "page": 38
+        }
+      ]
+    }
+  ]
 }
+```

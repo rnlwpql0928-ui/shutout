@@ -107,56 +107,42 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 36: "Have history of:"
-p. 36: "proliferative diabetic retinopathy OR"
-p. 36: "diabetic macular edema OR"
-p. 36: "nonproliferative diabetic retinopathy that requires acute treatment."
-p. 36: "proliferative diabetic retinopathy"
+p. 38: "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction,"
+p. 38: "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction"
 
 READING 1
-{
-  "item": "10",
+1. {
+  "item": "25",
   "side": "refuse",
-  "expr": "diabetic_eye_disease and ask(\"Have you ever had proliferative diabetic retinopathy, diabetic macular edema, or nonproliferative diabetic retinopathy that requires acute treatment?\")",
-  "label": "Serious diabetic eye disease",
-  "topic": "diabetes",
+  "expr": "heart_attack_ever and ask(\"Was your heart attack within the last 3 months?\")",
+  "label": "Recent heart attack",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "Have history of:",
-      "page": 36
-    },
-    {
-      "text": "proliferative diabetic retinopathy OR",
-      "page": 36
-    },
-    {
-      "text": "diabetic macular edema OR",
-      "page": 36
-    },
-    {
-      "text": "nonproliferative diabetic retinopathy that requires acute treatment.",
-      "page": 36
+      "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction,",
+      "page": 38
     }
   ]
 }
 
 READING 2
-{
-  "item": "10a",
+1. {
+  "item": "25a",
   "side": "refuse",
-  "expr": "ask(\"Have you ever had proliferative diabetic retinopathy?\")",
-  "label": "Proliferative diabetic retinopathy",
-  "topic": "other_illness",
+  "expr": "ask(\"Have you had an acute myocardial infarction within 3 months prior to randomization?\")",
+  "label": "Recent heart attack",
+  "topic": "heart",
   "quotes": [
     {
-      "text": "proliferative diabetic retinopathy",
-      "page": 36
+      "text": "Have any of the following cardiovascular conditions within 3 months prior to randomization: acute myocardial infarction",
+      "page": 38
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

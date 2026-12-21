@@ -1,1 +1,52 @@
-{"why":"Prior myocardial infarction is an admission rule and maps directly to a history of heart attack.","rule":{"item":"4a","side":"admit","expr":"heart_attack_ever","label":"Prior heart attack","topic":"heart","quotes":[{"text":"a.priormyocardialinfarction","page":26}]}}
+THE WORDS doesn't include "6.4".
+Wait, why did Reading 1 have "6.4-1"?
+Because Reading 1 read the original document where Section 6.4 was present, or Reading 1 put "6.4-1" because it's section 6.4, item 1!
+Wait, but what if the item is "1"?
+Wait, if rule 1 has item "1", and rule 2 has item "1", or "6.4-1", which item is right?
+Wait! Let's check: why does Reading 1 have "6.4-1"?
+Wait, if two readers have:
+Reading 1: "item": "6.4-1"
+Reading 2: "item": "1"
+Let's check whether "1" or "6.4-1" is better, OR if one of the readers IS the gold standard / one reader made mistakes.
+
+Wait, let's look at the differences between Reading 1 and Reading 2!
+Difference 1 (Rule 1):
+Reading 1:
+```json
+{
+  "item": "1",
+  "side": "refuse",
+  "expr": "ask(\"Were you hospitalised for unstable angina pectoris within the past 60 days?\")",
+  "label": "Recent unstable angina stay",
+  "topic": "heart",
+  "quotes": [
+    {
+      "text": "hospitalisationforunstableanginapectoris",
+      "page": 26
+    },
+    {
+      "text": "withinthepast60dayspriortothedayofscreening",
+      "page": 26
+    }
+  ]
+}
+```
+Reading 2:
+```json
+{
+  "item": "1",
+  "side": "refuse",
+  "expr": "angina and ask(\"Were you hospitalised for unstable angina pectoris within the past 60 days?\")",
+  "label": "Recent hospital stay for angina",
+  "topic": "heart",
+  ...
+}
+```
+Here, Reading 2 added `angina and`.
+Why did Reading 2 add `angina and`?
+Because Reading 2 tried to use a FACT (`angina`) from the FACTS list!
+Many LLMs or human annotators make the mistake: "Oh, there's a fact called `angina`, I must use it!"
+And the prompt specifically includes check 2 and 3:
+"2. Is anyone sent home by the logic who is not sent home by the words? That is the worse mistake. If the words are narrower than a fact, add ask.
+3. Is anyone let in who is not let in by the words?"
+In this case, adding `angina and` lets in people who were hospitalized for unstable angina pectoris within 60 days

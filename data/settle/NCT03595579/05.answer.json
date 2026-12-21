@@ -1,1 +1,27 @@
-{"why":"The criterion is real, and Reading 1 correctly refuses a MADRS Item 10 score of at least 5 at either visit.","rule":{"item":"8c","side":"refuse","expr":"ask(\"Is your MADRS Item 10 score 5 or higher at Visit 1 or Visit 2?\")","label":"High suicide score on test","topic":"mind","quotes":[{"text":"Risk of suicide is determined by meeting any of the following criteria:","page":22},{"text":"c) MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.","page":23}]}}
+`... wait! Look at the quotes in THE WORDS:
+Line 1: "13. Having received any prohibited medications, supplements or herbal products"
+Line 2: "including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs."
+Line 3: "Lithium must be tapered and followed by a 1-week washout."
+Line 4: "Having received any prohibited medications, supplements or herbal products, including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent"
+Line 5: "within 1 week or 5 half-lives of the medication, whichever is longer, prior to Visit 2"
+
+Look at lines 4 and 5! Why are lines 4 and 5 there?
+Because Reader 2 misquoted or quoted a simplified version, or chopped it up!
+Wait, in the actual protocol (page 23), what was the text?
+Line 1, 2, 3 together form the complete criterion 13:
+"13. Having received any prohibited medications, supplements or herbal products including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half- lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs. Lithium must be tapered and followed by a 1-week washout."
+
+Reader 2 clearly missed:
+1. "however, 4 weeks is required for T3, 2 weeks is required for MAOIs."
+2. "Lithium must be tapered and followed by a 1-week washout."
+And Reader 2 missed `on_antidepressant` (since ADT is antidepressant).
+
+Wait! But let's check:
+Is Reader 1 completely correct, or is `takes("lithium")` a problem? Or is `on_antidepressant` a problem?
+Wait, let's examine whether `takes("lithium")` should be in the expression.
+Wait! If someone takes lithium, what does the text say?
+"Lithium must be tapered and followed by a 1-week washout."
+Wait, if lithium MUST be tapered and followed by a 1-week washout, what if someone is taking lithium right now?
+Can they enter the trial without tapering and washout?
+No!
+Wait, what

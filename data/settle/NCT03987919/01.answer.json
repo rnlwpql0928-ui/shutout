@@ -1,1 +1,24 @@
-{"why":"The words require stable diabetes treatment with metformin in both periods, not merely an unchanged metformin dose.","rule":{"item":"5","side":"admit","expr":"ask(\"Have you been on stable diabetes treatment with metformin at a dose of at least 1500 mg/day during the 3 months prior to Visit 1?\") and promise(\"I will remain on stable diabetes treatment with metformin at a dose of at least 1500 mg/day between Visits 1 and 3.\")","label":"Stable metformin treatment and dose","topic":"diabetes","quotes":[{"text":"Havebeenonstablediabetestreatmentwithmetformin≥1500mg/dayduringthe3monthspriortoVisit1andbetweenVisits1and3","page":33}]}}
+```json
+{
+  "why": "Because the words specify a dose and stability for metformin, the logic must use the known fact on_metformin and add an ask for the past stability and a promise for the period between Visits 1 and 3.",
+  "rules": [
+    {
+      "item": "5",
+      "side": "admit",
+      "expr": "on_metformin and ask(\"Have you been on stable diabetes treatment with metformin of at least 1500 mg/day for the past 3 months?\") and promise(\"Stay on stable metformin of at least 1500 mg/day between Visits 1 and 3\")",
+      "label": "On steady metformin 1500 mg/day",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Havebeenonstablediabetestreatmentwithmetformin≥1500mg/dayduringthe",
+          "page": 33
+        },
+        {
+          "text": "3monthspriortoVisit1andbetweenVisits1and3",
+          "page": 33
+        }
+      ]
+    }
+  ]
+}
+```

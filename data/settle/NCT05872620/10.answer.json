@@ -1,1 +1,28 @@
-{"why":"Reading 2 adds an unnecessary drug gate and drops the country qualifier, while neither reading preserves the specified cystatin-C central-laboratory measurement.","rule":{"item":"17","side":"refuse","expr":"ask(\"Was your eGFR below 15 mL/min/1.73 m2 at Visit 1, calculated by the CKD-EPI cystatin-C equation and determined by the central laboratory?\") or ask(\"Is your eGFR at a level that contraindicates your concurrent oral antihyperglycemic medication according to its label in your country?\")","label":"eGFR exclusion","topic":"kidney","quotes":[{"text":"Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease-Epidemiology cystatin-C equation, as determined by central laboratory at Visit 1 or a level of eGFR that would contraindicate the use of the participant’s concurrent oral AHM per the label in the respective country.","page":48}]}}
+```json
+{
+  "why": "Reading 2 quotes the full text across lines and tracks its wording precisely.",
+  "rules": [
+    {
+      "item": "32",
+      "side": "refuse",
+      "expr": "judge(\"In the investigator's opinion, does the person have any other condition, unwillingness, or inability that might jeopardize their safety or compliance with the protocol?\")",
+      "label": "Doctor sees safety or compliance risk",
+      "topic": "opinion",
+      "quotes": [
+        {
+          "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion",
+          "page": 50
+        },
+        {
+          "text": "2A8C4A80  F7827 8= C74 8=E4BC860C>ARB >?8=8>=  <867C 94>?0A38I4 C74 ?0AC828?0=CRB B054CH  5>A",
+          "page": 50
+        },
+        {
+          "text": "example, hypersensitivity or contraindication) or compliance with the protocol (for example, recreational drug use or alcohol abuse).",
+          "page": 50
+        }
+      ]
+    }
+  ]
+}
+```

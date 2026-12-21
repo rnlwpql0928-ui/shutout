@@ -1,1 +1,20 @@
-{"why":"A history of ketoacidosis is an exclusion, and no listed fact captures it, so an ask is required.","rule":{"item":"6","side":"refuse","expr":"ask(\"Have you ever had ketoacidosis?\")","label":"Ever had ketoacidosis","topic":"diabetes","quotes":[{"text":"history of ketoacidosis","page":35}]}}
+```json
+{
+  "why": "One numbered item with alternative conditions is represented as a single rule rather than split into multiple rules.",
+  "rules": [
+    {
+      "item": "6",
+      "side": "refuse",
+      "expr": "ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
+      "label": "History of ketoacidosis or hyperosmolar coma",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "history of ketoacidosis, or hyperosmolar state/coma",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

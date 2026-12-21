@@ -1,1 +1,24 @@
-{"why":"The words exclude a CHF hospitalization in the stated window and do not require a separate heart-failure-diagnosis condition.","rule":{"item":"25d","side":"refuse","expr":"ask(\"Were you hospitalized for congestive heart failure within 3 months prior to randomization?\")","label":"Recent heart failure admission","topic":"heart","quotes":[{"text":"hospitalization due to congestive heart failure (CHF)","page":38},{"text":"within 3 months prior to randomization","page":38}]}}
+```json
+{
+  "why": "Alternatives within a single numbered exclusion criterion must be combined into one rule with or, while preserving all stated exceptions.",
+  "rules": [
+    {
+      "item": "36",
+      "side": "refuse",
+      "expr": "((on_steroid_pills and ask(\"Have you taken your oral steroids for more than 14 days?\")) or ask(\"Are you receiving or have you received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intraarticular, or inhaled preparations)?\")) or (((rheumatoid_arthritis and ask(\"Is your rheumatoid arthritis active and significant?\")) or ask(\"Do you have evidence of a significant, active autoimmune abnormality (for example, lupus)?\")) and (ask(\"Has it required treatment with systemic glucocorticoids (excluding topical, intraocular, intranasal, intraarticular, or inhaled preparations) within the last 3 months?\") or judge(\"In the opinion of the investigator, is it likely to require concurrent treatment with systemic glucocorticoids during the study?\")))",
+      "label": "Systemic steroids or active autoimmune disease",
+      "topic": "other_drugs",
+      "quotes": [
+        {
+          "text": "Are receiving or have received within 3 months prior to screening chronic (>2 weeks or >14 days) systemic glucocorticoid therapy (excluding topical, intraocular, intranasal, intraarticular, or inhaled preparations)",
+          "page": 39
+        },
+        {
+          "text": "or have evidence of a significant, active autoimmune abnormality (for example, lupus or rheumatoid arthritis) that has required (within the last 3 months) or is likely to require, in the opinion of the investigator, concurrent treatment with systemic glucocorticoids (excluding topical, intraocular, intranasal, intraarticular, or inhaled preparations) during the course of the study",
+          "page": 39
+        }
+      ]
+    }
+  ]
+}
+```

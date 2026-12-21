@@ -1,1 +1,24 @@
-{"open":"The fragment \"or T2DM\" lacks the surrounding criterion needed to establish an entry rule, its direction, or its logic."}
+```json
+{
+  "why": "Unstable angina within 3 months prior to Visit 2 is narrower than the fact angina, so ask is added to narrow the fact.",
+  "rules": [
+    {
+      "item": "21",
+      "side": "refuse",
+      "expr": "angina and ask(\"Have you had unstable angina within 3 months prior to Visit 2?\")",
+      "label": "Recent unstable angina",
+      "topic": "heart",
+      "quotes": [
+        {
+          "text": "Have any of the following cardiovascular conditions within 3 months prior to Visit 2:",
+          "page": 35
+        },
+        {
+          "text": "unstable angina, or",
+          "page": 35
+        }
+      ]
+    }
+  ]
+}
+```

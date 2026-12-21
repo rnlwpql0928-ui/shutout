@@ -107,40 +107,77 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 45: "Subjects who have had any exposure to adalimumab"
+p. 47: "History of gastrointestinal perforation (other than appendicitis or penetrating injury)"
+p. 47: "History of"
+p. 47: "diverticulitis"
+p. 47: "significantly increased risk for GI perforation per investigator judgment."
+p. 47: "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis or significantly increased risk for GI perforation per investigator judgment."
 
 READING 1
-{
-  "item": "2",
+1. {
+  "item": "14",
   "side": "refuse",
-  "expr": "ask(\"Have you ever been exposed to adalimumab?\")",
-  "label": "Ever had adalimumab",
-  "topic": "other_drugs",
+  "expr": "ask(\"Have you ever had a hole in the bowel other than from appendicitis or injury?\") or ask(\"Have you ever had diverticulitis?\") or judge(\"Does the Investigator judge you at significantly increased risk for GI perforation?\")",
+  "label": "Bowel perforation or risk",
+  "topic": "gut",
   "quotes": [
     {
-      "text": "Subjects who have had any exposure to adalimumab",
-      "page": 45
+      "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury), diverticulitis or significantly increased risk for GI perforation per investigator judgment.",
+      "page": 47
     }
   ]
 }
 
 READING 2
-{
-  "item": "2a",
+1. {
+  "item": "14a",
   "side": "refuse",
-  "expr": "takes(\"adalimumab\") or ask(\"Have you ever had any exposure to adalimumab?\")",
-  "label": "Ever took adalimumab",
-  "topic": "other_drugs",
+  "expr": "ask(\"Have you ever had a gastrointestinal perforation (other than from appendicitis or penetrating injury)?\")",
+  "label": "Past stomach or bowel perforation",
+  "topic": "gut",
   "quotes": [
     {
-      "text": "Subjects who have had any exposure to adalimumab",
-      "page": 45
+      "text": "History of gastrointestinal perforation (other than appendicitis or penetrating injury)",
+      "page": 47
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "14b",
+  "side": "refuse",
+  "expr": "ask(\"Have you ever had diverticulitis?\")",
+  "label": "History of diverticulitis",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "History of",
+      "page": 47
+    },
+    {
+      "text": "diverticulitis",
+      "page": 47
+    }
+  ]
+}
+
+3. {
+  "item": "14c",
+  "side": "refuse",
+  "expr": "judge(\"Significantly increased risk for GI perforation per investigator judgment\")",
+  "label": "High risk of bowel perforation",
+  "topic": "gut",
+  "quotes": [
+    {
+      "text": "significantly increased risk for GI perforation per investigator judgment.",
+      "page": 47
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

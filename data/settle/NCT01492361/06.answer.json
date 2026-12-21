@@ -1,1 +1,18 @@
-{"why":"The exclusion requires both biliary obstruction and bilirubin >2 x ULN; bilirubin alone would wrongly refuse people without obstruction.","rule":{"item":"3d","side":"refuse","expr":"bilirubin_x_upper_limit > 2 and ask(\"Do you have biliary obstruction?\")","label":"Biliary obstruction with high bilirubin","topic":"liver","quotes":[{"text":"Active severe liver disease (evaluated at Visit 1):","page":41},{"text":"biliary obstruction with hyperbilirubinemia (total bilirubin >2 x ULN).","page":41}]}}
+{
+  "why": "Reading 2 is correct because the three known disorders are alternatives within one numbered exclusion, not three separate rules.",
+  "rules": [
+    {
+      "item": "7",
+      "side": "refuse",
+      "expr": "ask(\"Have you been diagnosed with familial lipoprotein lipase deficiency (Fredrickson Type I)?\") or ask(\"Have you been diagnosed with apolipoprotein C-II deficiency?\") or ask(\"Have you been diagnosed with familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
+      "label": "Rare inherited lipid disorders",
+      "topic": "other_illness",
+      "quotes": [
+        {
+          "text": "Known familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C-II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III)].",
+          "page": 42
+        }
+      ]
+    }
+  ]
+}

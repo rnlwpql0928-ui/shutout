@@ -1,1 +1,20 @@
-{"why":"Reading 1 correctly captures the recent-stroke exclusion, while Reading 2 captures the separate transient ischaemic attack exclusion.","rule":{"item":"20","side":"refuse","expr":"stroke_ever and ask(\"Was your stroke within the past 60 days prior to screening?\")","label":"Stroke within past 60 days","topic":"stroke","quotes":[{"text":"myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening","page":26}]}}
+```json
+{
+  "why": "The entry rule lists four alternative cardiovascular conditions within the past 60 days as exclusion criteria, which under Check 6 must be represented as a single refuse rule joined by 'or'.",
+  "rules": [
+    {
+      "item": "20",
+      "side": "refuse",
+      "expr": "(heart_attack_ever and ask(\"Was your myocardial infarction within the past 60 days prior to screening?\")) or (stroke_ever and ask(\"Was your stroke within the past 60 days prior to screening?\")) or ask(\"Were you hospitalized for unstable angina within the past 60 days prior to screening?\") or ask(\"Did you have a transient ischaemic attack within the past 60 days prior to screening?\")",
+      "label": "Recent acute cardiovascular event",
+      "topic": "stroke",
+      "quotes": [
+        {
+          "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+          "page": 26
+        }
+      ]
+    }
+  ]
+}
+```

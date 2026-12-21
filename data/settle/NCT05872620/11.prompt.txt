@@ -107,45 +107,62 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 48: "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:"
-p. 48: "Unstable angina, or"
+p. 50: "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1,"
+p. 50: "or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes or acute, temporary use of"
+p. 50: "8=BD;8=  K   30HB   5>A 4G0<?;4  5>A 02DC4 8;;=4BB  7>B?8C0;8I0C8>=  4;42C8E4 BDA64AH."
+p. 50: "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1, or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes"
 
 READING 1
-{
-  "item": "20d",
+1. {
+  "item": "36a",
   "side": "refuse",
-  "expr": "angina and ask(\"Have you had unstable angina within the past 90 days?\")",
-  "label": "Unstable angina in past 90 days",
-  "topic": "heart",
+  "expr": "ask(\"Have you taken any prohibited glucose-lowering medications within the past 90 days?\")",
+  "label": "Recent prohibited diabetes medicines",
+  "topic": "diabetes",
   "quotes": [
     {
-      "text": "Have any of the following cardiovascular conditions within 90 days prior to Visit 1:",
-      "page": 48
+      "text": "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1,",
+      "page": 50
+    }
+  ]
+}
+
+2. {
+  "item": "36b",
+  "side": "refuse",
+  "expr": "(on_insulin or ask(\"Have you used insulin therapy within the past 90 days?\")) and not ask(\"Was your insulin use only for gestational diabetes or acute, temporary use such as for acute illness, hospitalization, or elective surgery?\")",
+  "label": "Insulin use in past 90 days",
+  "topic": "diabetes",
+  "quotes": [
+    {
+      "text": "or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes or acute, temporary use of",
+      "page": 50
     },
     {
-      "text": "Unstable angina, or",
-      "page": 48
+      "text": "8=BD;8=  K   30HB   5>A 4G0<?;4  5>A 02DC4 8;;=4BB  7>B?8C0;8I0C8>=  4;42C8E4 BDA64AH.",
+      "page": 50
     }
   ]
 }
 
 READING 2
-{
-  "item": "20",
+1. {
+  "item": "36",
   "side": "refuse",
-  "expr": "ask(\"Have you had unstable angina in the 90 days before Visit 1?\")",
-  "label": "Recent unstable angina",
-  "topic": "heart",
+  "expr": "ask(\"Have you taken any prohibited glucose-lowering medicine within 90 days of Visit 1, or had insulin therapy within 90 days before Visit 1, other than for gestational diabetes?\")",
+  "label": "Recent prohibited diabetes drugs",
+  "topic": "other_drugs",
   "quotes": [
     {
-      "text": "Unstable angina, or",
-      "page": 48
+      "text": "Have taken any prohibited glucose-lowering medications (see Section 10.8.1.1) within 90 days of Visit 1, or have a history of insulin therapy within 90 days prior to Visit 1, except for the use of insulin for treatment of gestational diabetes",
+      "page": 50
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.

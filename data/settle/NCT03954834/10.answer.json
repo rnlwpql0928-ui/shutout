@@ -1,1 +1,20 @@
-{"why":"The exclusion is real, but Reading 1 is too broad because it applies only to breastfeeding females of childbearing potential.","rule":{"item":"5","side":"refuse","expr":"breastfeeding and ask(\"Are you a female of childbearing potential who is not surgically sterilized and is between menarche and 1-year postmenopausal?\")","label":"Breastfeeding with childbearing potential","topic":"pregnancy","quotes":[{"text":"Femalepatientsofchildbearingpotential(notsurgicallysterilizedand\nbetweenmenarcheand1-yearpostmenopausal)must","page":32},{"text":"notbebreastfeeding","page":32}]}}
+```json
+{
+  "why": "The protocol excludes use of any oral antidiabetic medication in the 3 months before Visit 1, which is not captured by current-use facts and requires an ask question preserving the full 3-month pre-visit time window.",
+  "rules": [
+    {
+      "item": "26",
+      "side": "refuse",
+      "expr": "ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+      "label": "Recent oral diabetes medicine",
+      "topic": "diabetes",
+      "quotes": [
+        {
+          "text": "Use of any OAM during the 3 months preceding to Visit 1",
+          "page": 34
+        }
+      ]
+    }
+  ]
+}
+```

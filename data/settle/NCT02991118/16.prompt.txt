@@ -107,28 +107,119 @@ Check in this order
 3. Is anyone let in who is not let in by the words?
 4. Are exceptions, time windows, "and" and "or" as in the words?
 5. Every number stands in the words. No unit is converted.
+6. One numbered item whose parts are alternatives (or, either, at least one of, a/b/c) is one rule with `or` inside it. Never make one alternative its own admit rule, and never turn an alternative of an admit item into a refuse rule.
 
 THE WORDS (with page numbers)
-p. 38: "Patients with implantable pacemakers or automatic implantable cardioverter defibrillators may be considered if deemed by the Investigator to be stable for the previous 3 months."
+p. 39: "Blood donation, blood transfusion for any reason, participation in a clinical study with multiple blood draws, major trauma, or surgery with or without blood loss within 30 days prior to randomization"
+p. 39: "Blood donation"
+p. 39: "within 30 days prior to randomization"
+p. 39: "blood transfusion for any reason"
+p. 39: "participation in a clinical study with multiple blood draws"
+p. 39: "major trauma"
+p. 39: "surgery with or without blood loss within 30 days prior to randomization"
 
 READING 1
-the other reader found no such rule
-
-READING 2
-{
-  "item": "4",
+1. {
+  "item": "14a",
   "side": "refuse",
-  "expr": "ask(\"Do you have an implantable pacemaker or automatic implantable cardioverter defibrillator?\") and not judge(\"pacemaker or automatic implantable cardioverter defibrillator stable for the previous 3 months\")",
-  "label": "Unstable pacemaker or defibrillator",
-  "topic": "heart",
+  "expr": "ask(\"Did you donate blood within 30 days prior to randomization?\")",
+  "label": "Recent blood donation",
+  "topic": "other_illness",
   "quotes": [
     {
-      "text": "Patients with implantable pacemakers or automatic implantable cardioverter defibrillators may be considered if deemed by the Investigator to be stable for the previous 3 months.",
-      "page": 38
+      "text": "Blood donation",
+      "page": 39
+    },
+    {
+      "text": "within 30 days prior to randomization",
+      "page": 39
     }
   ]
 }
 
-Answer with JSON only. Give the right rule, which may be one of the two or a better one:
-{"why": "one short sentence", "rule": {"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}}
-If the two readers read different rules that are both in the words, or one reader found a rule the other missed and it is real, give the right rule for READING 1's words. If the words are not an entry rule at all, or cannot be settled, answer {"open": "why in one short sentence"}.
+2. {
+  "item": "14b",
+  "side": "refuse",
+  "expr": "ask(\"Did you have a blood transfusion for any reason within 30 days prior to randomization?\")",
+  "label": "Recent blood transfusion",
+  "topic": "blood",
+  "quotes": [
+    {
+      "text": "blood transfusion for any reason",
+      "page": 39
+    },
+    {
+      "text": "within 30 days prior to randomization",
+      "page": 39
+    }
+  ]
+}
+
+3. {
+  "item": "14c",
+  "side": "refuse",
+  "expr": "ask(\"Did you participate in a clinical study with multiple blood draws within 30 days prior to randomization?\")",
+  "label": "Recent study with blood draws",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "participation in a clinical study with multiple blood draws",
+      "page": 39
+    },
+    {
+      "text": "within 30 days prior to randomization",
+      "page": 39
+    }
+  ]
+}
+
+4. {
+  "item": "14d",
+  "side": "refuse",
+  "expr": "ask(\"Did you have major trauma within 30 days prior to randomization?\")",
+  "label": "Recent major trauma",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "major trauma",
+      "page": 39
+    },
+    {
+      "text": "within 30 days prior to randomization",
+      "page": 39
+    }
+  ]
+}
+
+5. {
+  "item": "14e",
+  "side": "refuse",
+  "expr": "ask(\"Did you have surgery with or without blood loss within 30 days prior to randomization?\")",
+  "label": "Recent surgery",
+  "topic": "other_illness",
+  "quotes": [
+    {
+      "text": "surgery with or without blood loss within 30 days prior to randomization",
+      "page": 39
+    }
+  ]
+}
+
+READING 2
+1. {
+  "item": "14",
+  "side": "refuse",
+  "expr": "ask(\"Have you had a blood donation, blood transfusion, clinical study with multiple blood draws, major trauma, or surgery within the last 30 days?\")",
+  "label": "Recent blood loss, trauma, or surgery",
+  "topic": "blood",
+  "quotes": [
+    {
+      "text": "Blood donation, blood transfusion for any reason, participation in a clinical study with multiple blood draws, major trauma, or surgery with or without blood loss within 30 days prior to randomization",
+      "page": 39
+    }
+  ]
+}
+
+Answer with JSON only. Give the complete list of rules these words make:
+{"why": "one short sentence", "rules": [{"item": "...", "side": "...", "expr": "...", "label": "at most six plain words", "topic": "...", "quotes": [{"text": "exact words", "page": 51}]}]}
+An empty list, {"why": "...", "rules": []}, means the words make no entry rule. If the words cannot be settled, answer {"open": "why in one short sentence"}.
