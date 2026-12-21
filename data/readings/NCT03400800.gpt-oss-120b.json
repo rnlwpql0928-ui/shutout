@@ -1,0 +1,427 @@
+{
+ "nct": "NCT03400800",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "5052c51983955c89ef706d5b55f0e86047624859010140cbfafa28076f60b0ec",
+ "tokens": {
+  "completion_tokens": 8128,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 4500,
+  "prompt_tokens_details": null,
+  "total_tokens": 12628
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age at least 18",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Male or female subjects ≥18 years of age.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "(ask(\"Do you have a history of ASCVD (CHD, CVD, or PAD)?\") or (diabetes and not likely_type1_diabetes) or ask(\"Do you have familial hypercholesterolemia?\"))",
+   "label": "ASCVD or risk equivalent",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "History of ASCVD (CHD, CVD or PAD; see APPENDIX A) or ASCVD-risk equivalents (type 2 diabetes, familial hypercholesterolemia, and including subjects whose 10-year risk of a CV event assessed by Framingham Risk Score or equivalent has a target LDL-C of <100 mg/dL).",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ask(\"Is your LDL-C at screening ≥1.8 mmol/L (or ≥2.6 mmol/L if you have ASCVD‑risk equivalent)?\")",
+   "label": "LDL‑C high enough",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Serum LDL-C ≥1.8 mmol/L (≥70 mg/dL) for ASCVD subjects or ≥2.6 mmol/L (≥100 mg/dL) for ASCVD‑risk equivalent subjects at screening.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "triglycerides < 400",
+   "label": "Triglycerides low",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Fasting triglyceride <4.52 mmol/L (<400 mg/dL) at screening.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "egfr > 30",
+   "label": "Kidney function ok",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Calculated glomerular filtration rate >30 mL/min by estimated glomerular filtration rate (eGFR) using standardized clinical methodology.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "on_statin and ask(\"Are you on a maximally tolerated dose of a statin without intolerable adverse events?\")",
+   "label": "Statin max dose",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects on statins should be receiving a maximally tolerated dose. Maximum tolerated dose is defined as the maximum dose of statin that can be taken on a regular basis without intolerable adverse events.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "not on_statin and ask(\"Do you have documented intolerance to all doses of at least two different statins?\")",
+   "label": "Statin intolerance",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects not receiving statin must have documented evidence of intolerance to all doses of at least two different statins (see APPENDIX B).",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "ask(\"Have you been on a stable dose of lipid‑lowering therapy (e.g., statin, ezetimibe) for ≥30 days with no planned changes?\")",
+   "label": "Stable lipid meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects on lipid‑lower therapies (such as a statin and/or ezetimibe) should be on a stable dose for ≥30 days before screening with no planned medication or dose change during study participation.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "admit",
+   "expr": "promise(\"Give informed consent and comply with all required study procedures\")",
+   "label": "Willing consent",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Subjects must be willing and able to give informed consent before initiation of any study‑related procedures and willing to comply with all required study procedures.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "vague(\"Uncontrolled serious disease\")",
+   "label": "Uncontrolled disease",
+   "topic": "undefined",
+   "quotes": [
+    {
+     "text": "Any uncontrolled or serious disease, or any medical or surgical condition, that may either interfere with participation in the clinical study, and/or put the subject at significant risk (according to investigator’s [or delegate] judgment) if he/she participates in the clinical study.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "vague(\"Disease interfering with interpretation\")",
+   "label": "Interpretation disease",
+   "topic": "undefined",
+   "quotes": [
+    {
+     "text": "An underlying known disease, or surgical, physical, or medical condition that, in the opinion of the investigator (or delegate) might interfere with interpretation of the clinical study results.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "heart_failure and (ask(\"Is your NYHA class IV?\") or ask(\"Is your left ventricular ejection fraction <25%?\"))",
+   "label": "Severe heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "New York Heart Association (NYHA) class IV heart failure or last known left ventricular ejection fraction <25%.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a cardiac arrhythmia within 3 months that is not controlled by medication or ablation?\")",
+   "label": "Recent arrhythmia",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Cardiac arrhythmia within 3 months prior to randomization that is not controlled by medication or via ablation.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a major adverse cardiovascular event within 3 months prior to randomization?\")",
+   "label": "Recent CV event",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Major adverse cardiovascular event within 3 months prior to randomization.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "systolic_bp > 180 or diastolic_bp > 110",
+   "label": "Severe hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Uncontrolled severe hypertension: systolic blood pressure >180 mmHg or diastolic blood pressure >110 mmHg prior to randomization despite anti‑hypertensive therapy.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "liver_disease_now or alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2",
+   "label": "Active liver disease",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Active liver disease defined as any known current infectious, neoplastic, or metabolic pathology of the liver or unexplained elevations in ALT, aspartate aminotransferase (AST), >3x the ULN, or total bilirubin >2x ULN at screening confirmed by a repeat abnormal measurement at least 1 week apart.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "vague(\"Noncardiovascular disease reducing life expectancy <2 years\")",
+   "label": "Short life expectancy",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Severe concomitant noncardiovascular disease that carries the risk of reducing life expectancy to less than 2 years.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer treated with surgery, radiation, or systemic therapy within the past 3 years?\")",
+   "label": "Recent cancer treatment",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "History of malignancy that required surgery (excluding local and wide‑local excision), radiation therapy and/or systemic therapy during the three years prior to randomization.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "10a",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "10b",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "10c",
+   "side": "refuse",
+   "expr": "not male and ask(\"Are you a female of childbearing potential who is unwilling to use at least two highly effective contraception methods for the entire study?\")",
+   "label": "No contraception",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Females who are pregnant or nursing, or who are of childbearing potential and unwilling to use at least two methods of highly effective contraception (failure rate less than 1% per year) (eg combined oral contraceptives, barrier methods, approved contraceptive implant, long- term injectable contraception, or intrauterine device) for the entire duration of the study.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "male and ask(\"Are you unwilling to use condoms with spermicide as birth control for the study duration?\")",
+   "label": "Male no birth control",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Males who are unwilling to use an acceptable method of birth control during the entire study period (ie, condom with spermicide).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known history of alcohol or drug abuse within the last 5 years?\")",
+   "label": "Recent substance abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Known history of alcohol and/or drug abuse within the last 5 years.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you been treated with other investigational products or devices within 30 days or five half‑lives of the screening visit?\")",
+   "label": "Recent investigational product",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with other investigational products or devices within 30 days or five half‑lives of the screening visit, whichever is longer.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to use other investigational products or devices during the course of the study?\")",
+   "label": "Planned investigational use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Planned use of other investigational products or devices during the course of the study.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15a",
+   "side": "refuse",
+   "expr": "vague(\"Unable to communicate or cooperate\")",
+   "label": "Communication issue",
+   "topic": "undefined",
+   "quotes": [
+    {
+     "text": "Subjects who are unable to communicate or to cooperate with the investigator.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15b",
+   "side": "refuse",
+   "expr": "vague(\"Unable to understand protocol\")",
+   "label": "Understanding issue",
+   "topic": "undefined",
+   "quotes": [
+    {
+     "text": "Unable to understand the protocol requirements, instructions and study‑related restrictions, the nature, scope, and possible consequences of the study (including subjects whose cooperation is doubtful due to drug abuse or alcohol dependency).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15c",
+   "side": "refuse",
+   "expr": "vague(\"Unlikely to comply with protocol\")",
+   "label": "Compliance concern",
+   "topic": "undefined",
+   "quotes": [
+    {
+     "text": "Unlikely to comply with the protocol requirements, instructions, and study‑related restrictions (eg, uncooperative attitude, inability to return for follow‑up visits, and improbability of completing the study).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15d",
+   "side": "refuse",
+   "expr": "vague(\"Medical condition increasing study risk\")",
+   "label": "Increased risk condition",
+   "topic": "undefined",
+   "quotes": [
+    {
+     "text": "Have any medical or surgical condition, which in the opinion of the investigator would put the subject at increased risk from participating in the study.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15e",
+   "side": "refuse",
+   "expr": "vague(\"Involved in study conduct\")",
+   "label": "Study staff",
+   "topic": "undefined",
+   "quotes": [
+    {
+     "text": "Persons directly involved in the conduct of the study.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Have you been treated within 90 days of screening with monoclonal antibodies directed towards PCSK9?\")",
+   "label": "Recent PCSK9 therapy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment (within 90 days of screening) with monoclonal antibodies directed towards PCSK9.",
+     "page": 31
+    }
+   ]
+  }
+ ],
+ "repair": [
+  4,
+  1,
+  1
+ ]
+}

@@ -1,0 +1,415 @@
+use std::collections::{BTreeMap, BTreeSet};
+
+use serde::{Deserialize, Serialize};
+use serde_json::Value;
+
+use crate::{Expression, Truth};
+
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq)]
+#[serde(rename_all = "lowercase")]
+pub enum FactType {
+    Bool,
+    Number,
+}
+
+#[derive(Clone, Debug, Deserialize)]
+pub struct Fact {
+    pub name: String,
+    #[serde(rename = "type")]
+    pub kind: FactType,
+    pub role: String,
+}
+
+#[derive(Clone, Copy, Debug, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Side {
+    Admit,
+    Refuse,
+}
+
+impl Side {
+    pub fn verdict(self, truth: Truth) -> Verdict {
+        match (self, truth) {
+            (_, Truth::Unknown) => Verdict::Fog,
+            (Self::Admit, Truth::True) | (Self::Refuse, Truth::False) => Verdict::Open,
+            _ => Verdict::Shut,
+        }
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Verdict {
+    Open,
+    Shut,
+    Fog,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Kind {
+    Who,
+    Stage,
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "lowercase")]
+enum Settlement {
+    Both,
+    Third,
+    Open,
+}
+
+#[derive(Deserialize)]
+struct RuleInput {
+    id: String,
+    side: Side,
+    expr: String,
+    settled_by: Settlement,
+}
+
+#[derive(Deserialize)]
+struct UseInput {
+    id: String,
+    for_expr: String,
+    target_facts: Vec<String>,
+    trials: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct TrialInput {
+    rules: Vec<RuleInput>,
+}
+
+#[derive(Deserialize)]
+struct BundleInput {
+    facts: Vec<Fact>,
+    uses: Vec<UseInput>,
+    trials: BTreeMap<String, TrialInput>,
+}
+
+#[derive(Deserialize)]
+struct PeopleInput {
+    n: usize,
+    weight: Vec<f64>,
+    facts: BTreeMap<String, Vec<Value>>,
+}
+
+pub struct People {
+    pub(crate) columns: Vec<Vec<f64>>,
+    pub(crate) weight: Vec<f64>,
+}
+
+impl People {
+    pub fn parse(json: &str, facts: &[Fact]) -> Result<Self, String> {
+        let mut input: PeopleInput =
+            serde_json::from_str(json).map_err(|e| format!("people: {e}"))?;
+        if input.weight.len() != input.n
+            || input
+                .weight
+                .iter()
+                .any(|w| !w.is_finite() || *w < 0. || w.fract() != 0.)
+            || !input.weight.iter().sum::<f64>().is_finite()
+        {
+            return Err("people: expected one nonnegative whole weight per person".into());
+        }
+        let mut columns = Vec::with_capacity(facts.len());
+        for fact in facts {
+            let column = if let Some(column) = input.facts.remove(&fact.name) {
+                if column.len() != input.n {
+                    return Err(format!("people: wrong length for {}", fact.name));
+                }
+                column
+                    .into_iter()
+                    .enumerate()
+                    .map(|(row, v)| {
+                        value(&v, fact.kind)
+                            .map(|v| v.unwrap_or(f64::NAN))
+                            .map_err(|e| format!("people: {} row {}: {e}", fact.name, row + 1))
+                    })
+                    .collect::<Result<_, _>>()?
+            } else {
+                vec![f64::NAN; input.n]
+            };
+            columns.push(column);
+        }
+        Ok(Self {
+            columns,
+            weight: input.weight,
+        })
+    }
+
+    pub fn len(&self) -> usize {
+        self.weight.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.weight.is_empty()
+    }
+
+    pub fn get(&self, fact: usize, row: usize) -> Option<f64> {
+        self.columns
+            .get(fact)?
+            .get(row)
+            .copied()
+            .filter(|v| !v.is_nan())
+    }
+
+    pub fn truth(&self, expr: &Expression, row: usize) -> Truth {
+        expr.crowd(|fact| self.get(fact, row))
+    }
+}
+
+fn value(value: &Value, kind: FactType) -> Result<Option<f64>, &'static str> {
+    if value.is_null() {
+        return Ok(None);
+    }
+    match kind {
+        FactType::Bool => value
+            .as_bool()
+            .map(|v| if v { 1. } else { 0. })
+            .or_else(|| value.as_f64().filter(|v| *v == 0. || *v == 1.))
+            .map(Some)
+            .ok_or("expected yes/no"),
+        FactType::Number => value
+            .as_f64()
+            .filter(|v| v.is_finite())
+            .map(Some)
+            .ok_or("expected a finite number"),
+    }
+}
+
+pub(crate) struct Rule {
+    pub(crate) id: String,
+    pub(crate) side: Side,
+    pub(crate) expr: Expression,
+    pub(crate) unsettled: bool,
+    pub(crate) verdicts: Vec<Verdict>,
+}
+
+impl Rule {
+    pub(crate) fn verdict(&self, truth: Truth) -> Verdict {
+        if self.unsettled {
+            Verdict::Fog
+        } else {
+            self.side.verdict(truth)
+        }
+    }
+
+    pub(crate) fn evaluate_crowd(&self, people: &People, expr: &Expression) -> Vec<Verdict> {
+        if self.unsettled {
+            vec![Verdict::Fog; people.len()]
+        } else {
+            expr.population(&people.columns, people.len())
+                .into_iter()
+                .map(|truth| self.side.verdict(truth))
+                .collect()
+        }
+    }
+}
+
+pub(crate) struct DrugUse {
+    pub(crate) members: Vec<usize>,
+    pub(crate) trials: BTreeMap<String, Vec<Kind>>,
+}
+
+pub struct Engine {
+    pub(crate) facts: Vec<Fact>,
+    pub(crate) people: People,
+    pub(crate) uses: BTreeMap<String, DrugUse>,
+    pub(crate) trials: BTreeMap<String, Vec<Rule>>,
+}
+
+#[derive(Serialize)]
+pub struct MeDoor {
+    pub rule_id: String,
+    pub verdict: Verdict,
+    pub asks: Vec<String>,
+    pub promises: Vec<String>,
+}
+
+#[derive(Serialize)]
+pub struct Limit {
+    pub rule_id: String,
+    pub slot: usize,
+    pub fact: String,
+    pub op: String,
+    pub value: f64,
+}
+
+impl Limit {
+    pub(crate) fn new(rule_id: &str, slot: usize, fact: &str, op: String, value: f64) -> Self {
+        Self {
+            rule_id: rule_id.into(),
+            slot,
+            fact: fact.into(),
+            op,
+            value,
+        }
+    }
+}
+
+#[derive(Deserialize)]
+pub struct Change {
+    pub rule_id: String,
+    pub slot: usize,
+    pub value: f64,
+}
+
+impl Engine {
+    pub fn new(bundle_json: &str, people_json: &str) -> Result<Self, String> {
+        let input: BundleInput =
+            serde_json::from_str(bundle_json).map_err(|e| format!("bundle: {e}"))?;
+        let facts = input.facts;
+        let mut names = BTreeSet::new();
+        if facts.iter().any(|fact| !names.insert(&fact.name)) {
+            return Err("bundle: duplicate fact name".into());
+        }
+        let people = People::parse(people_json, &facts)?;
+        let mut trials = BTreeMap::new();
+        for (nct, trial) in input.trials {
+            let mut ids = BTreeSet::new();
+            let mut rules = Vec::new();
+            for input in trial.rules {
+                if !ids.insert(input.id.clone()) {
+                    return Err(format!("{nct}: duplicate rule '{}'", input.id));
+                }
+                let expr = Expression::parse(&input.expr, &facts)
+                    .map_err(|e| format!("{}: {e}", input.id))?;
+                let mut rule = Rule {
+                    id: input.id,
+                    side: input.side,
+                    expr,
+                    unsettled: matches!(input.settled_by, Settlement::Open),
+                    verdicts: Vec::new(),
+                };
+                rule.verdicts = rule.evaluate_crowd(&people, &rule.expr);
+                rules.push(rule);
+            }
+            trials.insert(nct, rules);
+        }
+        let mut uses = BTreeMap::new();
+        for input in input.uses {
+            let expr = Expression::parse(&input.for_expr, &facts)
+                .map_err(|e| format!("{}: {e}", input.id))?;
+            let members = (0..people.len())
+                .filter(|&row| people.truth(&expr, row) == Truth::True)
+                .collect();
+            let targets = input.target_facts.iter().collect::<BTreeSet<_>>();
+            if let Some(target) = targets.iter().find(|name| !names.contains(**name)) {
+                return Err(format!("{}: unknown target fact '{target}'", input.id));
+            }
+            let mut kinds = BTreeMap::new();
+            for nct in input.trials {
+                let rules = trials
+                    .get(&nct)
+                    .ok_or_else(|| format!("{}: missing trial '{nct}'", input.id))?;
+                let classified = rules
+                    .iter()
+                    .map(|rule| {
+                        if rule.expr.uses(|index, under_not| {
+                            let fact = &facts[index];
+                            targets.contains(&fact.name)
+                                || (matches!(rule.side, Side::Admit)
+                                    && !under_not
+                                    && matches!(fact.role.as_str(), "illness" | "drug"))
+                        }) {
+                            Kind::Stage
+                        } else {
+                            Kind::Who
+                        }
+                    })
+                    .collect();
+                if kinds.insert(nct.clone(), classified).is_some() {
+                    return Err(format!("{}: duplicate trial '{nct}'", input.id));
+                }
+            }
+            if uses
+                .insert(
+                    input.id.clone(),
+                    DrugUse {
+                        members,
+                        trials: kinds,
+                    },
+                )
+                .is_some()
+            {
+                return Err(format!("duplicate use '{}'", input.id));
+            }
+        }
+        Ok(Self {
+            facts,
+            people,
+            uses,
+            trials,
+        })
+    }
+
+    pub fn me(
+        &self,
+        nct: &str,
+        facts: &BTreeMap<String, Value>,
+        answers: &BTreeMap<String, bool>,
+    ) -> Result<Vec<MeDoor>, String> {
+        let rules = self.trial(nct)?;
+        let values = self
+            .facts
+            .iter()
+            .map(|fact| {
+                facts
+                    .get(&fact.name)
+                    .map_or(Ok(None), |v| value(v, fact.kind))
+                    .map_err(|e| format!("{}: {e}", fact.name))
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        for name in facts.keys() {
+            if !self.facts.iter().any(|fact| &fact.name == name) {
+                return Err(format!("unknown fact '{name}'"));
+            }
+        }
+        Ok(rules
+            .iter()
+            .map(|rule| {
+                let (asks, promises) = rule.expr.questions(answers);
+                let truth = rule
+                    .expr
+                    .evaluate(|index| values.get(index).copied().flatten(), answers);
+                MeDoor {
+                    rule_id: rule.id.clone(),
+                    verdict: rule.verdict(truth),
+                    asks,
+                    promises,
+                }
+            })
+            .collect())
+    }
+
+    pub fn limits(&self, nct: &str) -> Result<Vec<Limit>, String> {
+        Ok(self
+            .trial(nct)?
+            .iter()
+            .flat_map(|rule| rule.expr.limits(&rule.id))
+            .collect())
+    }
+
+    pub fn kinds(&self, use_id: &str, nct: &str) -> Result<&[Kind], String> {
+        self.drug_use(use_id)?
+            .trials
+            .get(nct)
+            .map(Vec::as_slice)
+            .ok_or_else(|| format!("trial '{nct}' is not listed for use '{use_id}'"))
+    }
+
+    pub(crate) fn drug_use(&self, id: &str) -> Result<&DrugUse, String> {
+        self.uses
+            .get(id)
+            .ok_or_else(|| format!("unknown use '{id}'"))
+    }
+
+    pub(crate) fn trial(&self, id: &str) -> Result<&[Rule], String> {
+        self.trials
+            .get(id)
+            .map(Vec::as_slice)
+            .ok_or_else(|| format!("unknown trial '{id}'"))
+    }
+}

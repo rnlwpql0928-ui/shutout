@@ -1,0 +1,777 @@
+{
+ "nct": "NCT02993406",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "e50ccdc0e3c7953cc69ea3a5079618e2937e230bed2cc61b4740e7c3cb5973ea",
+ "tokens": {
+  "completion_tokens": 13966,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 6189,
+  "prompt_tokens_details": null,
+  "total_tokens": 20155
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"sign informed consent\")",
+   "label": "Consent signed",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Provision of signed informed consent prior to any study-specific procedure.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "2a",
+   "side": "admit",
+   "expr": "ask(\"Are you unable to tolerate 2 or more statins at any dose?\")",
+   "label": "Statin intolerance",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "2 or more statins at any dose, or",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "2b",
+   "side": "admit",
+   "expr": "ask(\"Are you unable to tolerate 1 statin at any dose and unwilling to try a second or advised not to?\")",
+   "label": "Statin intolerance",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "1 statin at any dose and unwilling to attempt a second statin or advised by a physician to not attempt a second statin.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "2c",
+   "side": "admit",
+   "expr": "ask(\"Are you intolerant to a very low dose statin (e.g., rosuvastatin <5 mg, atorvastatin <10 mg, etc.)?\")",
+   "label": "Low‑dose statin intolerance",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Patients currently tolerating very low dose statin therapy (an average daily dose of rosuvastatin <5 mg, atorvastatin <10 mg, simvastatin <10 mg, lovastatin <20 mg, pravastatin <40 mg, fluvastatin <40 mg, or pitavastatin <2 mg) are considered to be intolerant to that low dose statin.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "promise(\"provide written confirmation of statin intolerance\")",
+   "label": "Statin intolerance confirmation",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Written confirmation by both patient and investigator that the patient is statin intolerant as defined above, aware of the benefit of statin use to reduce the risk of MACE including death, and also aware that many other patients who are unable to tolerate a statin are able to tolerate a different statin or dose.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "age >= 18 and age <= 85",
+   "label": "Age 18‑85",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Age ≥18 years or legal age of majority based on regional law, whichever is greater, and ≤85 years at Week -5 (Visit S1).",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "5a",
+   "side": "admit",
+   "expr": "male",
+   "label": "Male",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Men and nonpregnant, nonlactating women.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "5b",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Men and nonpregnant, nonlactating women.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "5c",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Men and nonpregnant, nonlactating women.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "5d",
+   "side": "admit",
+   "expr": "(past_menopause and (age >= 55 or ask(\"Is your follicle‑stimulating hormone (FSH) ≥40.0 IU/L?\"))) or ask(\"Are you surgically sterile (hysterectomy, bilateral oophorectomy, or tubal ligation)?\") or ask(\"Are you willing to use an acceptable method of birth control during the study and for 30 days after?\")",
+   "label": "Female eligibility",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women must be one of the following:",
+     "page": 38
+    },
+    {
+     "text": "Naturally postmenopausal defined as ≥1 year without menses and:  − ≥55 years, or  − <55 years with follicle‑stimulating hormone (FSH) ≥40.0 IU/L,",
+     "page": 38
+    },
+    {
+     "text": "Surgically sterile including hysterectomy, bilateral oophorectomy, and/or tubal ligation,",
+     "page": 38
+    },
+    {
+     "text": "Women of childbearing potential willing to use an acceptable method(s) of birth control during the study and for 30 days after the end of treatment, including:",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "ldl >= 100",
+   "label": "LDL‑C ≥100 mg/dL",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Fasting LDL-C ≥100 mg/dL (2.6 mmol/L) at Week -5 (Visit S1) while taking stable (4 weeks prior to Visit S1) and optimized background LDL-C‑lowering therapies that may include very low dose statin (see definition above), ezetimibe, niacin, bile acid resins, fibrates, and/or PCSK9 inhibitors.",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "7a1",
+   "side": "admit",
+   "expr": "heart_attack_ever and ask(\"Was the MI >90 days prior to screening?\")",
+   "label": "Past MI >90 d",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "MI (either ST‑elevation MI or non‑ST‑elevation MI) occurring greater than 90 days prior to screening,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a2",
+   "side": "admit",
+   "expr": "ask(\"Have you had percutaneous coronary or surgical coronary revascularization >90 days prior to screening?\")",
+   "label": "Coronary revascularization",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Percutaneous coronary or surgical coronary revascularization, occurring greater than 90 days prior to screening,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a3",
+   "side": "admit",
+   "expr": "ask(\"Do you have angiographic stenosis ≥50 % in a major coronary artery documented by angiography or CTA?\")",
+   "label": "Coronary stenosis ≥50 %",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Angiographic stenosis of ≥50% in a least 1 major coronary artery (native or graft vessel), as documented by selective coronary angiography or computed tomography angiography (CTA),",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a4",
+   "side": "admit",
+   "expr": "ask(\"Do you have symptomatic peripheral arterial disease with claudication or resting limb ischemia and ankle‑brachial index <0.9 or angiogram showing ≥50 % stenosis?\")",
+   "label": "Peripheral arterial disease",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Peripheral vascular disease with symptoms of claudication or resting limb ischemia with either ankle brachial index <0.9 or angiogram (including CTA) showing ≥50% stenosis (ankle brachial index will be measured after a period of rest and with the patient in the supine position using a Doppler device),",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a5",
+   "side": "admit",
+   "expr": "ask(\"Have you had peripheral arterial revascularization (surgical or percutaneous) >90 days prior to screening?\")",
+   "label": "Peripheral revascularization",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Peripheral arterial revascularization (surgical or percutaneous), occurring greater than 90 days prior to screening,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a6",
+   "side": "admit",
+   "expr": "ask(\"Do you have an abdominal aortic aneurysm confirmed by imaging or repair >90 days prior to screening?\")",
+   "label": "Abdominal aortic aneurysm",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Abdominal aortic aneurysm confirmed by imaging or aortic aneurysm repair, occurring greater than 90 days prior to screening,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a7",
+   "side": "admit",
+   "expr": "ask(\"Have you had lower extremity amputation due to peripheral vascular disease >90 days prior to screening?\")",
+   "label": "Limb amputation",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Lower extremity amputation due to peripheral vascular disease, occurring greater than 90 days prior to screening,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a8",
+   "side": "admit",
+   "expr": "stroke_ever and ask(\"Was the ischemic stroke >90 days prior to screening?\")",
+   "label": "Past ischemic stroke >90 d",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Ischemic stroke occurring greater than 90 days prior to screening,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7a9",
+   "side": "admit",
+   "expr": "ask(\"Have you had carotid endarterectomy, carotid stenting, or carotid artery stenosis >70 % (or 60‑79 % with peak systolic velocity >230 cm/sec) >90 days prior to screening?\")",
+   "label": "Carotid procedure",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Carotid endarterectomy, carotid stenting, or more than 70% stenosis in a carotid artery determined by carotid ultrasound or angiogram (Note:  If stenosis assessed by carotid ultrasound is reported as range between 60%-79%, patient may qualify only if internal carotid artery peak systolic velocity is >230 cm/sec), occurring greater than 90 days prior to screening,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7b1",
+   "side": "admit",
+   "expr": "ask(\"Is your Reynolds Risk score >30%?\")",
+   "label": "High Reynolds risk",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Reynolds Risk score >30% or a SCORE Risk score >7.5% over 10 years",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7b2",
+   "side": "admit",
+   "expr": "ask(\"Is your SCORE risk score >7.5% over 10 years?\")",
+   "label": "High SCORE risk",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Reynolds Risk score >30% or a SCORE Risk score >7.5% over 10 years",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7b3",
+   "side": "admit",
+   "expr": "ask(\"Is your coronary artery calcium score >400 Agatston units?\")",
+   "label": "High calcium score",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary artery calcium score >400 Agatston units (AU) at any time in the past,",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7b4",
+   "side": "admit",
+   "expr": "diabetes and ((male and age > 60) or (not male and age > 65))",
+   "label": "Diabetes age risk",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Patients with type 1 or type 2 diabetes, aged >65 years (women) or >60 years (men).",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "Ex1",
+   "side": "refuse",
+   "expr": "triglycerides > 500",
+   "label": "High triglycerides",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Total fasting TG >500 mg/dL (5.6 mmol/L) at Week -5 (Visit S1).",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "Ex2",
+   "side": "refuse",
+   "expr": "egfr < 30",
+   "label": "Kidney function low",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome, including estimated glomerular filtration rate (eGFR; using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73 m2 at Week -5 (Visit S1).",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "Ex3a",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was the MI within 90 days prior to screening?\")",
+   "label": "Recent MI",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 90 days prior to or during screening) acute CVD events including, but not only transient ischemic attack (TIA), MI, coronary revascularization, peripheral arterial revascularization, ischemic stroke, carotid endarterectomy, carotid stenting,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3b",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a transient ischemic attack (TIA) within 90 days prior to screening?\")",
+   "label": "Recent TIA",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Recent (within 90 days prior to or during screening) acute CVD events including, but not only transient ischemic attack (TIA), MI, coronary revascularization, peripheral arterial revascularization, ischemic stroke, carotid endarterectomy, carotid stenting,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3c",
+   "side": "refuse",
+   "expr": "ask(\"Have you had coronary revascularization within 90 days prior to screening?\")",
+   "label": "Recent coronary revascularization",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 90 days prior to or during screening) acute CVD events including, but not only transient ischemic attack (TIA), MI, coronary revascularization, peripheral arterial revascularization, ischemic stroke, carotid endarterectomy, carotid stenting,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3d",
+   "side": "refuse",
+   "expr": "ask(\"Have you had peripheral arterial revascularization within 90 days prior to screening?\")",
+   "label": "Recent peripheral revascularization",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 90 days prior to or during screening) acute CVD events including, but not only transient ischemic attack (TIA), MI, coronary revascularization, peripheral arterial revascularization, ischemic stroke, carotid endarterectomy, carotid stenting,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3e",
+   "side": "refuse",
+   "expr": "stroke_ever and ask(\"Was the ischemic stroke within 90 days prior to screening?\")",
+   "label": "Recent stroke",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Recent (within 90 days prior to or during screening) acute CVD events including, but not only transient ischemic attack (TIA), MI, coronary revascularization, peripheral arterial revascularization, ischemic stroke, carotid endarterectomy, carotid stenting,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3f",
+   "side": "refuse",
+   "expr": "ask(\"Have you had carotid endarterectomy or stenting within 90 days prior to screening?\")",
+   "label": "Recent carotid procedure",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Recent (within 90 days prior to or during screening) acute CVD events including, but not only transient ischemic attack (TIA), MI, coronary revascularization, peripheral arterial revascularization, ischemic stroke, carotid endarterectomy, carotid stenting,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3g",
+   "side": "refuse",
+   "expr": "ask(\"Have you had an unstable or symptomatic cardiac arrhythmia within 90 days of screening?\")",
+   "label": "Recent arrhythmia",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 90 days of screening) unstable or symptomatic cardiac arrhythmia (including any associated medication changes).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3h",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your NYHA class IV?\")",
+   "label": "NYHA class IV",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "New York Heart Association (NYHA) Functional Classification Class IV heart failure,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3i",
+   "side": "refuse",
+   "expr": "systolic_bp >= 180 or diastolic_bp >= 110",
+   "label": "Uncontrolled hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Uncontrolled hypertension, defined as mean sitting systolic blood pressure (SBP) ≥180 mmHg and/or diastolic blood pressure (DBP) ≥110 mmHg,",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3j",
+   "side": "refuse",
+   "expr": "a1c >= 10",
+   "label": "High HbA1c",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "HbA1C ≥10% at Week -5 (Visit S1).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3k",
+   "side": "refuse",
+   "expr": "ask(\"Is your TSH >1.5 times the upper limit of normal?\")",
+   "label": "Uncontrolled hypothyroidism",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Uncontrolled hypothyroidism, including thyroid‑stimulating hormone (TSH) >1.5 × the upper limit of normal (ULN) at Week -5 (Visit S1).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3l1",
+   "side": "refuse",
+   "expr": "hepatitis_b_now",
+   "label": "Hepatitis B infection",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Positive serology for hepatitis B surface antigen (HBsAg)",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3l2",
+   "side": "refuse",
+   "expr": "hepatitis_c_now",
+   "label": "Hepatitis C infection",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Positive serology for hepatitis C antibodies (HCV-ABVivi)",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3m",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2",
+   "label": "Elevated liver enzymes",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Alanine aminotransferase (ALT) and/or aspartate aminotransferase (AST) ≥2.0 × ULN at Week -5 (Visit S1).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3n",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any gastrointestinal condition or procedure (e.g., weight‑loss surgery) that may affect drug absorption?\")",
+   "label": "GI condition affecting absorption",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "Gastrointestinal conditions or procedures (including weight loss surgery; eg, Lap‑Band® or gastric bypass) that may affect drug absorption.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3o",
+   "side": "refuse",
+   "expr": "hemoglobin < 10",
+   "label": "Low hemoglobin",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Hematologic or coagulation disorders or a hemoglobin (Hgb) level <10 g/dL at Week -5 (Visit S1).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3p",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer diagnosed or treated within the past 5 years?\")",
+   "label": "Recent non‑skin cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Active malignancy, including those requiring surgery, chemotherapy, and/or radiation in the past 5 years.  Nonmetastatic basal or squamous cell carcinoma of the skin and cervical carcinoma in situ are allowed.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3q",
+   "side": "refuse",
+   "expr": "ask(\"Is your creatine kinase >3 times the upper limit of normal and unexplained?\")",
+   "label": "High CK",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Unexplained creatine kinase (CK) >3 × ULN at Week -5 (Visit S1) (ie, not associated with recent trauma or physically strenuous activity).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex3r",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history within the last 2 years of drug, alcohol, amphetamine, or cocaine abuse?\")",
+   "label": "Recent substance abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "History within the last 2 years of drug, alcohol, amphetamine and derivatives, or cocaine abuse.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3s",
+   "side": "refuse",
+   "expr": "ask(\"Did you receive a blood transfusion within 30 days prior to randomization?\")",
+   "label": "Recent blood transfusion",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Blood transfusion for any reason within 30 days prior to randomization.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3t",
+   "side": "refuse",
+   "expr": "ask(\"Have you used any experimental or investigational drug within 30 days prior to screening or 5 half‑lives?\")",
+   "label": "Experimental drug use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of any experimental or investigational drugs within 30 days prior to screening or 5 half‑lives, whichever is longer.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3u",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently randomized into another Phase 3 [NAME] acid clinical study?\")",
+   "label": "Other trial enrollment",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Randomization into another Phase 3 [NAME] acid clinical study.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3v1",
+   "side": "refuse",
+   "expr": "takes(\"mipomersen\")",
+   "label": "Mipomersen use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Mipomersen (must be stopped at least 6 months prior to Week -5 [Visit S1])",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3v2",
+   "side": "refuse",
+   "expr": "takes(\"lomitapide\")",
+   "label": "Lomitapide use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "lomitapide or apheresis therapy (must be stopped at least 3 months prior to Week -5 [Visit S1])",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3v3",
+   "side": "refuse",
+   "expr": "takes(\"red yeast rice\")",
+   "label": "Red yeast rice",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Red yeast rice (must be stopped at least 2 weeks prior to Week -5 [Visit S1])",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3v4",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking a statin at a dose equal to or exceeding rosuvastatin 5 mg, atorvastatin 10 mg, simvastatin 10 mg, lovastatin 20 mg, pravastatin 40 mg, fluvastatin 40 mg, or pitavastatin 2 mg?\")",
+   "label": "High‑dose statin",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Statins are prohibited at average daily doses of rosuvastatin ≥5 mg, atorvastatin ≥10 mg, simvastatin ≥10 mg, lovastatin ≥20 mg, pravastatin ≥40 mg, fluvastatin ≥40 mg, or pitavastatin ≥2 mg.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3w",
+   "side": "refuse",
+   "expr": "ask(\"Did you have less than 80 % adherence to the investigational product during the Run‑in Period?\")",
+   "label": "Low adherence",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Lack of adherence (ie, less than 80% of planned doses) with IMP (single‑blind placebo) during the Run‑in Period.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3x",
+   "side": "refuse",
+   "expr": "ask(\"Did you have lack of tolerance to the investigational product during the Run‑in Period?\")",
+   "label": "IMP intolerance",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Lack of tolerance with IMP (single‑blind placebo) during the Run‑in Period.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3y",
+   "side": "refuse",
+   "expr": "judge(\"medical or situational finding may compromise safety or ability to complete study\")",
+   "label": "Safety concern",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "A medical or situational (ie, geographical) finding that in the investigator’s opinion may compromise the patient’s safety or ability to complete the study.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3z",
+   "side": "refuse",
+   "expr": "ask(\"Are you an employee or contractor of the study facility, or a family member of the Principal Investigator, Co‑Investigator, or Sponsor?\")",
+   "label": "Staff/family member",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "An employee or contractor of the facility conducting the study, or a family member of the Principal Investigator, Co‑Investigator, or Sponsor.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex3aa",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant within 30 days after study completion or last dose of IMP?\")",
+   "label": "Pregnancy risk",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after study completion or last dose of IMP.",
+     "page": 42
+    }
+   ]
+  }
+ ],
+ "repair": [
+  18,
+  14,
+  14
+ ]
+}

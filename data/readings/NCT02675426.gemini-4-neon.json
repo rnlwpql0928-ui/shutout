@@ -1,0 +1,767 @@
+{
+ "nct": "NCT02675426",
+ "reader": "gemini-4-neon",
+ "via": "AI Studio, web search off, thinking high",
+ "prompt_sha256": "0031b53990c8d65f76f725f2ca3a3b64214d78e1b03d905e87da2b846a9f289c",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "At least 18 years old",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Adult male or female, at least 18 years old.",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "rheumatoid_arthritis and ask(\"Have you had a diagnosis of rheumatoid arthritis for at least 3 months?\") and ask(\"Do you fulfill the 2010 ACR/EULAR classification criteria for rheumatoid arthritis?\")",
+   "label": "Rheumatoid arthritis for 3 months",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Diagnosis of RA for ≥ 3 months who also fulfill the 2010 ACR/EULAR classification criteria for RA.",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "(takes(\"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") or (on_immune_suppressant and ask(\"Are you taking MTX?\"))) and not (takes(\"leflunomide\") and on_immune_suppressant and ask(\"Are you taking MTX?\")) and ask(\"Have you been receiving allowed csDMARD therapy for at least 3 months, on a stable allowed dose of up to two csDMARDs for at least 4 weeks?\") and ask(\"Have you failed treatment with MTX, sulfasalazine, or leflunomide?\")",
+   "label": "Tried and takes standard RA drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects have been receiving csDMARD therapy ≥ 3 months and on a stable dose for ≥ 4 weeks prior to the first dose of study drug.",
+     "page": 39
+    },
+    {
+     "text": "Subjects must have failed at least one of the following:  MTX, sulfasalazine, or leflunomide.",
+     "page": 39
+    },
+    {
+     "text": "Subjects with inadequate response to hydroxychloroquine and/or chloroquine can only be included if they have also failed MTX, sulfasalazine, or leflunomide.",
+     "page": 39
+    },
+    {
+     "text": "The following csDMARDs are allowed (stable dose for ≥ 4 weeks prior to the first dose of study drug):  oral or parenteral MTX (15 to 25 mg/week; or",
+     "page": 39
+    },
+    {
+     "text": "≥ 10 mg/week in subjects who are intolerant of MTX at doses ≥ 15 mg/week), sulfasalazine (≤ 3000 mg/day), hydroxychloroquine (≤ 400 mg/day), chloroquine (≤ 250 mg/day), and leflunomide (≤ 20 mg/day).",
+     "page": 40
+    },
+    {
+     "text": "A combination of up to two background csDMARDs is allowed EXCEPT the combination of MTX and leflunomide.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "ask(\"Do you have at least 6 swollen joints (out of 66) and at least 6 tender joints (out of 68)?\") and ask(\"Is your hsCRP at least 3 mg/L?\")",
+   "label": "Active joint swelling and high hsCRP",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Subject meets both of the following disease activity criteria:",
+     "page": 40
+    },
+    {
+     "text": "≥ 6 swollen joints (based on 66 joint counts) and ≥ 6 tender joints (based on 68 joint counts) at Screening and Baseline Visits; and",
+     "page": 40
+    },
+    {
+     "text": "hsCRP ≥ 3 mg/L (central lab) at Screening Visit.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "(on_steroid_pills and ask(\"Is your oral corticosteroid dose above 10 mg prednisone equivalent, not stable for at least 4 weeks, or not for a stable medical condition?\")) or ((takes(\"acetaminophen\") or ask(\"Are you taking over-the-counter acetaminophen, NSAIDs, or inhaled corticosteroids?\")) and ask(\"Has your dose of NSAIDs, acetaminophen, or inhaled corticosteroids been unstable in the last 4 weeks or used for an unstable medical condition?\"))",
+   "label": "Unstable pain or steroid dose",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Stable dose of NSAIDs, acetaminophen, oral corticosteroids (equivalent to prednisone ≤ 10 mg), or inhaled corticosteroids for stable medical conditions are allowed but must have been at a stable dose ≥ 4 weeks prior to the first dose of study drug.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had prior exposure to more than one biologic DMARD (bDMARD)?\") or (ask(\"Have you had prior exposure to a bDMARD for 3 months or longer?\") and not ask(\"Were you responding to that bDMARD therapy and stopped it because of intolerability?\"))",
+   "label": "Too much prior biologic RA therapy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects with prior exposure to at most one bDMARD may be enrolled (up to 20% of study population).  Specifically, prior to enrollment:",
+     "page": 40
+    },
+    {
+     "text": "Subjects with limited exposure to bDMARD (< 3 months) OR",
+     "page": 40
+    },
+    {
+     "text": "Subjects who are responding to a bDMARD therapy but had to discontinue due to intolerability (regardless of treatment duration).",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Have you taken etanercept within the last 4 weeks?\") or ask(\"Have you taken adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab within the last 8 weeks?\") or (ask(\"Have you taken rituximab within the last year?\") and not ask(\"Was your last rituximab dose at least 6 months ago with B cells returned to pre-treatment or normal levels?\")) or ask(\"Have you taken any other bDMARD within 5 half-lives of the drug?\")",
+   "label": "Recent biologic RA drug use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects must have discontinued bDMARD therapy prior to the first dose of study drug.  The washout period for bDMARDs prior to the first dose of study is specified below or at least five times the mean terminal elimination half-life of a drug:",
+     "page": 40
+    },
+    {
+     "text": "≥ 4 weeks for etanercept;",
+     "page": 40
+    },
+    {
+     "text": "≥ 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, and tocilizumab;",
+     "page": 40
+    },
+    {
+     "text": "≥ 1 year for rituximab OR ≥ 6 months if B cells have returned to pre-treatment level or normal reference range (central lab) if pre-treatment levels are not available.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "(on_opioid and ask(\"Are you taking a high-potency opiate?\")) or ask(\"Have you taken any high-potency opiate within the last week?\")",
+   "label": "Recent strong opioid painkiller use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects must have discontinued all high-potency opiates at least 1 week prior to the first dose of study drug (refer to Section 5.2.3.2 for prohibited medications).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "not male and pregnant",
+   "label": "Positive pregnancy test",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "A negative serum pregnancy test for all female subjects at the Screening Visit and a negative urine pregnancy test for all female subjects of childbearing potential at baseline prior to the first dose of study drug.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "admit",
+   "expr": "male or past_menopause or ask(\"Are you permanently surgically sterile?\") or promise(\"practice at least one protocol-specified method of birth control from Study Day 1 through at least 30 days after the last dose of study drug\")",
+   "label": "Female birth control requirement",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "If female, subject must be either postmenopausal, OR permanently surgically sterile OR for women of childbearing potential practicing at least one protocol-specified method of birth control (refer to Section 5.2.4), that is effective from Study Day 1 through at least 30 days after the last dose of study drug.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "admit",
+   "expr": "not male or not ask(\"Are you sexually active with a female partner of childbearing potential?\") or promise(\"practice the protocol-specified contraception from Study Day 1 through 90 days after the last dose of study drug\")",
+   "label": "Male birth control requirement",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "If male, and subject is sexually active with female partner(s) of childbearing potential, he must agree, from Study Day 1 through 90 days after the last dose of study drug, to practice the protocol-specified contraception (refer to Section 5.2.4).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "admit",
+   "expr": "promise(\"voluntarily sign and date an informed consent prior to any screening or study-specific procedures\")",
+   "label": "Sign informed consent",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Subjects must voluntarily sign and date an informed consent, approved by an Independent Ethics Committee (IEC)/Institutional Review Board (IRB), prior to the initiation of any screening or study-specific procedures.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "takes(\"tofacitinib\", \"baricitinib\", \"filgotinib\") or ask(\"Have you ever been exposed to any JAK inhibitor, including tofacitinib, baricitinib, or filgotinib?\")",
+   "label": "Ever took a JAK inhibitor",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Prior exposure to any JAK inhibitor (including but not limited to tofacitinib, baricitinib, and filgotinib).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "judge(\"considered an inadequate responder to bDMARD therapy as determined by the Investigator\")",
+   "label": "Poor response to biologic RA drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subjects who are considered inadequate responders to bDMARD therapy as determined by the Investigator.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had an inflammatory joint disease other than rheumatoid arthritis or secondary Sjogren's Syndrome (including gout, systemic lupus erythematosus, psoriatic arthritis, axial spondyloarthritis, reactive arthritis, overlap connective tissue diseases, scleroderma, polymyositis, dermatomyositis, currently active fibromyalgia, or any arthritis starting before age 17)?\")",
+   "label": "Other inflammatory joint disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of inflammatory joint disease other than RA (including but not limited to gout, systemic lupus erythematosus, psoriatic arthritis, axial spondyloarthritis including ankylosing spondylitis and non-radiographic axial spondyloarthritis, reactive arthritis, overlap connective tissue diseases, scleroderma, polymyositis, dermatomyositis, fibromyalgia [currently with active symptoms], or any arthritis with onset prior to age 17 years).  History of secondary Sjogren's Syndrome is permitted.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Have you been treated with intra-articular, intramuscular, intravenous, trigger point, tender point, intra-bursa, or intra-tendon sheath corticosteroids in the last 8 weeks?\")",
+   "label": "Recent steroid injection or infusion",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has been treated with intra-articular, intramuscular, intravenous, trigger point or tender point, intra-bursa, or intra-tendon sheath corticosteroids in the preceding 8 weeks prior to the first dose of study drug.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Have you been treated with any investigational drug within 30 days or five half-lives of the drug, whichever is longer?\") or ask(\"Are you currently enrolled in another clinical study?\")",
+   "label": "Recent experimental drug or study",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has been treated with any investigational drug within 30 days or five half-lives of the drug (whichever is longer) prior to the first dose of study drug or is currently enrolled in another clinical study.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "not male and (pregnant or breastfeeding or ask(\"Are you considering becoming pregnant during the study or for approximately 30 days after the last dose?\"))",
+   "label": "Pregnant, breastfeeding, or planning pregnancy",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Female who is pregnant, breastfeeding, or considering becoming pregnant during the study or for approximately 30 days after the last dose of study drug.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "male and ask(\"Are you considering fathering a child or donating sperm during the study or for approximately 90 days after the last dose?\")",
+   "label": "Planning fatherhood or sperm donation",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Male who is considering fathering a child or donating sperm during the study or for approximately 90 days after the last dose of study drug.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "hepatitis_b_now or ask(\"Have you tested positive for HBV DNA by qualitative PCR with hepatitis B core antibody?\")",
+   "label": "Active hepatitis B infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "including hepatitis B virus (HBV)",
+     "page": 42
+    },
+    {
+     "text": "Active HBV and HCV are defined as:",
+     "page": 42
+    },
+    {
+     "text": "HBV:  hepatitis B surface antigen (HBs Ag) positive (+) or detected sensitivity on the HBV deoxyribonucleic acid (DNA) polymerase chain reaction (PCR) qualitative test for hepatitis B core antibody (HBc Ab);",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "hepatitis_c_now",
+   "label": "Active hepatitis C infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "or hepatitis C virus (HCV)",
+     "page": 42
+    },
+    {
+     "text": "Active HBV and HCV are defined as:",
+     "page": 42
+    },
+    {
+     "text": "HCV:  HCV ribonucleic acid (RNA) detectable in any subject with anti-HCV antibody (HCV Ab).",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you had recurrent herpes zoster (shingles) or even a single episode of disseminated herpes zoster?\")",
+   "label": "Recurrent or widespread shingles",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "recurrent or disseminated (even a single episode) herpes zoster,",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had even a single episode of disseminated herpes simplex?\")",
+   "label": "Widespread herpes simplex infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "disseminated (even a single episode) herpes simplex,",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known history of HIV?\")",
+   "label": "History of HIV infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "or known history of human immunodeficiency virus (HIV).",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "judge(\"has any active or recurrent viral infection that makes the subject an unsuitable candidate for the study\")",
+   "label": "Other unsuitable viral infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Any active or recurrent viral infection that, based on the Investigator's clinical assessment, makes the subject an unsuitable candidate for the study,",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Do you have active tuberculosis (TB) or meet the study's TB exclusion criteria?\")",
+   "label": "Active or excluded tuberculosis",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Subject has active TB or meets TB exclusionary parameters (refer to Section 5.3.1.1 for specific requirements for TB testing).",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Are you using or will you use systemic strong CYP3A inhibitors or strong CYP3A inducers from screening through the end of the study?\")",
+   "label": "Takes strong CYP3A interacting drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Systemic use of known strong cytochrome P450 (CYP) 3A inhibitors or strong CYP3A inducers from Screening through the end of the study (refer to Table 1 for examples of commonly used strong CYP3A inhibitors and inducers).",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Have you received any live vaccine within the last 4 weeks?\") or ask(\"Are you expected to need a live vaccine during the study or within at least 4 weeks after the last dose?\")",
+   "label": "Recent or planned live vaccine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Receipt of any live vaccine within 4 weeks prior to the first dose of study drug, or expected need of live vaccination during study participation including at least 4 weeks after the last dose of study drug.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "(cancer_other_than_skin_ever and not ask(\"Was your only cancer localized carcinoma in situ of the cervix?\")) or (cancer_ever and not cancer_other_than_skin_ever and ask(\"Was your skin cancer something other than successfully treated non-melanoma skin cancer?\"))",
+   "label": "History of cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "History of any malignancy except for successfully treated NMSC or localized carcinoma in situ of the cervix.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "judge(\"history of clinically significant drug or alcohol abuse within the last 6 months\")",
+   "label": "Recent drug or alcohol abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "History of clinically significant (per Investigator's judgment) drug or alcohol abuse within the last 6 months.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had a gastrointestinal perforation or an associated gastrointestinal disease such as diverticulitis or gastroduodenal ulcers?\")",
+   "label": "History of gut holes or ulcers",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "History of gastrointestinal perforation or a history of associated gastrointestinal diseases including but not limited to diverticulitis and gastroduodenal ulcers.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any condition that could interfere with drug absorption, such as short bowel syndrome?\")",
+   "label": "Condition blocking drug absorption",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "Conditions that could interfere with drug absorption including but not limited to short bowel syndrome.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever received an organ transplant?\")",
+   "label": "Prior organ transplant",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Subject has been a previous recipient of an organ transplant.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "judge(\"history of clinically significant medical conditions or any other reason that would interfere with participation or make the subject unsuitable to receive study drug\")",
+   "label": "Unsuitable in doctor's opinion",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "History of clinically significant medical conditions or any other reason that in the opinion of the Investigator would interfere with the subject's participation in this study or would make the subject an unsuitable candidate to receive study drug.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Have you had an infection requiring injected or IV anti-infective treatment within the last 30 days?\") or ask(\"Have you had an infection requiring oral anti-infective treatment within the last 14 days?\")",
+   "label": "Recent infection needing anti-infective drugs",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Infection(s) requiring treatment with parenteral anti-infectives within 30 days, or oral anti-infectives within 14 days prior to the first dose of study drug.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had an allergic reaction or significant sensitivity to ingredients of the study drug or other products in the same class?\")",
+   "label": "Allergy to study drug class",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "History of an allergic reaction or significant sensitivity to constituents of the study drug (and its excipients) and/or other products in the same class.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ast_x_upper_limit > 2",
+   "label": "High AST liver enzyme",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Serum aspartate transaminase (AST) > 2 × ULN;",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 2",
+   "label": "High ALT liver enzyme",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Serum alanine transaminase (ALT) > 2 × ULN;",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "egfr < 40",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Estimated glomerular filtration rate (GFR) by simplified 4-variable Modification of Diet in Renal Disease (MDRD) formula < 40 mL/min/1.73 m2;",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Is your total white blood cell count below 2,500/µL?\")",
+   "label": "Low white blood cell count",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Total white blood cell (WBC) count < 2,500/µL;",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+   "label": "Low neutrophil count",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Absolute neutrophil count (ANC) < 1,500/µL;",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
+   "label": "Low platelet count",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Platelet count < 100,000/µL;",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Is your absolute lymphocyte count below 850/µL?\")",
+   "label": "Low lymphocyte count",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Absolute lymphocyte count < 850/µL;",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "hemoglobin < 10",
+   "label": "Low blood hemoglobin",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Laboratory values meeting the following criteria within the Screening period prior to the first dose of study drug:",
+     "page": 44
+    },
+    {
+     "text": "Hemoglobin < 10 g/dL.",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your congestive heart failure moderate to severe (New York Heart Association class III or IV)?\")",
+   "label": "Moderate to severe heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "History of moderate to severe congestive heart failure (New York Heart Association class III or IV),",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "stroke_ever and ask(\"Was your stroke (cerebrovascular accident) within the past 6 months?\")",
+   "label": "Stroke in past 6 months",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "recent (within past 6 months) cerebrovascular accident,",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was your heart attack (myocardial infarction) within the past 6 months?\")",
+   "label": "Heart attack in past 6 months",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction,",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "ask(\"Have you had coronary stenting within the past 6 months?\")",
+   "label": "Heart stent in past 6 months",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "recent (within past 6 months) cerebrovascular accident, myocardial infarction, coronary stenting,",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "systolic_bp > 160 or diastolic_bp > 100",
+   "label": "Uncontrolled high blood pressure",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "or uncontrolled hypertension as defined by a confirmed systolic blood pressure > 160 mmHg or diastolic blood pressure > 100 mmHg,",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "judge(\"has any other condition that would put the subject at risk by participating in the protocol\")",
+   "label": "Other risky condition per investigator",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "or any other condition which, in the opinion of the Investigator, would put the subject at risk by participating in the protocol.",
+     "page": 44
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "judge(\"has clinically relevant or significant ECG abnormalities\") or (male and ask(\"Is your ECG QTcF interval greater than 450 msec?\")) or (not male and ask(\"Is your ECG QTcF interval greater than 470 msec?\"))",
+   "label": "Abnormal ECG or long QTc",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Clinically relevant or significant ECG abnormalities, including ECG with QT interval corrected for heart rate (QTc) using Fridericia's correction formula (QTcF) > 450 msec (males) or > 470 msec (females).",
+     "page": 44
+    }
+   ]
+  }
+ ]
+}

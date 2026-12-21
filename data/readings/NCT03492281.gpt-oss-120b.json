@@ -1,0 +1,753 @@
+{
+ "nct": "NCT03492281",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "98577cffa7b8d52279e861672c1b773be10b9131fd89200e19685ca7f4df6f9c",
+ "tokens": {
+  "completion_tokens": 10417,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 5345,
+  "prompt_tokens_details": null,
+  "total_tokens": 15762
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"provide written informed consent\")",
+   "label": "Consent",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Willing and able to provide written informed consent.",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 8",
+   "label": "Age at least 8",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "8 years of age.",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ask(\"Has a physician diagnosed you with overactive bladder for at least 3 months?\")",
+   "label": "OAB history",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a history of OAB (as diagnosed by a physician) for at least 3 months prior to the Screening Visit.",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "( ( ask(\"Did you have 0 micturitions per diary day during the Run‑in?\") and ask(\"Was your average UUI episodes per diary day >= 1.0?\") and ( not ask(\"Is stress urinary incontinence present?\") or ask(\"Are UUI episodes greater than stress urinary incontinence episodes?\")) ) or ( ask(\"Did you have 0 micturitions per diary day during the Run‑in?\") and ask(\"Was your average urgency episodes per diary day = 0?\") and ask(\"Was your average UUI episodes per diary day < 1.0?\") and ( not ask(\"Is stress urinary incontinence present?\") or ask(\"Are UUI episodes greater than stress urinary incontinence episodes?\")) ) )",
+   "label": "OAB diary criteria",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Meets either the OAB Wet or OAB Dry criteria described below, based on the Patient Voiding Diary returned both at the Run‑in Visit and Baseline Visit (all Complete Diary Days must be used in determining eligibility).",
+     "page": 45
+    },
+    {
+     "text": "OAB Wet criteria:",
+     "page": 45
+    },
+    {
+     "text": "0 micturitions per Diary Day; and",
+     "page": 45
+    },
+    {
+     "text": "An average of  1.0 UUI episodes per Diary Day; and",
+     "page": 45
+    },
+    {
+     "text": "OAB Dry criteria:",
+     "page": 45
+    },
+    {
+     "text": "0 micturitions per Diary Day; and,",
+     "page": 45
+    },
+    {
+     "text": "0 urgency episodes per Diary Day; and",
+     "page": 45
+    },
+    {
+     "text": "An average of < 1.0 UUI episodes per Diary Day; and",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "promise(\"use acceptable birth control or remain abstinent throughout study\")",
+   "label": "Birth control",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "For females of reproductive potential:  Agrees to remain abstinent or use (or have their male partner use) an acceptable method of birth control (as defined in Section  5.2.1) each time the patient has intercourse from the Screening Visit until completion of the Follow‑up Visit.",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "promise(\"not donate ova until 1 month after last dose\")",
+   "label": "No ova donation",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "For females of reproductive potential:  Agrees not to donate ova (eggs) until at least 1 month after the last dose of Study Treatment.",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "promise(\"maintain ≥80% compliance with self‑administration during run‑in\")",
+   "label": "Compliance",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "80% compliance with self‑administration of Study Treatment during the Run‑in Period.",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "judge(\"ambulatory and in good general physical and mental health as determined by the Investigator\")",
+   "label": "Good health",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Is ambulatory and in good general physical and mental health as determined by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "admit",
+   "expr": "judge(\"able and willing to comply with protocol requirements\")",
+   "label": "Compliance ability",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "In the opinion of the Investigator, is able and willing to comply with the requirements of the protocol, including completing electronic versions of questionnaires, the Patient Voiding Diary, and the Urine Volume Diary (will require ability to collect, measure, and record voided volume by herself/himself using a graduated urine collection and",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Has your 24‑hour urine volume exceeded 3000 mL in the past 6 months or during the run‑in diary?\")",
+   "label": "High urine volume",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Patient has a history of 24‑hour urine volume greater than 3,000 mL in the past 6 months, or a Urine Volume Diary day measurement greater than 3,000 mL during the Run‑in Period.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2a",
+   "side": "refuse",
+   "expr": "kidney_stones_ever",
+   "label": "Kidney stones",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2b",
+   "side": "refuse",
+   "expr": "ask(\"Do you have interstitial cystitis?\")",
+   "label": "Interstitial cystitis",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2c",
+   "side": "refuse",
+   "expr": "ask(\"Do you have prostate cancer?\")",
+   "label": "Prostate cancer",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2d",
+   "side": "refuse",
+   "expr": "ask(\"Do you have gastrointestinal (GI) cancer?\")",
+   "label": "GI cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2e",
+   "side": "refuse",
+   "expr": "ask(\"Do you have tuberculosis?\")",
+   "label": "Tuberculosis",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2f",
+   "side": "refuse",
+   "expr": "ask(\"Do you have urothelial tumor?\")",
+   "label": "Urothelial tumor",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2g",
+   "side": "refuse",
+   "expr": "ask(\"Do you have prostatitis?\")",
+   "label": "Prostatitis",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2h",
+   "side": "refuse",
+   "expr": "ask(\"Do you have clinically relevant benign prostatic hypertrophy (BPH)?\") and not ( ask(\"Is your BPH mild or moderate and have you been on BPH medication for at least 1 year with stable dose and no 5‑alpha reductase inhibitor change in the past 6 months?\") )",
+   "label": "BPH",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    },
+    {
+     "text": "Male patients with mild to moderate BPH without evidence of bladder obstruction as determined by the Investigator may be included as long as they have been taking a medication for the treatment of BPH for at a least 1-year prior to Screening, with no change in dose of herbal medications, alpha antagonist medications or other symptomatic treatments or medications within 3 months prior to Screening, and no change in dose of 5 alpha reductase inhibitors within 6 months of Screening.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "2i",
+   "side": "refuse",
+   "expr": "ask(\"Do you have bladder outlet obstruction?\")",
+   "label": "Bladder obstruction",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "including, but not limited to, urolithiasis, interstitial cystitis, prostate cancer, gastrointestinal (GI) cancer, tuberculosis, stone disease, urothelial tumor, prostatitis, and clinically relevant benign prostatic hypertrophy (BPH) or bladder outlet obstruction, as judged by the Investigator.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Have you had surgery for stress urinary incontinence, pelvic organ prolapse, or BPH procedures within the past 6 months?\")",
+   "label": "Recent pelvic surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a history of surgery to correct stress urinary incontinence, pelvic organ prolapse, or procedural treatments for BPH within 6 months of Screening.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Do you have stage 2 or greater pelvic organ prolapse (prolapse extends beyond the hymenal ring)?\")",
+   "label": "Pelvic prolapse",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has current history or evidence of Stage 2 or greater pelvic organ prolapse (prolapse extends beyond the hymenal ring).",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently using a pessary for pelvic organ prolapse?\")",
+   "label": "Pessary use",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Patient is currently using a pessary for the treatment of pelvic organ prolapse.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Is your post‑void residual volume >150 mL?\")",
+   "label": "High residual volume",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Has a known history of elevated post‑void residual volume defined as greater than 150 mL.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Have you had bladder training or electrostimulation within the past 28 days or plan to start during the study?\")",
+   "label": "Bladder training",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has undergone bladder training or electrostimulation within 28 days prior to Screening or plans to initiate either during the study.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an active or recurrent urinary tract infection (> 3 episodes per year)?\")",
+   "label": "UTI",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Has an active or recurrent (> 3 episodes per year) urinary tract infection by clinical symptoms or laboratory criteria 5 w 105 specimen).",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Do you require an indwelling or intermittent catheter?\")",
+   "label": "Catheter use",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a requirement for an indwelling catheter or intermittent catheterization.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Have you received an intradetrusor botulinum toxin injection within 9 months?\")",
+   "label": "Botox injection",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has received an intradetrusor injection of botulinum toxin within 9 months prior to Screening.",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "(glucose_mg_dl > 200) or ask(\"Is your fasting glucose >150 mg/dL?\") or judge(\"uncontrolled hyperglycemia\")",
+   "label": "Uncontrolled hyperglycemia",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Has uncontrolled hyperglycemia (defined as fasting blood glucose > 150 mg/dL or 8.33 mmol/L and/or non‑fasting blood glucose > 200 mg/dL or 11.1 mmol/L) or, if in the opinion of the Investigator, is uncontrolled.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Do you have diabetes insipidus?\")",
+   "label": "Diabetes insipidus",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has evidence of diabetes insipidus.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding or ask(\"Are you planning to conceive during the study?\")",
+   "label": "Pregnancy or breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Is pregnant, breast‑feeding, or is planning to conceive within the projected duration of the study.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer diagnosed or treated within the last 5 years?\")",
+   "label": "Recent non‑skin cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to signing informed consent, except for adequately treated basal cell or squamous cell skin cancer or in situ cervical cancer.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Is your systolic blood pressure less than 90 mmHg?\") or (diastolic_bp > 100) or (resting_pulse > 100)",
+   "label": "Abnormal BP or pulse",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Has 0 mmHg and/or diastolic 100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "(systolic_bp >= 160 and systolic_bp < 180) and not (blood_pressure_drug_kinds >= 1 and ask(\"Have you been on stable hypertension medication for at least 90 days?\"))",
+   "label": "Very high systolic",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "160 mmHg but < 180 mmHg are excluded, unless deemed by the Investigator and/or Medical Monitor as safe to proceed in this study and able to complete the study per protocol; these patients must be on stable hypertension medication for at least 90 days.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "judge(\"signs of uncontrolled hypertension such as neurological symptoms, hematuria, proteinuria, retinopathy, unstable angina, or acute heart failure\")",
+   "label": "Uncontrolled hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "All patients with signs and symptoms of uncontrolled hypertension, regardless of blood pressure measurement, are excluded from the study. These include, but are not limited to neurological symptoms or findings, hematuria, proteinuria, retinopathy, unstable angina, and acute heart failure.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Do you have narrow‑angle glaucoma?\")",
+   "label": "Narrow angle glaucoma",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has narrow angle glaucoma (primary open angle glaucoma is not excluded).",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "(stroke_ever and ask(\"Was the stroke within the past 6 months?\")) or (heart_attack_ever and ask(\"Was the myocardial infarction within the past 6 months?\")) or (angina and ask(\"Was the unstable angina within the past 6 months?\")) or (coronary_disease and ask(\"Was the coronary artery intervention within the past 6 months?\"))",
+   "label": "Recent CV event",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (e.g., coronary artery bypass grafting e.g., neurovascular interventions (e.g., carotid artery stenting) within 6 months prior to the Screening Visit.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "liver_disease_now",
+   "label": "Liver disease",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Has a known history of liver disease.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of injury, surgery, or neurodegenerative disease (e.g., multiple sclerosis, Parkinson’s) that could affect the lower urinary tract?\")",
+   "label": "Neuro disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a history of injury, surgery, or neurodegenerative diseases (e.g., multiple sclerosis, Parkinson’s) that could affect the lower urinary tract or its nerve supply.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "ask(\"Do you have hematuria that has not been fully evaluated (no imaging or cystoscopy confirming a benign source)?\")",
+   "label": "Unevaluated hematuria",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Has hematuria, including microscopic hematuria (> 5 r .",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "judge(\"clinically significant electrocardiogram abnormality that exposes the patient to risk\")",
+   "label": "ECG abnormality",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has clinically significant electrocardiogram (ECG) abnormality that, in the opinion of the Investigator, exposes the patient to risk by participating in the study.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "(alt_x_upper_limit > 2) or (ast_x_upper_limit > 2) or (bilirubin_x_upper_limit > 1.5)",
+   "label": "Liver enzymes high",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Has alanine aminotransferase or aspartate aminotransferase > 2.0 times the upper limit of normal (ULN), or bilirubin (total bilirubin) > 1.5 x ULN (or > 2.0 x ULN if secondary to Gilbert syndrome or pattern consistent with Gilbert syndrome).",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "judge(\"clinically significant unresolved laboratory abnormality\")",
+   "label": "Unresolved lab abnormality",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Has clinically significant laboratory abnormality (from the Screening Visit results) that remains unresolved after repeat testing (Refer to Algorithm for Laboratory Testing Appendix B) or that could confound the results of the study or indicate that it is not in the best interest of the patient to participate.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "egfr < 30",
+   "label": "Low eGFR",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Has an estimated glomerular filtration rate (eGFR) < 30 mL/min/1.73 m2.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "27",
+   "side": "refuse",
+   "expr": "ask(\"Are you using any prohibited medication listed in Section 7.9.3?\")",
+   "label": "Prohibited meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of any prohibited medications as detailed in Section 7.9.3 (suitable washout periods from these medications are also described therein).",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "ask(\"Have you changed the dose of any medication listed in Section 7.9.5 within 4 weeks prior to the Baseline Visit or plan to change during the study?\")",
+   "label": "Dose change",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Had changed the dose of any medications listed in Section 7.9.5 within 4 weeks prior to the Baseline Visit, or plans to initiate or change the dosing of any of these medications during the study.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an allergy, intolerance, or significant adverse experience with any component of the study drug or tolterodine formulation?\")",
+   "label": "Drug allergy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has an allergy, intolerance, or a history of a significant clinical or laboratory adverse experience associated with any of the active or inactive components of the [NAME] formulation or tolterodine formulation.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "30",
+   "side": "refuse",
+   "expr": "ask(\"Have you participated in another investigational study within 28 days prior to signing informed consent?\")",
+   "label": "Recent study",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Is currently participating or has participated in a study with an investigational compound or device within 28 days prior to signing informed consent.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "31",
+   "side": "refuse",
+   "expr": "ask(\"Have you participated in a study with [NAME]?\")",
+   "label": "Prior [NAME] study",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Is currently participating in or has participated in a study with [NAME].",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "32",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of significant drug or alcohol abuse/dependence within the past year?\")",
+   "label": "Substance abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Has a history of significant drug or alcohol abuse/dependence within a year prior to informed consent, as assessed by the investigator.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "33",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a varying sleep schedule that would interfere with completing the voiding diaries?\")",
+   "label": "Irregular sleep",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a varying sleep schedule anticipated during times when the voiding diaries are to be completed.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "34",
+   "side": "refuse",
+   "expr": "ask(\"Do you have planned coronary or neurovascular interventions during the study period?\")",
+   "label": "Planned interventions",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Has coronary or neurovascular interventions planned during the duration of the study.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "35",
+   "side": "refuse",
+   "expr": "judge(\"any condition, therapy, lab abnormality, or circumstance that might, in the Investigator’s opinion, confound the study results or affect compliance\")",
+   "label": "Confounding condition",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Has a history or current evidence of any condition, therapy, lab abnormality, or other circumstance that might, in the opinion of the Investigator, confound the results of the study, interfere with the patient’s ability to comply with study procedures, or make participation in the study not in the patient’s best interest.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "5a",
+   "side": "refuse",
+   "expr": "(not male) and not past_menopause and not ask(\"Are you permanently sterile (hysterectomy, bilateral salpingectomy, or bilateral oophorectomy)?\") and not promise(\"use highly effective contraception\")",
+   "label": "No contraception",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "In this study, female patients must agree to use (or have their male partner use) a highly effective contraception, unless any of the following apply:",
+     "page": 48
+    },
+    {
+     "text": "has reached natural menopause, defined as at least 12 months of spontaneous amenorrhea without an alternative medical cause;",
+     "page": 48
+    },
+    {
+     "text": "is permanently sterile, following hysterectomy, bilateral salpingectomy, or bilateral oophorectomy.",
+     "page": 48
+    }
+   ]
+  }
+ ],
+ "repair": [
+  21,
+  4,
+  2
+ ]
+}

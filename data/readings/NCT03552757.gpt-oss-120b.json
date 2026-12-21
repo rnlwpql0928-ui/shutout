@@ -1,0 +1,509 @@
+{
+ "nct": "NCT03552757",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "93aa279bbf5f7d8a27e6ed26c9277046174142e56d55e323891a954f5baa238e",
+ "tokens": {
+  "completion_tokens": 6348,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 4748,
+  "prompt_tokens_details": null,
+  "total_tokens": 11096
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "ask(\"Did you provide informed consent before any trial‑related activities?\")",
+   "label": "No consent",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Informed consent obtained before any trial-related activities.",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Underage",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Male or female, age F 18 years at the time of signing informed consent.",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "bmi >= 27",
+   "label": "BMI too low",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Body Mass Index (BMI) F 27 kg/m2",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "ask(\"Have you tried at least one diet to lose weight that was unsuccessful?\")",
+   "label": "No diet attempt",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "History of at least one self-reported unsuccessful dietary effort to lose body weight",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "diabetes and not likely_type1_diabetes and years_since_diabetes_found >= 180",
+   "label": "Recent diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Diagnosed with T2D F 180 days prior to the day of screening",
+     "page": 27
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "(not on_any_diabetes_drug and not on_insulin) or on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3",
+   "label": "Wrong meds",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "diet and exercise alone or stable treatment with metformin, SU, SGLT2i, glitazone as single agent therapy or",
+     "page": 28
+    },
+    {
+     "text": "up to 3 OADs (metformin, SU, SGLT2i or glitazone) according to local label",
+     "page": 28
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "a1c >= 7 and a1c <= 10",
+   "label": "HbA1c out of range",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "HbA1c 7-10% (53-86 mmol/mol) (both inclusive)",
+     "page": 28
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken any diabetes or obesity medication other than diet/exercise, metformin, sulfonylurea, SGLT2i, or glitazone in the past 90 days?\")",
+   "label": "Disallowed meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with any medication for the indication of diabetes or obesity other than stated in the inclusion criteria within the past 90 days prior day of screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Have you received any investigational drug (diabetes or non‑diabetes) within the required time frames?\")",
+   "label": "Investigational drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Receipt of any other anti-diabetic investigational drug within 90 days prior to screening for this trial, or receipt of any investigational drugs not affecting diabetes within 30 days prior to screening for this trial",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Have you used a GLP‑1 receptor agonist in the past 180 days?\")",
+   "label": "Recent GLP‑1",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with a GLP-1 receptor agonist within 180 days prior to screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "(egfr < 30) or (on_sglt2 and egfr < 60)",
+   "label": "Kidney function too low",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Renal impairment measured as estimated Glomerular Filtration Rate (eGFR) value of < 30 mL/min/1.73 m2 (< 60 mL/min/1.73 m2 in subjects treated with SGLT2i ) according to CKD-EPI creatinine equation as defined by KDIGO 201242 by the central laboratory at screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Do you have uncontrolled diabetic retinopathy or maculopathy verified within the past 90 days?\")",
+   "label": "Unstable retinopathy",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Uncontrolled and potentially unstable diabetic retinopathy or maculopathy. Verified by a pharmacologically pupil-dilated fundus examination performed by an ophthalmologist or an equally qualified health care provider (e.g. optometrist) within the past 90 days prior to screening or in the period between screening and randomisation",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Have you lost or gained more than 5 kg in the past 90 days?\")",
+   "label": "Recent weight change",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "A self-reported change in body weight > 5 kg (11 lbs) within 90 days before screening irrespective of medical records",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Have you had or plan bariatric surgery or a weight‑loss device that is not allowed (i.e., within the past year and not one of the exempt procedures)?\")",
+   "label": "Disallowed obesity surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Previous or planned (during the trial period) obesity treatment with surgery or a weight loss device. However, the following are allowed: (1) liposuction and/or abdominoplasty, if performed > 1 year before screening, (2) lap banding, if the band has been removed > 1 year before screening, (3) intragastric balloon, if the balloon has been removed > 1 year before screening or (4) duodenal-jejunal bypass sleeve, if the sleeve has been removed > 1 year before screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Is your TSH outside the range 0.4‑6.0 mIU/L?\")",
+   "label": "Uncontrolled thyroid",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L as measured by central laboratory at screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Have you been diagnosed with major depressive disorder in the past 2 years?\")",
+   "label": "Recent depression",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "History of major depressive disorder within 2 years before screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a severe psychiatric disorder such as schizophrenia or bipolar disorder?\")",
+   "label": "Severe psychiatric",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Diagnosis of other severe psychiatric disorder (e.g., schizophrenia, bipolar disorder)",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "depression_score > 15",
+   "label": "Depression too severe",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "A Patient Health Questionnaire-9 (PHQ-9) score of  F 15 at screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever attempted suicide?\")",
+   "label": "Suicide attempt",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "A lifetime history of a suicidal attempt",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you engaged in suicidal behaviour in the past 30 days?\")",
+   "label": "Recent suicidal act",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Suicidal behaviour within 30 days before screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Have you had suicidal ideation type 4 or 5 on the C‑SSRS in the past 30 days?\")",
+   "label": "Recent suicidal ideation",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) within the past 30 days before screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Have you used non‑herbal Chinese or other local medicines with unknown content in the past 90 days?\")",
+   "label": "Unknown herbal meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of non-herbal Chinese medicine or other non-herbal local medicine with unknown/unspecified content within 90 days before screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Have you had acute pancreatitis in the past 180 days?\")",
+   "label": "Recent pancreatitis",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Presence of acute pancreatitis within the past 180 days prior to the day of screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "ask(\"Do you have chronic pancreatitis?\")",
+   "label": "Chronic pancreatitis",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History or presence of chronic pancreatitis",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Is your calcitonin level above 100 ng/L?\")",
+   "label": "High calcitonin",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Calcitonin F 100 ng/L as measured by the central laboratory at screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Do you or a first‑degree relative have MEN 2 or medullary thyroid carcinoma?\")",
+   "label": "MEN2/medullary thyroid",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer diagnosed or treated within the past 5 years?\")",
+   "label": "Recent cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "History of malignant neoplasms within the past 5 years prior to screening. Basal and squamous cell skin cancer and any carcinoma in-situ are allowed",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a myocardial infarction, stroke, hospitalization for unstable angina or a transient ischaemic attack in the past 60 days?\")",
+   "label": "Recent CV event",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Any of the following: myocardial infarction, stroke, hospitalisation for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "ask(\"Are you classified as NYHA Class IV?\")",
+   "label": "NYHA IV",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a surgery scheduled that would last through the trial period?\")",
+   "label": "Scheduled surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Surgery scheduled for the duration of the trial, except for minor surgical procedures, in the opinion of the investigator",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "ask(\"Do you have known or suspected alcohol or recreational drug abuse?\")",
+   "label": "Substance abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Known or suspected abuse of alcohol or recreational drugs",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "ask(\"Are you known or suspected to be hypersensitive to the trial product(s) or related products?\")",
+   "label": "Hypersensitivity",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Known or suspected hypersensitivity to trial product(s) or related products",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously participated in this trial?\")",
+   "label": "Previous participation",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Previous participation in this trial. Participation is defined as signed informed consent",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "27",
+   "side": "refuse",
+   "expr": "ask(\"Have you participated in another clinical trial in the past 90 days?\")",
+   "label": "Recent other trial",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Participation in another clinical trial within 90 days before screening",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "ask(\"Is another person from your household already participating in this trial?\")",
+   "label": "Household duplicate",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Other subject(s) from the same household participating in any [NAME] trial",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "(not male) and (pregnant or breastfeeding or ask(\"Are you of child‑bearing potential and not using a highly effective contraceptive method?\"))",
+   "label": "Pregnant or fertile female",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "30",
+   "side": "refuse",
+   "expr": "judge(\"Any disorder, unwillingness or inability, not covered by any of the other exclusion criteria, which in the investigator’s opinion might jeopardise the subject’s safety or compliance with the protocol\")",
+   "label": "Investigator discretion",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any disorder, unwillingness or inability, not covered by any of the other exclusion criteria, which in the investigator’s opinion, might jeopardise the subject’s safety or compliance with the protocol",
+     "page": 29
+    }
+   ]
+  }
+ ],
+ "repair": [
+  16,
+  10,
+  10
+ ]
+}

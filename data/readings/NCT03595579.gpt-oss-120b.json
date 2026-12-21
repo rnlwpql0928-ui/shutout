@@ -1,0 +1,823 @@
+{
+ "nct": "NCT03595579",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "97aff2d844e86de8c35e6e386ed83a93ea3b78b148880d027dfe5494a51a1cd6",
+ "tokens": {
+  "completion_tokens": 11810,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 6539,
+  "prompt_tokens_details": {
+   "cached_tokens": 2840
+  },
+  "total_tokens": 18349
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"sign informed consent and agree to return for all required study assessments\")",
+   "label": "Consent and compliance",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Provides written informed consent to participate in the study, is able to understand the procedures and study requirements, and agrees to abide by the study restrictions and return for the required study assessments.",
+     "page": 21
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 18 and age <= 65",
+   "label": "Age range",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Male or female outpatients, 18 to 65 years of age, inclusive.",
+     "page": 21
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ask(\"Do you currently meet DSM‑5 criteria for MDD without psychotic features, based on the SCID‑5‑CT, with a current major depressive episode of at least 4 weeks in duration at Visit 1?\")",
+   "label": "MDD diagnosis",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Currently meets the DSM‑5 criteria for MDD without psychotic features, based on the SCID‑5‑CT, with a current major depressive episode of at leave 4 weeks in duration at Visit 1.",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "ask(\"Is your MADRS score at screening and baseline ≥ 25?\") and ask(\"Is your CGI‑S score at screening and baseline ≥ 4?\")",
+   "label": "Depression severity",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "MADRS score of ≥ 25 and CGI‑S ≥ 4 at Screening (Visit 1) and Baseline (Visit 2).",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "judge(\"physical examination and laboratory test results are normal or not clinically significant\")",
+   "label": "Normal labs",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Normal physical examination findings and clinical laboratory test results from Screening (Visit 1) or abnormal results that are judged not clinically significant by the investigator.",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "bmi >= 18 and bmi <= 40",
+   "label": "BMI range",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Body mass index (BMI) between 18 and 40 kg/m2, inclusive.",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "item": "7a",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant, breastfeeding, or planning to become pregnant or breastfeed during the study.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "7b",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant, breastfeeding, or planning to become pregnant or breastfeed during the study.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "7c",
+   "side": "admit",
+   "expr": "(male) or (ask(\"Are you female?\") and not pregnant and not breastfeeding and (past_menopause or ask(\"Are you surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy)?\") or ask(\"Are you using an acceptable method of birth control as defined in the protocol?\")))",
+   "label": "Contraception or sterility",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "If female of childbearing potential, having a negative urine pregnancy test result at Visit 1 and Visit 2, and practicing an adequate method of birth control (e.g. oral or parenteral contraceptives, intrauterine device, double‑barrier) and does not plan to become pregnant during the course of the study.",
+     "page": 22
+    },
+    {
+     "text": "Female subjects may be included without a negative urine pregnancy test if they are surgically sterile or at least 2 years post‑menopausal.",
+     "page": 22
+    }
+   ]
+  },
+  {
+   "item": "1a",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had a depressive episode with psychotic or catatonic features?\")",
+   "label": "Psychotic depression",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "a) Any depressive episode with psychotic or catatonic features",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "1b",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had a manic, hypomanic or mixed episode, including bipolar disorder (Type 1 or Type 2) or substance‑induced (e.g. antidepressant‑induced) manic, hypomanic/mixed episode?\")",
+   "label": "Manic/hypomanic episode",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "b) Any manic, hypomanic or mixed episode, including bipolar disorder (Type 1 or Type 2) and substance‑induced (e.g. antidepressant‑induced) manic, hypomanic/mixed episode",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "1c",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been diagnosed with schizophrenia, schizoaffective, or other psychotic disorder?\")",
+   "label": "Psychotic disorder",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "c) Schizophrenia, schizoaffective, or other psychotic disorder",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "1d",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been diagnosed with panic disorder, with or without agoraphobia?\")",
+   "label": "Panic disorder",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "d) Panic disorder, with or without agoraphobia",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "1e",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been diagnosed with obsessive‑compulsive disorder?\")",
+   "label": "OCD",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "e) Obsessive‑compulsive disorder",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "1f",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been diagnosed with bulimia or anorexia nervosa?\")",
+   "label": "Eating disorder",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "f) Bulimia or anorexia nervosa",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "1g",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any persistent neurocognitive disorder?\")",
+   "label": "Neurocognitive disorder",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "g) Any persistent neurocognitive disorder",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "1h",
+   "side": "refuse",
+   "expr": "ask(\"In the six months prior to screening, was any other anxiety disorder the primary focus of clinical attention while MDD was secondary?\")",
+   "label": "Primary anxiety disorder",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "h) Any other anxiety disorder which has been the primary focus of clinical attention for the six months prior to Screening, while MDD was a secondary focus of attention",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"In the current depressive episode, have you had two or more failed prior treatments of adequate dose and duration?\")",
+   "label": "Treatment‑resistant depression",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "History of treatment resistant depression defined as 2 or more failed prior treatments of adequate dose and duration in the current depressive episode.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Do you have post‑traumatic stress disorder active within the past 3 years?\")",
+   "label": "Recent PTSD",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Post‑traumatic stress disorder, active within 3 years of Visit 1.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Do you have borderline or antisocial personality disorder or another disorder severe enough to interfere with participation in this study?\")",
+   "label": "Severe personality disorder",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Borderline or antisocial personality disorder or other disorder of sufficient severity to interfere with participation in this study.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an alcohol or substance use disorder (other than nicotine or caffeine) active within the past year?\")",
+   "label": "Active substance use",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Alcohol/substance use disorder (other than nicotine or caffeine), active within 1 year of Visit 1.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Have you been psychiatrically hospitalized during the current depressive episode?\")",
+   "label": "Psychiatric hospitalization",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Psychiatric hospitalization within current depressive episode.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Are your psychiatric symptoms secondary to any other general medical condition?\")",
+   "label": "Psych symptoms secondary",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Psychiatric symptoms secondary to any other general medical condition.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "8a",
+   "side": "refuse",
+   "expr": "ask(\"Did the investigator judge you to be a significant risk for suicide based on the C‑SSRS (question 4 or 5 positive) or psychiatric interview?\")",
+   "label": "Investigator‑rated suicide risk",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "a) In the judgment of the investigator, the subject may be a significant risk for suicide as judged by the psychiatric interview or information collected in the Columbia‑Suicide Severity Rating Scale (C‑SSRS) at Visit 1 or Visit 2 (e.g., The subject responded “yes” to question 4 or question 5 on the screening C‑SSRS, and the most recent episode occurred within the current depressive episode).",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "8b",
+   "side": "refuse",
+   "expr": "ask(\"Have you attempted suicide within the current depressive episode?\")",
+   "label": "Suicide attempt",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "b) The subject has attempted suicide within the current depressive episode.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "8c",
+   "side": "refuse",
+   "expr": "ask(\"Is your MADRS Item 10 score ≥ 5 at screening or baseline?\")",
+   "label": "MADRS Item 10 high",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "c) MADRS Item 10 score ≥ 5 at Visit 1 or Visit 2.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "takes(\"fluoxetine\",\"paroxetine\",\"quinidine\")",
+   "label": "Strong CYP2D6 inhibitors",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of drugs that are strong inhibitors of CYP2D6 (e.g. fluoxetine, paroxetine, quinidine) as defined in FDA’s Guidance for Industry: Drug Interaction Studies - Study Design, Data Analysis, Implications for Dosing, and Labeling Recommendations.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "takes(\"clopidogrel\",\"ticlopidine\",\"prasugrel\",\"ritonavir\",\"lopinavir\",\"efavirenz\")",
+   "label": "CYP2B6 inhibitors/inducers",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of drugs that are inhibitors of CYP2B6, the primary enzyme that metabolizes bupropion (e.g. clopidogrel, ticlopidene, prasugrel), or that are inducers of CYP2B6 (e.g. ritonavir, lopinavir, efavirenz).",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "takes(\"phenelzine\",\"tranylcypromine\",\"isocarboxazid\",\"linezolid\",\"methylene blue\")",
+   "label": "MAOIs or linezolid/blue",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Current use, or use within 14 days before Visit 1 of monoamine oxidase inhibitors (MAOIs), or linezolid, or intravenous methylene blue.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "on_opioid",
+   "label": "Recent opioid use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of opioids (e.g., codeine, oxycodone, morphine) within 14 days before Visit 1.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "13a",
+   "side": "refuse",
+   "expr": "on_antipsychotic",
+   "label": "Antipsychotic use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Having received any prohibited medications, supplements or herbal products, including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half‑lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "13b",
+   "side": "refuse",
+   "expr": "takes(\"benzodiazepine\")",
+   "label": "Benzodiazepine use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Having received any prohibited medications, supplements or herbal products, including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half‑lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "13c",
+   "side": "refuse",
+   "expr": "takes(\"t3\")",
+   "label": "T3 use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Having received any prohibited medications, supplements or herbal products, including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half‑lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "13d",
+   "side": "refuse",
+   "expr": "on_antidepressant and ask(\"Is this a second antidepressant (i.e., are you taking more than one antidepressant?)\")",
+   "label": "Second antidepressant",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Having received any prohibited medications, supplements or herbal products, including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half‑lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "13e",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking any anticonvulsant or mood stabilizer medication?\")",
+   "label": "Anticonvulsant/mood stabilizer",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Having received any prohibited medications, supplements or herbal products, including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half‑lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "13f",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking any anxiolytic medication not already captured as a benzodiazepine?\")",
+   "label": "Anxiolytic use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Having received any prohibited medications, supplements or herbal products, including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, ADT, or ADT augmentation agent (e.g., T3 [except as treatment for thyroid condition], 2nd antidepressant, etc.) within 1 week or 5 half‑lives of the medication, whichever is longer, prior to Visit 2; however, 4 weeks is required for T3, 2 weeks is required for MAOIs.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of electroconvulsive therapy, vagus nerve stimulation, transcranial magnetic stimulation, or any experimental CNS treatment during the current episode or within the past 6 months?\")",
+   "label": "Experimental CNS treatment",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of electroconvulsive therapy, vagus nerve stimulation, transcranial magnetic stimulation, or any experimental central nervous system treatment during the current episode or in the 6 months before Visit 1 (whichever is longer).",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently required to take any prohibited medication, supplement, or herbal product (excluding eszopiclone, zolpidem, zolpidem extended‑release, zopiclone, or zaleplon)?\")",
+   "label": "Prohibited meds/supplements",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Requiring concomitant treatment with any of the prohibited medications, supplements, or herbal products  including any psychotropic drug or any drug with psychotropic activity or with a potentially psychotropic component, except for the following: a) Eszopiclone, zolpidem, zolpidem extended‑release, zopiclone or zaleplon for insomnia may be continued provided the medication has been used in a consistent manner for 4 weeks prior to enrollment and at doses that do not exceed the maximum labeled amounts.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Have you initiated or terminated psychotherapy for depression within the past 3 months, or do you plan to change such therapy during the study?\")",
+   "label": "Psychotherapy change",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Initiation or termination of psychotherapy for depression within 3 months of Visit 1, or plans to initiate, terminate, or change such therapy during the course of the study (Support meetings or counseling [e.g., marital counseling] are allowed provided they are no more frequent than weekly and do not treat depression as their objective).",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently undergoing, have you started, or have you stopped phototherapy within the past month?\")",
+   "label": "Phototherapy recent",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Ongoing, initiation or termination of phototherapy within 1 month of Visit 1.",
+     "page": 23
+    }
+   ]
+  },
+  {
+   "item": "18a",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of seizure disorder?\")",
+   "label": "Seizure disorder",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure such as stroke, significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome, and clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "18b",
+   "side": "refuse",
+   "expr": "ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\")",
+   "label": "Abrupt withdrawal",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure such as stroke, significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome, and clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "18c",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any of the following that increase seizure risk: stroke, significant head injury, CNS tumor or infection, arteriovenous malformation, neuroleptic malignant syndrome, serotonin syndrome, or a clinically significant metabolic disorder?\")",
+   "label": "Seizure‑risk conditions",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of seizure disorder; undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs; or any other condition that increases the risk of seizure such as stroke, significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome, and clinically significant, as deemed by the investigator, metabolic disorders (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, and hypoxia).",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "19a",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to become pregnant or breastfeed during the study?\")",
+   "label": "Planned pregnancy/breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant, breastfeeding, or planning to become pregnant or breastfeed during the study.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "19b",
+   "side": "refuse",
+   "expr": "ask(\"Are you a sexually active female less than 2 years post‑menopausal, not surgically sterile, and not using a reliable method of contraception?\")",
+   "label": "Inadequate contraception",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Sexually active females who are less than 2 years postmenopausal, and are either not surgically sterile (tubal ligation, bilateral oophorectomy or hysterectomy), or not practicing a reliable method of contraception that will continue throughout the duration of the study.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a positive serum ethanol test or urine drug screen for prohibited substances at screening?\")",
+   "label": "Positive ethanol/UDS",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Positive serum ethanol test or urine drug screen (UDS) for any prohibited medication or drugs of abuse (cocaine, marijuana, PCP, opioid or other agent that in the opinion of the investigator is being abused) at Visit 1.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "judge(\"any current or recent condition likely to interfere with study conduct, confound results, or endanger well‑being\")",
+   "label": "Unstable condition",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any current or recent medical, psychiatric, or social condition that, in the investigator’s opinion, is likely to interfere with the conduct of the study, confounds the interpretation of study results, or endangers the subject’s well‑being.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "admit",
+   "expr": "systolic_bp < 150 and diastolic_bp < 95",
+   "label": "Blood pressure acceptable",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Hypertension defined as resting, sitting systolic blood pressure (BP) ≥150 mm Hg or diastolic blood pressure ≥ 95 mm Hg. Patients with high BP (as defined above) may be accepted in the study if they subsequently have acceptable BP values on reassessment at least 30 minutes apart.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "thyroid_problem_now and ask(\"Is your thyroid condition stabilized on appropriate medication with no dosage change for at least 1 month and serum TSH between 0.75 and 1.25 times the reference range?\") == false",
+   "label": "Unstable thyroid disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Hypo- or hyperthyroidism, unless stabilized on appropriate pharmacotherapy with no change in dosage for at least 1 month before Visit 1 (Serum TSH must be > 0.75 × the LLN and < 1.25 × ULN).",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of allergy or hypersensitivity to bupropion, dextromethorphan, opiate drugs, or any other ingredient in the study drug?\")",
+   "label": "Allergy to study drug",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of allergy or hypersensitivity to bupropion, dextromethorphan, opiate drugs (e.g. codeine, etc.), or any other ingredient in the study drug.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of intolerance to bupropion or dextromethorphan?\")",
+   "label": "Intolerance to study drug",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of intolerance to bupropion or dextromethorphan.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "ask(\"Have you received dextromethorphan co‑administered with quinidine within the past four weeks?\")",
+   "label": "Recent DM‑quinidine",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Patients who have received dextromethorphan co‑administered with quinidine (e.g. Nuedexta®) within the past four weeks.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "27",
+   "side": "refuse",
+   "expr": "ask(\"Have you had gastric bypass surgery or any condition expected to affect drug absorption?\")",
+   "label": "Absorption‑affecting surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Gastric bypass or any condition that would be expected to affect drug absorption (lap band procedures are acceptable if there is no problem with absorption).",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "ask(\"Do you have narrow‑angle glaucoma without a patent iridectomy?\")",
+   "label": "Narrow‑angle glaucoma",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Narrow-angle glaucoma without a patent iridectomy.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known HIV infection?\")",
+   "label": "HIV infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Known human immunodeficiency virus (HIV) infection.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "30",
+   "side": "refuse",
+   "expr": "hepatitis_b_now or hepatitis_c_now",
+   "label": "Active hepatitis B/C",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Clinically significant signs of active hepatitis B and/or C infection.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "31",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 2 or ast_x_upper_limit > 2 or bilirubin_x_upper_limit > 2 or alkaline_phosphatase_x_upper_limit > 2",
+   "label": "Liver enzymes >2×ULN",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Screening liver enzyme test (e.g., bilirubin, aspartate aminotransferase and/or alanine aminotransferase) results > 2.0 x ULN.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "32",
+   "side": "refuse",
+   "expr": "judge(\"clinically significant abnormality on screening laboratory tests\")",
+   "label": "Abnormal labs",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Any clinically significant abnormality on the screening laboratory tests, as assessed by the study investigator and/or the medical monitor.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "33",
+   "side": "refuse",
+   "expr": "ask(\"Have you received any investigational drug within 30 days of screening?\")",
+   "label": "Recent investigational drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with any investigational drug within 30 days of Visit 1.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "34",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently hospitalized or residing in an in‑patient facility?\")",
+   "label": "In‑patient residence",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Currently hospitalized or residing in an in‑patient facility during the study.",
+     "page": 24
+    }
+   ]
+  },
+  {
+   "item": "35",
+   "side": "refuse",
+   "expr": "judge(\"unable or unlikely to comply with the study protocol or unsuitable for any other reason\")",
+   "label": "Non‑compliance risk",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Unable or unlikely to comply with the study protocol or unsuitable for any other reason, including other conditions that might indicate that the subject is unsuitable for the study as judged by the investigator such as known history of poor medication compliance or significant instability in status of psychosocial issues.",
+     "page": 24
+    }
+   ]
+  }
+ ],
+ "repair": [
+  30,
+  26,
+  20
+ ]
+}

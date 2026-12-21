@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b121b">
+  <title>Shut Out · A walk through SURMOUNT-1</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <a href="#reading" id="skip" class="skip">Skip to the list of rules</a>
+  <header id="mast" hidden>
+    <button id="home" type="button">Shut Out</button>
+    <nav aria-label="View">
+      <button type="button" id="switch">Read all doors</button>
+      <button type="button" class="person" id="profile">Add yourself</button>
+    </nav>
+  </header>
+  <main>
+    <div id="start"><h1>Shut Out</h1><p role="status">Opening the trial protocol…</p></div>
+    <section id="walk" aria-label="The walk" hidden>
+      <div id="set" aria-hidden="true">
+        <svg id="scenery" xmlns="http://www.w3.org/2000/svg"><g id="wall"></g></svg>
+        <svg id="sky" xmlns="http://www.w3.org/2000/svg"></svg>
+        <canvas id="ink"></canvas>
+        <div id="grain"></div>
+        <span id="you">You</span>
+      </div>
+      <div id="story"></div>
+      <p id="announce" class="sr" role="status" aria-atomic="true"></p>
+      <div id="transport" role="group" aria-label="Walk controls">
+        <button type="button" id="play"><span aria-hidden="true"></span><b>Play</b></button>
+        <button type="button" id="prev" aria-label="Previous scene">←</button>
+        <div id="rail"><div id="ticks"></div>
+          <input id="position" type="range" min="0" step="1" aria-label="Choose a scene" value="0">
+        </div>
+        <button type="button" id="next" aria-label="Next scene">→</button>
+        <span id="location"></span>
+      </div>
+    </section>
+    <article id="reading" tabindex="-1" hidden></article>
+  </main>
+  <div id="credit" hidden></div>
+  <dialog id="panel" aria-labelledby="dialog-title">
+    <form id="form" autocomplete="off">
+      <header><h2 id="dialog-title"></h2><button type="button" id="close">Close</button></header>
+      <div id="contents"></div>
+    </form>
+  </dialog>
+  <noscript>JavaScript is needed to read the trial data on this device.</noscript>
+  <script type="module" src="./src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+{
+ "note": "Hand-written. Trials are the ones the maker's current label (DailyMed) names in section 14 for that use. for_expr follows the label as far as the survey allows; unknown means not in the group.",
+ "uses": [
+  {
+   "id": "zepbound-weight",
+   "brand": "Zepbound",
+   "generic": "tirzepatide",
+   "use": "weight loss",
+   "label_set_id": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
+   "label_date": "Dec 14, 2026",
+   "for_expr": "age >= 18 and (bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or diabetes or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure)))",
+   "for_quotes": [
+    "adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition"
+   ],
+   "target_facts": [
+    "bmi",
+    "weight_kg",
+    "a1c",
+    "glucose_mg_dl",
+    "diabetes",
+    "likely_type1_diabetes",
+    "years_since_diabetes_found"
+   ],
+   "trials": [
+    "NCT04184622",
+    "NCT04657003",
+    "NCT04657016",
+    "NCT04660643"
+   ],
+   "left_out": [
+    {
+     "nct": "NCT05412004",
+     "why": "tests a different use: sleep apnea"
+    }
+   ]
+  },
+  {
+   "id": "wegovy-weight",
+   "brand": "Wegovy",
+   "generic": "semaglutide",
+   "use": "weight loss",
+   "label_set_id": "ee06186f-2aa3-4990-a760-757579d8f77b",
+   "label_date": "Jun 30, 2026",
+   "for_expr": "age >= 18 and (bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or diabetes or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure)))",
+   "for_quotes": [
+    "adults with overweight in the presence of at least one weight-related comorbid condition"
+   ],
+   "target_facts": [
+    "bmi",
+    "weight_kg",
+    "a1c",
+    "glucose_mg_dl",
+    "diabetes",
+    "likely_type1_diabetes",
+    "years_since_diabetes_found"
+   ],
+   "trials": [
+    "NCT03548935",
+    "NCT03552757",
+    "NCT03611582",
+    "NCT03548987"
+   ],
+   "left_out": [
+    {
+     "nct": "NCT03811574",
+     "why": "only in Japan and South Korea"
+    },
+    {
+     "nct": "NCT05564117",
+     "why": "tests the tablet"
+    },
+    {
+     "nct": "NCT05646706",
+     "why": "tests a higher dose"
+    },
+    {
+     "nct": "NCT05649137",
+     "why": "tests a higher dose"
+    }
+   ]
+  },
+  {
+   "id": "wegovy-heart",
+   "brand": "Wegovy",
+   "generic": "semaglutide",
+   "use": "preventing heart attack and stroke",
+   "label_set_id": "ee06186f-2aa3-4990-a760-757579d8f77b",
+   "label_date": "Jun 30, 2026",
+   "for_expr": "age >= 18 and bmi >= 27 and (heart_attack_ever or stroke_ever or coronary_disease or angina)",
+   "for_quotes": [
+    "adults with established CV disease and either obesity or overweight"
+   ],
+   "target_facts": [
+    "bmi",
+    "weight_kg",
+    "heart_attack_ever",
+    "stroke_ever",
+    "coronary_disease",
+    "angina"
+   ],
+   "trials": [
+    "NCT03574597"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "foundayo-weight",
+   "brand": "Foundayo",
+   "generic": "orforglipron",
+   "use": "weight loss",
+   "label_set_id": "8ac446c5-feba-474f-a103-23facb9b5c62",
+   "label_date": "Aug 13, 2026",
+   "for_expr": "age >= 18 and (bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or diabetes or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure)))",
+   "for_quotes": [
+    "adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition"
+   ],
+   "target_facts": [
+    "bmi",
+    "weight_kg",
+    "a1c",
+    "glucose_mg_dl",
+    "diabetes",
+    "likely_type1_diabetes",
+    "years_since_diabetes_found"
+   ],
+   "trials": [
+    "NCT05869903",
+    "NCT05872620"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "mounjaro-sugar",
+   "brand": "Mounjaro",
+   "generic": "tirzepatide",
+   "use": "type 2 diabetes",
+   "label_set_id": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
+   "label_date": "Dec 14, 2026",
+   "for_expr": "age >= 18 and diabetes and not likely_type1_diabetes",
+   "for_quotes": [
+    "to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus"
+   ],
+   "target_facts": [
+    "a1c",
+    "glucose_mg_dl",
+    "diabetes",
+    "likely_type1_diabetes",
+    "years_since_diabetes_found",
+    "on_any_diabetes_drug",
+    "on_insulin",
+    "on_metformin",
+    "on_sulfonylurea",
+    "on_glitazone",
+    "on_dpp4",
+    "on_sglt2",
+    "on_glp1",
+    "diabetes_pill_kinds",
+    "bmi"
+   ],
+   "trials": [
+    "NCT03954834",
+    "NCT03987919",
+    "NCT03882970",
+    "NCT03730662",
+    "NCT04039503"
+   ],
+   "left_out": [
+    {
+     "nct": "NCT05260021",
+     "why": "children only"
+    },
+    {
+     "nct": "NCT04255433",
+     "why": "tests a different use: preventing heart attack and stroke"
+    }
+   ]
+  },
+  {
+   "id": "jardiance-heart-failure",
+   "brand": "Jardiance",
+   "generic": "empagliflozin",
+   "use": "heart failure",
+   "label_set_id": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
+   "label_date": "Nov 13, 2026",
+   "for_expr": "age >= 18 and heart_failure",
+   "for_quotes": [
+    "in adults with heart failure"
+   ],
+   "target_facts": [
+    "heart_failure"
+   ],
+   "trials": [
+    "NCT03057977",
+    "NCT03057951"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "farxiga-kidney",
+   "brand": "Farxiga",
+   "generic": "dapagliflozin",
+   "use": "chronic kidney disease",
+   "label_set_id": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+   "label_date": "Sep 11, 2026",
+   "for_expr": "age >= 18 and (egfr < 60 or urine_albumin_ratio >= 30)",
+   "for_quotes": [
+    "in adults with chronic kidney disease at risk of progression"
+   ],
+   "target_facts": [
+    "egfr",
+    "creatinine",
+    "urine_albumin_ratio",
+    "on_ace_or_arb",
+    "a1c",
+    "diabetes",
+    "likely_type1_diabetes"
+   ],
+   "trials": [
+    "NCT03036150"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "farxiga-heart-failure",
+   "brand": "Farxiga",
+   "generic": "dapagliflozin",
+   "use": "heart failure",
+   "label_set_id": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
+   "label_date": "Sep 11, 2026",
+   "for_expr": "age >= 18 and heart_failure",
+   "for_quotes": [
+    "in adults with heart failure"
+   ],
+   "target_facts": [
+    "heart_failure"
+   ],
+   "trials": [
+    "NCT03036124",
+    "NCT03619213"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "kerendia-kidney",
+   "brand": "Kerendia",
+   "generic": "finerenone",
+   "use": "kidney disease with type 2 diabetes",
+   "label_set_id": "fc726765-5d5a-4d6e-b037-b847bda9fb7c",
+   "label_date": "Sep 29, 2026",
+   "for_expr": "age >= 18 and diabetes and not likely_type1_diabetes and (egfr < 60 or urine_albumin_ratio >= 30)",
+   "for_quotes": [
+    "in adults with chronic kidney disease (CKD) associated with Type 2 diabetes mellitus (T2DM)"
+   ],
+   "target_facts": [
+    "egfr",
+    "creatinine",
+    "urine_albumin_ratio",
+    "on_ace_or_arb",
+    "a1c",
+    "diabetes",
+    "likely_type1_diabetes",
+    "potassium"
+   ],
+   "trials": [
+    "NCT02540993",
+    "NCT02545049"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "kerendia-heart-failure",
+   "brand": "Kerendia",
+   "generic": "finerenone",
+   "use": "heart failure",
+   "label_set_id": "fc726765-5d5a-4d6e-b037-b847bda9fb7c",
+   "label_date": "Sep 29, 2026",
+   "for_expr": "age >= 18 and heart_failure",
+   "for_quotes": [
+    "in adults with heart failure with left ventricular ejection fraction (LVEF) ≥ 40%"
+   ],
+   "target_facts": [
+    "heart_failure",
+    "potassium"
+   ],
+   "trials": [
+    "NCT04435626"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "leqvio-ldl",
+   "brand": "Leqvio",
+   "generic": "inclisiran",
+   "use": "high LDL cholesterol",
+   "label_set_id": "6fc0afca-4513-4c35-b594-6544aee29a44",
+   "label_date": "Aug 21, 2026",
+   "for_expr": "age >= 18 and (high_cholesterol or on_statin)",
+   "for_quotes": [
+    "adults with hypercholesterolemia"
+   ],
+   "target_facts": [
+    "ldl",
+    "total_cholesterol",
+    "triglycerides",
+    "hdl",
+    "on_statin",
+    "high_cholesterol",
+    "heart_attack_ever",
+    "stroke_ever",
+    "coronary_disease",
+    "angina"
+   ],
+   "trials": [
+    "NCT03399370",
+    "NCT03400800",
+    "NCT03397121"
+   ],
+   "left_out": [
+    {
+     "nct": "NCT04652726",
+     "why": "children only"
+    },
+    {
+     "nct": "NCT04659863",
+     "why": "children only"
+    }
+   ]
+  },
+  {
+   "id": "nexletol-heart",
+   "brand": "Nexletol",
+   "generic": "bempedoic acid",
+   "use": "preventing heart attack when statins are not possible",
+   "label_set_id": "88d06d89-a3da-40b4-b273-8f4f7d56c4c9",
+   "label_date": "Jul 20, 2026",
+   "for_expr": "age >= 18 and high_cholesterol and not on_statin",
+   "for_quotes": [
+    "in adults at increased risk for these events who are unable to take recommended statin therapy (including those not taking a statin)"
+   ],
+   "target_facts": [
+    "ldl",
+    "total_cholesterol",
+    "triglycerides",
+    "hdl",
+    "on_statin",
+    "high_cholesterol",
+    "heart_attack_ever",
+    "stroke_ever",
+    "coronary_disease",
+    "angina"
+   ],
+   "trials": [
+    "NCT02993406"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "nexletol-ldl",
+   "brand": "Nexletol",
+   "generic": "bempedoic acid",
+   "use": "high LDL cholesterol",
+   "label_set_id": "88d06d89-a3da-40b4-b273-8f4f7d56c4c9",
+   "label_date": "Jul 20, 2026",
+   "for_expr": "age >= 18 and (high_cholesterol or on_statin)",
+   "for_quotes": [
+    "to reduce LDL-C in adults with hypercholesterolemia"
+   ],
+   "target_facts": [
+    "ldl",
+    "total_cholesterol",
+    "triglycerides",
+    "hdl",
+    "on_statin",
+    "high_cholesterol",
+    "heart_attack_ever",
+    "stroke_ever",
+    "coronary_disease",
+    "angina"
+   ],
+   "trials": [
+    "NCT02666664",
+    "NCT02991118"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "vascepa-heart",
+   "brand": "Vascepa",
+   "generic": "icosapent ethyl",
+   "use": "preventing heart attack with high triglycerides",
+   "label_set_id": "9c1a2828-1583-4414-ab22-a60480e8e508",
+   "label_date": "Mar 30, 2026",
+   "for_expr": "age >= 18 and on_statin and triglycerides >= 150 and ((heart_attack_ever or stroke_ever or coronary_disease or angina) or diabetes)",
+   "for_quotes": [
+    "adult patients with elevated triglyceride (TG) levels (≥ 150 mg/dL) and established cardiovascular disease or diabetes mellitus and 2 or more additional risk factors for cardiovascular disease"
+   ],
+   "target_facts": [
+    "ldl",
+    "total_cholesterol",
+    "triglycerides",
+    "hdl",
+    "on_statin",
+    "high_cholesterol",
+    "heart_attack_ever",
+    "stroke_ever",
+    "coronary_disease",
+    "angina",
+    "diabetes",
+    "a1c"
+   ],
+   "trials": [
+    "NCT01492361"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "tryvio-pressure",
+   "brand": "Tryvio",
+   "generic": "aprocitentan",
+   "use": "high blood pressure that other drugs do not control",
+   "label_set_id": "dfe7a2ee-612c-4aba-834a-d68e6b59a0a6",
+   "label_date": "Dec 14, 2026",
+   "for_expr": "age >= 18 and hypertension and blood_pressure_drug_kinds >= 1 and (systolic_bp >= 130 or diastolic_bp >= 80)",
+   "for_quotes": [
+    "to lower blood pressure (BP) in adult patients who are not adequately controlled on other drugs"
+   ],
+   "target_facts": [
+    "systolic_bp",
+    "diastolic_bp",
+    "hypertension",
+    "blood_pressure_drug_kinds",
+    "on_diuretic",
+    "on_ace_or_arb"
+   ],
+   "trials": [
+    "NCT03541174"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "paxlovid-covid",
+   "brand": "Paxlovid",
+   "generic": "nirmatrelvir and ritonavir",
+   "use": "COVID-19 in people at high risk",
+   "label_set_id": "8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
+   "label_date": "Feb 23, 2026",
+   "for_expr": "age >= 18 and (age >= 60 or diabetes or bmi > 25 or asthma_now or copd or egfr < 60 or smoker_now or on_immune_suppressant or heart_failure or hypertension or (heart_attack_ever or stroke_ever or coronary_disease or angina))",
+   "for_quotes": [
+    "in adults who are at high risk for progression to severe COVID-19, including hospitalization or death"
+   ],
+   "target_facts": [],
+   "trials": [
+    "NCT04960202"
+   ],
+   "left_out": [
+    {
+     "nct": "NCT05011513",
+     "why": "tested people at standard risk, which is not what the label covers"
+    }
+   ]
+  },
+  {
+   "id": "auvelity-depression",
+   "brand": "Auvelity",
+   "generic": "dextromethorphan and bupropion",
+   "use": "major depression",
+   "label_set_id": "dcefda7c-9a68-278e-e053-2995a90aec79",
+   "label_date": "Aug 19, 2026",
+   "for_expr": "age >= 18 and depression_score >= 10",
+   "for_quotes": [
+    "for the treatment of major depressive disorder (MDD) in adults"
+   ],
+   "target_facts": [
+    "depression_score",
+    "on_antidepressant"
+   ],
+   "trials": [
+    "NCT04019704",
+    "NCT03595579"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "ohtuvayre-copd",
+   "brand": "Ohtuvayre",
+   "generic": "ensifentrine",
+   "use": "COPD",
+   "label_set_id": "e6433c98-41a0-4f99-8f7f-d0e9db6e3f40",
+   "label_date": "Oct 19, 2026",
+   "for_expr": "age >= 18 and copd",
+   "for_quotes": [
+    "for the maintenance treatment of chronic obstructive pulmonary disease (COPD) in adult patients"
+   ],
+   "target_facts": [
+    "copd",
+    "smoker_now",
+    "smoked_ever"
+   ],
+   "trials": [
+    "NCT04535986",
+    "NCT04542057"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "rinvoq-arthritis",
+   "brand": "Rinvoq",
+   "generic": "upadacitinib",
+   "use": "rheumatoid arthritis",
+   "label_set_id": "2966aec7-2ef0-923c-d8ff-fe1a957bf095",
+   "label_date": "Dec 04, 2026",
+   "for_expr": "age >= 18 and rheumatoid_arthritis",
+   "for_quotes": [
+    "for the treatment of adults with moderately to severely active rheumatoid arthritis who have had an inadequate response or intolerance to one or more TNF blockers"
+   ],
+   "target_facts": [
+    "rheumatoid_arthritis"
+   ],
+   "trials": [
+    "NCT02706873",
+    "NCT02706951",
+    "NCT02675426",
+    "NCT02629159",
+    "NCT02706847"
+   ],
+   "left_out": []
+  },
+  {
+   "id": "gemtesa-bladder",
+   "brand": "Gemtesa",
+   "generic": "vibegron",
+   "use": "overactive bladder",
+   "label_set_id": "25f21d25-14f8-4fda-91f6-7aa8b68aa1c8",
+   "label_date": "Apr 09, 2025",
+   "for_expr": "age >= 18 and urge_leaks_weekly",
+   "for_quotes": [
+    "overactive bladder (OAB) with symptoms of urge urinary incontinence, urgency, and urinary frequency in adults"
+   ],
+   "target_facts": [
+    "urge_leaks_weekly",
+    "night_urination_times"
+   ],
+   "trials": [
+    "NCT03492281"
+   ],
+   "left_out": [
+    {
+     "nct": "NCT03902080",
+     "why": "tests a different use: men who also take prostate medicine"
+    }
+   ]
+  },
+  {
+   "id": "inpefa-diabetes-kidney",
+   "brand": "Inpefa",
+   "generic": "sotagliflozin",
+   "use": "type 2 diabetes with kidney disease",
+   "label_set_id": "1a46614e-05f6-421a-b6f4-d6f8760d643a",
+   "label_date": "Nov 26, 2026",
+   "for_expr": "age >= 18 and diabetes and not likely_type1_diabetes and (egfr < 60 or urine_albumin_ratio >= 30)",
+   "for_quotes": [
+    "type 2 diabetes mellitus, chronic kidney disease, and other cardiovascular risk factors"
+   ],
+   "target_facts": [
+    "egfr",
+    "creatinine",
+    "urine_albumin_ratio",
+    "on_ace_or_arb",
+    "a1c",
+    "diabetes",
+    "likely_type1_diabetes"
+   ],
+   "trials": [
+    "NCT03315143"
+   ],
+   "left_out": []
+  }
+ ]
+}

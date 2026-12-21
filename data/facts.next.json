@@ -1,0 +1,774 @@
+{
+  "survey": "NHANES 2017 to March 2020 (pre-pandemic files, prefix P_), adults 18 and over who were examined, weight WTMECPRP",
+  "note": "role: body = age, sex, measurements and lab values; illness = told by a doctor or found by a test; drug = medicine taken; habit; state = pregnancy and similar. A fact is null when the survey has no usable answer. 'Refused' and 'Don't know' codes are null.",
+  "facts": [
+    {
+      "name": "age",
+      "type": "number",
+      "unit": "years",
+      "role": "body",
+      "ask": "How old are you?",
+      "means": "age in years; 80 stands for 80 and over",
+      "from": "DEMO RIDAGEYR"
+    },
+    {
+      "name": "male",
+      "type": "bool",
+      "role": "body",
+      "ask": "Were you male at birth?",
+      "means": "sex recorded as male",
+      "from": "DEMO RIAGENDR==1"
+    },
+    {
+      "name": "pregnant",
+      "type": "bool",
+      "role": "state",
+      "ask": "Are you pregnant?",
+      "means": "pregnant now",
+      "from": "DEMO RIDEXPRG: 1 true, 2 false, 3 null. Men and women outside 20 to 44 are false"
+    },
+    {
+      "name": "breastfeeding",
+      "type": "bool",
+      "role": "state",
+      "ask": "Are you breastfeeding?",
+      "means": "breastfeeding now",
+      "from": "RHQ RHQ200. Men and women over 55 are false; women asked nothing because they had no recent baby are false"
+    },
+    {
+      "name": "past_menopause",
+      "type": "bool",
+      "role": "state",
+      "ask": "Have your periods stopped for good?",
+      "means": "no periods because of menopause or removed womb or ovaries",
+      "from": "RHQ RHD043 in (3 hysterectomy, 7 menopause) or RHD280 yes or RHQ305 yes; men are false; women 60 and over with RHQ031 no are true"
+    },
+    {
+      "name": "bmi",
+      "type": "number",
+      "unit": "kg/m2",
+      "role": "body",
+      "ask": "What is your body mass index?",
+      "means": "body mass index, measured",
+      "from": "BMX BMXBMI"
+    },
+    {
+      "name": "weight_kg",
+      "type": "number",
+      "unit": "kg",
+      "role": "body",
+      "ask": "What do you weigh, in kg?",
+      "means": "body weight, measured",
+      "from": "BMX BMXWT"
+    },
+    {
+      "name": "systolic_bp",
+      "type": "number",
+      "unit": "mmHg",
+      "role": "body",
+      "ask": "What is your upper blood pressure number?",
+      "means": "mean of the readings",
+      "from": "BPXO BPXOSY1-3"
+    },
+    {
+      "name": "diastolic_bp",
+      "type": "number",
+      "unit": "mmHg",
+      "role": "body",
+      "ask": "What is your lower blood pressure number?",
+      "means": "mean of the readings",
+      "from": "BPXO BPXODI1-3"
+    },
+    {
+      "name": "resting_pulse",
+      "type": "number",
+      "unit": "beats/min",
+      "role": "body",
+      "ask": "What is your resting pulse?",
+      "means": "mean of the readings",
+      "from": "BPXO BPXOPLS1-3"
+    },
+    {
+      "name": "a1c",
+      "type": "number",
+      "unit": "%",
+      "role": "body",
+      "ask": "What was your last A1c, in percent?",
+      "means": "HbA1c, blood sugar over three months",
+      "from": "GHB LBXGH"
+    },
+    {
+      "name": "glucose_mg_dl",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What was your last blood sugar, in mg/dL?",
+      "means": "blood glucose at any time of day, not fasting",
+      "from": "BIOPRO LBXSGL"
+    },
+    {
+      "name": "egfr",
+      "type": "number",
+      "unit": "mL/min/1.73m2",
+      "role": "body",
+      "ask": "What is your kidney function (eGFR)?",
+      "means": "kidney filtration, CKD-EPI 2021 from creatinine, age and sex",
+      "from": "BIOPRO LBXSCR"
+    },
+    {
+      "name": "creatinine",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What is your blood creatinine, in mg/dL?",
+      "means": "serum creatinine",
+      "from": "BIOPRO LBXSCR"
+    },
+    {
+      "name": "urine_albumin_ratio",
+      "type": "number",
+      "unit": "mg/g",
+      "role": "body",
+      "ask": "What is your urine albumin to creatinine ratio, in mg/g?",
+      "means": "urine albumin to creatinine ratio",
+      "from": "ALB_CR URDACT"
+    },
+    {
+      "name": "alt_x_upper_limit",
+      "type": "number",
+      "unit": "times the upper limit of normal",
+      "role": "body",
+      "ask": "How many times the normal limit is your ALT?",
+      "means": "ALT divided by 40 U/L",
+      "from": "BIOPRO LBXSATSI"
+    },
+    {
+      "name": "ast_x_upper_limit",
+      "type": "number",
+      "unit": "times the upper limit of normal",
+      "role": "body",
+      "ask": "How many times the normal limit is your AST?",
+      "means": "AST divided by 40 U/L",
+      "from": "BIOPRO LBXSASSI"
+    },
+    {
+      "name": "bilirubin_x_upper_limit",
+      "type": "number",
+      "unit": "times the upper limit of normal",
+      "role": "body",
+      "ask": "How many times the normal limit is your bilirubin?",
+      "means": "total bilirubin divided by 1.2 mg/dL",
+      "from": "BIOPRO LBXSTB"
+    },
+    {
+      "name": "alkaline_phosphatase_x_upper_limit",
+      "type": "number",
+      "unit": "times the upper limit of normal",
+      "role": "body",
+      "ask": "How many times the normal limit is your alkaline phosphatase (ALP)?",
+      "means": "alkaline phosphatase divided by 120 U/L",
+      "from": "BIOPRO LBXSAPSI"
+    },
+    {
+      "name": "albumin_g_dl",
+      "type": "number",
+      "unit": "g/dL",
+      "role": "body",
+      "ask": "What is your blood albumin, in g/dL?",
+      "means": "serum albumin",
+      "from": "BIOPRO LBXSAL"
+    },
+    {
+      "name": "potassium",
+      "type": "number",
+      "unit": "mmol/L",
+      "role": "body",
+      "ask": "What is your blood potassium?",
+      "means": "serum potassium",
+      "from": "BIOPRO LBXSKSI"
+    },
+    {
+      "name": "sodium_mmol_l",
+      "type": "number",
+      "unit": "mmol/L",
+      "role": "body",
+      "ask": "What is your blood sodium?",
+      "means": "serum sodium",
+      "from": "BIOPRO LBXSNASI"
+    },
+    {
+      "name": "calcium_mg_dl",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What is your blood calcium, in mg/dL?",
+      "means": "serum calcium",
+      "from": "BIOPRO LBXSCA"
+    },
+    {
+      "name": "uric_acid",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What is your uric acid, in mg/dL?",
+      "means": "serum uric acid",
+      "from": "BIOPRO LBXSUA"
+    },
+    {
+      "name": "triglycerides",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What are your triglycerides, in mg/dL?",
+      "means": "triglycerides, fasting if known, else from the general blood panel",
+      "from": "TRIGLY LBXTR, else BIOPRO LBXSTR"
+    },
+    {
+      "name": "ldl",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What is your LDL cholesterol, in mg/dL?",
+      "means": "LDL cholesterol (fasting half of the sample only)",
+      "from": "TRIGLY LBDLDL"
+    },
+    {
+      "name": "hdl",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What is your HDL cholesterol, in mg/dL?",
+      "means": "HDL cholesterol",
+      "from": "HDL LBDHDD"
+    },
+    {
+      "name": "total_cholesterol",
+      "type": "number",
+      "unit": "mg/dL",
+      "role": "body",
+      "ask": "What is your total cholesterol, in mg/dL?",
+      "means": "total cholesterol",
+      "from": "TCHOL LBXTC"
+    },
+    {
+      "name": "hemoglobin",
+      "type": "number",
+      "unit": "g/dL",
+      "role": "body",
+      "ask": "What is your hemoglobin, in g/dL?",
+      "means": "blood hemoglobin",
+      "from": "CBC LBXHGB"
+    },
+    {
+      "name": "platelets",
+      "type": "number",
+      "unit": "1000 cells/uL",
+      "role": "body",
+      "ask": "What is your platelet count, in thousands?",
+      "means": "platelets, 1000 per microliter (same as 10^9 per liter)",
+      "from": "CBC LBXPLTSI"
+    },
+    {
+      "name": "white_cells",
+      "type": "number",
+      "unit": "1000 cells/uL",
+      "role": "body",
+      "ask": "What is your white cell count, in thousands?",
+      "means": "white blood cells, 1000 per microliter",
+      "from": "CBC LBXWBCSI"
+    },
+    {
+      "name": "neutrophils",
+      "type": "number",
+      "unit": "1000 cells/uL",
+      "role": "body",
+      "ask": "What is your neutrophil count, in thousands?",
+      "means": "neutrophils, 1000 per microliter",
+      "from": "CBC LBDNENO"
+    },
+    {
+      "name": "lymphocytes",
+      "type": "number",
+      "unit": "1000 cells/uL",
+      "role": "body",
+      "ask": "What is your lymphocyte count, in thousands?",
+      "means": "lymphocytes, 1000 per microliter",
+      "from": "CBC LBDLYMNO"
+    },
+    {
+      "name": "diabetes",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have diabetes?",
+      "means": "told by a doctor, not only in pregnancy; borderline is false",
+      "from": "DIQ DIQ010"
+    },
+    {
+      "name": "likely_type1_diabetes",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you have type 1 diabetes?",
+      "means": "diabetes told before age 30 and on insulin now",
+      "from": "DIQ DID040, DIQ050; false when diabetes is false"
+    },
+    {
+      "name": "years_since_diabetes_found",
+      "type": "number",
+      "unit": "years",
+      "role": "illness",
+      "ask": "How many years ago was your diabetes found?",
+      "means": "age now minus age when told",
+      "from": "DIQ DID040; null without diabetes"
+    },
+    {
+      "name": "diabetic_eye_disease",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has diabetes affected your eyes?",
+      "means": "told diabetes affected the eyes",
+      "from": "DIQ DIQ080; false without diabetes"
+    },
+    {
+      "name": "hypertension",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have high blood pressure?",
+      "means": "told by a doctor",
+      "from": "BPQ BPQ020"
+    },
+    {
+      "name": "high_cholesterol",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that your cholesterol is high?",
+      "means": "told by a doctor",
+      "from": "BPQ BPQ080"
+    },
+    {
+      "name": "heart_attack_ever",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Have you ever had a heart attack?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ160e; false under 20"
+    },
+    {
+      "name": "years_since_heart_attack",
+      "type": "number",
+      "unit": "years",
+      "role": "illness",
+      "ask": "How many years since your heart attack?",
+      "means": "age now minus age when told; 0 means this year",
+      "from": "MCQ MCD180e; null without one"
+    },
+    {
+      "name": "stroke_ever",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Have you ever had a stroke?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ160f; false under 20"
+    },
+    {
+      "name": "years_since_stroke",
+      "type": "number",
+      "unit": "years",
+      "role": "illness",
+      "ask": "How many years since your stroke?",
+      "means": "age now minus age when told; 0 means this year",
+      "from": "MCQ MCD180F; null without one"
+    },
+    {
+      "name": "coronary_disease",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have coronary heart disease?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ160c; false under 20"
+    },
+    {
+      "name": "angina",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have angina?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ160d; false under 20"
+    },
+    {
+      "name": "heart_failure",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have heart failure?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ160b; false under 20"
+    },
+    {
+      "name": "dialysis",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Have you had dialysis in the past year?",
+      "means": "dialysis in the past 12 months",
+      "from": "KIQ_U KIQ025; false when KIQ022 is no"
+    },
+    {
+      "name": "kidney_stones_ever",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Have you ever had kidney stones?",
+      "means": "ever had kidney stones",
+      "from": "KIQ_U KIQ026"
+    },
+    {
+      "name": "urge_leaks_weekly",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you leak urine before reaching the toilet every week or more?",
+      "means": "leaks with urgency a few times a week or every day",
+      "from": "KIQ_U KIQ044 yes and KIQ450 few times a week or more; false when KIQ044 is no"
+    },
+    {
+      "name": "night_urination_times",
+      "type": "number",
+      "unit": "times a night",
+      "role": "illness",
+      "ask": "How many times do you get up to urinate at night?",
+      "means": "times getting up to urinate at night, 5 stands for 5 or more",
+      "from": "KIQ_U KIQ480"
+    },
+    {
+      "name": "liver_disease_now",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you have a liver condition now?",
+      "means": "still has a liver condition a doctor named",
+      "from": "MCQ MCQ160l/MCQ170l or MCQ500 by cycle; false when never told"
+    },
+    {
+      "name": "cirrhosis",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have cirrhosis?",
+      "means": "told liver cirrhosis",
+      "from": "MCQ MCQ510c; false when never told of a liver condition"
+    },
+    {
+      "name": "liver_stiffness_kpa",
+      "type": "number",
+      "unit": "kPa",
+      "role": "body",
+      "ask": "What was your liver scan stiffness, in kPa?",
+      "means": "median liver stiffness by scan",
+      "from": "LUX LUXSMED when LUAXSTAT is 1"
+    },
+    {
+      "name": "liver_fat_db_m",
+      "type": "number",
+      "unit": "dB/m",
+      "role": "body",
+      "ask": "What was your liver scan fat score (CAP)?",
+      "means": "median CAP by scan",
+      "from": "LUX LUXCAPM when LUAXSTAT is 1"
+    },
+    {
+      "name": "hepatitis_b_now",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you have hepatitis B?",
+      "means": "hepatitis B surface antigen positive",
+      "from": "HEPBD LBDHBG==1"
+    },
+    {
+      "name": "hepatitis_c_now",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you have active hepatitis C?",
+      "means": "hepatitis C RNA found",
+      "from": "HEPC LBXHCR==1; false when antibody negative"
+    },
+    {
+      "name": "gallstones_ever",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have gallstones?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ550"
+    },
+    {
+      "name": "thyroid_problem_now",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you have a thyroid problem now?",
+      "means": "still has a thyroid problem",
+      "from": "MCQ MCQ160m, MCQ170m"
+    },
+    {
+      "name": "copd",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have COPD, emphysema or chronic bronchitis?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ160p; false under 20"
+    },
+    {
+      "name": "asthma_now",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you have asthma now?",
+      "means": "still has asthma",
+      "from": "MCQ MCQ010, MCQ035"
+    },
+    {
+      "name": "breathing_stops_in_sleep_3_nights",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Do you snort, gasp or stop breathing in your sleep on 3 or more nights a week?",
+      "means": "snorts or stops breathing in sleep 3 or more nights a week; a sign of sleep apnea, not a diagnosis",
+      "from": "SLQ SLQ040: 2 and 3 true, 0 and 1 false"
+    },
+    {
+      "name": "rheumatoid_arthritis",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Has a doctor told you that you have rheumatoid arthritis?",
+      "means": "told by a doctor",
+      "from": "MCQ MCQ160a yes and MCQ195==2; false when never told of arthritis or another type named"
+    },
+    {
+      "name": "cancer_ever",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Have you ever had cancer?",
+      "means": "told by a doctor, any kind",
+      "from": "MCQ MCQ220; false under 20"
+    },
+    {
+      "name": "cancer_other_than_skin_ever",
+      "type": "bool",
+      "role": "illness",
+      "ask": "Have you ever had a cancer other than non-melanoma skin cancer?",
+      "means": "told of a cancer that is not non-melanoma or unknown-type skin cancer",
+      "from": "MCQ MCQ230a-c; false when MCQ220 is no"
+    },
+    {
+      "name": "depression_score",
+      "type": "number",
+      "unit": "PHQ-9 points, 0 to 27",
+      "role": "illness",
+      "ask": "What is your PHQ-9 depression score?",
+      "means": "PHQ-9 score over the last two weeks",
+      "from": "DPQ DPQ010-DPQ090, all nine answered"
+    },
+    {
+      "name": "thoughts_of_death_2_weeks",
+      "type": "bool",
+      "role": "illness",
+      "ask": "In the last two weeks, have you thought you would be better off dead or of hurting yourself?",
+      "means": "any answer above 'not at all' on PHQ-9 item 9",
+      "from": "DPQ DPQ090"
+    },
+    {
+      "name": "smoker_now",
+      "type": "bool",
+      "role": "habit",
+      "ask": "Do you smoke cigarettes now?",
+      "means": "smokes cigarettes every day or some days",
+      "from": "SMQ SMQ020, SMQ040"
+    },
+    {
+      "name": "smoked_ever",
+      "type": "bool",
+      "role": "habit",
+      "ask": "Have you smoked at least 100 cigarettes in your life?",
+      "means": "smoked 100 or more cigarettes ever",
+      "from": "SMQ SMQ020"
+    },
+    {
+      "name": "drinks_per_week",
+      "type": "number",
+      "unit": "drinks a week",
+      "role": "habit",
+      "ask": "How many alcoholic drinks do you have in a week?",
+      "means": "drinking days a week times drinks a day, past 12 months",
+      "from": "ALQ ALQ111, ALQ121, ALQ130"
+    },
+    {
+      "name": "on_insulin",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you use insulin?",
+      "means": "taking insulin now",
+      "from": "DIQ DIQ050 or drug list"
+    },
+    {
+      "name": "on_glp1",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you use a GLP-1 drug such as Ozempic, Wegovy, Trulicity or Mounjaro?",
+      "means": "takes a GLP-1 receptor agonist",
+      "from": "drug list"
+    },
+    {
+      "name": "on_dpp4",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take a DPP-4 drug such as Januvia?",
+      "means": "takes a DPP-4 inhibitor",
+      "from": "drug list"
+    },
+    {
+      "name": "on_sglt2",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take an SGLT2 drug such as Jardiance or Farxiga?",
+      "means": "takes an SGLT2 inhibitor",
+      "from": "drug list"
+    },
+    {
+      "name": "on_metformin",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take metformin?",
+      "means": "takes metformin, alone or in a combination",
+      "from": "drug list"
+    },
+    {
+      "name": "on_sulfonylurea",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take a sulfonylurea such as glipizide or glimepiride?",
+      "means": "takes a sulfonylurea",
+      "from": "drug list"
+    },
+    {
+      "name": "on_glitazone",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take pioglitazone?",
+      "means": "takes a thiazolidinedione",
+      "from": "drug list"
+    },
+    {
+      "name": "on_any_diabetes_drug",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take any drug for diabetes?",
+      "means": "takes insulin or any drug that lowers blood sugar",
+      "from": "DIQ DIQ050, DIQ070 or drug list"
+    },
+    {
+      "name": "diabetes_pill_kinds",
+      "type": "number",
+      "unit": "kinds",
+      "role": "drug",
+      "ask": "How many kinds of diabetes pills do you take?",
+      "means": "number of classes of oral diabetes drugs",
+      "from": "drug list"
+    },
+    {
+      "name": "on_statin",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take a statin?",
+      "means": "takes a statin",
+      "from": "drug list"
+    },
+    {
+      "name": "blood_pressure_drug_kinds",
+      "type": "number",
+      "unit": "kinds",
+      "role": "drug",
+      "ask": "How many kinds of blood pressure drugs do you take?",
+      "means": "number of classes of blood pressure drugs",
+      "from": "drug list"
+    },
+    {
+      "name": "on_ace_or_arb",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take an ACE inhibitor or an ARB, such as lisinopril or losartan?",
+      "means": "takes an ACE inhibitor or ARB",
+      "from": "drug list"
+    },
+    {
+      "name": "on_diuretic",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take a water pill?",
+      "means": "takes any diuretic",
+      "from": "drug list"
+    },
+    {
+      "name": "on_mineralocorticoid_blocker",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take spironolactone or eplerenone?",
+      "means": "takes spironolactone or eplerenone",
+      "from": "drug list"
+    },
+    {
+      "name": "on_blood_thinner",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take a blood thinner such as warfarin, Eliquis or Xarelto?",
+      "means": "takes an anticoagulant (not aspirin or clopidogrel)",
+      "from": "drug list"
+    },
+    {
+      "name": "on_steroid_pills",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take steroid pills such as prednisone?",
+      "means": "takes an oral corticosteroid",
+      "from": "drug list"
+    },
+    {
+      "name": "on_antidepressant",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take an antidepressant?",
+      "means": "takes an antidepressant",
+      "from": "drug list"
+    },
+    {
+      "name": "on_antipsychotic",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take an antipsychotic?",
+      "means": "takes an antipsychotic",
+      "from": "drug list"
+    },
+    {
+      "name": "on_opioid",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take a prescription opioid?",
+      "means": "takes an opioid painkiller",
+      "from": "drug list"
+    },
+    {
+      "name": "on_thyroid_hormone",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take thyroid hormone?",
+      "means": "takes levothyroxine or similar",
+      "from": "drug list"
+    },
+    {
+      "name": "on_immune_suppressant",
+      "type": "bool",
+      "role": "drug",
+      "ask": "Do you take a drug that weakens the immune system?",
+      "means": "takes a biologic, JAK inhibitor, transplant drug or methotrexate-type drug",
+      "from": "drug list"
+    },
+    {
+      "name": "prescription_count",
+      "type": "number",
+      "unit": "medicines",
+      "role": "drug",
+      "ask": "How many prescription medicines do you take?",
+      "means": "number of prescription medicines in the past month",
+      "from": "RXQ_RX RXDCOUNT; 0 when RXDUSE is no"
+    }
+  ]
+}

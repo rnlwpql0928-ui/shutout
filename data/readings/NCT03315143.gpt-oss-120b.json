@@ -1,0 +1,528 @@
+{
+ "nct": "NCT03315143",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "52ab6b9708399309162f9ac3b2a022df56d0f46a4f8252482442df0dff4bdea6",
+ "tokens": {
+  "completion_tokens": 9558,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 5918,
+  "prompt_tokens_details": null,
+  "total_tokens": 15476
+ },
+ "rules": [
+  {
+   "item": "I 01",
+   "side": "admit",
+   "expr": "ask(\"Did you sign the written informed consent?\")",
+   "label": "Consent signed",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Signed written informed consent",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 02",
+   "side": "admit",
+   "expr": "diabetes and not likely_type1_diabetes and a1c >= 7",
+   "label": "Type 2 diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Type 2 diabetes with HbA1c ≥7% (53 mmol/mol) at Screening (central laboratory)",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 03",
+   "side": "admit",
+   "expr": "egfr >= 25 and egfr <= 60",
+   "label": "Kidney function OK",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Estimated glomerular filtration rate ≥25 and ≤60 mL/min/1.73 m2 by the 4 variable Modification of Diet in Renal Disease (MDRD) equation (at Screening, based on central laboratory)",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 04 A",
+   "side": "admit",
+   "expr": "ask(\"Were you hospitalized for heart failure in the previous 2 years?\")",
+   "label": "Recent heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Hospitalization for HF during previous 2 years",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 04 B",
+   "side": "admit",
+   "expr": "ask(\"Is your ejection fraction ≤40%?\")",
+   "label": "Low ejection fraction",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Ejection Fraction (EF) ≤40%",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 04 C",
+   "side": "admit",
+   "expr": "ask(\"Has left ventricular hypertrophy been diagnosed?\")",
+   "label": "LV hypertrophy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Diagnosis of left ventricular hypertrophy",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 04 D",
+   "side": "admit",
+   "expr": "ask(\"Is your coronary artery calcium score ≥300 Agatston Units?\")",
+   "label": "High CAC score",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary artery calcium (CAC) score ≥300 Agatston Units",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 04 E",
+   "side": "admit",
+   "expr": "ask(\"Is your NT‑pro‑BNP ≥400 pg/mL?\")",
+   "label": "High NT‑pro‑BNP",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "N-terminal pro-B-type natriuretic peptide ≥400 pg/mL (47 pmol/L)",
+     "page": 45
+    }
+   ]
+  },
+  {
+   "item": "I 04 F",
+   "side": "admit",
+   "expr": "(male and ask(\"Is your high‑sensitivity troponin T >15.0 pg/mL?\")) or (not male and ask(\"Is your high‑sensitivity troponin T >10.0 pg/mL?\"))",
+   "label": "High troponin",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "High-sensitivity troponin T >15.0 pg/mL (0.015 µg/L) for men and >10.0 pg/mL (0.010 µg/L) for women",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "I 04 G",
+   "side": "admit",
+   "expr": "ask(\"Is your high‑sensitivity C‑reactive protein >3 mg/L?\")",
+   "label": "High CRP",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "High-sensitivity C-reactive protein >3 mg/L (28.6 nmol/L)",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "I 04 H",
+   "side": "admit",
+   "expr": "urine_albumin_ratio >= 300",
+   "label": "Heavy albuminuria",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Urinary albumin-to-creatinine ratio ≥300 mg/g (34 mg/mmol)",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "I 04 minor",
+   "side": "admit",
+   "expr": "age >= 55 and count([bmi >= 35, ldl > 130, (male and hdl < 40) or (not male and hdl < 50), smoker_now, ask(\"Is your CAC score >100 and <300?\"), urine_albumin_ratio >= 30 and urine_albumin_ratio < 300, systolic_bp > 140 and diastolic_bp > 90, ask(\"Do you have a family history of premature coronary heart disease?\")]) >= 2 and not (heart_failure or ask(\"EF ≤40%?\") or ask(\"LV hypertrophy?\") or ask(\"CAC ≥300?\") or ask(\"NT‑pro‑BNP ≥400?\") or (male and ask(\"troponin >15?\")) or (not male and ask(\"troponin >10?\")) or ask(\"CRP >3?\") or urine_albumin_ratio >= 300)",
+   "label": "Minor CV risk",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Body mass index (BMI) ≥35 kg/m2 at Screening",
+     "page": 46
+    },
+    {
+     "text": "Low-density lipoprotein cholesterol >130 mg/dL (>3.36 mmol/L)",
+     "page": 46
+    },
+    {
+     "text": "High-density lipoprotein cholesterol <40 mg/dL (<1.03 mmol/L) for men or <50 mg/dL (<1.29 mmol/L) for women",
+     "page": 46
+    },
+    {
+     "text": "Currently smoking tobacco",
+     "page": 46
+    },
+    {
+     "text": "Coronary artery calcium score >100 and <300 Agatston Units",
+     "page": 46
+    },
+    {
+     "text": "Urinary albumin-to-creatinine ratio ≥30 mg/g and <300 mg/g (3 and 34 mg/mmol)",
+     "page": 46
+    },
+    {
+     "text": "Systolic Blood Pressure >140 mmHg and DBP >90 mmHg despite antihypertensive therapy at the Screening Visit",
+     "page": 46
+    },
+    {
+     "text": "Family history of premature coronary heart disease (defined as MI or coronary revascularization procedure) in a first degree relative In a male relative <55 years or in a female relative <65 years",
+     "page": 46
+    }
+   ]
+  },
+  {
+   "item": "E 01",
+   "side": "refuse",
+   "expr": "ask(\"Have you had diabetic ketoacidosis or non‑ketotic hyperosmolar coma within the past 3 months?\")",
+   "label": "Recent DKA or coma",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of DKA or nonketotic hyperosmolar coma within 3 months prior to the Screening Visit or between Screening and Randomization",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 02",
+   "side": "refuse",
+   "expr": "not ask(\"Has your antihyperglycemic treatment been stable for the past 12 weeks?\")",
+   "label": "Unstable diabetes meds",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Antihyperglycemic treatment (if applicable) has not been stable in the 12 weeks prior to Screening or between Screening and Randomization, in the opinion of the Investigator",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 03",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to start a SGLT2 inhibitor (other than study drug) during the study?\")",
+   "label": "Plans SGLT2 start",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Patients who are planning to start a SGLT2 inhibitor (other than study drug) during the study.",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 04",
+   "side": "refuse",
+   "expr": "on_sglt2",
+   "label": "Recent SGLT2 use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and Randomization",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 05",
+   "side": "refuse",
+   "expr": "ask(\"Do you have lower‑extremity complications (skin ulcers, infection, osteomyelitis, gangrene) still requiring treatment?\")",
+   "label": "Active foot complications",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Lower extremity complications (such as skin ulcers, infection, osteomyelitis, and gangrene) identified during the Screening period, and still requiring treatment at Randomization",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 06",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had an allergic reaction to any SGLT2 inhibitor or [NAME]?\")",
+   "label": "Allergy to study drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Any allergic reaction to any SGLT2 inhibitor or [NAME]",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 07",
+   "side": "refuse",
+   "expr": "systolic_bp >= 180 or diastolic_bp >= 110",
+   "label": "Severe hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Blood pressure ≥180 mmHg (systolic) or ≥110 mmHg (diastolic) at both the Screening and Randomization Visits",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 08",
+   "side": "refuse",
+   "expr": "ask(\"Have you been hospitalized for hypertensive emergency within the past 3 months?\")",
+   "label": "Hypertensive emergency",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Hospitalization for hypertensive emergency within 3 months prior to Randomization",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 09",
+   "side": "refuse",
+   "expr": "ask(\"Do you have end‑stage heart failure requiring LV assist device, IABP or other mechanical support?\")",
+   "label": "End‑stage heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "End-stage HF: requiring LV assist device, intra-aortic balloon pump (IABP), or any type of mechanical support at the time of Screening",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 10",
+   "side": "refuse",
+   "expr": "ask(\"Do you have planned coronary revascularization, electrophysiologic device implantation, cardiac mechanical support implantation, or other cardiac surgery after Randomization?\")",
+   "label": "Planned cardiac surgery",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Planned coronary revascularization procedures, electrophysiologic device implantation, cardiac mechanical support implantation, or other cardiac surgery after Randomization",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 11",
+   "side": "refuse",
+   "expr": "dialysis",
+   "label": "Recent dialysis",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "History of dialysis within 1 year prior to Randomization",
+     "page": 47
+    }
+   ]
+  },
+  {
+   "item": "E 12",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of solid organ transplant?\")",
+   "label": "Solid organ transplant",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of solid organ transplant.",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 13",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken serum‑creatinine altering drugs (e.g., trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, ketoconazole) within 30 days before Screening?\")",
+   "label": "Creatinine‑altering drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Serum creatinine altering drugs ≤30 days before Screening, or between Screening and Randomization (trimethoprim, cimetidine, cephalosporins, probenecid, aminoglycosides, ketoconazole). Please note that diuretics are allowed within 30 days of Screening",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 14",
+   "side": "refuse",
+   "expr": "ask(\"Are you on clofibrate, fenofibrate, dronedarone, or ranolazine with an unstable dose in the 30 days before Screening?\")",
+   "label": "Unstable lipid meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Clofibrate, fenofibrate, dronedarone, or ranolazine treatment that has not been at a stable dose in the 30 days prior to Screening or between Screening and Randomization or a dose adjustment is expected during the study based on the judgement of the Investigator",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 15",
+   "side": "refuse",
+   "expr": "on_steroid_pills",
+   "label": "Prolonged steroids",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of systemic glucocorticoids (excluding topical application or inhaled forms) for more than 10 consecutive days within 3 months prior to Screening Visit or for more than 10 consecutive days between Screening and randomization",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 16",
+   "side": "refuse",
+   "expr": "ask(\"Is your digoxin plasma level >1.2 ng/mL?\")",
+   "label": "High digoxin level",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Digoxin plasma level >1.2 ng/mL (in a patient treated with digoxin, at Screening based on local laboratory*)",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 17",
+   "side": "refuse",
+   "expr": "ask(\"Have you used any investigational drug within 5 half‑lives before Screening?\")",
+   "label": "Recent investigational drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of any investigational drug(s) within 5 half-lives prior to the Screening Visit or between Screening and Randomization",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 18",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any severe disease or short life expectancy that would make study participation difficult (e.g., NYHA IV heart failure, severe respiratory or hepatic disease, stroke within 3 months, active non‑skin cancer, severe anemia, etc.)?\")",
+   "label": "Severe disease/short life",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Severe disease or short life expectancy making implementation of the protocol or interpretation of the study results difficult (CV disease [including congestive HF New York Heart Association IV], respiratory, hepatic, neurological [including stroke in 3 months prior to Screening], psychiatric, or active malignant tumor [except for non-melanoma skin cancers, which are not exclusionary] or other major systemic disease [including any diseases with evidence of malabsorption or severe anemia])",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 19",
+   "side": "refuse",
+   "expr": "ask(\"Are there any other conditions (geographic, social, etc.) that would restrict your participation for the duration of the study?\")",
+   "label": "Other restricting conditions",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Presence of any other conditions (eg, geographic, social) actual or anticipated, that the Investigator feels would restrict or limit the patient’s participation for the duration of the study",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 20",
+   "side": "refuse",
+   "expr": "ask(\"Are you a study investigator, sub‑investigator, research staff member, or a relative of such staff?\")",
+   "label": "Study staff member",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Patient is the Investigator or any Sub-investigator, research assistant, pharmacist, study coordinator, other staff or relative thereof directly involved in the conduct of the protocol",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 21",
+   "side": "refuse",
+   "expr": "ask(\"Is there a country‑specific regulation that would prevent your enrollment in this study?\")",
+   "label": "Regulatory restriction",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Any country-related specific regulation that would prevent the patient from entering the study (eg, individuals committed to an institution by virtue of an order issued either by the judicial or the administrative authorities)",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 22",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding",
+   "label": "Pregnant or breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant (demonstrated by serum pregnancy test at Screening) or breastfeeding women",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 23",
+   "side": "refuse",
+   "expr": "not male and ask(\"Are you a woman of childbearing potential not willing to use a highly‑effective method of birth control or unable to be tested for pregnancy?\")",
+   "label": "No birth‑control use",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of childbearing potential (WOCBP) not willing to use a highly-effective method(s) of birth control during the study treatment period and the follow-up period or who are unwilling or unable to be tested for pregnancy (see contraceptive guidance in Appendix A), during the study",
+     "page": 48
+    }
+   ]
+  },
+  {
+   "item": "E 24",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 1.5 or a1c > 10",
+   "label": "Abnormal liver labs",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Alanine aminotransferase (ALT) or aspartate aminotransferase (AST) >3 times the upper limit of the normal laboratory range (ULN)(1 repeat is allowed)*",
+     "page": 48
+    },
+    {
+     "text": "Total bilirubin >1.5 times the ULN (except in case of Gilbert’s syndrome)",
+     "page": 48
+    },
+    {
+     "text": "Specific to India: HbA1c >10% (86 mmol/mol) (central laboratory); see Appendix F",
+     "page": 48
+    }
+   ]
+  }
+ ],
+ "repair": [
+  3,
+  3,
+  3
+ ]
+}

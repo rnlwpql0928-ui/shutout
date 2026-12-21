@@ -1,0 +1,568 @@
+{
+ "nct": "NCT01492361",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "a4dbda1377822971174939a46dab3c4cb8de5fe500a6bb4812117d1ce06a29c5",
+ "tokens": {
+  "completion_tokens": 7750,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 6191,
+  "prompt_tokens_details": null,
+  "total_tokens": 13941
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "triglycerides >= 135 and triglycerides < 500",
+   "label": "Triglycerides out of range",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Fasting TG levels of ≥135 mg/dL and <500 mg/dL.",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "on_statin and ldl > 40 and ldl <= 100",
+   "label": "Statin & LDL target",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "On stable therapy with a statin (with or without ezetimibe), for at least 4 weeks prior to the LDL‑C/TG baseline qualifying measurements for randomization, to maintain LDL‑C >40 mg/dL and ≤100 mg/dL",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "3a",
+   "side": "admit",
+   "expr": "age >= 45 and (coronary_disease or heart_attack_ever or angina or stroke_ever or ask(\"Documented carotid artery disease\"))",
+   "label": "Established CVD",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
+     "page": 40
+    },
+    {
+     "text": "Documented coronary artery disease (CAD; one or more of the following primary criteria must be satisfied):",
+     "page": 40
+    },
+    {
+     "text": "Documented prior MI",
+     "page": 40
+    },
+    {
+     "text": "Documented prior ischemic stroke",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "3b",
+   "side": "admit",
+   "expr": "diabetes and on_any_diabetes_drug and age >= 50 and (\n  (male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Stopped smoking within 3 months before Visit 1?\") or hypertension or on_ace_or_arb or on_diuretic or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Hs‑CRP >3.0 mg/L?\") or ask(\"CrCL >30 and <60 mL/min?\") or ask(\"Retinopathy present?\") or urine_albumin_ratio >= 2.5 or urine_albumin_ratio >= 25 or ask(\"ABI <0.9 without symptoms?\")\n)",
+   "label": "Diabetes high‑risk",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "CV Risk Category 2: defined as patients with: 1. Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication AND 2. Men and women ≥50 years of age AND 3. One of the following at Visit 1 (additional risk factor for CVD):",
+     "page": 40
+    },
+    {
+     "text": "Men ≥55 years of age or women ≥65 years of age;",
+     "page": 40
+    },
+    {
+     "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1;",
+     "page": 40
+    },
+    {
+     "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication;",
+     "page": 40
+    },
+    {
+     "text": "HDL‑C ≤40 mg/dL for men or ≤50 mg/dL for women;",
+     "page": 40
+    },
+    {
+     "text": "Hs‑CRP >3.0 mg/L;",
+     "page": 40
+    },
+    {
+     "text": "Renal dysfunction: CrCL >30 and <60 mL/min;",
+     "page": 40
+    },
+    {
+     "text": "Retinopathy, defined as any of the following:",
+     "page": 40
+    },
+    {
+     "text": "Micro‑ or macroalbuminuria.",
+     "page": 40
+    },
+    {
+     "text": "Microalbuminuria is defined as either a positive micral or other strip test, an albumin creatinine ratio ≥2.5 mg/mmol or an albumin excretion rate on timed collection ≥20 mg/min all on at least two successive occasions;",
+     "page": 40
+    },
+    {
+     "text": "Macroalbuminuria, defined as albustix or other dipstick evidence of gross proteinuria, an albumin:creatinine ratio ≥25 mg/mmol or an albumin excretion rate on timed collection ≥200 mg/min all on at least two successive occasions;",
+     "page": 40
+    },
+    {
+     "text": "ABI <0.9 without symptoms of intermittent claudication (patients with ABI <0.9 with symptoms of intermittent claudication are counted under CV Risk Category 1).",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "4‑1",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "They are not pregnant;",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "4‑2",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "They are not breastfeeding;",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "4‑3",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to become pregnant during the study?\")",
+   "label": "Plans pregnancy",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "They do not plan on becoming pregnant during the study.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Positive urine test",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of child‑bearing potential must have a negative urine pregnancy test before randomization.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "promise(\"use effective contraception from screening to study end\")",
+   "label": "Contraception agreement",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "promise(\"understand study procedures and give written informed consent before screening\")",
+   "label": "Informed consent",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Understanding of the study procedures, willing to adhere to the study schedules, and agreement to participate in the study by giving written informed consent prior to screening.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "promise(\"maintain current diet and activity routine throughout the study\")",
+   "label": "Diet/activity agreement",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Agree to maintain their current dietary regimen, and to not alter their normal activity routines maintain through the duration of the study.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "Ex‑1",
+   "side": "refuse",
+   "expr": "ask(\"Do you have class IV heart failure?\")",
+   "label": "Severe heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "1. Severe (class IV) heart failure.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑2",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a life‑threatening disease expected to result in death within the next 2 years (other than CVD)?\")",
+   "label": "Life‑threatening disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "2. Any life‑threatening disease expected to result in death within the next 2 years (other than CVD).",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑3‑a",
+   "side": "refuse",
+   "expr": "cirrhosis",
+   "label": "Cirrhosis",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "cirrhosis,",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑3‑b",
+   "side": "refuse",
+   "expr": "hepatitis_b_now or hepatitis_c_now",
+   "label": "Active hepatitis",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "active hepatitis,",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑3‑c",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3",
+   "label": "ALT/AST >3×ULN",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "ALT or AST >3 x ULN",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑3‑d",
+   "side": "refuse",
+   "expr": "bilirubin_x_upper_limit > 2",
+   "label": "Bilirubin >2×ULN",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "total bilirubin >2 x ULN",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑4",
+   "side": "refuse",
+   "expr": "a1c > 10.0",
+   "label": "HbA1c >10 %",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Hemoglobin A1c >10.0% at screening (Visit 1).",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑5",
+   "side": "refuse",
+   "expr": "systolic_bp >= 200 or diastolic_bp >= 100",
+   "label": "Severe hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Poorly controlled hypertension: blood pressure ≥200 systolic mmHg OR ≥100 mmHg diastolic (despite antihypertensive therapy).",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑6",
+   "side": "refuse",
+   "expr": "ask(\"Are you scheduled for a planned coronary intervention or any major non‑cardiac surgery before enrollment?\")",
+   "label": "Planned surgery/intervention",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Planned coronary intervention (such as stent placement or heart bypass) or any non‑cardiac major surgical procedure.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑7",
+   "side": "refuse",
+   "expr": "ask(\"Do you have known familial lipoprotein lipase deficiency, apolipoprotein C‑II deficiency, or familial dysbetalipoproteinemia?\")",
+   "label": "Rare lipid disorder",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Known familial lipoprotein lipase deficiency (Fredrickson Type I), apolipoprotein C‑II deficiency, or familial dysbetalipoproteinemia (Fredrickson Type III).",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑8",
+   "side": "refuse",
+   "expr": "ask(\"Did you participate in another investigational drug trial within the past 90 days?\")",
+   "label": "Recent trial participation",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Participation in another clinical trial involving an investigational agent within 90 days prior to screening (Visit 1).",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑9",
+   "side": "refuse",
+   "expr": "ask(\"Do you have intolerance or hypersensitivity to statin therapy?\")",
+   "label": "Statin hypersensitivity",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Intolerance or hypersensitivity to statin therapy.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑10",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of acute or chronic pancreatitis?\")",
+   "label": "Pancreatitis history",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of acute or chronic pancreatitis.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑11",
+   "side": "refuse",
+   "expr": "ask(\"Are you known to be hypersensitive to fish oil products?\")",
+   "label": "Fish‑oil hypersensitivity",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Known hypersensitivity to fish oil products.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑12",
+   "side": "refuse",
+   "expr": "ask(\"Do you use niacin >200 mg/day or fibrates?\") or ask(\"Do you take any prescription omega‑3 fatty‑acid medications (EPA/DHA)?\") or ask(\"Do you use dietary supplements containing omega‑3 fatty acids (e.g., flaxseed, fish, krill, algal oils)?\") or ask(\"Do you use bile acid sequestrants?\")",
+   "label": "Disallowed lipid meds/supplements",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Patients are excluded if they used niacin >200 mg/day or fibrates during the last 28 days before Visit 1, during the screening period and/or plan to use during the treatment/follow-up period of the study;",
+     "page": 42
+    },
+    {
+     "text": "Patients are excluded if they take any omega‑3 fatty acid medications (prescription medicines containing EPA and/or DHA) during the screening period (after Visit 1) and/or plan to use during the treatment/follow-up period of the study.",
+     "page": 42
+    },
+    {
+     "text": "Patients are excluded if they use dietary supplements containing omega‑3 fatty acids (e.g., flaxseed, fish, krill, or algal oils) during the screening period (after Visit 1) and/or plan to use during the treatment/follow-up period of the study.",
+     "page": 42
+    },
+    {
+     "text": "Patients are excluded if they use bile acid sequestrants during the screening period (after Visit 1) and/or plan to use during the treatment/follow-up period of the study.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "Ex‑13‑a",
+   "side": "refuse",
+   "expr": "on_thyroid_hormone",
+   "label": "Thyroid hormone therapy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "thyroid hormone therapy",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑13‑b",
+   "side": "refuse",
+   "expr": "on_steroid_pills",
+   "label": "Systemic steroids",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "systemic corticosteroids (local, topical, inhalation, or nasal corticosteroids are allowed)",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑13‑c",
+   "side": "refuse",
+   "expr": "takes(\"tamoxifen\") or takes(\"estrogen\") or takes(\"progestin\")",
+   "label": "Hormone therapies",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "tamoxifen",
+     "page": 43
+    },
+    {
+     "text": "estrogens",
+     "page": 43
+    },
+    {
+     "text": "progestins",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑14",
+   "side": "refuse",
+   "expr": "ask(\"Are you known to have AIDS?\")",
+   "label": "AIDS",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Known to have AIDS (patients who are HIV positive without AIDS are allowed).",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑15",
+   "side": "refuse",
+   "expr": "dialysis or ask(\"Is your creatinine clearance (CrCL) <30 mL/min?\")",
+   "label": "Severe renal insufficiency",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Requirement for peritoneal dialysis or hemodialysis for renal insufficiency or if creatinine clearance (CrCL) <30 mL/min.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑16",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an unexplained creatine kinase concentration >10 × ULN or CK elevation due to a known muscle disease?\")",
+   "label": "CK elevation",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Unexplained creatine kinase concentration >10 × ULN or creatine kinase elevation due to known muscle disease (e.g., polymyositis, mitochondrial dysfunction) at Visit 1.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑17",
+   "side": "refuse",
+   "expr": "judge(\"any condition or therapy which, in the opinion of the investigator, might pose a risk to the patient or make participation in the study not in the patient’s best interest\")",
+   "label": "Investigator‑opinion risk",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any condition or therapy which, in the opinion of the investigator, might pose a risk to the patient or make participation in the study not in the patient’s best interest.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑18‑a",
+   "side": "refuse",
+   "expr": "ask(\"Do you have drug or alcohol abuse within the past 6 months and are unable or unwilling to abstain during the study?\")",
+   "label": "Drug/alcohol abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Drug or alcohol abuse within the past 6 months, and unable/unwilling to abstain from drug abuse and excessive alcohol consumption during the study.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑18‑b",
+   "side": "refuse",
+   "expr": "ask(\"Do you consume >2 units of alcohol per day?\")",
+   "label": "Excessive alcohol",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "Ex‑19",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a mental or psychological impairment that would make it difficult to comply with study requirements or understand the study goals and risks?\")",
+   "label": "Mental impairment",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Mental/psychological impairment or any other reason to expect patient difficulty in complying with the requirements of the study or understanding the goal and potential risks of participating in the study (evaluated at Visit 1).",
+     "page": 43
+    }
+   ]
+  }
+ ],
+ "repair": [
+  16,
+  14,
+  14
+ ]
+}

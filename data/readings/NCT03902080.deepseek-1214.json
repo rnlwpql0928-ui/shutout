@@ -1,0 +1,776 @@
+{
+ "nct": "NCT03902080",
+ "reader": "deepseek-v4.1-flash-1214",
+ "via": "ds-fast swarm, river3, effort high, no tools",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "prompt_sha256": "4f7b71b535476f579420cad66ef939e83f8ffb390b728d301061876182ffcc51",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"I can give written informed consent and follow the requirements and restrictions in the consent form\")",
+   "label": "Can sign consent",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Capable of giving written informed consent, which includes compliance with the requirements and restrictions listed in the consent form.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "male and age >= 45",
+   "label": "Man aged 45 or older",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Male subjects of 45 years of age and above.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "weight_kg >= 50",
+   "label": "Weighs 50 kg or more",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Body weight t 50 kg (inclusive).",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "ask(\"Are you taking an alpha blocker, either alone or with a 5-alpha reductase inhibitor, for BPH?\") and ask(\"Did you start the alpha blocker at least 3 months before screening and are you on a stable dose?\") and (not ask(\"Are you taking a 5-alpha reductase inhibitor?\") or ask(\"Did you start the 5-alpha reductase inhibitor at least 6 months before screening and are you on a stable dose?\")) and promise(\"I agree to keep taking a stable dose of my BPH treatment during the study\")",
+   "label": "Stable BPH medicine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subject should have been on and agree to continue to stay on a stable dose of BPH treatment with either a) alpha blocker monotherapy or b) alpha blocker + 5 ARI.",
+     "page": 29
+    },
+    {
+     "text": "Subjects on alpha blockers should have started their therapy at least 3 months prior to screening and be on a stable dose at the start of screening.",
+     "page": 29
+    },
+    {
+     "text": "Subjects on a 5-ARI should have started therapy at least 6 months prior to screening and be on a stable dose at screening.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "ask(\"Have you had overactive bladder symptoms with at least 8 urinations a day and at least 3 urgency episodes a day?\") and ask(\"Have you been taking medicine for urinary symptoms from BPH for at least 2 months?\")",
+   "label": "Overactive bladder symptoms",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a history of overactive bladder symptoms (frequency of ≥ 8 micturition episodes per day and urgency episodes of ≥ 3 per day with or without incontinence) while taking pharmacological therapy for at least 2 months to treat LUTS due to BPH.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "ask(\"Is your IPSS total score at least 8?\")",
+   "label": "IPSS score 8 or more",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Subject has an IPSS total score of ≥ 8 at Screening and Visit 3 (Baseline).",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "ask(\"Is your PSA level below 4 ng/mL?\") or (ask(\"Is your PSA level at least 4 but no more than 10 ng/mL?\") and judge(\"prostate cancer has been ruled out to the satisfaction of the investigator\"))",
+   "label": "PSA level acceptable",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Subject has a prostate-specific antigen (PSA) level < 4 ng/mL, or if ≥ 4 ng/mL but ≤ 10 ng/mL, prostate cancer has been ruled out to the satisfaction of the investigator.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "promise(\"I will not take part in another trial of an investigational drug or device during this study\")",
+   "label": "No other trial during study",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Subjects agrees to not participate in another interventional drug or device clinical trial during the study.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "admit",
+   "expr": "judge(\"Is the person able and willing to comply with the protocol requirements, including completing study questionnaires and the Bladder Diary?\")",
+   "label": "Investigator thinks able to comply",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "In the opinion of the investigator, is able and willing to comply with the requirements of the protocol, including completing study questionnaires and the Bladder Diary.",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "admit",
+   "expr": "ask(\"On the 3-day bladder diary, was your average at least 8 and no more than 20 urinations per day?\") and ask(\"On the 3-day bladder diary, was your average at least 3 urgency episodes per day?\")",
+   "label": "Diary urinations and urgency",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "having an average of ≥ 8 but ≤ 20 micturition episodes per day over the 3-day diary period",
+     "page": 29
+    },
+    {
+     "text": "having an average of ≥ 3 urgency episodes per day over the 3-day diary period",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "admit",
+   "expr": "ask(\"Is your post void residual volume less than 100 mL?\")",
+   "label": "Low residual urine volume",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Subject must have a post void residual (PVR) volume value of < 100 mL at Screening, Visit 2 (Run-In) and Visit 3 (Baseline).",
+     "page": 29
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "admit",
+   "expr": "night_urination_times >= 2",
+   "label": "Night urination twice or more",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "At Visit 2 (Run-in) and Visit 3 (Baseline) visits, having at least 2 average nocturia episodes per night based on 3-day Bladder Diary at baseline.",
+     "page": 30
+    },
+    {
+     "text": "Nocturia is defined as waking to pass urine during the main sleep period.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had a 24-hour urine volume greater than 3,000 mL?\") or ask(\"Was your 24-hour urine volume over 3,000 mL on the 3-day bladder diary?\")",
+   "label": "Urine output over 3 litres",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Subject has a history of 24-hour urine volume greater than 3,000 mL or over 3,000 mL based on 3-day Bladder Diary at Visit 2 (Run-In) or Visit 3 (Baseline) visits.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Are you a night-shift worker or do you plan to become a night-shift worker during the study?\")",
+   "label": "Night-shift work",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Subject is a night-shift worker or plans to become a night-shift worker during the study.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been told you have bladder stones, interstitial cystitis, prostate cancer, a persistent urethral stricture, urogenital tuberculosis or a urothelial tumour?\") or judge(\"Does the investigator think you have any lower urinary tract condition that could be responsible for urgency, frequency or incontinence?\")",
+   "label": "Urinary tract condition causing symptoms",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has lower urinary tract pathology that could, in the opinion of the investigator, be responsible for urgency, frequency, or incontinence; including, but not limited to, bladder stones, interstitial cystitis, prostate cancer, persistent urethral stricture, urogenital tuberculosis, and urothelial tumor.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4a",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had prostate surgery, including minimally invasive transurethral or transrectal procedures?\")",
+   "label": "Had prostate surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a history of prostate surgery, including minimally invasive transurethral or transrectal procedures, procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4b",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a procedure to treat BPH within 6 months of screening, or do you have a planned prostate surgery or minimally invasive prostate procedure during the study?\")",
+   "label": "Recent or planned prostate procedure",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "procedural treatments for BPH within 6 months of Screening or has a planned prostate surgery, including minimally invasive prostate procedures, during the study period.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4c",
+   "side": "refuse",
+   "expr": "ask(\"Have you had, or do you plan to have, pelvic radiation, a low anterior resection or an abdominoperineal resection?\")",
+   "label": "Pelvic radiation or bowel resection",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a previous or planned pelvic radiation, low anterior resections (LAR), or any abdominoperineal resections (APR) during the study period.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Have you had prostatitis in the past 6 months?\")",
+   "label": "Prostatitis in past 6 months",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Subject had prostatitis in the past 6 months.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had urinary retention that needed an intervention such as a catheter?\")",
+   "label": "Urinary retention needing a catheter",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a history of urinary retention requiring an intervention (eg, catheterization) for any reason.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Do you take a long-acting erectile dysfunction medicine such as tadalafil on an irregular basis?\")",
+   "label": "Irregular long-acting ED medicine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Irregular use of long-acting medications (eg, tadalafil) to treat erectile dysfunction (ED).",
+     "page": 30
+    },
+    {
+     "text": "Note: ED medications with a short half-life such as sildenafil and vardenafil may be used on an irregular basis.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any planned procedure to treat erectile dysfunction, such as a penile implant, or any planned prostate procedure during the study?\")",
+   "label": "Planned ED or prostate procedure",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Subject has any planned procedures to treat ED (eg, implantation of a penile device) during the treatment period, or has any planned prostate procedure.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"In the past 28 days, have you taken any herbal medicine to treat overactive bladder, urinary or prostate symptoms, or erectile dysfunction?\")",
+   "label": "Herbal remedy for urinary symptoms",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subject is using any herbal medications to treat overactive bladder, lower urinary tract symptoms/BPH symptoms, or erectile dysfunction in the past 28 days prior to Screening.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "on_diuretic and ask(\"Did you start taking a diuretic within 28 days before screening?\")",
+   "label": "Diuretic started recently",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Subject started using diuretics within 28 days prior to Screening.",
+     "page": 30
+    },
+    {
+     "text": "Subjects already taking any diuretics on stable doses for at least 28 days prior to Screening are allowed to enroll to the study.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Was your maximum urine flow under 5.0 mL per second with a voided volume of at least 125 mL?\")",
+   "label": "Urine flow too slow",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has maximum urinary flow (Qmax) < 5.0 mL/second with a minimum voided volume of 125 mL at Screening.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"On the 3-day bladder diary, was more than one third of your daily urine passed at night time?\")",
+   "label": "Too much urine passed at night",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Has a history of or current nocturnal polyuria at Visit 2 (Run-In) or Visit 3 (Baseline) visits, based on 3-day Bladder Diary.",
+     "page": 30
+    },
+    {
+     "text": "Nocturnal polyuria is defined as more than one third of the total urine output per 24 hours occurring at night time.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you had bladder training or electrical stimulation treatment within 28 days before screening, or do you plan to start either during the study?\")",
+   "label": "Bladder training or stimulation recently",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has undergone bladder training or electrostimulation within 28 days prior to Screening or plans to initiate either during the study.",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an active urinary tract infection, or have you had more than 3 urinary tract infections in a year?\")",
+   "label": "Current or repeated urine infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Has an active or recurrent (> 3 episodes per year) urinary tract infection by clinical symptoms or laboratory criteria (≥ 5 white blood cells [WBC]/hpf with presence of red blood cell [RBC] and/or a positive urine culture, defined as ≥ 105 colony forming units [CFU]/mL [ie, 100 × 103 CFU/mL] in a single specimen).",
+     "page": 31
+    },
+    {
+     "text": "Subjects diagnosed with a urinary tract infection (UTI) at the Screening Visit may be treated until the infection has resolved.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"In the last 6 months, have you had an injection into your bladder or prostate of botulinum toxin, resiniferatoxin or capsaicin?\")",
+   "label": "Bladder or prostate injection recently",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has received an intravesical or intraprostatic treatment with any botulinum toxin, resiniferatoxin, or capsaicin within 6 months prior to Screening Visit.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an implanted sacral nerve stimulator or use a posterior tibial nerve stimulation device?\")",
+   "label": "Nerve stimulation device",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has an implanted sacral neurostimulation (SNS) or use of any posterior tibial nerve stimulation (PTNS) device.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "glucose_mg_dl > 200 or ask(\"Was your fasting blood glucose above 150 mg/dL?\") or judge(\"Is your high blood sugar uncontrolled in the investigator's opinion?\")",
+   "label": "High blood sugar out of control",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Has uncontrolled hyperglycemia (defined as fasting blood glucose > 150 mg/dL or 8.33 mmol/L or non-fasting blood glucose > 200 mg/dL or 11.1 mmol/L)",
+     "page": 31
+    },
+    {
+     "text": "or, if in the opinion of the investigator, is uncontrolled.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been told you have diabetes insipidus?\")",
+   "label": "Diabetes insipidus",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a prior diagnosis of diabetes insipidus.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "(breathing_stops_in_sleep_3_nights and not ask(\"Has a doctor confirmed or diagnosed sleep apnea for you?\")) or (ask(\"Have you been told by a doctor that you have sleep apnea?\") and not ask(\"Have you been on stable treatment for sleep apnea for at least 3 months before screening, or has your sleep apnea resolved at least 3 months before screening?\")) or judge(\"Is your sleep apnea uncontrolled?\")",
+   "label": "Sleep apnea untreated or unconfirmed",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has uncontrolled sleep apnea or has self-reported sleep apnea that has been neither confirmed nor diagnosed by a physician.",
+     "page": 31
+    },
+    {
+     "text": "(Note: Subjects with a prior diagnosis of sleep apnea who have been stable on treatment for ≥3 months prior to Screening or whose condition has resolved at least 3 months prior to Screening are not excluded based on this criterion.)",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "cancer_ever and not ask(\"Was it an adequately treated basal cell or squamous cell skin cancer?\") and ask(\"Is the cancer present now, or was it diagnosed within 5 years before screening?\")",
+   "label": "Cancer now or in past 5 years",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Has a concurrent malignancy or history of any malignancy within 5 years prior to screening, except for adequately treated basal cell or squamous cell skin cancer.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had clinically relevant liver disease or severe hepatic impairment (Child-Pugh class C)?\")",
+   "label": "Liver disease or severe liver failure",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Has history of clinically relevant liver disease or severe hepatic impairment (Child-Pugh Class C).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "judge(\"Does the investigator think you have a clinically significant ECG abnormality that puts you at risk by joining the study?\")",
+   "label": "Risky ECG finding",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Has clinically significant electrocardiogram (ECG) abnormality that, in the opinion of the investigator, exposes the subject to risk by participating in the study.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
+   "label": "Blood pressure or pulse too high",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Has uncontrolled hypertension (systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg) or has a resting heart rate (by pulse) > 100 beats per minute.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "25a",
+   "side": "refuse",
+   "expr": "systolic_bp >= 160 and systolic_bp < 180 and not judge(\"Does the investigator deem you safe to proceed in this study and able to complete it per protocol?\")",
+   "label": "Systolic pressure 160 to 180",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Subjects who have systolic blood pressures ≥ 160 mmHg but < 180 mmHg are excluded, unless deemed by the investigator as safe to proceed in this study and able to complete the study per protocol;",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "25b",
+   "side": "refuse",
+   "expr": "blood_pressure_drug_kinds >= 1 and not ask(\"Have you been on stable doses of your blood pressure medicines for at least 3 months before screening?\")",
+   "label": "Blood pressure medicine dose not stable",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "All subjects taking anti-hypertensives must be on stable doses for at least 3 months prior to the Screening Visit.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any signs or symptoms of uncontrolled high blood pressure, such as nerve symptoms, blood in the urine, protein in the urine, eye changes, unstable angina or sudden heart failure?\")",
+   "label": "Signs of uncontrolled high blood pressure",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "All subjects with signs and symptoms of uncontrolled hypertension, regardless of blood pressure measurement, are excluded from the study.",
+     "page": 31
+    },
+    {
+     "text": "These include, but are not limited to neurological symptoms or findings, hematuria, proteinuria, retinopathy, unstable angina, and acute heart failure.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "27a",
+   "side": "refuse",
+   "expr": "(stroke_ever and ask(\"Was your stroke within 6 months before the screening visit?\")) or (heart_attack_ever and ask(\"Was your heart attack within 6 months before the screening visit?\")) or ask(\"Did you have a transient ischemic attack, unstable angina, or a heart artery or brain artery intervention (such as bypass, angioplasty, stent or carotid stenting) within 6 months before the screening visit?\")",
+   "label": "Stroke, heart event or artery procedure recently",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]), or neurovascular interventions (eg, carotid artery stenting) within 6 months prior to the Screening Visit.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "27b",
+   "side": "refuse",
+   "expr": "(stroke_ever or heart_attack_ever or ask(\"Have you ever had a transient ischemic attack, unstable angina, a heart artery or brain artery intervention?\")) and not ask(\"Have you been on stable medical therapy for at least 3 months before the screening visit?\")",
+   "label": "Not on stable therapy 3 months",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Subjects with these conditions should be on stable medical therapy for at least 3 months prior to the Screening Visit.",
+     "page": 32
+    },
+    {
+     "text": "Has a history of cerebral vascular accident, transient ischemic attack, unstable angina, myocardial infarction, coronary artery interventions (eg, coronary artery bypass grafting or percutaneous coronary interventions [eg, angioplasty, stent insertion]), or neurovascular interventions (eg, carotid artery stenting)",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "ask(\"Have you had an injury, surgery or nerve disease such as multiple sclerosis or Parkinson’s that could affect your lower urinary tract or its nerves?\")",
+   "label": "Injury or nerve disease of bladder",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has a history of injury, surgery, or neurodegenerative diseases (eg, multiple sclerosis, Parkinson’s) that could affect the lower urinary tract or its nerve supply.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "ask(\"Do you have blood in your urine, including microscopic blood with more than 5 red cells per high-power field, that has not been evaluated?\")",
+   "label": "Blood in urine not checked",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Has hematuria that was not evaluated, including microscopic hematuria (> 5 RBCs/hpf).",
+     "page": 32
+    },
+    {
+     "text": "Subjects with known, fully evaluated, benign hematuria may participate.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "30",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 2 or ast_x_upper_limit > 2 or (bilirubin_x_upper_limit > 1.5 and not (bilirubin_x_upper_limit <= 2 and ask(\"Is your bilirubin rise due to Gilbert syndrome or a pattern consistent with Gilbert syndrome?\")))",
+   "label": "Liver enzymes or bilirubin too high",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Has alanine aminotransferase or aspartate aminotransferase > 2.0 times the upper limit of normal (ULN), or bilirubin (total bilirubin) > 1.5 x ULN (or > 2.0 x ULN if secondary to Gilbert syndrome or pattern consistent with Gilbert syndrome).",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "31",
+   "side": "refuse",
+   "expr": "egfr < 30",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Has an estimated glomerular filtration rate (eGFR) < 30 mL/min/1.73 m2.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "32",
+   "side": "refuse",
+   "expr": "vague(\"takes a prohibited medication listed in Section 6.5.1 without a suitable washout period\")",
+   "label": "Takes prohibited medicine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of any prohibited medications as detailed in Section 6.5.1 (suitable washout periods from these medications are also described therein).",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "33",
+   "side": "refuse",
+   "expr": "vague(\"changed the dose of a medication listed in Section 6.5.2 within 28 days before screening, or plans to start or change the dose of one during the study\")",
+   "label": "Medicine dose changed recently",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Had changed the dose of any medications listed in Section 6.5.2 within 28 days prior to the Screening Visit or plans to initiate or change the dosing of any of these medications during the study.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "34",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had a sensitivity or allergic reaction to the study treatment or any of its components?\") or judge(\"Does the investigator think any drug or other allergy you have rules out taking part?\")",
+   "label": "Allergy to study drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "History of sensitivity to any of the study treatments, or components thereof or a history of drug or other allergy that, in the opinion of the investigator, contraindicates their participation.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "35",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking part now, or have you within 28 days before screening taken part, in a study of an investigational drug, device or procedure?\")",
+   "label": "In another study recently",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Is currently participating or has participated in a study with an investigational compound or device or procedure within 28 days prior to Screening Visit.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "36",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever taken [NAME] before, in a clinical trial or commercially?\")",
+   "label": "Took study drug before",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Prior exposure to [NAME] (either through clinical trial or commercial use).",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "37",
+   "side": "refuse",
+   "expr": "judge(\"In the investigator's assessment, do you have a history of significant drug or alcohol abuse or dependence within the past year?\")",
+   "label": "Drug or alcohol abuse in past year",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Has a history of significant drug or alcohol abuse/dependence within a year prior to screening, as assessed by the Investigator.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "38",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any heart artery or brain artery intervention planned during the study?\")",
+   "label": "Planned heart or brain artery procedure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Has coronary or neurovascular interventions planned during the duration of the study.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "39",
+   "side": "refuse",
+   "expr": "judge(\"Does the investigator think any condition, treatment, lab result or other circumstance could confuse the study results, get in the way of following the study, or make taking part not in your best interest?\")",
+   "label": "Investigator thinks unsuitable",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Has a history or current evidence of any condition, therapy, laboratory abnormality, or other circumstances that might, in the opinion of the investigator, confound the results of the study, interfere with the subject’s ability to comply with the study procedure, or make participation in the study not in the subject’s best interest.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "40",
+   "side": "refuse",
+   "expr": "ask(\"During the 2-week run-in, did you take less than 80% or more than 120% of the study medication?\")",
+   "label": "Took too little or too much run-in drug",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "At Visit 3 (Baseline), subject was non-compliant during the 2-week placebo -controlled run-in period (taking < 80% or > 120% of the study medication).",
+     "page": 32
+    }
+   ]
+  }
+ ]
+}

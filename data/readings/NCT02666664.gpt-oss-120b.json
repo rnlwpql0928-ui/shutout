@@ -1,0 +1,578 @@
+{
+ "nct": "NCT02666664",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "d9c780273bfe8edaeff5d7912f599f2bc46ea3efd33898e87023e68dafdee8cf",
+ "tokens": {
+  "completion_tokens": 6820,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 5992,
+  "prompt_tokens_details": null,
+  "total_tokens": 12812
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age at least 18",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Age ≥18 years or legal age of majority based on regional law, whichever is greater at Week -2 (Visit S1)",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2a",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Men and nonpregnant, nonlactating women.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2b",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Men and nonpregnant, nonlactating women.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2c",
+   "side": "admit",
+   "expr": "male",
+   "label": "Male participant",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Men and nonpregnant, nonlactating women.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2d",
+   "side": "admit",
+   "expr": "past_menopause and age > 55",
+   "label": "Post‑menopausal >55",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Naturally postmenopausal (as reported by the patient, defined as greater than 55 years and ≥1 year without menses",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2e",
+   "side": "admit",
+   "expr": "past_menopause and age <= 55 and ask(\"Is your follicle‑stimulating hormone (FSH) ≥40.0 IU/L?\")",
+   "label": "Post‑menopausal ≤55",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "less than 55 years and ≥1 year without menses with follicle‑stimulating hormone (FSH) ≥40.0 IU/L",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2f",
+   "side": "admit",
+   "expr": "ask(\"Are you surgically sterile (hysterectomy, bilateral oophorectomy, or tubal ligation)?\")",
+   "label": "Surgically sterile",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "surgically sterile including hysterectomy, bilateral oophorectomy, or tubal ligation",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2g",
+   "side": "admit",
+   "expr": "promise(\"use an acceptable method of birth control throughout the study and for at least 30 days after the last dose\")",
+   "label": "Willing to use birth control",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Women of childbearing potential must be willing to use 1 acceptable method of birth control.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ldl >= 70",
+   "label": "LDL‑C ≥70 mg/dL",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Fasting LDL‑C value at Week -2 (Visit S1) ≥70 mg/dL (1.8 mmol/L).",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "4a",
+   "side": "admit",
+   "expr": "ask(\"Have you been diagnosed with heterozygous familial hypercholesterolemia (HeFH) by genotyping or clinical criteria?\")",
+   "label": "HeFH diagnosis",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Diagnosis of HeFH.",
+     "page": 34
+    },
+    {
+     "text": "Diagnosis must be made by either genotyping or by clinical assessment using either the World Health Organization (WHO) criteria/Dutch Lipid Clinical Network Criteria with a score that is >8 points (see Appendix 4) or the Simon Broome Register Diagnostic Criteria with an assessment of ‘Definite HeFH’ (see Appendix 5).",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "4b",
+   "side": "admit",
+   "expr": "heart_attack_ever or stroke_ever or coronary_disease or angina",
+   "label": "Established ASCVD",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Documented history of CHD (includes 1 or more of the following): - Acute MI - Silent MI - Unstable angina - Coronary revascularization procedure (eg, percutaneous coronary intervention [PCI] or coronary artery bypass graft [CABG] surgery) - Clinically significant CHD diagnosed by invasive or non‑invasive testing (such as coronary angiography, stress test using treadmill, stress echocardiography or nuclear imaging)",
+     "page": 34
+    },
+    {
+     "text": "Documented CHD risk equivalents (includes 1 or more of the following criteria): - Peripheral arterial disease  - Previous ischemic stroke with a focal ischemic neurological deficit that persisted more than 24 hours, considered as being of atherothrombotic origin. Computed tomography (CT) or magnetic resonance imaging (MRI) must have been performed to rule out hemorrhage and non‑ischemic neurological disease",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "triglycerides >= 500",
+   "label": "Triglycerides ≥500 mg/dL",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Total fasting triglyceride ≥500 mg/dL (5.6 mmol/L) at Week -2 (Visit S1)",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "6a",
+   "side": "refuse",
+   "expr": "egfr < 30",
+   "label": "Severe renal dysfunction",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Renal dysfunction or nephritic syndrome or a history of nephritis, including eGFR (using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73 m2 at Week -2 (Visit S1) [1].",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "6b",
+   "side": "refuse",
+   "expr": "on_statin and takes(\"simvastatin\",\"simvastatin\") and egfr < 45 and ask(\"Are you taking simvastatin 40 mg daily?\")",
+   "label": "Simvastatin with low eGFR",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Also excluded are renally impaired patients receiving an average daily dose of simvastatin 40 mg with eGFR below <45 mL/min/1.73 m2.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "bmi >= 50",
+   "label": "BMI ≥50 kg/m2",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Body mass index (BMI) ≥50 kg/m2",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "takes(\"simvastatin\",\"simvastatin\") and ask(\"Is your simvastatin dose greater than 40 mg daily?\")",
+   "label": "High‑dose simvastatin",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Concomitant use of simvastatin at average daily doses greater than 40 mg.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "takes(\"alirocumab\",\"evolocumab\")",
+   "label": "PCSK9 inhibitor use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Concomitant use of a PCSK inhibitor (Praluent® [alirocumab] or Repatha® [evolocumab]) at Week -2 (Visit S1) or prior use of a PCSK9 inhibitor within the past 4 weeks of Week -2 (Visit S1) will be excluded from this study.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "10a",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was the heart attack within the past 3 months?\")",
+   "label": "Recent MI",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI, unstable angina leading to hospitalization, uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening), CABG, PCI, carotid surgery or stenting, cerebrovascular accident, transient ischemic attack (TIA), endovascular procedure or surgical intervention for peripheral vascular disease or plans to undergo a major surgical or interventional procedure (eg, PCI, CABG, carotid or peripheral revascularization).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "10b",
+   "side": "refuse",
+   "expr": "angina and ask(\"Was the unstable angina leading to hospitalization within the past 3 months?\")",
+   "label": "Recent unstable angina",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI, unstable angina leading to hospitalization, uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening), CABG, PCI, carotid surgery or stenting, cerebrovascular accident, transient ischemic attack (TIA), endovascular procedure or surgical intervention for peripheral vascular disease or plans to undergo a major surgical or interventional procedure (eg, PCI, CABG, carotid or peripheral revascularization).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "10c",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a symptomatic cardiac arrhythmia or started/changed arrhythmia medication within the past 3 months?\")",
+   "label": "Recent arrhythmia",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI, unstable angina leading to hospitalization, uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening), CABG, PCI, carotid surgery or stenting, cerebrovascular accident, transient ischemic attack (TIA), endovascular procedure or surgical intervention for peripheral vascular disease or plans to undergo a major surgical or interventional procedure (eg, PCI, CABG, carotid or peripheral revascularization).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "10d",
+   "side": "refuse",
+   "expr": "ask(\"Have you undergone CABG, PCI, carotid surgery or stenting, or any peripheral vascular procedure within the past 3 months?\")",
+   "label": "Recent revascularization",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 3 months prior to the screening visit [Week -2 (Visit S1)] or between screening and randomization visits) MI, unstable angina leading to hospitalization, uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening), CABG, PCI, carotid surgery or stenting, cerebrovascular accident, transient ischemic attack (TIA), endovascular procedure or surgical intervention for peripheral vascular disease or plans to undergo a major surgical or interventional procedure (eg, PCI, CABG, carotid or peripheral revascularization).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "systolic_bp >= 160 and diastolic_bp >= 100",
+   "label": "Uncontrolled hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "a1c >= 10",
+   "label": "HbA1c ≥10 %",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Hemoglobin A1C (HbA1C) ≥10% at Week -2 (Visit S1)",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Is your thyroid‑stimulating hormone (TSH) greater than 1.5 times the upper limit of normal?\")",
+   "label": "Uncontrolled hypothyroidism",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Uncontrolled hypothyroidism, including thyroid‑stimulating hormone (TSH) >1.5 × the upper limit of normal (ULN) at Week -2 (Visit S1).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "14a",
+   "side": "refuse",
+   "expr": "hepatitis_b_now",
+   "label": "Positive hepatitis B",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV‑AB) at Week -2 (Visit S1); or",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "14b",
+   "side": "refuse",
+   "expr": "hepatitis_c_now",
+   "label": "Positive hepatitis C",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV‑AB) at Week -2 (Visit S1); or",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "14c",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or bilirubin_x_upper_limit >= 1.2",
+   "label": "Elevated liver enzymes",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Alanine aminotransferase (ALT), aspartate aminotransferase (AST) ≥2 × ULN, and/or total bilirubin (TB) ≥1.2 × ULN at Week -2 (Visit S1).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any gastrointestinal condition or have you had any gastrointestinal surgery (e.g., gastric bypass, Lap‑Band) that could affect drug absorption?\")",
+   "label": "GI condition affecting absorption",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "Gastrointestinal conditions or procedures (including weight loss surgery; eg, Lap‑Band® or gastric bypass) that may affect drug absorption",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "hemoglobin < 10",
+   "label": "Hemoglobin <10 g/dL",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Hematologic or coagulation disorders or a hemoglobin (Hgb) level <10.0 g/dL (100 g/L) at Week -2 (Visit S1)",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer diagnosed or treated within the past 5 years?\")",
+   "label": "Recent active malignancy",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Active malignancy, including those requiring surgery, chemotherapy, and/or radiation in the past 5 years.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Has your creatine kinase (CK) ever been >3 times the upper limit of normal without an obvious cause such as recent trauma or strenuous exercise?\")",
+   "label": "Unexplained CK elevation",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Unexplained creatine kinase (CK) >3 × ULN at screening up to randomization (ie, not associated with recent trauma or physically strenuous activity).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Have you used illicit drugs, alcohol, amphetamines, or cocaine in the past 2 years?\")",
+   "label": "Recent substance abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "History within the last 2 years of drug, alcohol, amphetamine and derivatives, or cocaine abuse.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Have you donated blood, received a transfusion, participated in a study with multiple blood draws, or undergone major trauma or surgery within the past 30 days?\")",
+   "label": "Recent blood loss or surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Blood donation, blood transfusion for any reason, participation in a clinical study with multiple blood draws, major trauma, or surgery with or without blood loss within 30 days prior to randomization",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "ask(\"Have you used any experimental or investigational drug within the past 30 days or within 5 half‑lives of the drug?\")",
+   "label": "Recent investigational drug use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of any experimental or investigational drugs within 30 days prior to screening or 5 half‑lives, whichever is longer",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously participated in a [NAME] clinical study?\")",
+   "label": "Prior [NAME] study participation",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Prior participation in a previous [NAME] clinical study.",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "23a",
+   "side": "refuse",
+   "expr": "takes(\"prednisone\",\"prednisone\") and ask(\"Have you started or changed the dose of systemic corticosteroids within the past 3 months?\")",
+   "label": "Recent systemic steroid change",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "New or planned dose changes of systemic corticosteroids",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "23b",
+   "side": "refuse",
+   "expr": "takes(\"mipomersen\",\"lomitapide\")",
+   "label": "Mipomersen or lomitapide use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Requirement for mipomersen or lomitapide or apheresis therapy",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "24a",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to start hormone replacement therapy during the trial?\")",
+   "label": "Planned hormone replacement",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Hormone replacement (6 weeks prior to randomization)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "24b",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to start thyroid replacement therapy during the trial?\")",
+   "label": "Planned thyroid replacement",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Thyroid replacement (6 weeks prior to randomization)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "24c",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to start or change any diabetes medication during the trial?\")",
+   "label": "Planned diabetes medication change",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Diabetes medications (4 weeks prior to randomization)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "24d",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to start any obesity medication during the trial?\")",
+   "label": "Planned obesity medication",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Obesity medication (3 months prior to randomization)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "ask(\"Are you an employee or a family member of the Principal Investigator, Co‑Investigator, or Sponsor?\")",
+   "label": "Study staff or family member",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "An employee or contractor of the facility conducting the study, or a family member of the Principal Investigator, Co‑Investigator, or Sponsor.",
+     "page": 37
+    }
+   ]
+  }
+ ],
+ "repair": [
+  17,
+  12,
+  12
+ ]
+}

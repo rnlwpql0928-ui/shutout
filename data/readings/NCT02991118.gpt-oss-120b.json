@@ -1,0 +1,430 @@
+{
+ "nct": "NCT02991118",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "f27a3f6c47f72dac7faaea1a577daae6cc8864df402a8b5ded7556bd371e6c11",
+ "tokens": {
+  "completion_tokens": 9332,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 6163,
+  "prompt_tokens_details": null,
+  "total_tokens": 15495
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"sign written informed consent\")",
+   "label": "Signed consent",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Provision of written informed consent prior to any study-specific procedure",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age 18+",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Age ≥18 years or legal age of majority based on regional law, whichever is greater at Week -5 (Visit S1)",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "male or (not pregnant and not breastfeeding)",
+   "label": "Not pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Men and nonpregnant, nonlactating women.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "(not male) and (past_menopause or promise(\"use two acceptable methods of birth control\"))",
+   "label": "Postmenopause or contraception",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women must be either:\n• Naturally postmenopausal (as reported by the patient, defined as greater than 55 years and ≥1 year without menses, <55 years and ≥1 year without menses with follicle‑stimulating hormone (FSH) ≥40.0 IU/L), or surgically sterile including hysterectomy, bilateral oophorectomy, or tubal ligation",
+     "page": 36
+    },
+    {
+     "text": "Women of childbearing potential must be willing to use 2 acceptable methods of birth control (unless they have agreed to follow the definition of true abstinence).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "(ldl >= 100) and (ldl >= 70)",
+   "label": "LDL high enough",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Fasting LDL‑C (minimum of 10 hours) value at Week -5 (Visit S1) ≥100 mg/dL (2.6 mmol/L) and fasting LDL‑C value at Week -1 (Visit S3) ≥70 mg/dL (1.8 mmol/L).",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "ask(\"Have you been diagnosed with heterozygous familial hypercholesterolemia (HeFH)?\") or (heart_attack_ever or stroke_ever or coronary_disease or angina)",
+   "label": "High CV risk",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Have high CV risk that is defined as either:",
+     "page": 36
+    },
+    {
+     "text": "Diagnosis of HeFH.",
+     "page": 36
+    },
+    {
+     "text": "Have ASCVD (with established CHD or CHD risk equivalents)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "triglycerides >= 500",
+   "label": "Triglycerides too high",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Total fasting (minimum of 10 hours) triglyceride ≥500 mg/dL (5.6 mmol/L) at Week -5 (Visit S1)",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "egfr < 30",
+   "label": "Kidney function low",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Renal dysfunction or nephritic syndrome or a history of nephritis, including estimated glomerular filtration rate (eGFR) (using central laboratory determined Modification of Diet in Renal Disease [MDRD] formula) <30 mL/min/1.73m2 at Week -5 (Visit S1) (Levey 2006).",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "bmi >= 50",
+   "label": "BMI too high",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Body mass index (BMI) ≥50 kg/m2",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "(heart_attack_ever and ask(\"Was your heart attack within the past 3 months?\")) or (angina and ask(\"Was your unstable angina leading to hospitalization within the past 3 months?\")) or (stroke_ever and ask(\"Was your stroke or TIA within the past 3 months?\")) or ask(\"Have you had coronary revascularization (PCI or CABG), carotid surgery, stenting, or any major vascular procedure within the past 3 months?\")",
+   "label": "Recent heart event",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Recent (within 3 months prior to the screening visit [Week -5 (Visit S1)] or between screening and randomization visits) MI, unstable angina leading to hospitalization, uncontrolled, symptomatic cardiac arrhythmia (or medication for an arrhythmia that was started or dose changed within 3 months of screening), CABG, PCI, carotid surgery or stenting, cerebrovascular accident, transient ischemic attack (TIA), endovascular procedure or surgical intervention for peripheral vascular disease or plans to undergo a major surgical or interventional procedure (eg, PCI, CABG, carotid or peripheral revascularization).",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "(systolic_bp >= 160) and (diastolic_bp >= 100)",
+   "label": "Severe hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Uncontrolled hypertension, defined as sitting systolic blood pressure (SBP) ≥160 mmHg and diastolic blood pressure (DBP) ≥100 mmHg after sitting quietly for 5 minutes",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "a1c >= 10",
+   "label": "High HbA1c",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Hemoglobin A1C (HbA1C) ≥10% at Week -5 (Visit S1)",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Is your thyroid‑stimulating hormone (TSH) greater than 1.5 times the upper limit of normal?\")",
+   "label": "Uncontrolled hypothyroid",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Uncontrolled hypothyroidism, including thyroid‑stimulating hormone (TSH) >1.5 × the upper limit of normal (ULN) at Week -5 (Visit S1).",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or bilirubin_x_upper_limit >= 1.2",
+   "label": "Liver disease",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Liver disease or dysfunction, including:\n• Positive serology for hepatitis B surface antigen (HBsAg) and/or hepatitis C antibodies (HCV‑AB) at Week -5 (Visit S1); or\n• Alanine aminotransferase (ALT), aspartate aminotransferase (AST) ≥2 × ULN, and/or total bilirubin (TB) ≥1.2 × ULN at Week -5 (Visit S1).",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any gastrointestinal conditions or have you had weight‑loss surgery that may affect drug absorption?\")",
+   "label": "GI absorption issue",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "Gastrointestinal conditions or procedures (including weight loss surgery; eg, Lap‑Band® or gastric bypass) that may affect drug absorption",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "hemoglobin < 10",
+   "label": "Low hemoglobin",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Hematologic or coagulation disorders or a hemoglobin (Hgb) level <10.0 g/dL (100 g/L) at Week -5 (Visit S1)",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer diagnosed or treated within the past 5 years?\")",
+   "label": "Recent cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Active malignancy, including those requiring surgery, chemotherapy, and/or radiation in the past 5 years.",
+     "page": 40
+    },
+    {
+     "text": "Nonmetastatic basal or squamous cell carcinoma of the skin and cervical carcinoma in situ are allowed.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Is your creatine kinase (CK) level greater than 3 times the upper limit of normal and unexplained?\")",
+   "label": "High CK",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Unexplained creatine kinase (CK) >3 × ULN at screening up to randomization (ie, not associated with recent trauma or physically strenuous activity).",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of drug, alcohol, amphetamine, or cocaine abuse within the past 2 years?\")",
+   "label": "Recent substance abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "History within the last 2 years of drug, alcohol, amphetamine and derivatives, or cocaine abuse.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Have you had blood donation, transfusion, major trauma, or surgery within the past 30 days?\")",
+   "label": "Recent blood loss",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Blood donation, blood transfusion for any reason, participation in a clinical study with multiple blood draws, major trauma, or surgery with or without blood loss within 30 days prior to randomization",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Have you used any experimental or investigational drugs within the past 30 days?\")",
+   "label": "Recent investigational drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of any experimental or investigational drugs within 30 days prior to screening.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously enrolled in a [NAME] acid clinical study?\")",
+   "label": "Previous study enrollment",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Previous enrollment in a [NAME] acid clinical study.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "ask(\"Are you using systemic corticosteroids with a new dose change, CETP inhibitors, evaceptrapib, mipomersen, lomitapide, apheresis, simvastatin ≥40 mg/day, or red yeast rice extract within the prohibited time frames?\")",
+   "label": "Prohibited meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Use of any of the following drugs or a plan to use these drugs during the study; \n• New or planned dose changes of systemic corticosteroids.  Stable doses (≥4 weeks before Visit S1) and topical steroids allowed. \n• CETP inhibitors within the last 2 years prior to screening (Week -5, Visit S1) except for evaceptrapib within the last 3 months prior to screening (Week -5, Visit S1) \n• Mipomersen (6 months prior to screening, Week -5, Visit S1) \n• Lomitapide (3 months prior to screening, Week -5, Visit S1) \n• Apheresis (3 months prior to screening, Week -5, Visit S1) \n• Simvastatin ≥40 mg/day (4 weeks prior to screening, Week -5, Visit S1) \n• Red yeast rice extract-containing products are not allowed (2 weeks prior to screening, Week -5, Visit S1)",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to start hormone replacement, thyroid replacement, diabetes medications, or obesity medication during the study?\")",
+   "label": "Planned prohibited meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Planned initiation of the following drugs during the clinical trial or changes prior to randomization (Day 1, Visit T1): • Hormone replacement (6 weeks prior to randomization) • Thyroid replacement (6 weeks prior to randomization) • Diabetes medications (4 weeks prior to randomization) • Obesity medication (44 weeks prior to randomization)",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Did you take less than 80% of the planned doses during the run‑in period?\")",
+   "label": "Poor adherence",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Lack of adherence (ie, less than 80% of planned doses) with IMP (single‑blind placebo) during the Run‑in Period.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Did you have intolerance to the investigational product during the run‑in period?\")",
+   "label": "Intolerance run‑in",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Lack of tolerance with IMP (single‑blind placebo) during the Run‑in Period.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "judge(\"medical or situational finding may compromise safety or ability to complete the study\")",
+   "label": "Safety concern",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "A medical or situational (ie, geographical) finding that in the investigator’s opinion may compromise the patient’s safety or ability to complete the study.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "ask(\"Are you an employee or contractor of the study facility, or a family member of the principal investigator, co‑investigator, or sponsor?\")",
+   "label": "Study staff relative",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "An employee or contractor of the facility conducting the study, or a family member of the Principal Investigator, Co‑Investigator, or Sponsor.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant within 30 days after the last dose of study drug?\")",
+   "label": "Pregnancy",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant, breastfeeding, or intending to become pregnant within 30 days after last dose of study drug.",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "ask(\"Have you enrolled in a study of an experimental siRNA inhibitor of PCSK9?\")",
+   "label": "PCSK9 siRNA study",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Patients who have enrolled in a study of an experimental siRNA inhibitor of PCSK9 are excluded.",
+     "page": 40
+    }
+   ]
+  }
+ ],
+ "repair": [
+  13,
+  8,
+  7
+ ]
+}

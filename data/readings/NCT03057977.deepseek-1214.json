@@ -1,0 +1,581 @@
+{
+ "nct": "NCT03057977",
+ "reader": "deepseek-v4.1-flash-1214",
+ "via": "ds-fast swarm, river4, effort high, no tools",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "prompt_sha256": "a7f2df40ed471d0c2d73472e45ab235f7e4524554df532e2766f60d9f5524adf",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "At least 18 years old",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "1. Age ≥ 18 years at screening.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "male or past_menopause or promise(\"Use a highly effective method of birth control with a failure rate of less than 1% per year when used consistently and correctly\")",
+   "label": "Able to use birth control",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "2. Male or female patients. WOCBPa must be ready and able to use highly effective methods of birth control per ICH M3 (R2) [R09-1400] that result in a low failure rate of less than 1% per year when used consistently and correctly.",
+     "page": 32
+    },
+    {
+     "text": "aA woman is considered of childbearing potential (WOCBP) if:",
+     "page": 33
+    },
+    {
+     "text": "- not postmenopausal (12 months with no menses without an alternative medical cause) and",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "heart_failure and ask(\"Were you diagnosed with heart failure at least 3 months before Visit 1?\") and ask(\"Are you currently in heart failure NYHA class II-IV?\")",
+   "label": "Chronic heart failure, NYHA II-IV",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "3. Patients with chronic HF diagnosed for at least 3 months before Visit 1, and currently",
+     "page": 32
+    },
+    {
+     "text": "in HF NYHA class II-IV",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "ask(\"Was your left ventricular ejection fraction (LVEF) 40% or less, measured within 6 months before Visit 1 or after consent, and documented in an official report?\")",
+   "label": "Ejection fraction 40% or less",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "4. Chronic HF with reduced EF defined as LVEF ≤ 40% per local reading",
+     "page": 32
+    },
+    {
+     "text": "A historical LVEF may be used if it was measured within 6 months prior to visit 1 or the LVEF may be measured after study consent has been",
+     "page": 32
+    },
+    {
+     "text": "obtained. The LVEF must be documented in an official report prior to randomization.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "ask(\"Is your LVEF 36% to 40% and your NT-proBNP at least 2500 pg/ml without atrial fibrillation, or at least 5000 pg/ml with atrial fibrillation?\") or ask(\"Is your LVEF 31% to 35% and your NT-proBNP at least 1000 pg/ml without atrial fibrillation, or at least 2000 pg/ml with atrial fibrillation?\") or ask(\"Is your LVEF 30% or less and your NT-proBNP at least 600 pg/ml without atrial fibrillation, or at least 1200 pg/ml with atrial fibrillation?\") or ask(\"Is your LVEF 40% or less, were you hospitalised with heart failure as the main reason within 12 months before Visit 1, and is your NT-proBNP at least 600 pg/ml without atrial fibrillation, or at least 1200 pg/ml with atrial fibrillation?\")",
+   "label": "Signs of heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "5. In addition to LVEF ≤ 40%, patients must have at least one of the following evidence of HF:",
+     "page": 34
+    },
+    {
+     "text": "a) If EF ≥36% to ≤40%: Elevated NT-proBNP at Visit 1 ≥2500 pg/ml  for patients without AF, OR ≥5000 pg/ml for patients with AF, analysed at the Central Laboratory,",
+     "page": 34
+    },
+    {
+     "text": "b) If EF ≥31% to ≤35%: Elevated NT-proBNP at Visit 1 ≥1000 pg/ml for patients without AF, OR ≥2000 pg/ml for patients with AF, analysed at the Central Laboratory,",
+     "page": 34
+    },
+    {
+     "text": "c) If EF≤30%: Elevated NT-proBNP at Visit 1 ≥600 pg/ml for patients without AF, OR ≥1200 pg/ml for patients with AF, analysed at the Central Laboratory",
+     "page": 34
+    },
+    {
+     "text": "d) For EF ≤ 40% and documented HHFc within 12 months prior to visit 1, elevated NT-proBNP at Visit 1 ≥ 600 pg/ml for patients without AF and ≥ 1200 pg/ml for patients with AF, analysed at the Central Laboratory.",
+     "page": 34
+    },
+    {
+     "text": "c The main reason for hospitalization must be HF as noted in the admission or discharge documentation.",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "ask(\"Are you on an appropriate dose of medical therapy for heart failure (such as ACE inhibitor, ARB, beta-blocker, oral diuretic, MRA, ARNI or ivabradine) consistent with guidelines, stable for at least 1 week before Visit 1?\")",
+   "label": "Stable heart failure medicines",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "6. Appropriate dose of medical therapy for HF (such as ACEi, ARB, β-blocker, oral diuretics, MRA, ARNI, ivabradine) consistent with prevailing local and international CV guidelines, stable for at least 1 week prior to Visit 1",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "ask(\"Is your use of medical devices such as a cardioverter defibrillator (ICD) or cardiac resynchronization therapy (CRT) appropriate, consistent with guidelines?\")",
+   "label": "Proper heart device therapy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "7. Appropriate use of medical devices such as cardioverter defibrillator (ICD) or a cardiac resynchronization therapy (CRT) consistent with prevailing local or international CV guidelines",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "bmi < 45",
+   "label": "BMI under 45",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "8. Body Mass Index (BMI) < 45 kg/m2 at Visit 1 (Screening)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "admit",
+   "expr": "promise(\"Sign and date the written informed consent form before admission to the trial\")",
+   "label": "Signs consent form",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "9. Signed and dated written ICF in accordance with Good Clinical Practice (GCP) and local legislation prior to admission to the trial",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was your heart attack in the past 90 days?\")",
+   "label": "Heart attack in last 90 days",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "1. Myocardial infarction (increase in cardiac enzymes in combination with symptoms of ischaemia or newly developed ischaemic ECG changes)",
+     "page": 34
+    },
+    {
+     "text": "in past 90 days prior to Visit 1",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Did you have coronary artery bypass graft surgery or other major cardiovascular surgery in the past 90 days?\")",
+   "label": "Heart surgery in last 90 days",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "coronary artery bypass graft surgery, or other major cardiovascular surgery",
+     "page": 34
+    },
+    {
+     "text": "in past 90 days prior to Visit 1",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "(stroke_ever and ask(\"Was your stroke in the past 90 days?\")) or ask(\"Did you have a transient ischaemic attack (TIA) in the past 90 days?\")",
+   "label": "Stroke or TIA in last 90 days",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "stroke or TIA in past 90 days prior to Visit 1",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a heart transplant, or are you on the list for a heart transplant?\")",
+   "label": "Heart transplant or on list",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "2. Heart transplant recipient, or listed for heart transplant",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Do you currently have an implanted left ventricular assist device (LVAD)?\")",
+   "label": "Has an implanted heart pump",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "3. Currently implanted left ventricular assist device (LVAD)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Do you have cardiomyopathy caused by an infiltrative disease (such as amyloidosis), an accumulation disease (such as haemochromatosis or Fabry disease), muscular dystrophy, a reversible cause (such as stress cardiomyopathy), hypertrophic obstructive cardiomyopathy, or known pericardial constriction?\")",
+   "label": "Certain types of cardiomyopathy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "4. Cardiomyopathy based on infiltrative diseases (e.g. amyloidosis), accumulation diseases (e.g. haemochromatosis, Fabry disease), muscular dystrophies, cardiomyopathy with reversible causes (e.g. stress cardiomyopathy), hypertrophic obstructive cardiomyopathy or known pericardial constriction",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Do you have severe valvular heart disease (obstructive or regurgitant)?\") and judge(\"Is the valvular heart disease expected to lead to surgery during the trial?\")",
+   "label": "Severe valve disease needing surgery",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "5. Any severe (obstructive or regurgitant) valvular heart disease, expected to lead to surgery during the trial in the investigator’s opinion",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Have you had acute decompensated heart failure needing intravenous diuretics, inotropes or vasodilators, or an LVAD, within 1 week of discharge before Visit 1?\")",
+   "label": "Recent severe heart failure flare",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "6. Acute decompensated HF (exacerbation of chronic HF) requiring i.v. diuretics, i.v. inotropes, or i.v. vasodilators, or LVAD within 1 week from discharge to Visit 1 (Screening)",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Do you have atrial fibrillation or atrial flutter documented by ECG?\") and resting_pulse > 110",
+   "label": "Irregular heartbeat over 110",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "7. Atrial fibrillation or atrial flutter with a resting heart rate >110 bpm documented by ECG at Visit 1(Screening)",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you had an untreated ventricular arrhythmia with fainting in the 3 months before Visit 1?\") and not ask(\"Do you have an implanted cardioverter defibrillator (ICD)?\")",
+   "label": "Unsteady rhythm with fainting",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "8. Untreated ventricular arrhythmia with syncope in patients without ICD documented within the 3 months prior to Visit 1",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Were you diagnosed with cardiomyopathy caused by chemotherapy or after childbirth (peripartum) in the 12 months before Visit 1?\")",
+   "label": "Chemo or childbirth cardiomyopathy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "9. Diagnosis of cardiomyopathy induced by chemotherapy or peripartum within the 12 months prior to Visit 1",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "(ask(\"Do you have symptomatic bradycardia?\") or ask(\"Do you have second or third degree heart block?\")) and not ask(\"Do you have a pacemaker?\")",
+   "label": "Slow or blocked heartbeat",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "10. Symptomatic bradycardia or second or third degree heart block without a pacemaker after adjusting beta-blocker therapy, if appropriate",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "systolic_bp >= 180 or (systolic_bp > 150 and systolic_bp < 180 and blood_pressure_drug_kinds < 3)",
+   "label": "Blood pressure too high",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "11. Systolic blood pressure (SBP) ≥ 180 mmHg at Visit 2. If SBP >150mmHg and <180mmHg at Visit 2, the patient should be receiving at least 3 antihypertensive drugs",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Do you have low blood pressure with symptoms (symptomatic hypotension)?\") or systolic_bp < 100",
+   "label": "Low blood pressure",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "12. Symptomatic hypotension and/or a SBP < 100 mmHg at Visit 1 or Visit 2",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Do you have chronic lung disease and need home oxygen or oral steroid therapy?\") or ask(\"Were you hospitalised for a flare-up of chronic lung disease in the last 12 months?\") or judge(\"Does the person have significant chronic pulmonary disease?\") or ask(\"Do you have primary pulmonary arterial hypertension?\")",
+   "label": "Serious lung disease",
+   "topic": "lungs",
+   "quotes": [
+    {
+     "text": "13. Chronic pulmonary disease requiring home oxygen, oral steroid therapy or hospitalisation for exacerbation within 12 months, or significant chronic pulmonary disease in the opinion of the investigator, or primary pulmonary arterial hypertension",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or alkaline_phosphatase_x_upper_limit > 3",
+   "label": "Liver enzymes over 3 times normal",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "14. Indication of liver disease, defined by serum levels of either ALT (SGPT), AST (SGOT), or alkaline phosphatase above 3 x upper limit of normal (ULN) as determined at Visit 1",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "egfr < 20 or dialysis",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "15. Impaired renal function, defined as eGFR < 20 mL/min/1.73 m2 (CKD-EPI) or requiring dialysis, as determined at Visit 1",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "hemoglobin < 9",
+   "label": "Low haemoglobin",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "16. Haemoglobin (HgB) <9 g/dl at Visit 1",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had ketoacidosis?\")",
+   "label": "Ever had ketoacidosis",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "17. History of ketoacidosis",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Did you have major surgery within 90 days before Visit 1?\") or ask(\"Is major elective surgery, such as a hip replacement, scheduled within 90 days after Visit 1?\")",
+   "label": "Recent or planned major surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "18. Major surgery (major according to the investigator’s assessment) performed within 90 days prior to Visit 1, or scheduled major elective surgery (e.g. hip replacement) within 90 days after Visit 1",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Have you had gastrointestinal surgery?\") or judge(\"Could a gastrointestinal disorder interfere with absorption of the trial medication?\")",
+   "label": "Gut surgery or absorption problem",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "19. Gastrointestinal surgery or gastrointestinal disorder that could interfere with trial medication absorption in the investigator’s opinion",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Has your cancer been active or suspected, or was it found, within 2 years before screening?\") and not ask(\"Was it an appropriately treated in situ carcinoma of the uterine cervix?\") and not ask(\"Was it low-risk prostate cancer with pre-treatment PSA under 10 ng/mL, Gleason score 6 or less, and clinical stage T1c or T2a?\")",
+   "label": "Cancer within 2 years",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "20. Any documented active or suspected malignancy or history of malignancy within 2 years prior to screening, except appropriately treated basal cell carcinoma of the skin, in situ carcinoma of uterine cervix, or low risk prostate cancer (patients with pre-",
+     "page": 35
+    },
+    {
+     "text": "treatment PSA < 10 ng/mL, and biopsy Gleason score of ≤ 6 and clinical stage T1c or T2a)",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "judge(\"Does the person have any disease other than heart failure with a life expectancy of less than 1 year?\")",
+   "label": "Life expectancy under 1 year",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "21. Presence of any other disease than heart failure with a life expectancy of <1 years in the opinion of the investigator",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "ask(\"Must you or do you wish to keep taking any restricted medication, or any drug likely to interfere with the safe conduct of the trial?\")",
+   "label": "Takes restricted medicines",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "22. Patients who must or wish to continue the intake of restricted medications (see Section 4.2.2) or any drug considered likely to interfere with the safe conduct of the trial",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "on_sglt2 or ask(\"Did you take an SGLT-2 inhibitor or a combined SGLT-1 and SGLT-2 inhibitor at any time in the 12 weeks before Visit 1?\")",
+   "label": "SGLT-2 inhibitor in last 12 weeks",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "23. Current use or prior use of a SGLT-2 inhibitor or combined SGLT-1 and 2 inhibitor within 12 weeks prior to Visit 1",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently in another study of an investigational drug or device, did one end less than 30 days ago, or are you receiving other investigational treatment? (A purely observational trial does not count.)\")",
+   "label": "In another trial recently",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "24. Currently enrolled in another investigational device or drug study, or less than 30 days since ending another investigational device or drug study(s), or receiving other investigational treatment(s). Patients participating in a purely observational trial will not be excluded",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known allergy or hypersensitivity to [NAME] or other SGLT-2 inhibitors?\")",
+   "label": "Allergic to study drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "25. Known allergy or hypersensitivity to [NAME] or other SGLT-2 inhibitors",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "ask(\"Do you have chronic alcohol or drug abuse?\") or judge(\"Is there any condition that makes the person an unreliable trial subject or unlikely to complete the trial?\")",
+   "label": "Alcohol or drug abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "26. Chronic alcohol or drug abuse or any condition that, in the investigator’s opinion,makes them an unreliable trial subject or unlikely to complete the trial",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "27",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding or ask(\"Do you plan to become pregnant while in the trial?\")",
+   "label": "Pregnant, nursing or planning pregnancy",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "27. Women who are pregnant, nursing, or who plan to become pregnant while in the trial",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "judge(\"Is there any other clinical condition that would jeopardise the person's safety in the trial or prevent them from adhering to the trial protocol?\")",
+   "label": "Other unsafe condition",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "28. Any other clinical condition that would jeopardise patients safety while participating in this trial, or may prevent the subject from adhering to the trial protocol",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "ask(\"Did you have an implantable cardioverter defibrillator (ICD) or cardiac resynchronization therapy (CRT) implanted within 3 months before Visit 1?\") or ask(\"Is there an intent to implant an ICD or CRT within 3 months of Visit 1?\")",
+   "label": "Recent or planned heart device",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "29. Implanted cardioverter defibrillator (ICD) or a cardiac resynchronization therapy (CRT) within 3 months prior to Visit 1, or if there is an intent to implant ICD or CRT within 3 months of visit 1",
+     "page": 36
+    }
+   ]
+  }
+ ]
+}

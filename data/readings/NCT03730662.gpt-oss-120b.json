@@ -1,0 +1,701 @@
+{
+ "nct": "NCT03730662",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "198fa69800073dc9f21b12c360428dc8ac7eb43287bbee058f17a83206350cc3",
+ "tokens": {
+  "completion_tokens": 14128,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 5607,
+  "prompt_tokens_details": {
+   "cached_tokens": 2840
+  },
+  "total_tokens": 19735
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "diabetes and not likely_type1_diabetes",
+   "label": "Type 2 diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Have been diagnosed with T2DM based on the World Health Organization classification or other locally applicable diagnostic standards",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "a1c >= 7.5 and a1c <= 10.5",
+   "label": "HbA1c out of range",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Have HbA1c between ≥7.5% (58 mmol/mol) and ≤10.5% (91 mmol/mol) at screening as determined by the central laboratory at Visit 1",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "count(on_metformin, on_sglt2, on_sulfonylurea) >= 1 and count(on_metformin, on_sglt2, on_sulfonylurea) <= 3 and not (on_dpp4 or on_glp1 or on_glitazone or on_insulin)",
+   "label": "Oral diabetes meds",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "On stable treatment with unchanged dose of at least 1 and no more than 3 oral antihyperglycemic drugs, which may only include metformin, SGLT-2i, and/or sulfonylurea for at least 3 months before Visit 1",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "4a",
+   "side": "admit",
+   "expr": "heart_attack_ever or angina or ask(\"Has imaging shown stenosis ≥50% in a major coronary artery?\") or ask(\"Is your coronary calcium score ≥300?\") or ask(\"Has imaging documented asymptomatic cardiac ischemia on stress test?\") or ask(\"Have you had coronary revascularization (PCI or CABG)?\")",
+   "label": "Coronary disease",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary heart disease documented as having any of the following:",
+     "page": 34
+    },
+    {
+     "text": "1) History of acute myocardial infarction (ST elevation or non-ST elevation)",
+     "page": 34
+    },
+    {
+     "text": "4) Stable angina pectoris treated with anti-anginal medication",
+     "page": 34
+    },
+    {
+     "text": "5) Asymptomatic cardiac ischemia documented by cardiac imaging on exercise or pharmacological stress test",
+     "page": 34
+    },
+    {
+     "text": "6) History of coronary revascularization (percutaneous coronary intervention or coronary artery bypass surgery)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "4b",
+   "side": "admit",
+   "expr": "ask(\"Do you have current or intermittent claudication?\") or ask(\"Do you have resting limb ischemia?\") or ask(\"Is there stenosis >50% in an iliac, femoral, popliteal, or subclavian artery?\") or ask(\"Is your ankle‑brachial index ≤0.90?\") or ask(\"Have you had peripheral arterial revascularization or amputation due to atherosclerotic disease?\") or ask(\"Is there asymptomatic carotid artery stenosis ≥70%?\") or ask(\"Have you had carotid artery revascularization?\")",
+   "label": "Peripheral artery disease",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Peripheral arterial disease presumed to be of atherosclerotic origin documented as a history of any of the following:",
+     "page": 34
+    },
+    {
+     "text": "1) Current or intermittent claudication",
+     "page": 34
+    },
+    {
+     "text": "4) An ankle‑brachial index ≤0.90",
+     "page": 34
+    },
+    {
+     "text": "6) Asymptomatic carotid artery stenosis ≥70%",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "4c",
+   "side": "admit",
+   "expr": "(stroke_ever and ask(\"Was your stroke ischemic?\")) or (ask(\"Have you had a transient ischemic attack?\") and age >= 50)",
+   "label": "Cerebrovascular disease",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Cerebrovascular disease presumed to be of atherosclerotic origin documented as a history of ischemic stroke or transient ischemic attack (TIA).  Patients with a history of TIA must be age ≥50 years.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "4d",
+   "side": "admit",
+   "expr": "age >= 50 and ask(\"Do you have a history of chronic kidney disease?\") and egfr < 60",
+   "label": "Kidney disease risk",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Age ≥50 years, history of CKD, and an estimated glomerular filtration rate <60 mL/min/1.73m2 (CKD‑Epidemiology[CKD‑EPI]) on consecutive measurements (Visit 1 and Visit 2)",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "4e",
+   "side": "admit",
+   "expr": "age >= 50 and heart_failure and ask(\"Is your heart failure NYHA class II or III?\")",
+   "label": "Heart‑failure risk",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Age ≥50 years and congestive heart failure (CHF) documented as a history of CHF by the New York Heart Association Functional Classification II to III",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "ask(\"Has your weight been stable within ±5% for at least 3 months?\") and promise(\"not initiate an intensive diet or exercise program during the study\")",
+   "label": "Weight stability",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Are of stable weight (± 5%) ≥3 months prior to Visit 1 and agree to not initiate an intensive diet and/or exercise program during the study with the intent of reducing body weight other than the lifestyle and dietary measures for diabetes treatment",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "bmi >= 25",
+   "label": "BMI too low",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Have a BMI ≥25 kg/m2 at Visit 1",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "ask(\"Are you eighteen years or older?\")",
+   "label": "Underage",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Eighteen years or older at the time of signing informed consent",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "Male_contraception",
+   "side": "admit",
+   "expr": "male and promise(\"use reliable contraceptive methods throughout the study and for at least 3 months after last injection\")",
+   "label": "No contraception",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Male patients should be willing to use reliable contraceptive methods throughout the study and for at least 3 months after last injection",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "Female_postmenopausal",
+   "side": "admit",
+   "expr": "not male and (past_menopause or ask(\"Have you had surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation)?\") or (age >= 45 and ask(\"Are you postmenopausal by criteria (no hormones, cessation of menses ≥1 year or amenorrhea 6 months with labs)?\")))",
+   "label": "Post‑menopause",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Female patients not of childbearing potential due to surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or menopause.",
+     "page": 34
+    },
+    {
+     "text": "Women with an intact uterus are deemed postmenopausal if they are 45 years old, and have not taken hormones or oral contraceptives within the last year and had cessation of menses for at least 1 year OR have had at least 6 months of amenorrhea with follicle‑stimulating hormone (FSH) and estradiol levels consistent with a postmenopausal state (FSH ≥40 mIU/mL and estradiol <30 pg/mL).",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "Female_childbearing",
+   "side": "admit",
+   "expr": "not male and not (past_menopause or ask(\"Have you had surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation)?\")) and not pregnant and not breastfeeding and promise(\"use two forms of effective contraception, at least one highly effective, during trial and for 30 days after\")",
+   "label": "Contraception needed",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "[36] Female patients of childbearing potential (not surgically sterilized and between menarche and 1-year postmenopausal) must",
+     "page": 36
+    },
+    {
+     "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
+     "page": 36
+    },
+    {
+     "text": "if sexually active, agree to use 2 forms of effective contraception, where at least 1 form is highly effective for the duration of the trial and for 30 days thereafter",
+     "page": 36
+    },
+    {
+     "text": "not be breastfeeding",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "Pregnant",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "Breastfeeding",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "not be breastfeeding",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "judge(\"are well motivated, capable, and willing to perform SMBG, self‑inject, keep diary, and understand language\")",
+   "label": "Motivation",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "In the investigator’s opinion, are well motivated, capable, and willing to",
+     "page": 36
+    },
+    {
+     "text": "perform SMBG (up to 7 measures in a day)",
+     "page": 36
+    },
+    {
+     "text": "learn how to self‑inject treatment (LY3298176 or insulin glargine), as required for this protocol (visually impaired persons who are not able to perform the injections must have the assistance of a sighted individual trained to inject the study drug; persons with physical limitations who are not able to perform the injections must have the assistance of an individual trained to inject the study drug)",
+     "page": 36
+    },
+    {
+     "text": "are willing and able to inject study drug QW/once daily",
+     "page": 36
+    },
+    {
+     "text": "maintain a study diary, as required for this protocol",
+     "page": 36
+    },
+    {
+     "text": "have a sufficient understanding of one of the provided languages of the country such that they will be able to complete the patient questionnaires",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "admit",
+   "expr": "promise(\"give written informed consent\")",
+   "label": "Consent",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Have given written informed consent to participate in this study in accordance with local regulations and the Ethical Review Board (ERB) governing the study site",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "likely_type1_diabetes",
+   "label": "Type 1 diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "[10] Have type 1 diabetes mellitus (T1DM)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Have you had chronic or acute pancreatitis?\")",
+   "label": "Pancreatitis",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "[11] Had chronic or acute pancreatitis any time prior to study entry (Visit 1)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "diabetic_eye_disease",
+   "label": "Diabetic eye disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "[12] Have a history of proliferative diabetic retinopathy or diabetic maculopathy (a dilated fundoscopic exam, performed by an ophthalmologist or optometrist between Visit 2 and Visit 3, is required to confirm eligibility) or nonproliferative diabetic retinopathy that requires acute treatment",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you had diabetic ketoacidosis or hyperosmolar coma?\")",
+   "label": "Ketoacidosis",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "[13] Have a history of ketoacidosis or hyperosmolar state/coma",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Have you had severe hypoglycemia or hypoglycemia unawareness in the past 6 months?\")",
+   "label": "Severe hypoglycemia",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "[14] Have had 1 or more episode of severe hypoglycemia and/or 1 or more episode of hypoglycemia unawareness within the 6 months prior to Visit 1",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a clinically significant gastric emptying abnormality, have you had gastric bypass or restrictive bariatric surgery, or take chronic drugs affecting GI motility?\")",
+   "label": "GI motility problem",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "Have a known clinically significant gastric emptying abnormality (for example, severe diabetic gastroparesis or gastric outlet obstruction), have undergone gastric bypass (bariatric) surgery or restrictive bariatric surgery (for example, Lap‑Band®), or chronically take drugs that directly affect GI motility",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your heart failure NYHA class IV?\")",
+   "label": "NYHA IV heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "New York Heart Association Functional Classification IV congestive heart failure",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "(heart_attack_ever and ask(\"Was the myocardial infarction within the past 2 months?\")) or (stroke_ever and ask(\"Was the stroke within the past 2 months?\")) or (heart_failure and ask(\"Were you hospitalized for CHF within the past 2 months?\"))",
+   "label": "Recent CV event",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Have any of the following CV conditions within 2 months prior to Visit 1: acute myocardial infarction, cerebrovascular accident (stroke), or hospitalization for CHF",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "liver_disease_now or hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit > 3",
+   "label": "Liver disease",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Have acute or chronic hepatitis, signs or symptoms of any other liver disease, or an alanine aminotransferase (ALT) level >3.0 the upper limit of normal (ULN) for the reference range, as determined by the central laboratory.",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a significant uncontrolled endocrine abnormality such as thyrotoxicosis or adrenal crisis?\")",
+   "label": "Uncontrolled endocrine",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have evidence of a significant, uncontrolled endocrine abnormality (for example, thyrotoxicosis or adrenal crises), in the opinion of the investigator",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a personal or family history of medullary thyroid carcinoma or MEN2?\")",
+   "label": "Medullary thyroid cancer",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have family or personal history of medullary thyroid carcinoma or Multiple Endocrine Neoplasia syndrome type 2",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "(egfr >= 60 and ask(\"Is your serum calcitonin level ≥20 ng/L?\")) or (egfr < 60 and ask(\"Is your serum calcitonin level ≥35 ng/L?\"))",
+   "label": "High calcitonin",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have a serum calcitonin level of (a) ≥20 ng/L at Visit 1, if eGFR ≥60 mL/min/1.73m2 (b) ≥35 ng/L at Visit 1, if eGFR <60 mL/min/1.73m2",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an active autoimmune disease likely to need systemic glucocorticoids in the next 12 months?\")",
+   "label": "Active autoimmune disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have evidence of significant, active autoimmune abnormality (for example, lupus, rheumatoid arthritis) that, in the opinion of the investigator, is likely to require concurrent treatment with systemic glucocorticoids in the next 12 months.",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "ask(\"Do you have known or suspected hypersensitivity to the trial product?\")",
+   "label": "Drug hypersensitivity",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Known or suspected hypersensitivity to trial product(s) or related products",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of hypersensitivity to insulin glargine?\")",
+   "label": "Insulin‑glargine allergy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "History of hypersensitivity to insulin glargine",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "ask(\"Have you had an organ transplant (excluding corneal)?\")",
+   "label": "Organ transplant",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have had a transplanted organ (corneal transplants [keratoplasty] allowed) or awaiting an organ transplant",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer or its treatment within the last 5 years?\")",
+   "label": "Recent cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy (other than basal or squamous cell skin cancer, in situ carcinomas of the cervix, or in situ prostate cancer) for less than 5 years",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "27",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any condition such as drug/alcohol abuse or psychiatric disorder that may prevent you from completing the protocol?\")",
+   "label": "Other disqualifying condition",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Have a history of any other condition (such as known drug, alcohol abuse, or psychiatric disorder) that, in the opinion of the investigator, may preclude the patient from following and completing the protocol",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a hematological condition that may interfere with HbA1c measurement?\")",
+   "label": "Hematology interferes HbA1c",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Have any hematological condition that may interfere with HbA1c measurement (for example, hemolytic anemias, sickle cell disease)",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "on_insulin",
+   "label": "Insulin use",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Have a history of insulin therapy except for the use of insulin for treatment of gestational diabetes or acute, temporary use of insulin (≤14 days), for example, for acute illness, hospitalization, elective surgery",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "30",
+   "side": "refuse",
+   "expr": "on_dpp4 or on_glp1 or on_glitazone",
+   "label": "Disallowed diabetes drug",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Treatment with any glucose‑lowering agent(s) other than stated in the inclusion criteria (including DPP‑4 inhibitors and GLP‑1 receptor agonists) in a period of 3 months before screening prior to Visit 1",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "31",
+   "side": "refuse",
+   "expr": "on_steroid_pills",
+   "label": "Systemic steroid use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Are receiving chronic (>2 weeks or 14 days) systemic glucocorticoid therapy (excluding topical, intra‑ocular, intranasal, or inhaled preparations) or have received such therapy within 1 month of Visit 1",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "32",
+   "side": "refuse",
+   "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phentermine/topiramate\", \"naltrexone/bupropion\")",
+   "label": "Weight‑loss meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Have been treated with drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion], or similar other body weight loss medications including over‑the‑counter [OTC] medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "33",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently enrolled in another clinical study involving an investigational product?\")",
+   "label": "Enrolled in other study",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Are currently enrolled in any other clinical study involving an investigational product or any other type of medical research judged not to be scientifically or medically compatible with this study",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "34",
+   "side": "refuse",
+   "expr": "ask(\"Have you participated in a clinical study with an investigational product within the last 30 days?\")",
+   "label": "Recent study participation",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have participated, within the last 30 days, in a clinical study involving an investigational product.  If the previous investigational product has a long half‑life, 5 half‑lives or 30 days (whichever is longer) should have passed",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "35",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study investigating LY3298176?\")",
+   "label": "Prior LY3298176 study",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have previously completed or withdrawn from this study or any other study investigating LY3298176",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "36",
+   "side": "refuse",
+   "expr": "ask(\"Are you investigator site personnel or an immediate family member?\")",
+   "label": "Site staff or family",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Are investigator site personnel directly affiliated with this study and/or their immediate families.  Immediate family is defined as a spouse, parent, child, or sibling, whether biological or legally adopted",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "37",
+   "side": "refuse",
+   "expr": "ask(\"Are you a Lilly employee?\")",
+   "label": "Lilly employee",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Are Lilly employees",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "38",
+   "side": "refuse",
+   "expr": "ask(\"Are you unwilling or unable to comply with completing a diary?\")",
+   "label": "Diary non‑compliance",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Are unwilling or unable to comply with completing a diary to record data from the subject",
+     "page": 38
+    }
+   ]
+  }
+ ],
+ "repair": [
+  8,
+  7,
+  6
+ ]
+}

@@ -1,0 +1,541 @@
+{
+ "nct": "NCT03548987",
+ "reader": "deepseek-v4.1-flash-1214",
+ "via": "ds-fast swarm, hive3, effort high, no tools",
+ "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+ "prompt_sha256": "38d30086aa52f51a6fe72fa751b350f9ccdceda28c2e796ee24cbe659f990243",
+ "rules": [
+  {
+   "item": "6.1.1",
+   "side": "admit",
+   "expr": "promise(\"Sign informed consent before any trial-related activities\")",
+   "label": "Agrees to consent",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Informed consent obtained before any trial-related activities.",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.1.2",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age 18 or older",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Male or female, age ≥ 18 years at the time of signing informed consent",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.1.3",
+   "side": "admit",
+   "expr": "bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or ask(\"Have you been told you have dyslipidaemia (high blood fats)?\") or ask(\"Have you been diagnosed with obstructive sleep apnoea?\") or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other cardiovascular disease?\")))",
+   "label": "High BMI with a related condition",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "BMI ≥ 30 kg/m2 or ≥ 27 kg/m2 with the presence of at least one of the following weight-related comorbidities (treated or untreated): hypertension, dyslipidaemia, obstructive sleep apnoea or cardiovascular disease",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.1.4",
+   "side": "admit",
+   "expr": "ask(\"Have you ever tried a diet to lose weight that did not work?\")",
+   "label": "Failed diet to lose weight",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "History of at least one self-reported unsuccessful dietary effort to lose body weight",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.1",
+   "side": "refuse",
+   "expr": "a1c >= 6.5",
+   "label": "Blood sugar too high",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "HbA1c ≥ 48 mmol/mol (6.5%)",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.2",
+   "side": "refuse",
+   "expr": "diabetes",
+   "label": "Has diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "History of type 1 or type 2 diabetes mellitus",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.3",
+   "side": "refuse",
+   "expr": "on_any_diabetes_drug or ask(\"Did you take any glucose lowering medicine in the 90 days before screening?\")",
+   "label": "Took sugar-lowering medicine",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Treatment with glucose lowering agent(s) within 90 days before screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.4",
+   "side": "refuse",
+   "expr": "ask(\"Did your body weight change by more than 5 kg in the 90 days before screening?\")",
+   "label": "Recent weight change",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "A self-reported change in body weight > 5 kg (11 lbs) within 90 days before screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.5",
+   "side": "refuse",
+   "expr": "ask(\"Did you take any medicine for obesity in the 90 days before screening?\")",
+   "label": "Recent obesity medicine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with any medication for the indication of obesity within the past 90 days before screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.6",
+   "side": "refuse",
+   "expr": "ask(\"Have you had, or is one planned during the trial, obesity treatment with surgery or a weight loss device (not liposuction or abdominoplasty done over 1 year ago, not a band, balloon or bypass sleeve removed over 1 year ago)?\")",
+   "label": "Obesity surgery or device",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Previous or planned (during the trial period) obesity treatment with surgery or a weight loss device.",
+     "page": 25
+    },
+    {
+     "text": "liposuction and/or abdominoplasty, if performed > 1 year before screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.7",
+   "side": "refuse",
+   "expr": "thyroid_problem_now and ask(\"Was your thyroid stimulating hormone (TSH) above 6.0 or below 0.4 mIU/L at screening?\")",
+   "label": "Thyroid not controlled",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Uncontrolled thyroid disease, defined as thyroid stimulating hormone (TSH) > 6.0 mIU/L or < 0.4 mIU/L",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.8",
+   "side": "refuse",
+   "expr": "ask(\"Did you have major depressive disorder in the 2 years before screening?\")",
+   "label": "Recent major depression",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "History of major depressive disorder within 2 years before screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.9",
+   "side": "refuse",
+   "expr": "ask(\"Have you been diagnosed with a severe psychiatric disorder such as schizophrenia or bipolar disorder?\")",
+   "label": "Severe psychiatric disorder",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Diagnosis of other severe psychiatric disorder (e.g. schizophrenia, bipolar disorder)",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.10",
+   "side": "refuse",
+   "expr": "depression_score >= 15",
+   "label": "Depression score too high",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "A Patient Health Questionnaire-9 (PHQ-9) score of ≥ 15 at screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.11",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever attempted suicide?\")",
+   "label": "Ever tried suicide",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "A lifetime history of a suicidal attempt",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.12",
+   "side": "refuse",
+   "expr": "ask(\"Have you shown suicidal behaviour in the 30 days before screening?\")",
+   "label": "Recent suicidal behaviour",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Suicidal behaviour within 30 days before screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.13",
+   "side": "refuse",
+   "expr": "ask(\"Have you had suicidal thoughts of type 4 or 5 on the C-SSRS scale in the 30 days before screening?\")",
+   "label": "Recent strong suicidal thoughts",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Suicidal ideation corresponding to type 4 or 5 on the Columbia-Suicide Severity Rating Scale (C-SSRS) within the past 30 days before screening",
+     "page": 25
+    }
+   ]
+  },
+  {
+   "item": "6.2.14",
+   "side": "refuse",
+   "expr": "ask(\"Have you had acute pancreatitis in the past 180 days?\")",
+   "label": "Recent acute pancreatitis",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "Presence of acute pancreatitis within the past 180 days prior to the day of screening",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.15",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had chronic pancreatitis?\")",
+   "label": "Chronic pancreatitis",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "History or presence of chronic pancreatitis",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.16",
+   "side": "refuse",
+   "expr": "ask(\"Was your calcitonin 100 ng/L or more at screening?\")",
+   "label": "Calcitonin too high",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Calcitonin ≥ 100 ng/L as measured by the central laboratory at screening",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.17",
+   "side": "refuse",
+   "expr": "ask(\"Do you or a first degree relative have multiple endocrine neoplasia type 2 or medullary thyroid carcinoma?\")",
+   "label": "Family thyroid cancer syndrome",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Personal or first degree relative(s) history of multiple endocrine neoplasia type 2 or medullary thyroid carcinoma",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.18",
+   "side": "refuse",
+   "expr": "egfr < 15",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "eGFR < 15 ml/min/1.73 m2",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.19",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and not ask(\"Was the cancer a carcinoma in situ?\") and ask(\"Was the cancer in the 5 years before screening?\")",
+   "label": "Cancer in last 5 years",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "History of malignant neoplasms within the past 5 years prior to screening.",
+     "page": 26
+    },
+    {
+     "text": "Basal and squamous cell skin cancer and any carcinoma in-situ is allowed",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.20a",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was your heart attack in the 60 days before screening?\")",
+   "label": "Recent heart attack",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.20b",
+   "side": "refuse",
+   "expr": "stroke_ever and ask(\"Was your stroke in the 60 days before screening?\")",
+   "label": "Recent stroke",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.20c",
+   "side": "refuse",
+   "expr": "ask(\"Were you hospitalised for unstable angina in the 60 days before screening?\")",
+   "label": "Recent unstable angina",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.20d",
+   "side": "refuse",
+   "expr": "ask(\"Did you have a transient ischaemic attack in the 60 days before screening?\")",
+   "label": "Recent mini-stroke",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "myocardial infarction, stroke, hospitalization for unstable angina or transient ischaemic attack within the past 60 days prior to screening",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.21",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your heart failure New York Heart Association Class IV?\")",
+   "label": "Worst class heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Subject presently classified as being in New York Heart Association (NYHA) Class IV",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.22",
+   "side": "refuse",
+   "expr": "ask(\"Do you have surgery scheduled during the trial, other than a minor surgical procedure?\")",
+   "label": "Surgery planned in trial",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Surgery scheduled for the duration of the trial, except for minor surgical procedures, in the opinion of the investigator",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.23",
+   "side": "refuse",
+   "expr": "ask(\"Have you been known or suspected to abuse alcohol or recreational drugs?\")",
+   "label": "Alcohol or drug abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Known or suspected abuse of alcohol or recreational drugs",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.24",
+   "side": "refuse",
+   "expr": "ask(\"Are you hypersensitive to the trial product or related products?\")",
+   "label": "Allergic to trial product",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Known or suspected hypersensitivity to trial product(s) or related products",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.25",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken part in this trial before, meaning you signed informed consent?\")",
+   "label": "Already in this trial",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Previous participation in this trial. Participation is defined as signed informed consent",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.26",
+   "side": "refuse",
+   "expr": "ask(\"Did you take part in another clinical trial in the 90 days before screening?\")",
+   "label": "Recent other trial",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Participation in another clinical trial within 90 days before screening",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.27",
+   "side": "refuse",
+   "expr": "ask(\"Is another person from your household taking part in any [NAME] trial?\")",
+   "label": "Household member in trial",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Other subject(s) from the same household participating in any [NAME] trial",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.28",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not promise(\"Use a highly effective contraceptive method\"))",
+   "label": "Pregnant or no contraception",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Female who is pregnant, breast-feeding or intends to become pregnant or is of child-bearing potential and not using a highly effective contraceptive method",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.2.29",
+   "side": "refuse",
+   "expr": "judge(\"Any disorder, unwillingness or inability which in the investigator's opinion might jeopardise the subject's safety or compliance with the protocol\")",
+   "label": "Investigator says unsafe",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any disorder, unwillingness or inability, not covered by any of the other exclusion criteria, which in the investigator’s opinion, might jeopardise subject’s safety or compliance with the protocol",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.3.1.1",
+   "side": "admit",
+   "expr": "promise(\"Keep a food diary with at least one entry per day between screening and week 0, missing at most two days\")",
+   "label": "Keeps food diary",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Have kept a food diary with at least one entry per day between screening and week 0.",
+     "page": 26
+    },
+    {
+     "text": "missed entries for a maximum of two days are allowed",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.3.1.2",
+   "side": "admit",
+   "expr": "depression_score < 15",
+   "label": "Depression score under 15",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "A PHQ-9 score of < 15 at week 0",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.3.1.3",
+   "side": "admit",
+   "expr": "not ask(\"Did you show any suicidal behaviour between screening and week 0?\")",
+   "label": "No suicidal behaviour since screening",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "No suicidal behaviour in the period between screening and week 0",
+     "page": 26
+    }
+   ]
+  },
+  {
+   "item": "6.3.1.4",
+   "side": "admit",
+   "expr": "not ask(\"Did you have suicidal thoughts of type 4 or 5 on the C-SSRS between screening and week 0?\")",
+   "label": "No strong suicidal thoughts since screening",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "No suicidal ideation corresponding to type 4 or 5 on the C-SSRS in the period between screening and week 0",
+     "page": 26
+    }
+   ]
+  }
+ ]
+}

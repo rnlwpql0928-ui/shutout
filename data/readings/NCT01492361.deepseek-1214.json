@@ -1,0 +1,684 @@
+{
+ "nct": "NCT01492361",
+ "reader": "deepseek-v4.1-flash-1214",
+ "via": "ds-fast swarm, river4, effort high, no tools",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "prompt_sha256": "a4dbda1377822971174939a46dab3c4cb8de5fe500a6bb4812117d1ce06a29c5",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "triglycerides >= 135 and triglycerides < 500",
+   "label": "Fasting triglycerides in range",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Fasting TG levels of ≥135 mg/dL and <500 mg/dL.",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "on_statin and ask(\"Have you taken the same daily dose of the same statin for at least 28 days before the lipid measurements?\") and ldl > 40 and ldl <= 100",
+   "label": "Stable statin, LDL in range",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "On stable therapy with a statin (with or without ezetimibe), for at least 4 weeks prior",
+     "page": 39
+    },
+    {
+     "text": "LDL-C >40 mg/dL and ≤100 mg/dL",
+     "page": 39
+    },
+    {
+     "text": "Stable therapy is defined as the same daily dose of the same statin for at least 28 days before the lipid qualification measurements",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "(age >= 45 and (coronary_disease or heart_attack_ever or stroke_ever or ask(\"Have you ever been hospitalised for unstable chest pain or a heart attack with ECG changes or positive blood markers?\") or ask(\"Do you have narrowed carotid arteries, or have you had carotid surgery or stenting?\") or ask(\"Do you have narrowed leg arteries with pain on walking, or have you had leg artery surgery or stenting?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking within 3 months before Visit 1?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Has your high-sensitivity C-reactive protein been above 3.0 mg/L?\") or ask(\"Has your creatinine clearance been measured above 30 and below 60 mL/min?\") or diabetic_eye_disease or ask(\"Has a urine test shown microalbuminuria or macroalbuminuria on at least two successive occasions?\") or ask(\"Is your ankle-brachial index below 0.9 without leg pain on walking?\")))",
+   "label": "Established or high-risk heart disease",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "CV Risk Category 1: defined as men and women ≥45 years of age with one or more of the following:",
+     "page": 39
+    },
+    {
+     "text": "Documented coronary artery disease",
+     "page": 39
+    },
+    {
+     "text": "Documented prior MI",
+     "page": 39
+    },
+    {
+     "text": "Hospitalization for high-risk NSTE-ACS",
+     "page": 39
+    },
+    {
+     "text": "Documented cerebrovascular or carotid disease",
+     "page": 40
+    },
+    {
+     "text": "Documented peripheral arterial disease",
+     "page": 40
+    },
+    {
+     "text": "CV Risk Category 2: defined as patients with:",
+     "page": 40
+    },
+    {
+     "text": "Diabetes mellitus (Type 1 or Type 2) requiring treatment with medication",
+     "page": 40
+    },
+    {
+     "text": "Men and women ≥50 years of age",
+     "page": 40
+    },
+    {
+     "text": "Men ≥55 years of age or women ≥65 years of age",
+     "page": 40
+    },
+    {
+     "text": "Cigarette smoker or stopped smoking within 3 months before Visit 1",
+     "page": 40
+    },
+    {
+     "text": "Hypertension (blood pressure ≥140 mmHg systolic OR ≥90 mmHg diastolic) or on antihypertensive medication",
+     "page": 40
+    },
+    {
+     "text": "HDL-C ≤40 mg/dL for men or ≤50 mg/dL for women",
+     "page": 40
+    },
+    {
+     "text": "Hs-CRP >3.0 mg/L",
+     "page": 40
+    },
+    {
+     "text": "Renal dysfunction: CrCL >30 and <60 mL/min",
+     "page": 40
+    },
+    {
+     "text": "Retinopathy",
+     "page": 40
+    },
+    {
+     "text": "Micro- or macroalbuminuria",
+     "page": 40
+    },
+    {
+     "text": "ABI <0.9 without symptoms of intermittent claudication",
+     "page": 40
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant now",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "They are not pregnant",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding now",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "They are not breastfeeding",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "not male and ask(\"Do you plan on becoming pregnant during the study?\")",
+   "label": "Plans pregnancy in study",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "They do not plan on becoming pregnant during the study.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "not male and not past_menopause and ask(\"Was your urine pregnancy test negative before randomization?\")",
+   "label": "Negative pregnancy test",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of child-bearing potential must have a negative urine pregnancy test before randomization.",
+     "page": 41
+    },
+    {
+     "text": "Women are not considered to be of childbearing potential if they meet one of the following criteria",
+     "page": 41
+    },
+    {
+     "text": "They have had a hysterectomy, tubal ligation or bilateral oophorectomy",
+     "page": 41
+    },
+    {
+     "text": "They are post-menopausal",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "not male and not past_menopause and (promise(\"Use an effective method of avoiding pregnancy from screening to the end of the study\") or ask(\"Is your sexual partner surgically sterile?\") or ask(\"Are you abstinent?\"))",
+   "label": "Agrees to avoid pregnancy",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of childbearing potential must agree to use an effective method of avoiding pregnancy from screening to the end of the study, unless their sexual partner(s) is/are surgically sterile or the women is abstinent.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "promise(\"Give written informed consent before screening\") and promise(\"Follow the study schedules\") and ask(\"Do you understand the study procedures?\")",
+   "label": "Understands and consents",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Understanding of the study procedures, willing to adhere to the study schedules",
+     "page": 41
+    },
+    {
+     "text": "agreement to participate in the study by giving written informed consent prior to screening",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "promise(\"Keep your current diet and not change your normal activity routine during the study\")",
+   "label": "Agrees to keep habits",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Agree to maintain their current dietary regimen, and to not alter their normal activity routines maintain through the duration of the study.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your heart failure class IV (severe)?\")",
+   "label": "Severe heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Severe (class IV) heart failure.",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a life-threatening disease, other than heart or blood vessel disease, expected to result in death within the next 2 years?\")",
+   "label": "Life-threatening other disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Any life-threatening disease expected to result in death within the next 2 years (other than CVD).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "cirrhosis",
+   "label": "Cirrhosis of the liver",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Active severe liver disease",
+     "page": 41
+    },
+    {
+     "text": "cirrhosis",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "hepatitis_b_now or hepatitis_c_now",
+   "label": "Active hepatitis",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Active severe liver disease",
+     "page": 41
+    },
+    {
+     "text": "active hepatitis",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 3",
+   "label": "ALT too high",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "ALT or AST >3 x ULN",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ast_x_upper_limit > 3",
+   "label": "AST too high",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "ALT or AST >3 x ULN",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "bilirubin_x_upper_limit > 2",
+   "label": "Bilirubin too high",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "biliary obstruction with hyperbilirubinemia (total bilirubin >2 x ULN)",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "a1c > 10.0",
+   "label": "A1c too high",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Hemoglobin A1c >10.0% at screening (Visit 1).",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "systolic_bp >= 200 or diastolic_bp >= 100",
+   "label": "Blood pressure too high",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Poorly controlled hypertension: blood pressure ≥200 systolic mmHg OR ≥100 mmHg diastolic",
+     "page": 41
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a planned coronary intervention such as a stent or heart bypass?\") or ask(\"Do you have any planned non-cardiac major surgery?\")",
+   "label": "Planned intervention or surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Planned coronary intervention (such as stent placement or heart bypass) or any non-cardiac major surgical procedure.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Do you have familial lipoprotein lipase deficiency (Fredrickson Type I)?\")",
+   "label": "Familial lipoprotein lipase deficiency",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Known familial lipoprotein lipase deficiency (Fredrickson Type I)",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Do you have apolipoprotein C-II deficiency?\")",
+   "label": "Apolipoprotein C-II deficiency",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "apolipoprotein C-II deficiency",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Do you have familial dysbetalipoproteinemia (Fredrickson Type III)?\")",
+   "label": "Familial dysbetalipoproteinemia",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "familial dysbetalipoproteinemia (Fredrickson Type III)",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Did you take part in another clinical trial of an investigational agent within the 90 days before screening?\")",
+   "label": "Recent other trial",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Participation in another clinical trial involving an investigational agent within 90 days prior to screening (Visit 1).",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you plan to join another trial of an investigational medicine or device during this study?\")",
+   "label": "Plans another trial",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Patients cannot participate in any other investigational medication or medical device trial while participating in this study.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Do you have intolerance or hypersensitivity to statin therapy?\")",
+   "label": "Cannot tolerate statins",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Intolerance or hypersensitivity to statin therapy.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had acute or chronic pancreatitis?\")",
+   "label": "Past pancreatitis",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "History of acute or chronic pancreatitis.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Are you hypersensitive to fish oil products?\")",
+   "label": "Allergic to fish oil",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Known hypersensitivity to fish oil products.",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken more than 200 mg/day of niacin or a fibrate in the last 28 days, or do you plan to during the study?\")",
+   "label": "Niacin or fibrate use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Patients are excluded if they used niacin >200 mg/day or fibrates during the last 28 days before Visit 1",
+     "page": 42
+    },
+    {
+     "text": "plan to use during the treatment/follow-up period of the study",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken a prescription omega-3 fatty acid medicine (EPA and/or DHA) in the last 28 days, or do you plan to during the study?\")",
+   "label": "Prescription omega-3 use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "any omega-3 fatty acid medications (prescription medicines containing EPA and/or DHA)",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken more than 300 mg/day of omega-3 fatty acid supplements (flaxseed, fish, krill or algal oils) in the last 28 days, or do you plan to during the study?\")",
+   "label": "Omega-3 supplement use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "dietary supplements containing omega-3 fatty acids (e.g., flaxseed, fish, krill, or algal oils)",
+     "page": 42
+    },
+    {
+     "text": ">300 mg/day omega-3 fatty acids (combined amount of EPA and DHA) within 28 days before Visit 1",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken a bile acid sequestrant in the last 7 days, or do you plan to during the study?\")",
+   "label": "Bile acid sequestrant use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "bile acid sequestrants within 7 days before Visit 1",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking tamoxifen, estrogens, progestins, thyroid hormone, a systemic corticosteroid or an HIV protease inhibitor on an unstable dose (changed within 28 days before your lipid measurements)?\")",
+   "label": "Unstable interacting medicines",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Treatment with tamoxifen, estrogens, progestins, thyroid hormone therapy, systemic corticosteroids (local, topical, inhalation, or nasal corticosteroids are allowed), HIV-protease inhibitors, and antihypertensive that have not been stable for ≥28 days prior",
+     "page": 42
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Has your antihypertensive dose changed within 28 days before your lipid measurements?\")",
+   "label": "Unstable blood pressure medicine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "antihypertensive that have not been stable for ≥28 days prior",
+     "page": 42
+    },
+    {
+     "text": "to the qualifying lipid measurements (TG and LDL-C) during screening",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken cyclophosphamide or a systemic retinoid in the last 28 days, or do you plan to during the study?\")",
+   "label": "Cyclophosphamide or retinoids",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Patients are excluded if they use cyclophosphamide or systemic retinoids during the screening period (after Visit 1)",
+     "page": 43
+    },
+    {
+     "text": "patients who are taking these medications within 28 days before Visit 1",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Do you have AIDS?\")",
+   "label": "Has AIDS",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Known to have AIDS (patients who are HIV positive without AIDS are allowed).",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "dialysis or ask(\"Is your creatinine clearance below 30 mL/min?\")",
+   "label": "Dialysis or weak kidneys",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Requirement for peritoneal dialysis or hemodialysis for renal insufficiency or if creatinine clearance (CrCL) <30 mL/min.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Is your creatine kinase above 10 times the upper limit of normal, or raised because of a known muscle disease such as polymyositis or mitochondrial dysfunction?\")",
+   "label": "Muscle enzyme too high",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Unexplained creatine kinase concentration >10 × ULN or creatine kinase elevation due to known muscle disease (e.g., polymyositis, mitochondrial dysfunction)",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "judge(\"Would the investigator consider that a condition or therapy poses a risk to you or makes taking part not in your best interest?\")",
+   "label": "Investigator says risky",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any condition or therapy which, in the opinion of the investigator, might pose a risk to the patient or make participation in the study not in the patient’s best interest.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Have you had drug or alcohol abuse within the past 6 months?\")",
+   "label": "Recent drug or alcohol abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Drug or alcohol abuse within the past 6 months",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Are you unable or unwilling to abstain from drug abuse and excessive alcohol consumption during the study?\")",
+   "label": "Won't abstain from abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "unable/unwilling to abstain from drug abuse and excessive alcohol consumption during the study",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Do you drink on average more than 2 units of alcohol per day?\")",
+   "label": "Drinks too much alcohol",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Excessive alcohol consumption is on average >2 units of alcohol per day.",
+     "page": 43
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a mental or psychological impairment, or any other reason to expect difficulty complying with the study or understanding its goal and risks?\")",
+   "label": "Cannot follow the study",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Mental/psychological impairment or any other reason to expect patient difficulty in complying with the requirements of the study or understanding the goal and potential risks of participating in the study",
+     "page": 43
+    }
+   ]
+  }
+ ]
+}

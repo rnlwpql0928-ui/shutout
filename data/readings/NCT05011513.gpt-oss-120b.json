@@ -1,0 +1,511 @@
+{
+ "nct": "NCT05011513",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "d24837a9c99b2b7c54554e4274cec74d4783bb783ab394f1525176cb13ea23f5",
+ "tokens": {
+  "completion_tokens": 6304,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 5369,
+  "prompt_tokens_details": {
+   "cached_tokens": 2840
+  },
+  "total_tokens": 11673
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Adult age",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Participants ≥18 years of age (or the minimum country‑specific age of consent if >18) at the time of the Screening Visit.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "1‑contraception",
+   "side": "admit",
+   "expr": "(not male) and not pregnant and not breastfeeding -> promise(\"use highly effective contraception consistently\")",
+   "label": "Contraception promise",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "All fertile participants must agree to use a highly effective method of contraception.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "ask(\"Have you had a positive RT‑PCR test for SARS‑CoV‑2 within the past 5 days?\")",
+   "label": "Recent PCR positive",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Confirmed SARS‑CoV‑2 infection as determined by RT‑PCR in any specimen collected within 5 days prior to randomization.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "2‑antigen",
+   "side": "admit",
+   "expr": "ask(\"Have you had a positive rapid SARS‑CoV‑2 antigen test at screening?\")",
+   "label": "Positive antigen test",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Participants may be enrolled based on positive results of a rapid SARS‑CoV‑2 antigen test performed at screening.",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ask(\"Did COVID‑19 symptoms start within 5 days before randomization and are you experiencing at least one specified symptom today?\")",
+   "label": "Recent symptoms",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Initial onset of signs/symptoms attributable to COVID‑19 within 5 days prior to the day of randomization and at least 1 of the specified signs/symptoms attributable to COVID-",
+     "page": 37
+    },
+    {
+     "text": "19 present on the day of randomization (see Appendix 9 for criteria).",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "promise(\"comply with all scheduled visits, treatment plan, laboratory tests, lifestyle considerations, and other study procedures\")",
+   "label": "Compliance promise",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Participants who are willing and able to comply with all scheduled visits, treatment plan, laboratory tests, lifestyle considerations, and other study procedures.",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "ask(\"Are you capable of giving signed informed consent?\")",
+   "label": "Informed consent ability",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Capable of giving signed informed consent as described in Appendix 1, which includes compliance with the requirements and restrictions listed in the ICD and in this protocol.",
+     "page": 37
+    }
+   ]
+  },
+  {
+   "item": "1‑age‑refuse",
+   "side": "refuse",
+   "expr": "age >= 65",
+   "label": "Age 65 or older",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "≥65 years of age;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑bmi‑refuse",
+   "side": "refuse",
+   "expr": "bmi >= 30",
+   "label": "Obesity (BMI≥30)",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "BMI≥30 kg/m2;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑smoker‑refuse",
+   "side": "refuse",
+   "expr": "smoker_now and smoked_ever",
+   "label": "Current smoker",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Current smoker (cigarette smoking within the past 30 days) and history of at least 100 lifetime cigarettes;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑copd‑refuse",
+   "side": "refuse",
+   "expr": "copd",
+   "label": "Chronic lung disease",
+   "topic": "lungs",
+   "quotes": [
+    {
+     "text": "Chronic lung disease (if asthma, requires daily prescribed therapy);",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑asthma‑refuse",
+   "side": "refuse",
+   "expr": "asthma_now and ask(\"Do you require daily prescribed therapy for your asthma?\")",
+   "label": "Asthma needing daily meds",
+   "topic": "lungs",
+   "quotes": [
+    {
+     "text": "Chronic lung disease (if asthma, requires daily prescribed therapy);",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑hypertension‑refuse",
+   "side": "refuse",
+   "expr": "hypertension",
+   "label": "Known hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Known diagnosis of hypertension;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑cvd‑refuse",
+   "side": "refuse",
+   "expr": "heart_attack_ever or stroke_ever or heart_failure or angina or ask(\"Have you had a transient ischemic attack (TIA) or undergone CABG, PCI, carotid endarterectomy, or aortic bypass?\")",
+   "label": "Cardiovascular disease",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑diabetes‑refuse",
+   "side": "refuse",
+   "expr": "diabetes",
+   "label": "Diabetes mellitus",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Type 1 or Type 2 diabetes mellitus;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑ckd‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have chronic kidney disease (CKD)?\")",
+   "label": "Chronic kidney disease",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "CKD;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑sickle‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have sickle cell disease?\")",
+   "label": "Sickle cell disease",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Sickle cell disease;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑neuro‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a neurodevelopmental disorder (e.g., cerebral palsy, Down’s syndrome) or another genetic/metabolic syndrome that confers medical complexity?\")",
+   "label": "Neurodevelopmental disorder",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Neurodevelopmental disorders (eg, cerebral palsy, Down’s syndrome) or other conditions that confer medical complexity (eg, genetic or metabolic syndromes and severe congenital anomalies);",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "1‑cancer‑refuse",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever",
+   "label": "Active non‑skin cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Active cancer other than localized skin cancer, including those requiring treatment (including palliative treatment), as long as the treatment is not among the prohibited medications that must be administered/continued during the trial period;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "2‑corticosteroid‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Have you received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within the past 30 days?\")",
+   "label": "High‑dose steroids",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "2‑immune‑suppress‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Have you received biologics, immunomodulators, or chemotherapy within the past 90 days?\")",
+   "label": "Recent immune‑suppressive therapy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has received treatment with biologics (eg, infliximab, ustekinumab, etc.), immunomodulators (eg, methotrexate, 6MP, azathioprine, etc), or cancer chemotherapy within 90 days prior to study entry;",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "2‑hiv‑cd4‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have HIV infection with a CD4+ cell count <200 cells/mm³?\")",
+   "label": "Low CD4 HIV",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "HIV infection with CD4+ cell count <200/mm3.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "3‑prior‑hospital‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been hospitalized for medical treatment of COVID‑19?\")",
+   "label": "Prior COVID‑19 hospitalization",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "History of hospitalization for the medical treatment of COVID‑19.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "4‑need‑hospital‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you currently need hospitalization or do you anticipate needing hospitalization within 48 hours after randomization?\")",
+   "label": "Imminent hospitalization",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Current need for hospitalization or anticipated need for hospitalization within 48 hours after randomization in the clinical opinion of the site investigator (see Section 8.1.2).",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "5‑prior‑infection‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Before this illness episode, have you ever had a confirmed SARS‑CoV‑2 infection (by any molecular or antigen test)?\")",
+   "label": "Previous SARS‑CoV‑2 infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Prior to current disease episode, any confirmed SARS‑CoV‑2 infection, as determined by a molecular test (antigen or nucleic acid) from any specimen collection.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "6‑liver‑refuse",
+   "side": "refuse",
+   "expr": "liver_disease_now or hepatitis_b_now or hepatitis_c_now or cirrhosis",
+   "label": "Active liver disease",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Known medical history of active liver disease (other than nonalcoholic hepatic steatosis), including chronic or active hepatitis B or C infection, primary biliary cirrhosis, Child‑Pugh Class B or C or acute liver failure.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "7‑dialysis‑refuse",
+   "side": "refuse",
+   "expr": "dialysis",
+   "label": "Receiving dialysis",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Receiving dialysis or have known renal impairment.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "8‑hiv‑vl‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have HIV infection with a viral load >400 copies/mL or are you taking prohibited HIV medications?\")",
+   "label": "High‑viral‑load HIV",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Known HIV infection with viral load >400 copies/mL or taking prohibited medications for HIV treatment (from known medical history within past 6 months of the screening visit) (Appendix 8).",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "9‑other‑infection‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a suspected or confirmed active systemic infection other than COVID‑19?\")",
+   "label": "Other active infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Suspected or confirmed concurrent active systemic infection other than COVID‑19 that may interfere with the evaluation of response to the study intervention.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "10‑recent‑comorbidity‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any comorbidity that required hospitalization or surgery within the past 7 days, or a life‑threatening condition within the past 30 days?\")",
+   "label": "Recent serious comorbidity",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Any comorbidity requiring hospitalization and/or surgery within 7 days prior to study entry, or that is considered life threatening within 30 days prior to study entry, as determined by the investigator.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "11‑hypersensitivity‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known hypersensitivity or contraindication to any component of the study intervention?\")",
+   "label": "Drug hypersensitivity",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of hypersensitivity or other contraindication to any of the components of the study intervention, as determined by the investigator.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "12‑suicidal‑refuse",
+   "side": "refuse",
+   "expr": "thoughts_of_death_2_weeks or ask(\"Within the past year have you had active suicidal ideation or behavior?\")",
+   "label": "Recent suicidal ideation",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Other medical or psychiatric condition including recent (within the past year) or active suicidal ideation/behavior or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
+     "page": 38
+    }
+   ]
+  },
+  {
+   "item": "13‑cyp3a4‑clearance‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently taking or planning to take any medication that is highly dependent on CYP3A4 for clearance and could lead to elevated plasma concentrations with serious or life‑threatening events?\")",
+   "label": "CYP3A4‑dependent meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Current or expected use of any medications or substances that are highly dependent on CYP3A4 for clearance and for which elevated plasma concentrations may be associated with serious and/or life‑threatening events during treatment and for 4 days after the last dose of [NAME]/ritonavir (see Appendix 8).",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "14‑cyp3a4‑inducer‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Have you used any strong CYP3A4 inducer within 28 days prior to the first dose of [NAME]/ritonavir or during the study?\")",
+   "label": "CYP3A4 inducers",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Concomitant use of any medications or substances that are strong inducers of CYP3A4 are prohibited within 28 days prior to first dose of [NAME]/ritonavir and during study treatment (see Appendix 8).",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "15‑other‑covid‑therapy‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Have you received or are you expected to receive monoclonal antibody treatment, antiviral therapy (e.g., molnupiravir), or convalescent COVID‑19 plasma?\")",
+   "label": "Other COVID‑19 therapy",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Has received or is expected to receive monoclonal antibody treatment, antiviral treatment (eg, molnupiravir), or convalescent COVID‑19 plasma.",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "16‑vaccination‑refuse",
+   "side": "refuse",
+   "expr": "ask(\"Have you received any SARS‑CoV‑2 vaccination within the past 12 months?\")",
+   "label": "Recent COVID‑19 vaccine",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Has received any SARS‑CoV‑2 vaccination within 12 months of screening.",
+     "page": 39
+    }
+   ]
+  },
+  {
+   "item": "21‑pregnancy‑refuse",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding",
+   "label": "Pregnant or breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Females who are pregnant or breastfeeding.",
+     "page": 40
+    }
+   ]
+  }
+ ],
+ "repair": [
+  17,
+  14,
+  14
+ ]
+}

@@ -1,0 +1,493 @@
+{
+ "nct": "NCT03036150",
+ "reader": "deepseek-v4.1-flash-1214",
+ "via": "ds-fast swarm, hive1, effort high, no tools",
+ "model": "deepseek-ai/deepseek-v4.1-flash-1214",
+ "prompt_sha256": "ba8607c3ee3e5a5fccf6eac98295ad7c44dc9d90224a6b6952bb2cd5600704a1",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"Sign the informed consent form before any study procedures\")",
+   "label": "Signed consent before procedures",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Provision of signed informed consent prior to any study specific procedures",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age 18 or older",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Female or male aged ≥18 years at the time of consent",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "egfr >= 25 and egfr <= 75",
+   "label": "eGFR 25 to 75",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "eGFR ≥25 and ≤75 mL/min/1.73m2 (CKD-EPI Formula) at visit 1",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "ask(\"Did you have increased albumin in your urine 3 months or more before visit 1?\") and urine_albumin_ratio >= 200 and urine_albumin_ratio <= 5000",
+   "label": "Albuminuria in range 3 months",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Evidence of increased albuminuria 3 months or more before visit 1",
+     "page": 30
+    },
+    {
+     "text": "UACR ≥200 and ≤5000 mg/g at visit 1",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "(on_ace_or_arb and ask(\"Have you taken a stable, maximum tolerated labelled daily dose of an ACE inhibitor or ARB for at least 4 weeks before visit 1?\")) or ask(\"Has your doctor said an ACE inhibitor or ARB is medically contraindicated for you?\")",
+   "label": "On ACE inhibitor or ARB",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Stable, and for the patient maximum tolerated labelled daily dose, treatment with ACE-I or ARB for at least 4 weeks before visit 1, if not medically contraindicated",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Have you been told you have autosomal dominant polycystic kidney disease?\")",
+   "label": "Dominant polycystic kidney disease",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Autosomal dominant or autosomal recessive polycystic kidney disease, lupus nephritis or ANCA-associated vasculitis",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Have you been told you have autosomal recessive polycystic kidney disease?\")",
+   "label": "Recessive polycystic kidney disease",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Autosomal dominant or autosomal recessive polycystic kidney disease, lupus nephritis or ANCA-associated vasculitis",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Have you been told you have lupus nephritis?\")",
+   "label": "Lupus nephritis",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Autosomal dominant or autosomal recessive polycystic kidney disease, lupus nephritis or ANCA-associated vasculitis",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Have you been told you have ANCA-associated vasculitis?\")",
+   "label": "ANCA-associated vasculitis",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Autosomal dominant or autosomal recessive polycystic kidney disease, lupus nephritis or ANCA-associated vasculitis",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Have you received cytotoxic therapy, immunosuppressive therapy or other immunotherapy for kidney disease in the 6 months before enrolment?\")",
+   "label": "Recent kidney immunotherapy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Receiving cytotoxic therapy, immunosuppressive therapy or other immunotherapy for primary or secondary renal disease within 6 months prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had an organ transplant?\")",
+   "label": "Organ transplant in past",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of organ transplantation",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "on_sglt2 or ask(\"Have you taken an SGLT2 inhibitor at any time in the 8 weeks before enrolment?\")",
+   "label": "SGLT2 inhibitor in last 8 weeks",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Receiving therapy with an SGLT2 inhibitor within 8 weeks prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been unable to tolerate an SGLT2 inhibitor?\")",
+   "label": "SGLT2 inhibitor intolerance",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "previous intolerance of an SGLT2 inhibitor",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "likely_type1_diabetes",
+   "label": "Type 1 diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Type 1 diabetes mellitus (T1D)",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your heart failure NYHA class IV at the time of enrolment?\")",
+   "label": "NYHA class IV heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "New York Heart Association (NYHA) class IV Congestive Heart Failure at the time of enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was your heart attack within 12 weeks before enrolment?\")",
+   "label": "Heart attack in last 12 weeks",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Have you had unstable angina within 12 weeks before enrolment?\")",
+   "label": "Unstable angina in last 12 weeks",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "stroke_ever and ask(\"Was your stroke within 12 weeks before enrolment?\")",
+   "label": "Stroke in last 12 weeks",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a transient ischemic attack (TIA) within 12 weeks before enrolment?\")",
+   "label": "TIA in last 12 weeks",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you had a percutaneous coronary intervention (PCI) within 12 weeks before enrolment?\")",
+   "label": "Recent heart stenting (PCI)",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you had coronary artery bypass grafting (CABG) within 12 weeks before enrolment?\")",
+   "label": "Recent heart bypass (CABG)",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you had heart valve repair or replacement within 12 weeks before enrolment?\")",
+   "label": "Recent heart valve repair",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Are you planned to have coronary revascularization or heart valve repair or replacement after randomisation?\")",
+   "label": "Planned heart procedure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "judge(\"Does the patient have any condition outside kidney or heart/blood-vessel disease with a life expectancy of less than 2 years?\")",
+   "label": "Life expectancy under 2 years",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any condition outside the renal and CV disease area, such as but not limited to malignancy, with a life expectancy of less than 2 years based on investigator´s clinical judgement",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an active cancer that requires treatment now?\") and not ask(\"Is that cancer a successfully treated basal cell carcinoma or a treated squamous cell carcinoma?\")",
+   "label": "Active cancer needing treatment",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Active malignancy requiring treatment at the time of visit 1 (with the exception of successfully treated basal cell or treated squamous cell carcinoma).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ast_x_upper_limit > 3",
+   "label": "AST over 3 times normal",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "alt_x_upper_limit > 3",
+   "label": "ALT over 3 times normal",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "bilirubin_x_upper_limit > 2 and not (ask(\"Have you been told you have Gilbert's syndrome?\") and ask(\"Is your bilirubin increase isolated?\"))",
+   "label": "Bilirubin over 2 times normal",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).",
+     "page": 31
+    },
+    {
+     "text": "An isolated increase in bilirubin in patients with known Gilbert’s syndrome is not a reason for exclusion.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "vague(\"known blood-borne disease listed in Appendix B categories A and B\")",
+   "label": "Blood-borne infection on Appendix B list",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Known blood-borne diseases such as specified in Appendix B (category A and B).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "not (ask(\"Have you been chemically or surgically sterilised?\") or past_menopause) and not (promise(\"Use a medically accepted method of contraception from signing consent through the study and 4 weeks afterward\") and judge(\"Is the contraception method considered reliable in the investigator's judgment?\"))",
+   "label": "Will not use reliable birth control",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of child-bearing potential (i.e., those who are not chemically or surgically sterilised or who are not post-menopausal)",
+     "page": 31
+    },
+    {
+     "text": "who are not willing to use a medically accepted method of contraception that is considered reliable in the judgment of the investigator, from the time of signing the informed consent throughout the study and 4 weeks thereafter",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Positive pregnancy test",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "women who have a positive pregnancy test at enrolment or randomisation",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "women who are breast-feeding",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Are you involved in planning or conducting this study (for example, are you AZ or site personnel?)\")",
+   "label": "Involved in running the study",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Involvement in the planning and/or conduct of the study (applies to both AZ personnel and/or site personnel).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Have you already been randomised in this study?\")",
+   "label": "Already randomised in this study",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Previous randomisation in the present study.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Did you take part in another clinical study with an IP during the last month before enrolment?\")",
+   "label": "Another trial in last month",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Participation in another clinical study with an IP during the last month prior to enrolment.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "(judge(\"In the investigator's opinion, is the patient unable to understand or comply with the study drug, procedures or follow-up?\") or judge(\"In the investigator's opinion, does a condition make the patient unable to complete the study?\")) and not ask(\"Is your only problem with taking part that you cannot complete the patient-reported outcome (PRO) assessments?\")",
+   "label": "Investigator judges unable to take part",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with IP, procedures and/or follow-up OR any conditions that, in the opinion of the investigator, may render the patient unable to complete the study.",
+     "page": 31
+    },
+    {
+     "text": "Patients who cannot complete the patient reported outcome (PRO) assessments can still participate in the study",
+     "page": 31
+    }
+   ]
+  }
+ ]
+}

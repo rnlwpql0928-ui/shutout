@@ -1,0 +1,448 @@
+{
+ "nct": "NCT02545049",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "619ab4310b3b4b373f8a488fa870875258b1f282a4c711f98610d90ff7e98ac7",
+ "tokens": {
+  "completion_tokens": 7876,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 4707,
+  "prompt_tokens_details": null,
+  "total_tokens": 12583
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "ask(\"Have you signed the written informed consent?\")",
+   "label": "Signed consent",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Written informed consent signed before any study-specific procedure",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age 18+",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Men or women aged 18 years and older.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "not pregnant",
+   "label": "Not pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of childbearing potential can only be included in the study if a pregnancy test is negative at the screening visit",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "promise(\"use adequate contraception (at least 2 methods, one barrier)\")",
+   "label": "Contraception promise",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "if they agree to use adequate contraception.",
+     "page": 32
+    },
+    {
+     "text": "Adequate contraception is defined as any combination of at least 2 effective methods of birth control, of which at least one is a physical barrier (e.g. condoms with hormonal contraception or implants or combined oral contraceptives, certain intrauterine devices).",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "past_menopause",
+   "label": "Post‑menopause",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women are considered post‑menopausal and not of child‑bearing potential if they have had 12 months of natural (spontaneous) amenorrhea with an appropriate clinical profile (e.g. age appropriate) or 6 months of spontaneous amenorrhea with serum FSH levels > 40 mIU/mL [for US only: FSH levels > 40 mIU/mL and estradiol < 20 pg/mL] or have had surgical treatment such as bilateral tubal ligation, bilateral ovarectomy, or hysterectomy.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "diabetes and not likely_type1_diabetes",
+   "label": "Type 2 diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Subjects with type 2 diabetes mellitus as defined by the American Diabetes Association (35)",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "( (urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90) or (urine_albumin_ratio >= 300 and egfr >= 60) )",
+   "label": "DKD criteria",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Persistent high albuminuria defined as UACR of  30 mg/g ( 3.4 mg/mmol) but < 300 mg/g (< 33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR  25 but ≤ 90 mL/min/1.73 m2 (CKD‑EPI) (36, 37)4",
+     "page": 32
+    },
+    {
+     "text": "Persistent very high albuminuria defined as UACR of ≥300 mg/g (≥33.9 mg/mmol) in 2 out of 3 first morning void samples and eGFR ≥60 mL/min/1.73 m2 (CKD‑EPI) (36, 37)",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "on_ace_or_arb",
+   "label": "ACEI/ARB use",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Prior treatment with ACEIs and ARBs as follows: For at least 4 weeks prior to the Run‑in Visit, subjects should be treated with either an ACEI or ARB, or both",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "potassium <= 4.8",
+   "label": "Potassium ≤4.8",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Serum potassium ≤ 4.8 mmol/L at both the Run‑in and the Screening Visit",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "ask(\"Are you able to understand and follow study‑related instructions?\")",
+   "label": "Understand instructions",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Ability to understand and follow study‑related instructions.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Do you have known significant non‑diabetic renal disease, including renal artery stenosis?\")",
+   "label": "Non‑diabetic kidney disease",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Known significant non‑diabetic renal disease, including clinically relevant renal artery stenosis",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "urine_albumin_ratio > 5000",
+   "label": "UACR >5000",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "UACR > 5000 mg/g (> 565 mg/mmol) at the Run‑in Visit or Screening Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "a1c > 12",
+   "label": "HbA1c >12%",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "HbA1c > 12% (> 108 mmol/mol) at the Run‑in Visit or Screening Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "(systolic_bp >= 170) or (diastolic_bp >= 110) or (systolic_bp >= 160) or (diastolic_bp >= 100)",
+   "label": "Severe hypertension",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Uncontrolled arterial hypertension with mean sitting systolic blood pressure (SBP) 170 mmHg or mean sitting diastolic blood pressure (DBP) 110 mmHg at the Run‑in Visit or mean sitting SBP 160 mmHg or mean sitting DBP 100 mmHg at the Screening Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "systolic_bp < 90",
+   "label": "Low SBP",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Mean SBP < 90 mmHg at the Run‑in Visit or at the Screening Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your heart failure with reduced ejection fraction and NYHA class II‑IV?\")",
+   "label": "HFrEF NYHA II‑IV",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Subjects with a clinical diagnosis of chronic heart failure with reduced ejection fraction (HFrEF) and persistent symptoms (New York Heart Association class II - IV) at the Run‑in Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "stroke_ever and ask(\"Was the stroke or TIA within the last 30 days?\")",
+   "label": "Recent stroke/TIA",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "heart_attack_ever and ask(\"Was the acute coronary syndrome within the last 30 days?\")",
+   "label": "Recent ACS",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Was there hospitalization for worsening heart failure within the last 30 days?\")",
+   "label": "Recent HF hospitalization",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Stroke, transient ischemic cerebral attack, acute coronary syndrome, or hospitalization for worsening heart failure, in the last 30 days prior to the Screening Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "dialysis and ask(\"Was dialysis for acute renal failure within the past 12 weeks?\")",
+   "label": "Recent dialysis",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Dialysis for acute renal failure within 12 weeks prior to the Run‑in Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a renal allograft in place or a scheduled kidney transplant within the next 12 months?\")",
+   "label": "Kidney transplant planned",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Renal allograft in place or a scheduled kidney transplant within the next 12 months from the Run‑in Visit",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Do you have known hypersensitivity to the study treatment or its excipients?\")",
+   "label": "Hypersensitivity",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Known hypersensitivity to the study treatment (active substance or excipients)",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Do you have Addison’s disease?\")",
+   "label": "Addison’s disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Addison’s disease",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "liver_disease_now and ask(\"Is your hepatic insufficiency classified as Child‑Pugh C?\")",
+   "label": "Child‑Pugh C",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Hepatic insufficiency classified as Child‑Pugh C (see Section 16.2).",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "on_mineralocorticoid_blocker",
+   "label": "Mineralocorticoid blocker",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Concomitant therapy with eplerenone, spironolactone, any renin inhibitor, or potassium‑sparing diuretic which cannot be discontinued at least 4 weeks prior to the Screening Visit",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking both an ACE inhibitor and an ARB that cannot be discontinued?\")",
+   "label": "Both ACEI and ARB",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Concomitant therapy with both ACEI and ARBs which cannot be discontinued for the purpose of the study",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking potent CYP3A4 inhibitors or inducers that cannot be stopped 7 days before randomization?\")",
+   "label": "CYP3A4 inhibitors",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Concomitant therapy with potent cytochrome P450 isoenzyme 3A4 (CYP3A4) inhibitors or inducers (to be stopped at least 7 days before randomization)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "cancer_ever and ask(\"Is the cancer active or does it limit life expectancy to less than 12 months?\")",
+   "label": "Active cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Any other condition or therapy, which would make the subject unsuitable for this study and will not allow participation for the full planned study period (e.g. active malignancy or other condition limiting life expectancy to less than 12 months)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding or ask(\"Do you intend to become pregnant during the study?\")",
+   "label": "Pregnant/breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant or breast‑feeding or intention to become pregnant during the study",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously been assigned to treatment in this study or Study 16244?\")",
+   "label": "Prior study treatment",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Previous assignment to treatment during this study or Study 16244",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Did you participate in another clinical study within 30 days prior to randomization?\")",
+   "label": "Recent other study",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Previous (within 30 days prior to randomization) or concomitant participation in another clinical study (i.e. Phase I‑III clinical studies) with investigational medicinal product(s), except for participation in the Run‑in and Screening period of Study 16244",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a close affiliation with the investigational site (e.g., close relative, employee, student)?\")",
+   "label": "Close site affiliation",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Close affiliation with the investigational site; e.g. a close relative of the investigator, dependent person (e.g. employee or student of the investigational site).",
+     "page": 34
+    }
+   ]
+  }
+ ],
+ "repair": [
+  3,
+  2,
+  2
+ ]
+}

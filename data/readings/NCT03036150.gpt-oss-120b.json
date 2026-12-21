@@ -1,0 +1,308 @@
+{
+ "nct": "NCT03036150",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "ba8607c3ee3e5a5fccf6eac98295ad7c44dc9d90224a6b6952bb2cd5600704a1",
+ "tokens": {
+  "completion_tokens": 4841,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 3824,
+  "prompt_tokens_details": null,
+  "total_tokens": 8665
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "promise(\"sign informed consent before any study specific procedures\")",
+   "label": "Signed consent",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Provision of signed informed consent prior to any study specific procedures",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Under‑age",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Female or male aged ≥18 years at the time of consent",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "egfr >= 25 and egfr <= 75",
+   "label": "Kidney function out of range",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "eGFR ≥25 and ≤75 mL/min/1.73m2 (CKD‑EPI Formula) at visit 1",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "urine_albumin_ratio >= 200 and urine_albumin_ratio <= 5000 and ask(\"Has increased albuminuria been documented at least 3 months before visit 1?\")",
+   "label": "Albuminuria not documented",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Evidence of increased albuminuria 3 months or more before visit 1 and UACR ≥200 and ≤5000 mg/g at visit 1",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "on_ace_or_arb and ask(\"Has the ACE‑I or ARB been taken for at least 4 weeks before visit 1?\")",
+   "label": "No ACE/ARB",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Stable, and for the patient maximum tolerated labelled daily dose, treatment with ACE‑I or ARB for at least 4 weeks before visit 1, if not medically contraindicated",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Do you have autosomal dominant or autosomal recessive polycystic kidney disease, lupus nephritis, or ANCA‑associated vasculitis?\")",
+   "label": "Kidney disease excluded",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Autosomal dominant or autosomal recessive polycystic kidney disease, lupus nephritis or ANCA‑associated vasculitis",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "ask(\"Have you received cytotoxic, immunosuppressive, or other immunotherapy for renal disease within the last 6 months?\")",
+   "label": "Recent immunotherapy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Receiving cytotoxic therapy, immunosuppressive therapy or other immunotherapy for primary or secondary renal disease within 6 months prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had an organ transplantation?\")",
+   "label": "Organ transplant",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "History of organ transplantation",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "on_sglt2 or ask(\"Have you previously been intolerant to an SGLT2 inhibitor?\")",
+   "label": "SGLT2 inhibitor use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Receiving therapy with an SGLT2 inhibitor within 8 weeks prior to enrolment or previous intolerance of an SGLT2 inhibitor",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "likely_type1_diabetes",
+   "label": "Type 1 diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Type 1 diabetes mellitus (T1D)",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your heart failure NYHA class IV?\")",
+   "label": "Severe heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "New York Heart Association (NYHA) class IV Congestive Heart Failure at the time of enrolment (see Appendix C)",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "(heart_attack_ever and ask(\"Was your myocardial infarction within the past 12 weeks?\")) or ask(\"Do you have unstable angina?\") or (stroke_ever and ask(\"Was your stroke or TIA within the past 12 weeks?\"))",
+   "label": "Recent CV event",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "MI, unstable angina, stroke or transient ischemic attack (TIA) within 12 weeks prior to enrolment",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you had PCI, CABG, or valvular repair/replacement within the past 12 weeks, or are you planning to have one after randomisation?\")",
+   "label": "Recent revascularisation",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary revascularization (percutaneous coronary intervention [PCI] or coronary artery bypass grafting [CABG]) or valvular repair/replacement within 12 weeks prior to enrolment or is planned to undergo any of these procedures after randomisation",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "judge(\"life expectancy less than 2 years due to a non‑renal, non‑cardiovascular condition\")",
+   "label": "Short life expectancy",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any condition outside the renal and CV disease area, such as but not limited to malignancy, with a life expectancy of less than 2 years based on investigator´s clinical judgement",
+     "page": 30
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever",
+   "label": "Active non‑skin cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Active malignancy requiring treatment at the time of visit 1 (with the exception of successfully treated basal cell or treated squamous cell carcinoma).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "(ast_x_upper_limit > 3 or alt_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and not ask(\"Do you have known Gilbert’s syndrome?\")",
+   "label": "Severe liver enzymes",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Hepatic impairment (aspartate transaminase [AST] or alanine transaminase [ALT] >3x the upper limit of normal [ULN]; or total bilirubin >2x ULN at time of enrolment).  An isolated increase in bilirubin in patients with known Gilbert’s syndrome is not a reason for exclusion.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any known blood‑borne disease listed in Appendix B (category A or B)?\")",
+   "label": "Blood‑borne disease",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Known blood‑borne diseases such as specified in Appendix B (category A and B).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "pregnant or breastfeeding or (not past_menopause and not ask(\"Are you willing to use a medically accepted method of contraception from consent until 4 weeks after study end?\"))",
+   "label": "Pregnancy or no contraception",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of child‑bearing potential (i.e., those who are not chemically or surgically sterilised or who are not post‑menopausal) who are not willing to use a medically accepted method of contraception that is considered reliable in the judgment of the investigator, from the time of signing the informed consent throughout the study and 4 weeks thereafter, OR women who have a positive pregnancy test at enrolment or randomisation OR women who are breast‑feeding.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Are you involved in the planning or conduct of this study (e.g., as sponsor or site personnel)?\")",
+   "label": "Study staff",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Involvement in the planning and/or conduct of the study (applies to both AZ personnel and/or site personnel).",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously been randomised in this study?\")",
+   "label": "Previously randomised",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Previous randomisation in the present study.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Have you participated in another clinical study with an investigational product within the last month?\")",
+   "label": "Recent other study",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Participation in another clinical study with an IP during the last month prior to enrolment.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "judge(\"patient unable to understand or comply with study procedures or any condition that may render the patient unable to complete the study\")",
+   "label": "Incapacity",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Inability of the patient, in the opinion of the investigator, to understand and/or comply with IP, procedures and/or follow‑up OR any conditions that, in the opinion of the investigator, may render the patient unable to complete the study.",
+     "page": 31
+    }
+   ]
+  }
+ ],
+ "repair": [
+  0
+ ]
+}

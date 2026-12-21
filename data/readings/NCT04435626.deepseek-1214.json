@@ -1,0 +1,696 @@
+{
+ "nct": "NCT04435626",
+ "reader": "deepseek-v4.1-flash-1214",
+ "via": "ds-fast swarm, river4, effort high, no tools",
+ "model": "deepseek-ai/DeepSeek-V4.1-Flash-1214",
+ "prompt_sha256": "38e69f15d60b71106cf2b7864aa6a7ff70f810f9dfb65ca85c8557d26ec03445",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 40",
+   "label": "Under 40 years old",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Participant must be aged 40 years and older, at the time of signing the informed consent.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "heart_failure and ask(\"Is your heart failure NYHA class II, III, or IV?\") and ask(\"Are you ambulatory or hospitalized primarily for heart failure?\")",
+   "label": "Heart failure diagnosis",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Diagnosis of heart failure with NYHA class II–IV, ambulatory or hospitalized primarily for heart failure",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "on_diuretic and ask(\"Have you taken a diuretic for at least 30 days?\")",
+   "label": "Diuretic for 30 days",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "On diuretic treatment for at least 30 days prior to randomization",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "ask(\"Was your LVEF 40% or higher measured within the last 12 months?\")",
+   "label": "Low heart pumping",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Documented LVEF of ≥40% measured by any modality within the last 12 months",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "ask(\"Have you had any of these structural heart findings within the last 12 months: LAD at least 3.8 cm, LAA at least 20 cm2, LAVI over 30 mL/m2, LVMI at least 115 g/m2 for men or 95 g/m2 for women, or septal or posterior wall thickness at least 1.1 cm?\")",
+   "label": "No structural heart finding",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Structural heart abnormalities based on any local imaging measurement within the last 12 months",
+     "page": 31
+    },
+    {
+     "text": "LAD ≥3.8cm, LAA ≥20cm2, LAVI >30 mL/m2, LVMI ≥115 g/m2 ( ♂) / 95 g/m2 (♀), septal thickness or posterior wall thickness ≥1.1 cm",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "ask(\"Were your heart failure blood test results (NT-proBNP/BNP) above the required threshold, using only NT-proBNP if you take sacubitril/valsartan?\") and ask(\"Was that blood value measured within 90 days prior to randomization if you were hospitalized for heart failure requiring initiation or change in heart failure therapy or had an urgent heart failure visit requiring IV diuretic, or within 30 days if you were not hospitalized nor had an urgent heart failure visit within the past 90 days?\")",
+   "label": "Heart failure blood test",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "NT-proBNP ≥300 pg/mL (BNP ≥100 pg/mL) in sinus rhythm and patient does not have an ongoing diagnosis of paroxysmal atrial fibrillation or NT-proBNP ≥900 pg/mL (BNP ≥300 pg/mL) in atrial fibrillation",
+     "page": 31
+    },
+    {
+     "text": "Within 90 days prior to randomization if patient had been hospitalized for HF requiring initiation or change in HF therapy or if patient had an urgent visit for HF requiring intravenous (IV) diuretic therapy, both within 90 days prior to randomization",
+     "page": 31
+    },
+    {
+     "text": "Within 30 days prior to randomization if patient has not been hospitalized for HF nor had an urgent HF visit within the past 90 days.",
+     "page": 31
+    },
+    {
+     "text": "If a participant is being treated with Entresto (sacubitril/valsartan), the NT-proBNP value only (not BNP) should be used.",
+     "page": 31
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "male or not male",
+   "label": "Not male or female",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Male or female.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "admit",
+   "expr": "not ask(\"Are you a woman of childbearing potential?\") or (ask(\"Did you have a negative pregnancy test at screening and baseline?\") and promise(\"use adequate contraception consistent with local regulations\"))",
+   "label": "Contraception if fertile",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Women of childbearing potential can only be included in the study if a pregnancy test is negative at screening and baseline and if they agree to use adequate contraception which is consistent with local regulations regarding the methods for contraception for those participating in clinical trials.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "admit",
+   "expr": "ask(\"Are you capable of giving signed informed consent?\") and promise(\"comply with the requirements and restrictions in the informed consent form and this protocol\")",
+   "label": "Consent and compliance",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Capable of giving signed informed consent as described in Section 10.1.3 which includes compliance with the requirements and restrictions listed in the informed consent form (ICF) and in this protocol.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "egfr < 25",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "eGFR <25 mL/min/1.73 m² at either screening or randomization visit.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "potassium > 5.0",
+   "label": "Potassium too high",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Serum/plasma potassium >5.0 mmol/L at either screening or randomization visit.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Have you had acute inflammatory heart disease, such as acute myocarditis, within 90 days prior to randomization?\")",
+   "label": "Recent heart inflammation",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Acute inflammatory heart disease, e.g. acute myocarditis, within 90 days prior to randomization",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "(heart_attack_ever and ask(\"Was your heart attack within 90 days prior to randomization?\")) or ask(\"Have you had any event that could have reduced your ejection fraction within 90 days prior to randomization?\")",
+   "label": "Recent heart attack",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Myocardial infarction or any event which could have reduced the ejection fraction within 90 days prior to randomization",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "ask(\"Did you have coronary artery bypass graft surgery within 90 days prior to randomization?\")",
+   "label": "Recent heart bypass surgery",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Coronary artery bypass graft surgery in the 90 days prior to randomization",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Did you have percutaneous coronary intervention within 30 days prior to randomization?\")",
+   "label": "Recent heart artery procedure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Percutaneous coronary intervention in the 30 days prior to randomization",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "(stroke_ever and ask(\"Was your stroke within 90 days prior to randomization?\")) or ask(\"Did you have a transient ischemic cerebral attack within 90 days prior to randomization?\")",
+   "label": "Recent stroke or TIA",
+   "topic": "stroke",
+   "quotes": [
+    {
+     "text": "Stroke or transient ischemic cerebral attack within 90 days prior to randomization",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "judge(\"probable alternative cause of heart failure symptoms that in the investigator's opinion primarily accounts for dyspnea, such as significant pulmonary disease, anemia or obesity\")",
+   "label": "Other cause of breathlessness",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Probable alternative cause of participants’ HF symptoms that in the opinion of the investigator primarily accounts for patient’s dyspnea such as significant pulmonary disease, anemia or obesity.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Do you have severe pulmonary disease requiring home oxygen?\") or on_steroid_pills",
+   "label": "Severe lung disease or steroids",
+   "topic": "lungs",
+   "quotes": [
+    {
+     "text": "Severe pulmonary disease requiring home oxygen, or chronic oral steroid therapy",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had primary pulmonary arterial hypertension?\")",
+   "label": "Primary lung blood pressure",
+   "topic": "lungs",
+   "quotes": [
+    {
+     "text": "History of primary pulmonary arterial hypertension",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "hemoglobin < 10",
+   "label": "Anemia",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Hemoglobin <10 g/dl*",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "judge(\"valvular heart disease considered by the investigator to be clinically significant\")",
+   "label": "Significant valve disease",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Valvular heart disease considered by the investigator to be clinically significant",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "bmi > 50",
+   "label": "BMI over 50",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Body mass index (BMI) >50 kg/m2 at screening",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "(systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180",
+   "label": "Blood pressure too high",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Systolic blood pressure (SBP) ≥160 mmHg if not on treatment with ≥3 blood pressure lowering medications or ≥180 mmHg irrespective of treatments on 2 consecutive measurements at least 2-minute apart, at screening or at randomization",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Do you have life-threatening or uncontrolled arrhythmias, including sustained ventricular tachycardia, or atrial fibrillation or atrial flutter with resting ventricular rate above 110 bpm, at screening or randomization?\")",
+   "label": "Dangerous heart rhythm",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Life-threatening or uncontrolled arrhythmias at screening and/or randomization including but not limited to sustained ventricular tachycardia and atrial fibrillation, or atrial flutter with resting ventricular rate >110 bpm",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "systolic_bp < 90 and ask(\"Do you have symptoms of hypotension?\")",
+   "label": "Symptomatic low blood pressure",
+   "topic": "blood_pressure",
+   "quotes": [
+    {
+     "text": "Symptomatic hypotension with mean systolic blood pressure <90 mmHg at screening or at randomization",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any primary cause of heart failure scheduled for surgery by screening or randomization, such as severe aortic stenosis or severe mitral regurgitation?\")",
+   "label": "Heart cause needing surgery",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Any primary cause of HF scheduled for surgery, e.g. valve disease such as severe aortic stenosis or severe mitral regurgitation by the time of screening or randomization",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had peripartum cardiomyopathy?\")",
+   "label": "Peripartum cardiomyopathy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "History of peripartum cardiomyopathy",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had chemotherapy induced cardiomyopathy?\")",
+   "label": "Chemotherapy cardiomyopathy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "chemotherapy induced cardiomyopathy",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had viral myocarditis?\")",
+   "label": "Viral heart inflammation",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "viral myocarditis",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had right heart failure without left-sided structural heart disease?\")",
+   "label": "Right heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "right heart failure in absence of left-sided structural disease",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had pericardial constriction?\")",
+   "label": "Pericardial constriction",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "pericardial constriction",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had genetic hypertrophic cardiomyopathy?\")",
+   "label": "Genetic hypertrophic cardiomyopathy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "genetic hypertrophic cardiomyopathy",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had infiltrative cardiomyopathy, including amyloidosis?\")",
+   "label": "Infiltrative cardiomyopathy",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "infiltrative cardiomyopathy including amyloidosis",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a left ventricular assist device?\")",
+   "label": "Has heart assist device",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Presence of left ventricular assist device by the time of screening or randomization",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Did you ever have hyperkalemia or acute renal failure during MRA treatment for more than 7 consecutive days that led to permanent discontinuation of the MRA?\")",
+   "label": "MRA kidney or potassium problem",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "History of hyperkalemia or acute renal failure during MRA treatment for >7 consecutive days, leading to permanent discontinuation of the MRA treatment",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "pregnant",
+   "label": "Pregnant",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant or nursing (lactating) women",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "breastfeeding",
+   "label": "Breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Pregnant or nursing (lactating) women",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a known hypersensitivity to the study intervention, its active substance, or excipients?\")",
+   "label": "Allergy to study drug",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Known hypersensitivity to the study intervention (active substance or excipients)",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Do you have hepatic insufficiency classified as Child-Pugh C?\")",
+   "label": "Severe liver failure",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Hepatic insufficiency classified as Child-Pugh C at screening or randomization*",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Do you have Addison’s disease?\")",
+   "label": "Addison’s disease",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Addison’s disease.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Did you require any IV vasodilating drug, IV natriuretic peptide, IV positive inotropic agent, or mechanical support within 24 hours prior to randomization?\")",
+   "label": "Recent IV heart support",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Requirement of any IV vasodilating drug (e.g. nitrates, nitroprusside), any IV natriuretic peptide (e.g. nesiritide, carperitide), any IV positive inotropic agents, or mechanical support (intra-aortic balloon pump, endotracheal intubation, mechanical ventilation, or any ventricular assist device) within 24 hours prior to randomization",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "ask(\"Do you require treatment with more than one ACE inhibitor, ARB, or ARNI, or two simultaneously at randomization?\")",
+   "label": "Too many blood pressure drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Participants who require treatment with more than one ACEI, ARB or angiotensin-receptor neprilysin inhibitor (ARNI), or two simultaneously at randomization",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "(on_mineralocorticoid_blocker or ask(\"Do you take canrenone or esaxerenone?\")) and (ask(\"Have you taken an MRA continuously for at least 90 days within 12 months prior to screening?\") or ask(\"Was your last MRA intake less than 30 days before randomization?\"))",
+   "label": "Recent long MRA use",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Continuous (at least 90 days) treatment with an MRA (e.g. spironolactone, eplerenone, canrenone, esaxerenone) within 12 months prior to screening.",
+     "page": 33
+    },
+    {
+     "text": "Last intake at least 30 days before randomization.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking a renin inhibitor or potassium-sparing diuretic that cannot be stopped prior to randomization and for the duration of the treatment period?\")",
+   "label": "Cannot stop certain drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Concomitant treatment with any renin inhibitor or potassium-sparing diuretic that cannot be stopped prior to randomization and for the duration of the treatment period",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking a potent CYP3A4 inhibitor, such as itraconazole, ritonavir, indinavir, cobicistat, or clarithromycin, or a moderate or potent CYP3A4 inducer, that cannot be discontinued 7 days prior to randomization and for the duration of the treatment period?\")",
+   "label": "Cannot stop CYP3A4 drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Concomitant systemic therapy with potent cytochrome P450 isoenzyme 3A4 (CYP3A4) inhibitors (e.g. itraconazole, ritonavir, indinavir, cobicistat, clarithromycin)",
+     "page": 33
+    },
+    {
+     "text": "moderate or potent CYP3A4 inducers, that cannot be discontinued 7 days prior to randomization and for the duration of the treatment period.",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "judge(\"any other condition or therapy that would make the participant unsuitable for this study and will not allow participation for the full planned study period, e.g. active malignancy or life expectancy less than 12 months\")",
+   "label": "Unfit for full study",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Any other condition or therapy, which would make the participant unsuitable for this study and will not allow participation for the full planned study period (e.g. active malignancy or other condition limiting life expectancy to less than 12 months)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "ask(\"Were you previously assigned to treatment during this study?\")",
+   "label": "Previously in this study",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Previous assignment to treatment during this study",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "27",
+   "side": "refuse",
+   "expr": "ask(\"Did you participate in another interventional clinical study or receive another investigational medicinal product within 30 days prior to randomization?\")",
+   "label": "Recent other trial",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Participation in another interventional clinical study (e.g. Phase 1 to 3 clinical studies) or treatment with another investigational medicinal product within 30 days prior to randomization",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "ask(\"Are you a close relative of the investigator or a dependent person such as an employee or student of the investigational site?\")",
+   "label": "Close to study site",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Close affiliation with the investigational site; e.g. a close relative of the investigator, dependent person (e.g. employee or student of the investigational site)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "ask(\"Do you have current alcohol and/or illicit drug abuse?\") and judge(\"may interfere with the participant's safety and/or compliance at the discretion of the investigator\")",
+   "label": "Alcohol or drug abuse",
+   "topic": "habits",
+   "quotes": [
+    {
+     "text": "Known current alcohol and/or illicit drug abuse that may interfere with the participant’s safety and/or compliance at the discretion of the investigator",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "30",
+   "side": "refuse",
+   "expr": "ask(\"Are you in custody by order of an authority or a court of law?\")",
+   "label": "In legal custody",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Participant is in custody by order of an authority or a court of law.",
+     "page": 34
+    }
+   ]
+  }
+ ]
+}

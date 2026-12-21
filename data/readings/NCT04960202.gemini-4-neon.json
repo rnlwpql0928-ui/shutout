@@ -1,0 +1,524 @@
+{
+ "nct": "NCT04960202",
+ "reader": "gemini-4-neon",
+ "via": "AI Studio, web search off, thinking high",
+ "prompt_sha256": "510c3e7f4cca023de9ade5d609b0ed8efc55cb7802a0738d107f01e809dd4eea",
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "At least 18 years old",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Participants ≥18 years of age (or the minimum country-specific age of consent if >18) at the time of the Screening Visit.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "(not male and past_menopause) or not ask(\"Are you fertile?\") or promise(\"use a highly effective method of contraception\")",
+   "label": "Agree to use birth control",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "All fertile participants must agree to use a highly effective method of contraception.",
+     "page": 32
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "ask(\"Have you had a positive SARS-CoV-2 RT-PCR, molecular, or antigen test from a specimen collected within the past 5 days?\")",
+   "label": "Positive COVID-19 test recently",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Confirmed SARS-CoV-2 infection as determined by RT-PCR in any specimen collected within 5 days prior to randomization.",
+     "page": 33
+    },
+    {
+     "text": "other molecular or antigen tests that detect viral RNA or protein are allowed.",
+     "page": 33
+    },
+    {
+     "text": "Participants may be enrolled based on positive results of a rapid SARS-CoV-2 antigen test performed at screening.",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ask(\"Did your COVID-19 symptoms start within the past 5 days?\") and ask(\"Do you currently have at least one specified COVID-19 symptom?\")",
+   "label": "Recent and current COVID-19 symptoms",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Initial onset of signs/symptoms attributable to COVID-19 within 5 days prior to the day of randomization and at least 1 of the specified signs/symptoms attributable to COVID-19 present on the day of randomization",
+     "page": 33
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "admit",
+   "expr": "age >= 60 or bmi > 25 or ((smoker_now or ask(\"Have you smoked cigarettes within the past 30 days?\")) and smoked_ever) or ask(\"Do you have an immunosuppressive disease, such as bone marrow or organ transplantation or primary immune deficiency?\") or ask(\"Have you received corticosteroids equivalent to at least 20 mg of prednisone daily for at least 14 consecutive days within the past 30 days?\") or on_immune_suppressant or takes(\"infliximab\", \"ustekinumab\", \"methotrexate\", \"azathioprine\") or ask(\"Have you received biologics, immunomodulators, or cancer chemotherapy within the past 90 days?\") or ask(\"Do you have HIV infection with a CD4 cell count below 200/mm3 and a viral load below 400 copies/mL?\") or copd or (asthma_now and ask(\"Do you take daily prescribed therapy for your asthma?\")) or ask(\"Do you have another chronic lung disease?\") or hypertension or heart_attack_ever or stroke_ever or heart_failure or (angina and (takes(\"nitroglycerin\") or ask(\"Have you been prescribed nitroglycerin for angina?\"))) or ask(\"Have you ever had a TIA, CABG, PCI, carotid endarterectomy, or aortic bypass?\") or diabetes or (ask(\"Do you have chronic kidney disease?\") and not (dialysis or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within the past 6 months?\"))) or ask(\"Do you have sickle cell disease?\") or ask(\"Do you have a neurodevelopmental disorder or another condition that confers medical complexity?\") or (cancer_other_than_skin_ever and ask(\"Is your cancer active (other than localized skin cancer), and not requiring prohibited medication during the trial?\")) or ask(\"Do you have medical-related technological dependence, such as CPAP not related to COVID-19?\") or vague(\"another characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19\")",
+   "label": "High risk for severe COVID-19",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Has at least 1 characteristic or underlying medical condition associated with an increased risk of developing severe illness from COVID-19 including:",
+     "page": 33
+    },
+    {
+     "text": "≥60 years of age;",
+     "page": 33
+    },
+    {
+     "text": "BMI >25;",
+     "page": 33
+    },
+    {
+     "text": "Current smoker (cigarette smoking within the past 30 days) and history of at least 100 lifetime cigarettes;",
+     "page": 33
+    },
+    {
+     "text": "Immunosuppressive disease (eg, bone marrow or organ transplantation or primary immune deficiencies) OR prolonged use of immune-weakening medications:",
+     "page": 33
+    },
+    {
+     "text": "Has received corticosteroids equivalent to prednisone ≥20 mg daily for at least 14 consecutive days within 30 days prior to study entry.",
+     "page": 33
+    },
+    {
+     "text": "Has received treatment with biologics (eg, infliximab, ustekinumab), immunomodulators (eg, methotrexate, 6MP, azathioprine) or cancer chemotherapy within 90 days prior to study entry.",
+     "page": 33
+    },
+    {
+     "text": "HIV infection with CD4 cell count <200 mm3 and a viral load less than 400 copies/mL",
+     "page": 33
+    },
+    {
+     "text": "Chronic lung disease (if asthma, requires daily prescribed therapy);",
+     "page": 33
+    },
+    {
+     "text": "Known diagnosis of hypertension;",
+     "page": 33
+    },
+    {
+     "text": "CVD, defined as history of any of the following: myocardial infarction, stroke, TIA, HF, angina with prescribed nitroglycerin, CABG, PCI, carotid endarterectomy, and aortic bypass;",
+     "page": 33
+    },
+    {
+     "text": "Type 1 or Type 2 diabetes mellitus;",
+     "page": 33
+    },
+    {
+     "text": "CKD provided the participant does not meet Exclusion Criterion 5;",
+     "page": 33
+    },
+    {
+     "text": "Sickle cell disease;",
+     "page": 33
+    },
+    {
+     "text": "Neurodevelopmental disorders (eg, cerebral palsy, Down’s syndrome) or other conditions that confer medical complexity (eg, genetic or metabolic syndromes and severe congenital anomalies);",
+     "page": 34
+    },
+    {
+     "text": "Active cancer, other than localized skin cancer, including those requiring treatment as long as the treatment is not among the prohibited medications that must be administered/continued during the trial period;",
+     "page": 34
+    },
+    {
+     "text": "Medical-related technological dependence (eg, CPAP [not related to COVID-19]).",
+     "page": 34
+    },
+    {
+     "text": "Receiving dialysis or have known moderate to severe renal impairment [ie, eGFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula].",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "promise(\"comply with all scheduled visits, treatment plan, laboratory tests, lifestyle considerations, and other study procedures\")",
+   "label": "Willing to follow study procedures",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Participants who are willing and able to comply with all scheduled visits, treatment plan, laboratory tests, lifestyle considerations, and other study procedures.",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "promise(\"give signed informed consent and comply with the requirements and restrictions in the ICD and protocol\")",
+   "label": "Sign informed consent",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Capable of giving signed informed consent as described in Appendix 1, which includes compliance with the requirements and restrictions listed in the ICD and in this protocol.",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "1",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever been hospitalized for the medical treatment of COVID-19?\")",
+   "label": "Previously hospitalized for COVID-19",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "History of hospitalization for the medical treatment of COVID-19.",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "refuse",
+   "expr": "judge(\"currently needs hospitalization or is anticipated to need hospitalization within 48 hours after randomization\")",
+   "label": "Needs hospital care now or soon",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Current need for hospitalization or anticipated need for hospitalization within 48 hours after randomization in the clinical opinion of the site investigator",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "refuse",
+   "expr": "ask(\"Prior to this illness, have you ever had a confirmed SARS-CoV-2 infection by an antigen or nucleic acid test?\")",
+   "label": "Prior confirmed COVID-19 infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Prior to current disease episode, any confirmed SARS-CoV-2 infection, as determined by a molecular test (antigen or nucleic acid) from any specimen collection.",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and ask(\"Is your liver condition active liver disease other than nonalcoholic fatty liver (hepatic steatosis)?\")) or ask(\"Have you ever had acute liver failure or a medical history of chronic hepatitis B or C, primary biliary cirrhosis, or Child-Pugh Class B or C liver disease?\")",
+   "label": "Active liver disease",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Known medical history of active liver disease (other than nonalcoholic hepatic steatosis), including chronic or active hepatitis B or C infection, primary biliary cirrhosis, Child-Pugh Class B or C, or acute liver failure.",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "refuse",
+   "expr": "dialysis or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within the past 6 months?\")",
+   "label": "Dialysis or weak kidneys",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Receiving dialysis or have known moderate to severe renal impairment [ie, eGFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula].",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "refuse",
+   "expr": "ask(\"Do you have HIV with a viral load greater than 400 copies/mL or take prohibited HIV medications (within the past 6 months)?\")",
+   "label": "Uncontrolled HIV or prohibited HIV drugs",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Known HIV infection with a viral load greater than 400 copies/mL or taking prohibited medications for HIV treatment (from known medical history within past 6 months of the screening visit)",
+     "page": 34
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a suspected or confirmed active systemic infection other than COVID-19?\") and judge(\"the infection may interfere with evaluating response to the study intervention\")",
+   "label": "Other active systemic infection",
+   "topic": "infection",
+   "quotes": [
+    {
+     "text": "Suspected or confirmed concurrent active systemic infection other than COVID-19 that may interfere with the evaluation of response to the study intervention.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "ask(\"Have you had any condition requiring hospitalization or surgery within the past 7 days?\") or judge(\"had a comorbidity considered life threatening within 30 days prior to study entry\")",
+   "label": "Recent hospital, surgery, or severe illness",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Any comorbidity requiring hospitalization and/or surgery within 7 days prior to study entry, or that is considered life threatening within 30 days prior to study entry, as determined by the investigator.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a history of hypersensitivity to any component of the study drug?\") or judge(\"has another contraindication to any component of the study intervention\")",
+   "label": "Allergy to study drug",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "History of hypersensitivity or other contraindication to any of the components of the study intervention, as determined by the investigator.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "thoughts_of_death_2_weeks or ask(\"Have you had suicidal thoughts or behavior within the past year?\")",
+   "label": "Recent or active suicidal thoughts",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "recent (within the past year) or active suicidal ideation/behavior",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "judge(\"has another medical or psychiatric condition or laboratory abnormality that may increase the risk of study participation or make the participant inappropriate for the study\")",
+   "label": "Condition makes study unsafe",
+   "topic": "opinion",
+   "quotes": [
+    {
+     "text": "Other medical or psychiatric condition",
+     "page": 35
+    },
+    {
+     "text": "or laboratory abnormality that may increase the risk of study participation or, in the investigator’s judgment, make the participant inappropriate for the study.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Are you taking or expected to take any medications or substances highly dependent on CYP3A4 for clearance where high levels can cause serious or life-threatening events, during treatment or within 4 days after the last dose?\")",
+   "label": "Takes prohibited CYP3A4-cleared drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Current or expected use of any medications or substances that are highly dependent on CYP3A4 for clearance and for which elevated plasma concentrations may be associated with serious and/or life-threatening events during treatment and for 4 days after the last dose of [NAME]/ritonavir",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Have you taken within the past 28 days, or will you take during treatment, any medications or substances that are strong CYP3A4 inducers?\")",
+   "label": "Takes strong CYP3A4 inducers",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Concomitant use of any medications or substances that are strong inducers of CYP3A4 are prohibited within 28 days prior to first dose of [NAME]/ritonavir and during study treatment",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "ask(\"Have you received, or are you expected to receive, convalescent COVID-19 plasma?\")",
+   "label": "Received or expects COVID-19 plasma",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has received or is expected to receive convalescent COVID-19 plasma.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Have you received, or are you expected to receive, any dose of a SARS-CoV-2 vaccine before the Day 34 visit?\")",
+   "label": "Received or expects COVID-19 vaccine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Has received or is expected to receive any dose of a SARS-CoV-2 vaccine before the Day 34 visit.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "not promise(\"abstain from participating in another interventional clinical study with an investigational compound or device through the long-term follow-up visit\")",
+   "label": "Unwilling to avoid other trials",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Is unwilling to abstain from participating in another interventional clinical study with an investigational compound or device, including those for COVID-19 therapeutics, through the long-term follow-up visit.",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "ask(\"Have you received any investigational drug or vaccine within the past 30 days or 5 half-lives (whichever is longer)?\")",
+   "label": "Recent investigational drug or vaccine",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Previous administration with any investigational drug or vaccine within 30 days (or as determined by the local requirement) or 5 half-lives preceding the first dose of study intervention used in this study (whichever is longer).",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously participated in this trial or another trial involving the study drug?\")",
+   "label": "Previously in this drug's trial",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Known prior participation in this trial or other trial involving [NAME].",
+     "page": 35
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ast_x_upper_limit >= 2.5 or alt_x_upper_limit >= 2.5 or ask(\"Have you had an AST or ALT level at least 2.5 times the upper limit of normal within the past 6 months?\")",
+   "label": "Liver enzymes too high",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+     "page": 36
+    },
+    {
+     "text": "AST or ALT level ≥2.5 X ULN;",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "bilirubin_x_upper_limit >= 3 or (bilirubin_x_upper_limit >= 2 and not ask(\"Do you have Gilbert's syndrome?\")) or ask(\"Within the past 6 months, have you had total bilirubin at least 2 times the upper limit of normal (or at least 3 times with Gilbert's syndrome)?\")",
+   "label": "Bilirubin too high",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+     "page": 36
+    },
+    {
+     "text": "Total bilirubin ≥2 X ULN (≥3 X ULN for Gilbert’s syndrome);",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "ask(\"Have you had an absolute neutrophil count below 1000/mm3 within the past 6 months?\")",
+   "label": "Neutrophil count too low",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+     "page": 36
+    },
+    {
+     "text": "Absolute neutrophil count <1000/mm3.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "egfr < 45 or ask(\"Have you had a GFR below 45 mL/min/1.73 m2 within the past 6 months?\")",
+   "label": "Kidneys too weak",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Known history of any of the following abnormalities in clinical laboratory tests (within past 6 months of the screening visit):",
+     "page": 36
+    },
+    {
+     "text": "GFR <45 mL/min/1.73 m2 within 6 months of the screening visit, using the serum creatinine-based CKD-EPI formula",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Has your resting oxygen saturation been below 92% within the past 24 hours (on room air, or on your standard home oxygen if you regularly use chronic supplemental oxygen)?\")",
+   "label": "Low blood oxygen level",
+   "topic": "lungs",
+   "quotes": [
+    {
+     "text": "Oxygen saturation of <92% on room air obtained at rest within 24 hours prior to randomization.",
+     "page": 36
+    },
+    {
+     "text": "for a potential participant who regularly receives chronic supplementary oxygen for an underlying lung condition, oxygen saturation should be measured while on their standard home oxygen supplementation.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "not male and (pregnant or breastfeeding)",
+   "label": "Pregnant or breastfeeding",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Females who are pregnant or breastfeeding.",
+     "page": 36
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "ask(\"Are you investigator site staff or a Pfizer employee directly involved in the study, site staff supervised by the investigator, or a family member of one?\")",
+   "label": "Study staff or their family",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Investigator site staff or Pfizer employees directly involved in the conduct of the study, site staff otherwise supervised by the investigator, and their respective family members.",
+     "page": 36
+    }
+   ]
+  }
+ ]
+}

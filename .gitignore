@@ -1,0 +1,13 @@
+target/
+.cache/
+node_modules/
+web/dist/
+eval/sealed/
+.env
+work/shots/
+work/media-test/
+*.mp4
+work/astra-scene/e/
+web/node-compile-cache/
+web/.npm-cache/
+work/astra-scene/probe/

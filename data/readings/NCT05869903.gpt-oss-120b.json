@@ -1,0 +1,584 @@
+{
+ "nct": "NCT05869903",
+ "reader": "gpt-oss-120b",
+ "via": "Vertex AI, reasoning medium, temperature 0",
+ "prompt_sha256": "e889b493be0cbbaa6d37b13edd75c6a7e24d31a72ad497fdeb6e9557d6625616",
+ "tokens": {
+  "completion_tokens": 13682,
+  "extra_properties": {
+   "google": {
+    "traffic_type": "ON_DEMAND"
+   }
+  },
+  "prompt_tokens": 6113,
+  "prompt_tokens_details": {
+   "cached_tokens": 267
+  },
+  "total_tokens": 19795
+ },
+ "rules": [
+  {
+   "item": "1",
+   "side": "admit",
+   "expr": "age >= 18",
+   "label": "Age too young",
+   "topic": "age",
+   "quotes": [
+    {
+     "text": "Participant must be ≥18 years of age inclusive, or the legal age of consent in the jurisdiction in which the study is taking place at screening.",
+     "page": 72
+    }
+   ]
+  },
+  {
+   "item": "2",
+   "side": "admit",
+   "expr": "(bmi >= 30) or (bmi >= 27 and (hypertension or high_cholesterol or breathing_stops_in_sleep_3_nights or heart_attack_ever or stroke_ever or coronary_disease or heart_failure or angina))",
+   "label": "BMI too low",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Have a BMI • ≥30.0 kg/m2, or • ≥27.0 kg/m2 and presence of at least 1 of the following weight‑related comorbidities (treated or untreated) at Visit 1:",
+     "page": 72
+    },
+    {
+     "text": "o Hypertension o Dyslipidemia o Obstructive sleep apnea o Cardiovascular disease (for example, ischemic cardiovascular disease, New York Heart Association Functional Class I‑III heart failure).",
+     "page": 72
+    }
+   ]
+  },
+  {
+   "item": "3",
+   "side": "admit",
+   "expr": "ask(\"Have you tried to lose weight with a diet that was unsuccessful?\")",
+   "label": "No diet attempt",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Have a history of at least 1 self‑reported unsuccessful dietary effort to lose body weight.",
+     "page": 72
+    }
+   ]
+  },
+  {
+   "item": "4",
+   "side": "refuse",
+   "expr": "pregnant or ask(\"Are you intending to become pregnant?\") or breastfeeding or ask(\"Are you intending to breastfeed?\")",
+   "label": "Pregnant or nursing",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Female participants must not be pregnant, intending to be pregnant, breastfeeding, or intending to breastfeed.",
+     "page": 72
+    }
+   ]
+  },
+  {
+   "item": "5",
+   "side": "admit",
+   "expr": "ask(\"Are you reliable and willing to make yourself available for the duration of the study and follow study procedures?\")",
+   "label": "Unreliable",
+   "topic": "agreement",
+   "quotes": [
+    {
+     "text": "Are reliable and willing to make themselves available for the duration of the study and are willing and able to follow study procedures for the duration of the study.",
+     "page": 72
+    }
+   ]
+  },
+  {
+   "item": "6",
+   "side": "admit",
+   "expr": "ask(\"Are you capable of giving signed informed consent?\")",
+   "label": "Cannot consent",
+   "topic": "paperwork",
+   "quotes": [
+    {
+     "text": "Capable of giving signed informed consent as described in Appendix 10.1.3, which includes compliance with the requirements and restrictions listed in the ICF and in this protocol.",
+     "page": 72
+    }
+   ]
+  },
+  {
+   "item": "7",
+   "side": "refuse",
+   "expr": "diabetes or ask(\"Have you ever had diabetic ketoacidosis or a hyperosmolar coma?\")",
+   "label": "Diabetes",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Have T1D, T2D, or any other types of diabetes, history of ketoacidosis, or hyperosmolar state/coma",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "8",
+   "side": "refuse",
+   "expr": "a1c >= 6.5 or glucose_mg_dl >= 126 or ask(\"Was your 2‑hour OGTT glucose ≥200 mg/dL?\")",
+   "label": "High blood sugar",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Have central laboratory evidence diagnostic of diabetes at Visit 1 or Visit 2, including 1 or more of • HbA1c ≥6.5% (≥48 mmol/mol) • FSG ≥126 mg/dL (≥7.0 mmol/L), including 0‑hour OGTT (see Section 4.1) • 2‑hour glucose measurement from a 2‑hour OGTT ≥200 mg/dL (≥11.1 mmol/L)",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "9",
+   "side": "refuse",
+   "expr": "ask(\"Did you lose or gain more than 5 kg in the 90 days before screening?\")",
+   "label": "Recent weight change",
+   "topic": "weight",
+   "quotes": [
+    {
+     "text": "Have a self‑reported change in body weight >5 kg (11 pounds) within 90 days prior to Visit 1.",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "10",
+   "side": "refuse",
+   "expr": "ask(\"Have you had or plan any surgical or procedural treatment for obesity (excluding liposuction, abdominoplasty, or cryolipolysis performed >1 year ago)?\")",
+   "label": "Obesity surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have a prior or planned surgical treatment or procedure for obesity.",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "11",
+   "side": "refuse",
+   "expr": "ask(\"Have you had or plan any endoscopic or device‑based obesity therapy (e.g., gastric balloon, lap band) within 180 days before screening?\")",
+   "label": "Obesity device",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have a prior or planned endoscopic (for example, mucosal ablation or gastric artery embolization) and/or device‑based (for example, lap band, intragastric balloon, or duodenal‑jejunal endoluminal liner) therapy for obesity.",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "12",
+   "side": "refuse",
+   "expr": "ask(\"Do you have obesity caused by an endocrine disorder such as Cushing syndrome, MC4R deficiency, or Prader‑Willi syndrome?\")",
+   "label": "Endocrine obesity",
+   "topic": "endocrine",
+   "quotes": [
+    {
+     "text": "Have obesity induced by other endocrinologic disorders, for example Cushing syndrome or diagnosed monogenetic or syndromic forms of obesity, for example, Melanocortin 4 Receptor deficiency or Prader Willi Syndrome.",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "13",
+   "side": "refuse",
+   "expr": "egfr < 15",
+   "label": "Kidney failure",
+   "topic": "kidney",
+   "quotes": [
+    {
+     "text": "Have an eGFR <15 mL/min/1.73 m2, calculated by Chronic Kidney Disease‑Epidemiology cystatin‑C equation, as determined by central laboratory at Visit 1.",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "14",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a clinically significant gastric emptying disorder or regularly take drugs that affect GI motility?\")",
+   "label": "GI motility issue",
+   "topic": "gut",
+   "quotes": [
+    {
+     "text": "Have a known clinically significant gastric emptying abnormality (for example, gastric outlet obstruction), or chronically take drugs that directly affect GI motility.",
+     "page": 73
+    }
+   ]
+  },
+  {
+   "item": "15",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an active autoimmune disease that would likely need systemic glucocorticoids during the study?\")",
+   "label": "Active autoimmune",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have evidence of significant, active autoimmune abnormality, for example, lupus, rheumatoid arthritis, that, in the opinion of the investigator, is likely to require concurrent treatment with systemic glucocorticoids during the course of the study.",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "item": "16",
+   "side": "refuse",
+   "expr": "(heart_attack_ever and ask(\"Was the myocardial infarction within the past 90 days?\")) or (stroke_ever and ask(\"Was the stroke within the past 90 days?\")) or (coronary_disease and ask(\"Was coronary revascularization performed within the past 90 days?\")) or (angina and ask(\"Was the angina unstable and within the past 90 days?\")) or (heart_failure and ask(\"Were you hospitalized for congestive heart failure within the past 90 days?\"))",
+   "label": "Recent CV event",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Have had any of the following CV conditions within 90 days prior to Visit 1 • acute myocardial infarction • cerebrovascular accident (stroke) • coronary artery revascularization • unstable angina or • hospitalization due to congestive heart failure.",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "item": "17",
+   "side": "refuse",
+   "expr": "heart_failure and ask(\"Is your heart failure NYHA class IV?\")",
+   "label": "Severe heart failure",
+   "topic": "heart",
+   "quotes": [
+    {
+     "text": "Have New York Heart Association Functional Classification IV congestive heart failure.",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "item": "18",
+   "side": "refuse",
+   "expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 3 or ast_x_upper_limit >= 3 or alkaline_phosphatase_x_upper_limit >= 1.5 or bilirubin_x_upper_limit >= 1.5 or ask(\"Do you have acute or chronic hepatitis or other liver disease besides NAFLD?\")",
+   "label": "Liver disease",
+   "topic": "liver",
+   "quotes": [
+    {
+     "text": "Have acute or chronic hepatitis including a history of autoimmune hepatitis, signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease, or any of the following, as determined by the central laboratory at Visit 1: • ALT or AST level ≥3.0x the ULN for the reference range • ALP level ≥1.5x the ULN for the reference range • TBL level ≥1.5x the ULN for the reference range, except for cases of known Gilbert’s Syndrome • Hepatitis B infection, defined as: o positive HBcAb and positive HBV DNA or o positive hepatitis B surface antigen. • Positive Hepatitis C antibody and positive HCV RNA.",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "item": "19",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a personal or first‑degree relative history of medullary thyroid carcinoma or MEN2 syndrome?\")",
+   "label": "MTC/MEN2 history",
+   "topic": "endocrine",
+   "quotes": [
+    {
+     "text": "Have family (first‑degree relative) or personal history of MTC or MEN2 syndrome.",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "item": "20",
+   "side": "refuse",
+   "expr": "ask(\"Is your calcitonin level ≥20 ng/L (or ≥35 ng/L if eGFR <60)?\")",
+   "label": "High calcitonin",
+   "topic": "endocrine",
+   "quotes": [
+    {
+     "text": "Have a calcitonin level determined by the central laboratory at Visit 1 of • ≥20 ng/L, if eGFR ≥60 mL/min/1.73 m2, or • ≥35 ng/L, if eGFR <60 mL/min/1.73 m2.",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "item": "21",
+   "side": "refuse",
+   "expr": "thyroid_problem_now and not (on_thyroid_hormone and ask(\"Are you clinically euthyroid on stable thyroid hormone therapy?\"))",
+   "label": "Abnormal TSH",
+   "topic": "endocrine",
+   "quotes": [
+    {
+     "text": "Have thyroid stimulating hormone levels outside the normal reference range for the central laboratory at Visit 1.",
+     "page": 74
+    }
+   ]
+  },
+  {
+   "item": "22",
+   "side": "refuse",
+   "expr": "cancer_other_than_skin_ever and ask(\"Is the cancer active, untreated, or in remission for less than 5 years?\")",
+   "label": "Recent cancer",
+   "topic": "cancer",
+   "quotes": [
+    {
+     "text": "Have a history of an active or untreated malignancy or are in remission from a clinically significant malignancy for less than 5 years.",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "23",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a hematologic condition (e.g., hemolytic anemia, sickle cell disease) that could interfere with HbA1c measurement?\")",
+   "label": "HbA1c interference",
+   "topic": "blood",
+   "quotes": [
+    {
+     "text": "Have any hematological condition that may interfere with HbA1c measurement, for example, hemolytic anemias, sickle cell disease.",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "24",
+   "side": "refuse",
+   "expr": "ask(\"Do you have an active or unstable major depressive disorder or other severe psychiatric disorder within the past 2 years?\")",
+   "label": "Severe psychiatric",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Have a history of active or unstable major depressive disorder or other severe psychiatric disorder, such as schizophrenia, bipolar disorder, or other serious mood or anxiety disorder, within the last 2 years.",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "25",
+   "side": "refuse",
+   "expr": "depression_score >= 15",
+   "label": "High PHQ‑9",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Have a PHQ‑9 score of 15 or more at Visit 1 or Visit 3",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "26",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently considered actively suicidal by the investigator?\")",
+   "label": "Active suicidal",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Are, in the judgment of the investigator, actively suicidal and therefore deemed to be at significant risk for suicide",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "27",
+   "side": "refuse",
+   "expr": "ask(\"Did you answer “yes” to recent suicidal ideation or behavior on the C‑SSRS within the past month?\")",
+   "label": "Recent suicidal ideation",
+   "topic": "mind",
+   "quotes": [
+    {
+     "text": "Have answered “yes” to either Question 4 or Question 5 on the “Suicidal Ideation” portion of the C‑SSRS and the ideation occurred within the past month prior to Visit 1 or Visit 3. or Have answered “yes” to any of the suicide‑related behaviors on the “Suicidal Behavior” portion of the C‑SSRS, and the behavior occurred within the past month prior to Visit 1 or Visit 3.",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "28",
+   "side": "refuse",
+   "expr": "ask(\"Do you have any condition, unwillingness, or inability that might jeopardize safety or compliance (e.g., hypersensitivity, recreational drug use, alcohol abuse)?\")",
+   "label": "Safety/compliance risk",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have any condition, unwillingness, or inability, not covered by any of the other exclusion criteria, which in the investigator’s opinion, might jeopardize the participant’s safety (for example, hypersensitivity or contraindication) or compliance with the protocol (for example, recreational drug use or alcohol abuse).",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "29",
+   "side": "refuse",
+   "expr": "ask(\"Do you have a planned non‑minor surgery during the study period?\")",
+   "label": "Planned surgery",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "At the time of screening have a planned surgery (except for minor surgical procedures) to occur during the course of the study.",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "30",
+   "side": "refuse",
+   "expr": "ask(\"Have you ever had chronic or acute pancreatitis?\")",
+   "label": "Pancreatitis",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Had chronic or acute pancreatitis any time prior to Visit 1.",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "31",
+   "side": "refuse",
+   "expr": "ask(\"Have you had or are you awaiting an organ transplant (excluding corneal)?\")",
+   "label": "Organ transplant",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have had a transplanted organ or awaiting an organ transplant. Exception: corneal transplants (keratoplasty).",
+     "page": 75
+    }
+   ]
+  },
+  {
+   "item": "32",
+   "side": "refuse",
+   "expr": "on_any_diabetes_drug",
+   "label": "Diabetes meds",
+   "topic": "diabetes",
+   "quotes": [
+    {
+     "text": "Are receiving metformin or any other glucose‑lowering medication, regardless of the indication for use, within 90 days prior to Visit 1, or between Visit 1 and Visit 3 (see Section 10.8.1.3 for more details).",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "item": "33",
+   "side": "refuse",
+   "expr": "on_steroid_pills",
+   "label": "Systemic steroids",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Are receiving chronic (>14 days) systemic glucocorticoid therapy (excluding topical, intra‑ocular, intranasal, inhaled, or intra‑articular preparations) or have received such therapy within 90 days prior to Visit 1, or between Visit 1 and Visit 3.",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "item": "34",
+   "side": "refuse",
+   "expr": "ask(\"Have you used any weight‑loss drugs, herbal or nutritional supplements within the past 180 days?\")",
+   "label": "Weight‑loss drugs",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Have used any weight loss drugs or alternative remedies, including herbal or nutritional supplements, within 180 days prior to Visit 1, or between Visit 1 and Visit 3 (see Section 10.8.1.1 for more details).",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "item": "35",
+   "side": "refuse",
+   "expr": "(on_antidepressant and ask(\"Is it a tricyclic antidepressant?\")) or (on_antipsychotic and ask(\"Is it an atypical antipsychotic?\")) or ask(\"Have you started or changed dose of a mood stabilizer within the past 12 months?\")",
+   "label": "Weight‑gain meds",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Have initiated treatment with or changed dose of medications that may cause significant weight gain, including but not limited to tricyclic antidepressants, atypical antipsychotics, and mood stabilizers (see Section 10.8.1.2 for more details), within 12 months prior to Visit 1.",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "item": "36",
+   "side": "refuse",
+   "expr": "ask(\"Did you start an implantable or injectable contraceptive within the past 18 months?\")",
+   "label": "Recent contraceptive",
+   "topic": "pregnancy",
+   "quotes": [
+    {
+     "text": "Have started implantable or injectable contraceptives within 18 months prior to Visit 1. Note: Intrauterine devices are acceptable.",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "item": "37",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently taking strong CYP3A inhibitors/inducers, strong OATP inhibitors, or narrow‑TI P‑gp/BCRP substrates?\")",
+   "label": "Drug interaction",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Are receiving strong CYP3A inhibitors or CYP3A inducers, strong OATP inhibitors, or drugs that are sensitive P‑gp/BCRP substrates with narrow therapeutic index (see Section 10.8.1.4 for more details).",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "item": "38",
+   "side": "refuse",
+   "expr": "ask(\"Are you allergic or intolerant to GLP‑1 receptor agonists?\")",
+   "label": "GLP‑1 allergy",
+   "topic": "other_drugs",
+   "quotes": [
+    {
+     "text": "Have known allergies or intolerance to GLP‑1 receptor agonist.",
+     "page": 76
+    }
+   ]
+  },
+  {
+   "item": "39",
+   "side": "refuse",
+   "expr": "ask(\"Have you previously completed or withdrawn from this study or any other study of [NAME] after receiving at least one dose?\")",
+   "label": "Prior [NAME] study",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have previously completed or withdrawn from this study or any other study investigating [NAME] after receiving at least 1 dose of study intervention.",
+     "page": 77
+    }
+   ]
+  },
+  {
+   "item": "40",
+   "side": "refuse",
+   "expr": "ask(\"Are you currently enrolled in another clinical study with an investigational product that is not compatible with this study?\")",
+   "label": "Other study enrollment",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Are currently enrolled in any other clinical study involving an investigational product or any other type of medical research judged not to be scientifically or medically compatible with this study.",
+     "page": 77
+    }
+   ]
+  },
+  {
+   "item": "41",
+   "side": "refuse",
+   "expr": "ask(\"Have you participated in any clinical study and received treatment within the past 90 days?\")",
+   "label": "Recent study participation",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Have participated in a clinical study and received treatment, whether active or placebo within 90 days prior to Visit 1.",
+     "page": 77
+    }
+   ]
+  },
+  {
+   "item": "42",
+   "side": "refuse",
+   "expr": "ask(\"Are you site personnel or an immediate family member of site personnel?\")",
+   "label": "Site personnel",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Are investigator site personnel directly affiliated with this study and/or their immediate family. Immediate family is defined as a spouse, legal partner, parent, child, or sibling, whether biological or legally adopted.",
+     "page": 77
+    }
+   ]
+  },
+  {
+   "item": "43",
+   "side": "refuse",
+   "expr": "ask(\"Are you an employee of Lilly or a third‑party sponsor of this study?\")",
+   "label": "Sponsor employee",
+   "topic": "other_illness",
+   "quotes": [
+    {
+     "text": "Are Lilly employees or are employees of any third party involved in the study who require exclusion of their employees.",
+     "page": 77
+    }
+   ]
+  }
+ ]
+}
