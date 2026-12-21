@@ -1,0 +1,20 @@
+{
+  "why": "READING 1 found a real rule, but the breastfeeding bar applies only to female patients of childbearing potential, not every breastfeeding person.",
+  "rule": {
+    "item": "6",
+    "side": "refuse",
+    "expr": "breastfeeding and ask(\"Do you meet the trial's definition of a female patient of childbearing potential?\")",
+    "label": "Breastfeeding with childbearing potential",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Femalepatientsofchildbearingpotential(notsurgicallysterilizedand",
+        "page": 34
+      },
+      {
+        "text": "notbebreastfeeding",
+        "page": 34
+      }
+    ]
+  }
+}

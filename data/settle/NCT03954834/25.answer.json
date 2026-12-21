@@ -1,0 +1,24 @@
+{
+  "why": "Reading 2 has the right time windows but can refuse people taking topiramate, naltrexone, or bupropion alone for other indications, while Reading 1 does not apply both windows to every listed drug.",
+  "rule": {
+    "item": "28",
+    "side": "refuse",
+    "expr": "ask(\"Have you taken any prescription or over-the-counter medicine to promote weight loss within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)?\")",
+    "label": "Recent weight-loss medicine use",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have been treated with prescription drugs that promote weight loss",
+        "page": 34
+      },
+      {
+        "text": "similar other body weight loss medications including over-the-counter OTC medications",
+        "page": 34
+      },
+      {
+        "text": "within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+        "page": 34
+      }
+    ]
+  }
+}

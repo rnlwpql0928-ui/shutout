@@ -1,0 +1,16 @@
+{
+  "why": "READING 1 faithfully captures the three-month lookback and insulin exceptions, while READING 2 adds current-medication conditions not stated in the words.",
+  "rule": {
+    "item": "28",
+    "side": "refuse",
+    "expr": "ask(\"Have you taken any antihyperglycemic medication other than metformin in the 3 months before Visit 1, excluding insulin used for gestational diabetes or insulin used short-term (less than 14 days) for an acute condition such as acute illness, hospitalization, or elective surgery?\")",
+    "label": "Other diabetes drugs recently",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Havebeentreatedwithanyantihyperglycemicmedication(otherthanmetformin)withinthe3monthspriortoVisit1.Anexceptionisfortheuseofinsulinforgestationaldiabetesorshort-termuse(<14days)foracuteconditionssuchasacuteillness,hospitalization,orelectivesurgery",
+        "page": 36
+      }
+    ]
+  }
+}

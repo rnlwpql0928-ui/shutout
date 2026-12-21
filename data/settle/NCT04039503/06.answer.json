@@ -1,0 +1,20 @@
+{
+  "why": "The words support refusal for chronic use of drugs that directly affect GI motility, which requires an ask because no listed fact captures it.",
+  "rule": {
+    "item": "15",
+    "side": "refuse",
+    "expr": "ask(\"Do you chronically take drugs that directly affect GI motility?\")",
+    "label": "Chronic drugs affecting GI motility",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "orchronicallytake",
+        "page": 39
+      },
+      {
+        "text": "drugsthatdirectlyaffectGImotility",
+        "page": 39
+      }
+    ]
+  }
+}

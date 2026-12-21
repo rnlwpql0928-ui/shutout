@@ -1,0 +1,20 @@
+{
+  "why": "Reading 1 misses unlisted prescription weight-loss drugs, while Reading 2 drops the timing requirement for listed drugs and makes the other window unbounded.",
+  "rule": {
+    "item": "30",
+    "side": "refuse",
+    "expr": "ask(\"Have you been treated with prescription drugs that promote weight loss or similar other body weight loss medications, including over-the-counter medications, within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)?\")",
+    "label": "Weight-loss drug treatment window",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Have been treated with prescription drugs that promote weight loss (for example, Saxenda [liraglutide 3.0 mg], Xenical® [orlistat], Meridia® [sibutramine], Acutrim® [phenylpropanolamine], Sanorex® [mazindol], Apidex® [phentermine], BELVIQ® [lorcaserin], Qsymia™ [phentermine/topiramate combination], Contrave® [naltrexone/bupropion]",
+        "page": 40
+      },
+      {
+        "text": "or similar other body weight loss medications including over-the-counter (OTC) medications [for example, allī®]) within 3 months prior to Visit 1 and/or between study entry (Visit 1) and randomization (Visit 3)",
+        "page": 40
+      }
+    ]
+  }
+}

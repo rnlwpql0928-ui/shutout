@@ -1,0 +1,1 @@
+{"why":"Reading 2 missed a real exclusion, and Reading 1 correctly refuses people awaiting an organ transplant.","rule":{"item":"24b","side":"refuse","expr":"ask(\"Are you awaiting an organ transplant?\")","label":"Awaiting organ transplant","topic":"other_illness","quotes":[{"text":"awaitinganorgantransplant","page":35}]}}

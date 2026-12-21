@@ -1,0 +1,20 @@
+{
+  "why": "The words state a real admission condition requiring the investigator's judgment of motivation and capability plus agreement to maintain the protocol-required diaries.",
+  "rule": {
+    "item": "6d",
+    "side": "admit",
+    "expr": "judge(\"investigator considers patient well motivated and capable of maintaining study diaries\") and promise(\"maintain study diaries as required\")",
+    "label": "Will keep study diaries",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+        "page": 32
+      },
+      {
+        "text": "(d)maintainstudydiaries,asrequiredforthisprotocol",
+        "page": 32
+      }
+    ]
+  }
+}

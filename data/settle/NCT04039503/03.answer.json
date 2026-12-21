@@ -1,0 +1,48 @@
+{
+  "why": "Reading 1 is closer, but its menopause shortcut is too broad; Reading 2 additionally omits the required serum pregnancy test.",
+  "rule": {
+    "item": "7b",
+    "side": "admit",
+    "expr": "male or ask(\"Are you not of childbearing potential because of surgical sterilization (hysterectomy, bilateral oophorectomy, or tubal ligation) or congenital anomaly (Mullerian agenesis)?\") or (age >= 45 and ask(\"Do you have an intact uterus?\") and (ask(\"Have you not taken hormones or oral contraceptives within the last year and had cessation of menses for at least 1 year?\") or ask(\"Have you had at least 6 months and less than 12 months of spontaneous amenorrhea, with FSH >= 40 mIU/mL and estradiol < 30 pg/mL?\"))) or (ask(\"Did you test negative for pregnancy at Visit 1 based on a serum pregnancy test?\") and (not ask(\"Are you sexually active?\") or promise(\"use 2 forms of effective contraception, at least one highly effective, for the duration of the trial and for 30 days thereafter\")))",
+    "label": "Female pregnancy and contraception",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Female patients not of childbearing potential due to surgical sterilization (hysterectomy or bilateral oophorectomy or tubal ligation), congenital anomaly (i.e., Mullerian agenesis) or menopause",
+        "page": 38
+      },
+      {
+        "text": "Womenwithanintactuterusaredeemedpostmenopausaliftheyare45",
+        "page": 38
+      },
+      {
+        "text": "havenottakenhormonesororalcontraceptiveswithinthelastyear",
+        "page": 38
+      },
+      {
+        "text": "andhadcessationofmensesforatleast1year,",
+        "page": 38
+      },
+      {
+        "text": "havehadatleast6monthsandlessthan12monthsofspontaneous",
+        "page": 38
+      },
+      {
+        "text": "levelsconsistentwithapostmenopausalstate(FSH≥40mIU/mL",
+        "page": 38
+      },
+      {
+        "text": "andestradiol<30pg/mL).",
+        "page": 38
+      },
+      {
+        "text": "test negative for pregnancy at Visit 1 based on a serum pregnancy test",
+        "page": 38
+      },
+      {
+        "text": "if sexually active, agree to use 2 forms of effective contraception, where at least one form is highly effective for the duration of the trial and for 30 days thereafter",
+        "page": 38
+      }
+    ]
+  }
+}

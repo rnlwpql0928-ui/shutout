@@ -1,0 +1,20 @@
+{
+  "why": "Reading 1 finds a real admission rule but drops the inability qualifiers and the sighted-assistant requirement.",
+  "rule": {
+    "item": "6b",
+    "side": "admit",
+    "expr": "judge(\"in the investigator's opinion, the person is well motivated and capable of learning to self-inject study drugs as required for this protocol\") and promise(\"learn how to self-inject study drugs as required for this protocol\") and (not ask(\"Are you visually impaired and not able to perform the injections?\") or ask(\"Do you have the assistance of a sighted individual trained to inject the study drug?\")) and (not ask(\"Do you have physical limitations that make you not able to perform the injections?\") or ask(\"Do you have the assistance of an individual trained to inject the study drug?\"))",
+    "label": "Learn self-injection with required assistance",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Intheinvestigator’sopinion,arewellmotivated,capable,andwillingto",
+        "page": 32
+      },
+      {
+        "text": "(b)learnhowtoself-injectstudydrugs,asrequiredforthisprotocol(visuallyimpaired\npersonswhoarenotabletoperformtheinjectionsmusthavetheassistanceofa\nsightedindividualtrainedtoinjectthestudydrug;personswithphysicallimitations\nwhoarenotabletoperformtheinjectionsmusthavetheassistanceofanindividual\ntrainedtoinjectthestudydrug)",
+        "page": 32
+      }
+    ]
+  }
+}

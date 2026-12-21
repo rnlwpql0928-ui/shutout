@@ -1,0 +1,583 @@
+[
+  {
+    "id": "NCT03574597-01",
+    "item": "1",
+    "side": "admit",
+    "expr": "promise(\"give informed consent before any trial-related activities\")",
+    "label": "Gives informed consent",
+    "topic": "agreement",
+    "quotes": [
+      {
+        "text": "Informedconsentobtainedbeforeanytrial-relatedactivities.",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-02",
+    "item": "2",
+    "side": "admit",
+    "expr": "age >= 45",
+    "label": "Age 45 or older",
+    "topic": "age",
+    "quotes": [
+      {
+        "text": "Maleorfemale,age≥45yearsatthetimeofsigninginformedconsent",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-03",
+    "item": "3",
+    "side": "admit",
+    "expr": "bmi >= 27",
+    "label": "BMI 27 or higher",
+    "topic": "weight",
+    "quotes": [
+      {
+        "text": "Bodymassindex(BMI)≥27kg/m2",
+        "page": 26
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-04",
+    "item": "4a",
+    "side": "admit",
+    "expr": "heart_attack_ever",
+    "label": "Prior heart attack",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "a.priormyocardialinfarction",
+        "page": 26
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03574597-05",
+    "item": "1",
+    "side": "refuse",
+    "expr": "heart_attack_ever and ask(\"Did you have a myocardial infarction within the past 60 days?\")",
+    "label": "Recent heart attack",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "myocardialinfarction",
+        "page": 26
+      },
+      {
+        "text": "withinthepast60dayspriortothedayofscreening",
+        "page": 26
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-06",
+    "item": "4b",
+    "side": "refuse",
+    "expr": "stroke_ever",
+    "label": "Prior ischemic or hemorrhagic stroke",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "b.priorstroke(ischemicorhemorrhagicstroke)",
+        "page": 26
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03574597-07",
+    "item": "1",
+    "side": "refuse",
+    "expr": "stroke_ever and ask(\"Did you have a stroke within the past 60 days?\")",
+    "label": "Recent stroke",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "stroke",
+        "page": 26
+      },
+      {
+        "text": "withinthepast60dayspriortothedayofscreening",
+        "page": 26
+      }
+    ],
+    "kind": "stage",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-08",
+    "item": "4c",
+    "side": "admit",
+    "expr": "ask(\"Have you had intermittent claudication with an ankle-brachial index below 0.85 at rest?\") or ask(\"Have you had a peripheral arterial revascularization procedure?\") or ask(\"Have you had an amputation due to atherosclerotic disease?\")",
+    "label": "Peripheral artery disease",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "c.symptomaticperipheralarterialdisease(PAD),asevidencedbyintermittent",
+        "page": 26
+      },
+      {
+        "text": "claudicationwithankle-brachialindex(ABI)<0.85(atrest),orperipheralarterial",
+        "page": 26
+      },
+      {
+        "text": "revascularizationprocedure,oramputationduetoatheroscleroticdisease",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03574597-09",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Were you hospitalised for unstable angina pectoris within the past 60 days?\")",
+    "label": "Recent unstable angina stay",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "hospitalisationforunstableanginapectoris",
+        "page": 26
+      },
+      {
+        "text": "withinthepast60dayspriortothedayofscreening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03574597-10",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Did you have a transient ischaemic attack within the past 60 days?\")",
+    "label": "Recent mini-stroke (TIA)",
+    "topic": "stroke",
+    "quotes": [
+      {
+        "text": "transientischaemicattack",
+        "page": 26
+      },
+      {
+        "text": "withinthepast60dayspriortothedayofscreening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-11",
+    "item": "2",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a planned coronary, carotid, or peripheral artery revascularisation?\")",
+    "label": "Planned artery procedure",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Plannedcoronary,carotidorperipheralarteryrevascularisationknownonthedayofscreening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-12",
+    "item": "3",
+    "side": "refuse",
+    "expr": "heart_failure and ask(\"Are you presently classified as being in New York Heart Association Class IV heart failure?\")",
+    "label": "Severe heart failure (Class IV)",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "PresentlyclassifiedasbeinginNewYorkHeartAssociation(NYHA)ClassIVheartfailure",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-13",
+    "item": "4",
+    "side": "refuse",
+    "expr": "a1c >= 6.5",
+    "label": "High HbA1c (6.5% or more)",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "HbA1c≥48mmol/mol(6.5%)asmeasuredbythecentrallaboratoryatscreening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-14",
+    "item": "5",
+    "side": "refuse",
+    "expr": "diabetes",
+    "label": "Has type 1 or 2 diabetes",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Historyoftype1ortype2diabetes(historyofgestationaldiabetesisallowed)",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-15",
+    "item": "6",
+    "side": "refuse",
+    "expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering agent within the past 90 days?\")",
+    "label": "Recent diabetes medicine",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "Treatmentwithglucose-loweringagent(s)within90daysbeforescreening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-16",
+    "item": "7",
+    "side": "refuse",
+    "expr": "on_glp1 or ask(\"Have you been treated with any GLP-1 receptor agonist within the past 90 days?\")",
+    "label": "Recent GLP-1 medicine",
+    "topic": "diabetes",
+    "quotes": [
+      {
+        "text": "TreatmentwithanyGLP-1RAwithin90daysbeforescreening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-17",
+    "item": "8",
+    "side": "refuse",
+    "expr": "ask(\"Do you have, or have you ever had, chronic pancreatitis?\")",
+    "label": "Chronic pancreatitis",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "Historyorpresenceofchronicpancreatitis",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-18",
+    "item": "9",
+    "side": "refuse",
+    "expr": "ask(\"Have you had acute pancreatitis within the past 180 days?\")",
+    "label": "Recent acute pancreatitis",
+    "topic": "gut",
+    "quotes": [
+      {
+        "text": "Presenceofacutepancreatitiswithinthepast180dayspriortothedayofscreening",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-19",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Do you or a first-degree relative have a history of multiple endocrine neoplasia type 2?\")",
+    "label": "Family or self history of MEN2",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Personalorfirstdegreerelative(s)historyofmultipleendocrineneoplasiatype2",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-20",
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Do you or a first-degree relative have a history of medullary thyroid carcinoma?\")",
+    "label": "History of medullary thyroid cancer",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "Personalorfirstdegreerelative(s)historyof",
+        "page": 26
+      },
+      {
+        "text": "medullary",
+        "page": 26
+      },
+      {
+        "text": "thyroidcarcinoma",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03574597-21",
+    "item": "11",
+    "side": "refuse",
+    "expr": "dialysis or ask(\"Do you have end stage renal disease?\")",
+    "label": "Kidney failure or on dialysis",
+    "topic": "kidney",
+    "quotes": [
+      {
+        "text": "Endstagerenaldiseaseorchronicorintermittenthaemodialysisorperitonealdialysis",
+        "page": 26
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-22",
+    "item": "12",
+    "side": "refuse",
+    "expr": "cancer_other_than_skin_ever and ask(\"Was the cancer, or its treatment, in the past 5 years?\") and not ask(\"Was the cancer a carcinoma in-situ?\")",
+    "label": "Cancer in last 5 years",
+    "topic": "cancer",
+    "quotes": [
+      {
+        "text": "12.Presenceorhistoryofmalignantneoplasmswithinthepast5yearspriortothedayofscreening",
+        "page": 27
+      },
+      {
+        "text": "Basalandsquamouscellskincancerandanycarcinomain-situareallowed",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-23",
+    "item": "13",
+    "side": "refuse",
+    "expr": "judge(\"Has a severe psychiatric disorder that could compromise compliance with the protocol\")",
+    "label": "Severe psychiatric disorder",
+    "topic": "mind",
+    "quotes": [
+      {
+        "text": "Severepsychiatricdisorderwhichintheinvestigator’sopinioncouldcompromisecompliance",
+        "page": 27
+      },
+      {
+        "text": "withtheprotocol",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-24",
+    "item": "14",
+    "side": "refuse",
+    "expr": "ask(\"Do you have a known or suspected hypersensitivity to the trial product or related products?\")",
+    "label": "Allergic to trial medicine",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Knownorsuspectedhypersensitivitytotrialproduct(s)orrelatedproducts",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-25",
+    "item": "15",
+    "side": "refuse",
+    "expr": "ask(\"Have you previously been randomised in this trial?\")",
+    "label": "Previously in this trial",
+    "topic": "paperwork",
+    "quotes": [
+      {
+        "text": "Previousparticipationinthistrial.Participationisdefinedasrandomisation",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-26",
+    "item": "16",
+    "side": "refuse",
+    "expr": "ask(\"Have you received any investigational medicinal product within the past 30 days?\")",
+    "label": "Recent experimental drug",
+    "topic": "other_drugs",
+    "quotes": [
+      {
+        "text": "Receiptofanyinvestigationalmedicinalproductwithin30daysbeforescreening",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-27",
+    "item": "17",
+    "side": "refuse",
+    "expr": "not male and pregnant",
+    "label": "Currently pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Femalewhoispregnant",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-28",
+    "item": "17",
+    "side": "refuse",
+    "expr": "not male and breastfeeding",
+    "label": "Currently breastfeeding",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Femalewhois",
+        "page": 27
+      },
+      {
+        "text": "breast-feeding",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-29",
+    "item": "17",
+    "side": "refuse",
+    "expr": "not male and ask(\"Do you intend to become pregnant?\")",
+    "label": "Female intending to become pregnant",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Femalewhois",
+        "page": 27
+      },
+      {
+        "text": "intendstobecomepregnant",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  },
+  {
+    "id": "NCT03574597-30",
+    "item": "17",
+    "side": "refuse",
+    "expr": "not male and not past_menopause and not promise(\"use a highly effective contraceptive method\")",
+    "label": "Not using effective birth control",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Femalewho",
+        "page": 27
+      },
+      {
+        "text": "isofchild-bearing",
+        "page": 27
+      },
+      {
+        "text": "potentialandnotusingahighlyeffectivecontraceptivemethod",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "open",
+    "open_reason": "the answer's rule is not in reading form"
+  },
+  {
+    "id": "NCT03574597-31",
+    "item": "18",
+    "side": "refuse",
+    "expr": "judge(\"Has any disorder, unwillingness, or inability that might jeopardise safety or compliance with the protocol\")",
+    "label": "Doctor thinks trial is unsafe",
+    "topic": "opinion",
+    "quotes": [
+      {
+        "text": "Anydisorder,unwillingnessorinability,whichintheinvestigator’sopinion,mightjeopardise",
+        "page": 27
+      },
+      {
+        "text": "thesubject’ssafetyorcompliancewiththeprotocol",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "both"
+  },
+  {
+    "id": "NCT03574597-32",
+    "item": "1",
+    "side": "refuse",
+    "expr": "ask(\"Has a myocardial infarction, stroke, hospitalisation for unstable angina pectoris, or transient ischaemic attack occurred, or has a revascularisation been planned, between screening and randomisation?\")",
+    "label": "Heart or stroke event before randomisation",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Noneofthefollowing:myocardialinfarction,stroke,hospitalisationforunstableanginapectoris",
+        "page": 27
+      },
+      {
+        "text": "ortransientischaemicattackhasoccurredandnorevascularisationhasbeenplannedbetween",
+        "page": 27
+      },
+      {
+        "text": "screeningandrandomisation",
+        "page": 27
+      }
+    ],
+    "kind": "who",
+    "settled_by": "third"
+  }
+]
