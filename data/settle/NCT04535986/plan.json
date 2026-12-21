@@ -1,0 +1,1449 @@
+{
+  "nct": "NCT04535986",
+  "a": "gemini-4-neon",
+  "b": "deepseek-1214",
+  "n": 8965,
+  "agreement": 0.8845338686818719,
+  "agreed": [
+    {
+      "source": "a",
+      "a_index": 0,
+      "b_index": 0,
+      "rule": {
+        "item": "1",
+        "side": "admit",
+        "expr": "promise(\"Give informed consent and agree to comply with study requirements and restrictions\")",
+        "label": "Gives informed consent",
+        "topic": "agreement",
+        "quotes": [
+          {
+            "text": "Capable of giving informed consent indicating that they understand the purpose of the study and study procedures and agree to comply with the requirements and restrictions listed in the informed consent form (ICF) and in this protocol.",
+            "page": 56
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 1,
+      "b_index": 1,
+      "rule": {
+        "item": "2",
+        "side": "admit",
+        "expr": "age >= 40 and age <= 80",
+        "label": "Age 40 to 80",
+        "topic": "age",
+        "quotes": [
+          {
+            "text": "Patient must be 40 to 80 years of age inclusive, at the time of Screening.",
+            "page": 56
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 5,
+      "b_index": 4,
+      "rule": {
+        "item": "4",
+        "side": "admit",
+        "expr": "(smoker_now or smoked_ever) and ask(\"Have you smoked at least 10 pack years?\") and (smoker_now or ask(\"Have you stopped smoking for at least 6 months prior to Visit 0?\"))",
+        "label": "Smoked 10 pack years",
+        "topic": "habits",
+        "quotes": [
+          {
+            "text": "Current or former cigarette smokers with a history of cigarette smoking ≥10 pack years at Screening (Visit 0)",
+            "page": 56
+          },
+          {
+            "text": "Former smokers are defined as those who have stopped smoking for at least 6 months prior to Visit 0.",
+            "page": 56
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 6,
+      "b_index": 5,
+      "rule": {
+        "item": "5",
+        "side": "admit",
+        "expr": "copd and ask(\"Do you have symptoms compatible with COPD?\")",
+        "label": "Has COPD with symptoms",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Patients with an established clinical history of COPD as defined by the American Thoracic Society (ATS)/European Respiratory Society (ERS) guidelines (Celli, 2004) with symptoms compatible with COPD.",
+            "page": 56
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 7,
+      "b_index": 6,
+      "rule": {
+        "item": "6",
+        "side": "admit",
+        "expr": "ask(\"Is your score 2 or higher on the Modified Medical Research Council (mMRC) Dyspnea Scale?\")",
+        "label": "Shortness of breath score 2+",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "A score of ≥2 on the Modified Medical Research Council (mMRC) Dyspnea Scale.",
+            "page": 56
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 9,
+      "b_index": 7,
+      "rule": {
+        "item": "7",
+        "side": "admit",
+        "expr": "ask(\"Is your pre- and post-albuterol/salbutamol FEV1/FVC ratio less than 0.70?\") and ask(\"Is your post-albuterol/salbutamol FEV1 between 30% and 70% of predicted normal?\")",
+        "label": "COPD lung function range",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70.",
+            "page": 57
+          },
+          {
+            "text": "Post-albuterol/salbutamol FEV₁ ≥30 % and ≤70% of predicted normal",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 10,
+      "b_index": 8,
+      "rule": {
+        "item": "8",
+        "side": "admit",
+        "expr": "ask(\"Are you on no maintenance/background therapy for COPD?\") or (ask(\"Are you on stable maintenance LAMA or LABA therapy?\") and ask(\"Have you used maintenance LAMA or LABA regularly for at least 2 months prior to Screening?\") and promise(\"Continue your current permitted LAMA or LABA medication for the duration of the study.\"))",
+        "label": "COPD maintenance allowed",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Patients on no maintenance/background therapy or patients on stable maintenance as either LAMA or LABA therapy are eligible.",
+            "page": 57
+          },
+          {
+            "text": "Patients taking maintenance LAMA or LABA therapy must demonstrate regular use of maintenance LAMA or LABA therapy, in any form, for at least 2 months prior to Screening and agree to continue use of their current permitted LAMA or LABA medication for the duration of the study.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 11,
+      "b_index": 9,
+      "rule": {
+        "item": "9",
+        "side": "admit",
+        "expr": "promise(\"Withhold SABAs for 4 hours before spirometry, and if taking maintenance LAMA or LABA, withhold twice-daily doses for 24 hours and once-daily doses for 48 hours before spirometry\")",
+        "label": "Holds inhalers before lung tests",
+        "topic": "agreement",
+        "quotes": [
+          {
+            "text": "Capable of withholding SABAs for 4 hours prior to initiation of any spirometry.",
+            "page": 57
+          },
+          {
+            "text": "Patients in the maintenance LAMA or LABA therapy stratum must be capable of withholding Twice-Daily maintenance LAMA or LABA for 24 hours and Once-Daily maintenance LAMA or LABA for 48 hours prior to initiation of any spirometry.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 12,
+      "b_index": 10,
+      "rule": {
+        "item": "10",
+        "side": "admit",
+        "expr": "promise(\"Use the study nebulizer correctly and comply with all study restrictions and procedures\")",
+        "label": "Uses nebulizer and follows rules",
+        "topic": "agreement",
+        "quotes": [
+          {
+            "text": "Capable of using the study nebulizer correctly and complying with all study restrictions and procedures.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 13,
+      "b_index": 11,
+      "rule": {
+        "item": "11",
+        "side": "admit",
+        "expr": "ask(\"Are you able to perform acceptable spirometry according to ATS/ERS guidelines?\")",
+        "label": "Can do acceptable breathing test",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Ability to perform acceptable spirometry in accordance with ATS/ERS guidelines (Miller 2005).",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 15,
+      "b_index": 13,
+      "rule": {
+        "item": "2",
+        "side": "refuse",
+        "expr": "ask(\"Were you hospitalized for COPD, pneumonia, or COVID-19 in the 12 weeks prior to Screening?\") or ask(\"Do you have a positive COVID-19 test indicating active infection at Screening?\")",
+        "label": "Recent hospitalization or active COVID",
+        "topic": "infection",
+        "quotes": [
+          {
+            "text": "Hospitalizations for COPD, pneumonia, or Corona Virus Disease 2019 (COVID-19) in the 12 weeks prior to Screening and/or a positive COVID-19 test result indicating an active infection at Screening.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 18,
+      "b_index": 15,
+      "rule": {
+        "item": "4",
+        "side": "refuse",
+        "expr": "ask(\"Have you had lung resection or lung reduction surgery within the past year?\")",
+        "label": "Lung surgery within past year",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Previous lung resection or lung reduction surgery within 1-year of Screening.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 19,
+      "b_index": 16,
+      "rule": {
+        "item": "5",
+        "side": "refuse",
+        "expr": "ask(\"Are you prescribed oxygen therapy for more than 12 hours per day?\")",
+        "label": "Oxygen over 12 hours daily",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Long term oxygen use defined as oxygen therapy prescribed for greater than 12 hours per day.",
+            "page": 57
+          },
+          {
+            "text": "As needed oxygen use (≤12 hours per day) is not exclusionary.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 20,
+      "b_index": 17,
+      "rule": {
+        "item": "6",
+        "side": "refuse",
+        "expr": "ask(\"Have you received pulmonary rehabilitation?\") and not (ask(\"Has pulmonary rehabilitation been in a stable maintenance phase for 4 weeks prior to Visit 1?\") and ask(\"Will the pulmonary rehabilitation remain stable during the study?\"))",
+        "label": "Unstable pulmonary rehabilitation",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Pulmonary rehabilitation, unless such treatment has been in a stable maintenance phase for 4 weeks prior to Visit 1 and remains stable during the study.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 21,
+      "b_index": 18,
+      "rule": {
+        "item": "7",
+        "side": "refuse",
+        "expr": "ask(\"Have you had a lower respiratory tract infection within the past 6 weeks?\")",
+        "label": "Recent lower airway infection",
+        "topic": "infection",
+        "quotes": [
+          {
+            "text": "Lower respiratory tract infection within 6 weeks of Screening.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 33,
+      "b_index": 30,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have any other active lung or respiratory disorder?\")",
+        "label": "Other active lung disease",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Other respiratory disorders including, but not limited to,",
+            "page": 58
+          },
+          {
+            "text": "or other active pulmonary diseases.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 23,
+      "b_index": 20,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have active tuberculosis?\")",
+        "label": "Active tuberculosis",
+        "topic": "infection",
+        "quotes": [
+          {
+            "text": "active tuberculosis",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 25,
+      "b_index": 22,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have sarcoidosis?\")",
+        "label": "Has sarcoidosis",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "sarcoidosis",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 26,
+      "b_index": 23,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have lung fibrosis?\")",
+        "label": "Has lung fibrosis",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "lung fibrosis",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 27,
+      "b_index": 24,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have interstitial lung disease?\")",
+        "label": "Has interstitial lung disease",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "interstitial lung diseases",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 28,
+      "b_index": 25,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have unstable sleep apnea?\")",
+        "label": "Unstable sleep apnea",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "unstable sleep apnea",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 29,
+      "b_index": 26,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have known alpha-1 antitrypsin deficiency?\")",
+        "label": "Alpha-1 antitrypsin deficiency",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "known alpha-1 antitrypsin deficiency",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 30,
+      "b_index": 27,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have cor pulmonale?\")",
+        "label": "Has cor pulmonale",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "core pulmonale",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 31,
+      "b_index": 28,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have pulmonary hypertension?\") and judge(\"Is the pulmonary hypertension clinically significant?\")",
+        "label": "Serious high lung blood pressure",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "clinically significant pulmonary hypertension",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 32,
+      "b_index": 29,
+      "rule": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have bronchiectasis?\") and judge(\"Is the bronchiectasis clinically significant?\")",
+        "label": "Serious bronchiectasis",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "clinically significant bronchiectasis",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 34,
+      "b_index": 31,
+      "rule": {
+        "item": "9",
+        "side": "refuse",
+        "expr": "ask(\"Have you had major surgery requiring general anesthesia in the past 6 weeks?\")",
+        "label": "Major surgery in past 6 weeks",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Major surgery (requiring general anesthesia) in the 6 weeks prior to Screening",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 41,
+      "b_index": 35,
+      "rule": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "(heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure or ask(\"Do you have any other historical or current cardiovascular disease?\")) and judge(\"In the Investigator's opinion, would this cardiovascular disease put the patient's safety at risk or affect study efficacy or safety analysis if it exacerbated?\")",
+        "label": "Significant heart or vessel disease",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Historical or current evidence of clinically significant cardiovascular disease defined as any disease that in the opinion of the Investigator would put the safety of the patient at risk through participation or which could affect the efficacy or safety analysis if the disease/condition were to exacerbate during the study",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 39,
+      "b_index": 33,
+      "rule": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "ask(\"Have you had an unstable or life-threatening heart rhythm disorder requiring intervention within the past 3 months?\")",
+        "label": "Recent severe heart rhythm problem",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Unstable or life-threatening cardiac arrhythmia requiring intervention within 3 months prior to Screening.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 43,
+      "b_index": 36,
+      "rule": {
+        "item": "11",
+        "side": "refuse",
+        "expr": "ask(\"Do you have any chronic uncontrolled endocrine, neurological, liver, digestive, kidney, blood, urological, immune, psychiatric, eye, or other disease?\") and judge(\"Does the Investigator believe this chronic uncontrolled disease is clinically significant?\")",
+        "label": "Other uncontrolled chronic disease",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism, neurological, hepatic, gastrointestinal, renal, hematological, urological, immunological, psychiatric, or ophthalmic diseases that the Investigator believes are clinically significant.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 47,
+      "b_index": 38,
+      "rule": {
+        "item": "13",
+        "side": "refuse",
+        "expr": "cancer_other_than_skin_ever and ask(\"Has the cancer been present or treated within the past 5 years?\")",
+        "label": "Cancer within past 5 years",
+        "topic": "cancer",
+        "quotes": [
+          {
+            "text": "History of or current malignancy of any organ system, treated or untreated within the past 5 years, except for localized basal or squamous cell carcinoma of the skin.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 48,
+      "b_index": 39,
+      "rule": {
+        "item": "14",
+        "side": "refuse",
+        "expr": "judge(\"Are there findings on physical examination at Screening that an investigator considers clinically significant?\")",
+        "label": "Significant physical exam findings",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "Findings on physical examination that an investigator considers to be clinically significant at Screening.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 49,
+      "b_index": 40,
+      "rule": {
+        "item": "15",
+        "side": "refuse",
+        "expr": "ask(\"Have you used prohibited medications within the time intervals defined in Section 6.7.3?\")",
+        "label": "Takes prohibited medicines",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Use of prohibited medications within the time intervals defined in Section 6.7.3.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 50,
+      "b_index": 41,
+      "rule": {
+        "item": "16",
+        "side": "refuse",
+        "expr": "ask(\"Do you currently have, or have you had within the past 5 years, drug or alcohol abuse?\")",
+        "label": "Drug or alcohol abuse",
+        "topic": "habits",
+        "quotes": [
+          {
+            "text": "Current or history of past drug or alcohol abuse within the past 5 years.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 51,
+      "b_index": 42,
+      "rule": {
+        "item": "17",
+        "side": "refuse",
+        "expr": "egfr < 30",
+        "label": "Kidney function under 30",
+        "topic": "kidney",
+        "quotes": [
+          {
+            "text": "Glomerular Filtration Rate (eGFR) <30 mL/min.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 55,
+      "b_index": 44,
+      "rule": {
+        "item": "19",
+        "side": "refuse",
+        "expr": "judge(\"Is there any other abnormal hematology, biochemistry, or viral serology deemed clinically significantly abnormal by an investigator?\")",
+        "label": "Significant blood test abnormality",
+        "topic": "blood",
+        "quotes": [
+          {
+            "text": "Any other abnormal hematology, biochemistry, or viral serology deemed by an investigator to be clinically significantly abnormal.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 56,
+      "b_index": 45,
+      "rule": {
+        "item": "20",
+        "side": "refuse",
+        "expr": "ask(\"Did a chest X-ray at Screening, or in the 12 months prior to Screening, show clinically significant abnormalities not attributable to COPD?\") or ask(\"Did a CT scan available in place of a chest X-ray show clinically significant abnormalities not attributable to COPD?\") or ask(\"Are you in Germany and no CXR or CT scan is available in the 12 months prior to Screening?\")",
+        "label": "Chest scan abnormal or missing",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Chest X-ray (CXR; posterior-anterior) at Screening, or in the 12 months prior to Screening with clinically significant abnormalities not attributable to COPD.",
+            "page": 59
+          },
+          {
+            "text": "If a CXR within the past 12 months is not available but a computerized tomography (CT) scan within the same time period is available, the CT scan may be reviewed in place of a CXR.",
+            "page": 59
+          },
+          {
+            "text": "For subjects in Germany, if a CXR or CT scan is not available in the 12 months prior to Screening, the subject is not eligible for the study.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "b",
+      "a_index": 57,
+      "b_index": 46,
+      "rule": {
+        "item": "21",
+        "side": "refuse",
+        "expr": "ask(\"Did your 12-lead ECG at Screening show a significantly abnormal finding as defined in Section 11.4?\")",
+        "label": "Abnormal ECG",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Electrocardiogram (ECG) finding that is significantly abnormal as defined in Section 11.4 on the 12-lead ECG obtained at Screening.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 59,
+      "b_index": 47,
+      "rule": {
+        "item": "22",
+        "side": "refuse",
+        "expr": "ask(\"Have you participated in a treatment-free follow-up phase of a clinical study within the past 30 days?\")",
+        "label": "Recent clinical study follow-up",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "participation in a study treatment-free follow-up phase of a clinical study within 30 days prior to Screening.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 60,
+      "b_index": 48,
+      "rule": {
+        "item": "23",
+        "side": "refuse",
+        "expr": "ask(\"Have you used an experimental medical device or participated in a follow-up phase of an experimental medical device study within the past 30 days?\")",
+        "label": "Recent experimental medical device",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Use of an experimental medical device or participation in a follow-up phase of an experimental medical device clinical study within 30 days prior to Screening.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 61,
+      "b_index": 49,
+      "rule": {
+        "item": "24",
+        "side": "refuse",
+        "expr": "ask(\"Are you intolerant or allergic to albuterol/salbutamol, [NAME] (RPL554), or any of their excipients or components?\")",
+        "label": "Allergic to study drug or albuterol",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Intolerance or hypersensitivity to albuterol/salbutamol or [NAME] (RPL554) or any of its excipients/components.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 62,
+      "b_index": 50,
+      "rule": {
+        "item": "25",
+        "side": "refuse",
+        "expr": "ask(\"Have you previously received blinded nebulized study medication in an [NAME] (RPL554) study?\")",
+        "label": "Prior blinded study drug use",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Prior receipt of blinded nebulized study medication in an [NAME] (RPL554) study.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 63,
+      "b_index": 51,
+      "rule": {
+        "item": "26",
+        "side": "refuse",
+        "expr": "ask(\"Are you affiliated with or employed by the investigator or study site, or a family member of someone who is?\")",
+        "label": "Affiliated with study site",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "Affiliation with the investigator site, including an Investigator, Sub-Investigator, study coordinator, study nurse, other employee of participating investigator or study site or a family member of the aforementioned.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 64,
+      "b_index": 52,
+      "rule": {
+        "item": "27",
+        "side": "refuse",
+        "expr": "judge(\"In the opinion of the Investigator, is the patient unable to read, understand, or complete questionnaires?\")",
+        "label": "Unable to complete questionnaires",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "Inability to read, understand, and/or complete questionnaires (in the opinion of the Investigator).",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 65,
+      "b_index": 53,
+      "rule": {
+        "item": "28",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a history of non-compliance in previous investigational studies or with prescribed medications?\") and vague(\"Is the non-compliance significant?\")",
+        "label": "History of poor study compliance",
+        "topic": "paperwork",
+        "quotes": [
+          {
+            "text": "A disclosed history or one known to the Investigator of significant non-compliance in previous investigational studies or with prescribed medications.",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "source": "a",
+      "a_index": 66,
+      "b_index": 54,
+      "rule": {
+        "item": "29",
+        "side": "refuse",
+        "expr": "judge(\"Is there any other reason the Investigator considers makes the patient unsuitable to participate?\")",
+        "label": "Unsuitable in doctor's opinion",
+        "topic": "opinion",
+        "quotes": [
+          {
+            "text": "Any other reason that the Investigator considers makes the patient unsuitable to participate.",
+            "page": 59
+          }
+        ]
+      }
+    }
+  ],
+  "disputed": [
+    {
+      "nn": "01",
+      "why": "reading b only: reading a found no such rule",
+      "a_index": null,
+      "b_index": 2,
+      "a": null,
+      "b": {
+        "item": "3",
+        "side": "admit",
+        "expr": "male and promise(\"Use contraception as described in the contraceptive guidance from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.\")",
+        "label": "Male agrees contraception",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Males are eligible to participate if they agree to use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
+            "page": 56
+          }
+        ]
+      }
+    },
+    {
+      "nn": "02",
+      "why": "the verdicts differ for 0.538 of people",
+      "a_index": 4,
+      "b_index": 3,
+      "a": {
+        "item": "3",
+        "side": "admit",
+        "expr": "(male and promise(\"Use contraception as described in Section 11.8 from Screening through at least 30 days after the last dose\")) or (not male and (past_menopause or ask(\"Are you not a woman of childbearing potential for another reason?\") or promise(\"Follow the contraceptive guidance in Section 11.8 from Screening through at least 30 days after the last dose\")))",
+        "label": "Uses birth control if required",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Males are eligible to participate if they agree to use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
+            "page": 56
+          },
+          {
+            "text": "Females are eligible to participate if they are not pregnant, not breastfeeding, and at least one of the following conditions apply:",
+            "page": 56
+          },
+          {
+            "text": "a) Not a woman of childbearing potential (WOCBP) as defined in Section 11.8.",
+            "page": 56
+          },
+          {
+            "text": "b) A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
+            "page": 56
+          }
+        ]
+      },
+      "b": {
+        "item": "3",
+        "side": "admit",
+        "expr": "not male and not pregnant and not breastfeeding and (not ask(\"Are you a woman of childbearing potential?\") or promise(\"Follow the contraceptive guidance from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.\"))",
+        "label": "Female not pregnant or breastfeeding",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Females are eligible to participate if they are not pregnant, not breastfeeding, and at least one of the following conditions apply:",
+            "page": 56
+          },
+          {
+            "text": "Not a woman of childbearing potential (WOCBP) as defined in Section 11.8.",
+            "page": 56
+          },
+          {
+            "text": "A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
+            "page": 56
+          }
+        ]
+      }
+    },
+    {
+      "nn": "03",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 2,
+      "b_index": null,
+      "a": {
+        "item": "3",
+        "side": "refuse",
+        "expr": "pregnant",
+        "label": "Pregnant now",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Females are eligible to participate if they are not pregnant",
+            "page": 56
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "04",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 3,
+      "b_index": null,
+      "a": {
+        "item": "3",
+        "side": "refuse",
+        "expr": "breastfeeding",
+        "label": "Breastfeeding now",
+        "topic": "pregnancy",
+        "quotes": [
+          {
+            "text": "Females are eligible to participate if they are not pregnant, not breastfeeding",
+            "page": 56
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "05",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 8,
+      "b_index": null,
+      "a": {
+        "item": "7a",
+        "side": "admit",
+        "expr": "ask(\"Is your FEV1/FVC ratio below 0.70 both before and after albuterol/salbutamol?\")",
+        "label": "FEV1/FVC ratio below 0.70",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "Pre- and Post-albuterol/salbutamol FEV₁/FVC ratio of <0.70.",
+            "page": 57
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "06",
+      "why": "the verdicts differ for 0.915 of people",
+      "a_index": 14,
+      "b_index": 12,
+      "a": {
+        "item": "1",
+        "side": "refuse",
+        "expr": "copd and ask(\"Have you ever had life-threatening COPD, including ICU admission or needing intubation?\")",
+        "label": "History of life-threatening COPD",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "History of life-threatening COPD including Intensive Care Unit admission and/or requiring intubation.",
+            "page": 57
+          }
+        ]
+      },
+      "b": {
+        "item": "1",
+        "side": "refuse",
+        "expr": "ask(\"Have you had life-threatening COPD including Intensive Care Unit admission or requiring intubation?\")",
+        "label": "Life-threatening COPD",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "History of life-threatening COPD including Intensive Care Unit admission and/or requiring intubation.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "nn": "07",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 16,
+      "b_index": null,
+      "a": {
+        "item": "2",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a positive COVID-19 test showing an active infection at Screening, rather than only antibodies from a previous exposure?\")",
+        "label": "Active COVID-19 infection",
+        "topic": "infection",
+        "quotes": [
+          {
+            "text": "a positive COVID-19 test result indicating an active infection at Screening.",
+            "page": 57
+          },
+          {
+            "text": "Patients with COVID-19 antibodies from a previous exposure with no active infection are not excluded.",
+            "page": 57
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "08",
+      "why": "the verdicts differ for 0.915 of people",
+      "a_index": 17,
+      "b_index": 14,
+      "a": {
+        "item": "3",
+        "side": "refuse",
+        "expr": "copd and ask(\"Have you had a COPD exacerbation requiring oral or injected steroids within the past 3 months?\")",
+        "label": "Recent COPD flare needing steroids",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening.",
+            "page": 57
+          }
+        ]
+      },
+      "b": {
+        "item": "3",
+        "side": "refuse",
+        "expr": "ask(\"Have you had a COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening?\")",
+        "label": "Steroid-treated flare recently",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "COPD exacerbation requiring oral or parenteral steroids within 3 months of Screening.",
+            "page": 57
+          }
+        ]
+      }
+    },
+    {
+      "nn": "09",
+      "why": "the verdicts differ for 0.995 of people",
+      "a_index": 22,
+      "b_index": 19,
+      "a": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "asthma_now",
+        "label": "Currently has asthma",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "a current diagnosis of asthma",
+            "page": 58
+          }
+        ]
+      },
+      "b": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have a current diagnosis of asthma?\")",
+        "label": "Current asthma",
+        "topic": "lungs",
+        "quotes": [
+          {
+            "text": "a current diagnosis of asthma",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "nn": "10",
+      "why": "the verdicts differ for 0.915 of people",
+      "a_index": 24,
+      "b_index": 21,
+      "a": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "cancer_other_than_skin_ever and ask(\"Do you have lung cancer?\")",
+        "label": "Has lung cancer",
+        "topic": "cancer",
+        "quotes": [
+          {
+            "text": "lung cancer",
+            "page": 58
+          }
+        ]
+      },
+      "b": {
+        "item": "8",
+        "side": "refuse",
+        "expr": "ask(\"Do you have lung cancer?\")",
+        "label": "Lung cancer",
+        "topic": "cancer",
+        "quotes": [
+          {
+            "text": "lung cancer",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "nn": "11",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 35,
+      "b_index": null,
+      "a": {
+        "item": "9",
+        "side": "refuse",
+        "expr": "ask(\"Are you not fully recovered from a prior surgery?\")",
+        "label": "Not recovered from surgery",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "lack of full recovery from surgery at Screening",
+            "page": 58
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "12",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 36,
+      "b_index": null,
+      "a": {
+        "item": "9",
+        "side": "refuse",
+        "expr": "ask(\"Do you have surgery planned before the end of the study?\")",
+        "label": "Planned surgery during study",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "planned surgery through the end of the study.",
+            "page": 58
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "13",
+      "why": "the verdicts differ for 0.963 of people",
+      "a_index": 37,
+      "b_index": 32,
+      "a": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "heart_attack_ever and ask(\"Did you have a heart attack within the past 6 months?\")",
+        "label": "Heart attack in past 6 months",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Myocardial infarction or unstable angina within 6 months prior to Screening.",
+            "page": 58
+          }
+        ]
+      },
+      "b": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "ask(\"Did you have myocardial infarction or unstable angina within 6 months prior to Screening?\")",
+        "label": "Recent heart attack or angina",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Myocardial infarction or unstable angina within 6 months prior to Screening.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "nn": "14",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 38,
+      "b_index": null,
+      "a": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "angina and ask(\"Have you had unstable angina within the past 6 months?\")",
+        "label": "Unstable angina in past 6 months",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Myocardial infarction or unstable angina within 6 months prior to Screening.",
+            "page": 58
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "15",
+      "why": "the verdicts differ for 0.973 of people",
+      "a_index": 40,
+      "b_index": 34,
+      "a": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "heart_failure and ask(\"Is your heart failure New York Heart Association Class III or Class IV?\")",
+        "label": "Severe heart failure (Class III/IV)",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure.",
+            "page": 58
+          }
+        ]
+      },
+      "b": {
+        "item": "10",
+        "side": "refuse",
+        "expr": "ask(\"Have you been diagnosed with New York Heart Association Class III or Class IV heart failure?\")",
+        "label": "Severe heart failure",
+        "topic": "heart",
+        "quotes": [
+          {
+            "text": "Diagnosis of New York Heart Association (Dolgin 1994) Class III and Class IV heart failure.",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "nn": "16",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 42,
+      "b_index": null,
+      "a": {
+        "item": "11",
+        "side": "refuse",
+        "expr": "thyroid_problem_now and ask(\"Do you have active hyperthyroidism?\") and judge(\"Does the Investigator believe this is clinically significant?\")",
+        "label": "Significant active overactive thyroid",
+        "topic": "other_illness",
+        "quotes": [
+          {
+            "text": "Chronic uncontrolled disease including, but not limited to, endocrine, active hyperthyroidism",
+            "page": 58
+          },
+          {
+            "text": "that the Investigator believes are clinically significant.",
+            "page": 58
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "17",
+      "why": "the verdicts differ for 0.003 of people",
+      "a_index": 44,
+      "b_index": 37,
+      "a": {
+        "item": "12",
+        "side": "refuse",
+        "expr": "ask(\"Do you have unstable liver disease with ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices, or persistent jaundice?\")",
+        "label": "Unstable liver disease",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "Unstable liver disease defined by the presence of ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices or persistent jaundice",
+            "page": 58
+          }
+        ]
+      },
+      "b": {
+        "item": "12",
+        "side": "refuse",
+        "expr": "ask(\"Do you have ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices, or persistent jaundice?\") or cirrhosis or (ask(\"Do you have known biliary abnormalities?\") and not ask(\"Do you have Gilbert's syndrome or asymptomatic gallstones?\"))",
+        "label": "Unstable liver disease",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "Unstable liver disease defined by the presence of ascites, encephalopathy, coagulopathy, hypoalbuminemia, esophageal or gastric varices or persistent jaundice, cirrhosis, known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones).",
+            "page": 58
+          }
+        ]
+      }
+    },
+    {
+      "nn": "18",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 45,
+      "b_index": null,
+      "a": {
+        "item": "12",
+        "side": "refuse",
+        "expr": "cirrhosis",
+        "label": "Has liver cirrhosis",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "cirrhosis",
+            "page": 58
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "19",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 46,
+      "b_index": null,
+      "a": {
+        "item": "12",
+        "side": "refuse",
+        "expr": "ask(\"Do you have any known biliary abnormalities, other than Gilbert's syndrome or asymptomatic gallstones?\")",
+        "label": "Bile duct abnormalities",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "known biliary abnormalities (except for Gilbert’s syndrome or asymptomatic gallstones).",
+            "page": 58
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "20",
+      "why": "the verdicts differ for 0.019 of people",
+      "a_index": 54,
+      "b_index": 43,
+      "a": {
+        "item": "18",
+        "side": "refuse",
+        "expr": "bilirubin_x_upper_limit > 1.5 and not ask(\"Is the high bilirubin isolated, with fractionated direct bilirubin below 35%?\")",
+        "label": "Bilirubin too high",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "alkaline phosphatase and/or bilirubin > 1.5 x ULN (isolated bilirubin >1.5 x ULN is acceptable if bilirubin is fractionated and direct bilirubin <35%).",
+            "page": 59
+          }
+        ]
+      },
+      "b": {
+        "item": "18",
+        "side": "refuse",
+        "expr": "alt_x_upper_limit >= 2 or alkaline_phosphatase_x_upper_limit > 1.5 or (bilirubin_x_upper_limit > 1.5 and not ask(\"Is the bilirubin isolated and fractionated, with direct bilirubin less than 35%?\"))",
+        "label": "Liver blood tests too high",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "Alanine aminotransferase (ALT) ≥ 2 x upper limit of normal (ULN), alkaline phosphatase and/or bilirubin > 1.5 x ULN (isolated bilirubin >1.5 x ULN is acceptable if bilirubin is fractionated and direct bilirubin <35%).",
+            "page": 59
+          }
+        ]
+      }
+    },
+    {
+      "nn": "21",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 52,
+      "b_index": null,
+      "a": {
+        "item": "18",
+        "side": "refuse",
+        "expr": "alt_x_upper_limit >= 2",
+        "label": "Liver enzyme ALT too high",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "Alanine aminotransferase (ALT) ≥ 2 x upper limit of normal (ULN)",
+            "page": 59
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "22",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 53,
+      "b_index": null,
+      "a": {
+        "item": "18",
+        "side": "refuse",
+        "expr": "alkaline_phosphatase_x_upper_limit > 1.5",
+        "label": "Alkaline phosphatase too high",
+        "topic": "liver",
+        "quotes": [
+          {
+            "text": "alkaline phosphatase and/or bilirubin > 1.5 x ULN",
+            "page": 59
+          }
+        ]
+      },
+      "b": null
+    },
+    {
+      "nn": "23",
+      "why": "reading a only: reading b found no such rule",
+      "a_index": 58,
+      "b_index": null,
+      "a": {
+        "item": "22",
+        "side": "refuse",
+        "expr": "ask(\"Have you used an experimental drug within the past 30 days or 5 half-lives, whichever is longer?\")",
+        "label": "Recent experimental drug use",
+        "topic": "other_drugs",
+        "quotes": [
+          {
+            "text": "Use of an experimental drug within 30 days or 5 half-lives of Screening, whichever is longer",
+            "page": 59
+          }
+        ]
+      },
+      "b": null
+    }
+  ]
+}

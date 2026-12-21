@@ -1,0 +1,16 @@
+{
+  "why": "Reading 1 matches the refusal rule and its six-month window; Reading 2 wrongly omits unstable angina.",
+  "rule": {
+    "item": "10",
+    "side": "refuse",
+    "expr": "ask(\"Did you have myocardial infarction or unstable angina within 6 months prior to Screening?\")",
+    "label": "Recent heart attack or unstable angina",
+    "topic": "heart",
+    "quotes": [
+      {
+        "text": "Myocardial infarction or unstable angina within 6 months prior to Screening.",
+        "page": 58
+      }
+    ]
+  }
+}

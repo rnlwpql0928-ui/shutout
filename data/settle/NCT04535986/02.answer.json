@@ -1,0 +1,28 @@
+{
+  "why": "Reading 1 omits the female pregnancy and breastfeeding conditions, while Reading 2 omits the male eligibility pathway.",
+  "rule": {
+    "item": "3",
+    "side": "admit",
+    "expr": "(male and promise(\"Use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication\")) or (not male and not pregnant and not breastfeeding and (not ask(\"Are you a woman of childbearing potential as defined in Section 11.8?\") or promise(\"Follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication\")))",
+    "label": "Pregnancy and contraception eligibility",
+    "topic": "pregnancy",
+    "quotes": [
+      {
+        "text": "Males are eligible to participate if they agree to use contraception as described in the contraceptive guidance (Section 11.8) from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
+        "page": 56
+      },
+      {
+        "text": "Females are eligible to participate if they are not pregnant, not breastfeeding, and at least one of the following conditions apply:",
+        "page": 56
+      },
+      {
+        "text": "a) Not a woman of childbearing potential (WOCBP) as defined in Section 11.8.",
+        "page": 56
+      },
+      {
+        "text": "b) A WOCBP who agrees to follow the contraceptive guidance in Section 11.8 from Screening and throughout the study and for at least 30 days after the last dose of blinded study medication.",
+        "page": 56
+      }
+    ]
+  }
+}

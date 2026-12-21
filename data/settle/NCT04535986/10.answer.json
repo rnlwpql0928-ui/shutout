@@ -1,0 +1,1 @@
+{"why":"Lung cancer alone triggers refusal; requiring a separate cancer-history fact could wrongly admit someone who answers yes to having lung cancer.","rule":{"item":"8","side":"refuse","expr":"ask(\"Do you have lung cancer?\")","label":"Lung cancer","topic":"cancer","quotes":[{"text":"lung cancer","page":58}]}}
