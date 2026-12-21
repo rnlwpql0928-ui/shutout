@@ -50,6 +50,17 @@ pub struct Band {
     pub counts: Everywhere,
 }
 
+/// The floors for one drug use over any one of its read trials: the share of
+/// the label group with at least one `who` door shut in some read trial, and
+/// with any door shut in some read trial.
+#[derive(Debug, PartialEq, Serialize)]
+pub struct Anywhere {
+    #[serde(flatten)]
+    pub group: Group,
+    pub shut_who: Option<f64>,
+    pub shut_any: Option<f64>,
+}
+
 #[derive(Default)]
 struct Tally {
     weight: f64,
@@ -99,11 +110,18 @@ impl EverywhereTally {
         }
     }
 
-    fn finish(&self, bands: Vec<Band>) -> Everywhere {
+    fn finish(&self, counted: bool, bands: Vec<Band>) -> Everywhere {
+        let share = |weight| {
+            if counted {
+                self.total.share(weight)
+            } else {
+                None
+            }
+        };
         Everywhere {
             group: self.total.group(),
-            shut_everywhere_who: self.total.share(self.who),
-            shut_everywhere_any: self.total.share(self.any),
+            shut_everywhere_who: share(self.who),
+            shut_everywhere_any: share(self.any),
             bands,
         }
     }
@@ -163,6 +181,76 @@ impl Engine {
     pub fn group(&self, use_id: &str) -> Result<Group, String> {
         let group = self.drug_use(use_id)?;
         Ok(self.total(group).group())
+    }
+
+    /// The whole survey: how many people, and how many weighted people.
+    pub fn everyone(&self) -> Group {
+        Group {
+            n: self.people.len(),
+            people: self.people.weight.iter().sum(),
+        }
+    }
+
+    /// The floors over any one of the use's read trials. Unread trials have no
+    /// doors, so they take no part.
+    pub fn anywhere(&self, use_id: &str) -> Result<Anywhere, String> {
+        let group = self.drug_use(use_id)?;
+        let trials = group
+            .trials
+            .iter()
+            .map(|(nct, kinds)| self.trial(nct).map(|rules| (rules, kinds)))
+            .collect::<Result<Vec<_>, _>>()?;
+        let mut total = Tally::default();
+        let mut who = 0.;
+        let mut any = 0.;
+        for &row in &group.members {
+            let weight = self.people.weight[row];
+            total.add(weight);
+            let mut shut_who = false;
+            let mut shut_any = false;
+            for (rules, kinds) in &trials {
+                for (rule, kind) in rules.iter().zip(*kinds) {
+                    if rule.verdicts[row] == Verdict::Shut {
+                        shut_any = true;
+                        shut_who |= *kind == Kind::Who;
+                    }
+                }
+            }
+            if shut_who {
+                who += weight;
+            }
+            if shut_any {
+                any += weight;
+            }
+        }
+        let counted = !trials.is_empty();
+        Ok(Anywhere {
+            group: total.group(),
+            shut_who: if counted { total.share(who) } else { None },
+            shut_any: if counted { total.share(any) } else { None },
+        })
+    }
+
+    /// The ids of the use's listed trials that were read, in listed order.
+    pub fn read_trials(&self, use_id: &str) -> Result<Vec<String>, String> {
+        let group = self.drug_use(use_id)?;
+        Ok(group
+            .listed
+            .iter()
+            .filter(|nct| group.trials.contains_key(*nct))
+            .cloned()
+            .collect())
+    }
+
+    /// The ids of the use's listed trials that were not read, in listed order.
+    pub fn unread_trials(&self, use_id: &str) -> Result<Vec<String>, String> {
+        let group = self.drug_use(use_id)?;
+        Ok(group
+            .listed
+            .iter()
+            .filter(|nct| group.unread.contains(*nct))
+            .cloned()
+            .collect())
     }
 
     pub fn crowd(&self, use_id: &str, nct: &str) -> Result<Counts, String> {
@@ -234,6 +322,9 @@ impl Engine {
             .iter()
             .map(|(nct, kinds)| self.trial(nct).map(|rules| (rules, kinds)))
             .collect::<Result<Vec<_>, _>>()?;
+        // Shares over the trials that were read. A use with no read trial has
+        // no shares at all.
+        let counted = !trials.is_empty();
         let mut total = EverywhereTally::default();
         let mut by_band: [EverywhereTally; 4] = Default::default();
         for &row in &group.members {
@@ -270,11 +361,11 @@ impl Engine {
                 .zip(&by_band)
                 .map(|(name, band)| Band {
                     band: name,
-                    counts: band.finish(Vec::new()),
+                    counts: band.finish(counted, Vec::new()),
                 })
                 .collect()
         });
-        Ok(total.finish(bands))
+        Ok(total.finish(counted, bands))
     }
 
     fn total(&self, group: &DrugUse) -> Tally {

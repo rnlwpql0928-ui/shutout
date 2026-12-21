@@ -106,6 +106,10 @@ struct UseInput {
 #[derive(Deserialize)]
 struct TrialInput {
     rules: Vec<RuleInput>,
+    /// `"unread"` marks a listed trial whose protocol text could not be read.
+    /// Such a trial has no doors, so it takes no part in `everywhere`.
+    #[serde(default)]
+    status: Option<String>,
 }
 
 #[derive(Deserialize)]
@@ -292,7 +296,13 @@ impl Rule {
 
 pub(crate) struct DrugUse {
     pub(crate) members: Vec<usize>,
+    /// The listed trials that have settled rules, with their door kinds.
     pub(crate) trials: BTreeMap<String, Vec<Kind>>,
+    /// The listed trials with no rules: no doors, no counts. They are left out
+    /// of `everywhere`.
+    pub(crate) unread: BTreeSet<String>,
+    /// Every listed trial id, in the order the drug use gives them.
+    pub(crate) listed: Vec<String>,
 }
 
 pub struct Engine {
@@ -349,7 +359,14 @@ impl Engine {
         }
         let people = People::parse(people_json, &facts)?;
         let mut trials = BTreeMap::new();
+        let mut unread_trials = BTreeSet::new();
         for (nct, trial) in input.trials {
+            // A trial that was not read has no doors at all: it is not a trial
+            // of the engine, and asking for it is an error, like an unknown one.
+            if trial.status.as_deref() == Some("unread") || trial.rules.is_empty() {
+                unread_trials.insert(nct);
+                continue;
+            }
             let mut ids = BTreeSet::new();
             let mut rules = Vec::new();
             for input in trial.rules {
@@ -382,7 +399,14 @@ impl Engine {
                 return Err(format!("{}: unknown target fact '{target}'", input.id));
             }
             let mut kinds = BTreeMap::new();
+            let mut unread = BTreeSet::new();
+            let mut listed = Vec::new();
             for nct in input.trials {
+                listed.push(nct.clone());
+                if unread_trials.contains(&nct) {
+                    unread.insert(nct.clone());
+                    continue;
+                }
                 let rules = trials
                     .get(&nct)
                     .ok_or_else(|| format!("{}: missing trial '{nct}'", input.id))?;
@@ -400,6 +424,8 @@ impl Engine {
                     DrugUse {
                         members,
                         trials: kinds,
+                        unread,
+                        listed,
                     },
                 )
                 .is_some()
@@ -468,8 +494,11 @@ impl Engine {
     }
 
     pub fn kinds(&self, use_id: &str, nct: &str) -> Result<&[Kind], String> {
-        self.drug_use(use_id)?
-            .trials
+        let use_ = self.drug_use(use_id)?;
+        if use_.unread.contains(nct) {
+            return Err(format!("trial '{nct}' was not read: it has no doors"));
+        }
+        use_.trials
             .get(nct)
             .map(Vec::as_slice)
             .ok_or_else(|| format!("trial '{nct}' is not listed for use '{use_id}'"))

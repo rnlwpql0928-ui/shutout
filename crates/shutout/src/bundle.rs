@@ -4,20 +4,24 @@ use std::{
     path::Path,
 };
 
-use anyhow::{bail, ensure, Context, Result};
+use anyhow::{bail, Context, Result};
 use serde::Deserialize;
 use serde_json::{json, Value};
-use shutout_engine::{Engine, Kind};
+use shutout_engine::{Engine, Expression, Fact, Kind};
 
-use crate::{read_json, write_json};
+use crate::{facts_from, read_json, write_json};
+
+/// The reason a listed trial carries when its protocol text could not be read
+/// and `data/trials.json` says nothing more.
+const UNREAD: &str = "no readable protocol text";
 
 #[derive(Deserialize)]
 struct Drugs {
     uses: Vec<Value>,
 }
 
-fn rows(value: &Value) -> Result<(&str, Vec<&str>)> {
-    let id = value["id"].as_str().context("missing use id")?;
+fn rows(value: &Value) -> Result<(String, Vec<String>)> {
+    let id = value["id"].as_str().context("missing use id")?.to_owned();
     let trials = value["trials"]
         .as_array()
         .with_context(|| format!("{id}: missing trials"))?
@@ -25,48 +29,242 @@ fn rows(value: &Value) -> Result<(&str, Vec<&str>)> {
         .map(|trial| {
             trial
                 .as_str()
+                .map(str::to_owned)
                 .with_context(|| format!("{id}: expected trial ID"))
         })
         .collect::<Result<_>>()?;
     Ok((id, trials))
 }
 
+fn valid_nct(nct: &str) -> bool {
+    nct.len() == 11 && nct.starts_with("NCT") && nct.as_bytes()[3..].iter().all(u8::is_ascii_digit)
+}
+
+/// What `data/trials.json` says about the trial's own words: the note, if any.
+fn note_of(metadata: Option<&Value>) -> Option<String> {
+    metadata
+        .and_then(|trial| trial.get("note"))
+        .and_then(Value::as_str)
+        .filter(|note| !note.is_empty())
+        .map(str::to_owned)
+}
+
+/// One listed trial with settled rules. A trial whose rules cannot be read is
+/// not an error: `Err` carries the reason the trial goes into the bundle as
+/// `unread`, so one bad trial never stops the whole bundle.
+fn read_trial(
+    rules_dir: &Path,
+    nct: &str,
+    metadata: Option<&Value>,
+    facts: &[Fact],
+) -> std::result::Result<Value, String> {
+    if !valid_nct(nct) {
+        return Err("not a valid trial ID".into());
+    }
+    let path = rules_dir.join(format!("{nct}.json"));
+    match path.try_exists() {
+        Ok(true) => {}
+        Ok(false) => {
+            // No rules file at all: the protocol text could not be read. A
+            // note in `data/trials.json` says it better, when there is one.
+            return Err(note_of(metadata).unwrap_or_else(|| UNREAD.into()));
+        }
+        Err(e) => return Err(format!("settled rules file cannot be checked: {e}")),
+    }
+    let input: Value = read_json::<Value>(&path)
+        .map_err(|e| format!("settled rules file could not be read: {e:#}"))?;
+    let mut record = metadata
+        .and_then(Value::as_object)
+        .cloned()
+        .unwrap_or_default();
+    match input {
+        Value::Array(rules) => {
+            record.insert("rules".into(), Value::Array(rules));
+        }
+        Value::Object(fields) => record.extend(fields),
+        _ => return Err("settled rules file holds no rule list".into()),
+    }
+    for field in ["name", "title", "source_url"] {
+        if !record
+            .get(field)
+            .and_then(Value::as_str)
+            .is_some_and(|text| !text.is_empty())
+        {
+            return Err(format!("no {field} for this trial"));
+        }
+    }
+    if record
+        .get("people_in_trial")
+        .and_then(Value::as_u64)
+        .is_none()
+    {
+        return Err("no people_in_trial for this trial".into());
+    }
+    let rules = record
+        .get("rules")
+        .and_then(Value::as_array)
+        .ok_or("settled rules file holds no rule list")?;
+    if rules.is_empty() {
+        return Err("settled rules file has no rules".into());
+    }
+    let mut ids = BTreeSet::new();
+    for rule in rules {
+        let id = rule["id"].as_str().ok_or("a rule has no id")?;
+        if !ids.insert(id) {
+            return Err(format!("duplicate rule '{id}'"));
+        }
+        if rule["side"].as_str().is_none() || rule["settled_by"].as_str().is_none() {
+            return Err(format!("{id}: no side or settled_by"));
+        }
+        let expr = rule["expr"]
+            .as_str()
+            .ok_or_else(|| format!("{id}: no expression"))?;
+        Expression::parse(expr, facts).map_err(|e| format!("{id}: {e}"))?;
+    }
+    record
+        .entry("source")
+        .or_insert_with(|| Value::String("protocol".into()));
+    record
+        .entry("readers")
+        .or_insert_with(|| Value::Array(Vec::new()));
+    record.insert("status".into(), Value::String("read".into()));
+    Ok(Value::Object(record))
+}
+
+/// The bundle record of a listed trial with no doors: no rules, no counts.
+fn unread_record(nct: &str, metadata: Option<&Value>, reason: &str) -> Value {
+    let mut record = metadata
+        .and_then(Value::as_object)
+        .cloned()
+        .unwrap_or_default();
+    record.insert("rules".into(), Value::Array(Vec::new()));
+    record.insert("status".into(), Value::String("unread".into()));
+    record.insert("reason".into(), Value::String(reason.into()));
+    record
+        .entry("name")
+        .or_insert_with(|| Value::String(nct.to_owned()));
+    record
+        .entry("source")
+        .or_insert_with(|| Value::String("protocol".into()));
+    record
+        .entry("readers")
+        .or_insert_with(|| Value::Array(Vec::new()));
+    Value::Object(record)
+}
+
+/// The trial's name for the table: `data/trials.json` gives it, else the NCT.
+fn name_of(record: &Value, nct: &str) -> String {
+    record
+        .get("name")
+        .and_then(Value::as_str)
+        .filter(|name| !name.is_empty())
+        .unwrap_or(nct)
+        .to_owned()
+}
+
+/// The rules forced to fog: `settled_by: "open"`.
+fn fog_doors(record: &Value) -> usize {
+    record["rules"].as_array().map_or(0, |rules| {
+        rules
+            .iter()
+            .filter(|rule| rule["settled_by"] == "open")
+            .count()
+    })
+}
+
+/// One line of the table: a drug use.
+struct UseRow {
+    id: String,
+    /// Unweighted people in the label group.
+    people: usize,
+    /// The same people, weighted.
+    weight: f64,
+    /// Every survey person, weighted.
+    survey: f64,
+    read: usize,
+    listed: usize,
+    shut_who: Option<f64>,
+    shut_any: Option<f64>,
+    everywhere_who: Option<f64>,
+    trials: Vec<TrialRow>,
+}
+
+/// One line of the table: a listed trial under its drug use.
+enum TrialRow {
+    Read {
+        name: String,
+        nct: String,
+        who: usize,
+        stage: usize,
+        fog: usize,
+        shut_who: Option<f64>,
+        shut_any: Option<f64>,
+    },
+    Unread {
+        name: String,
+        nct: String,
+        reason: String,
+    },
+}
+
+fn pct(share: Option<f64>) -> String {
+    share.map_or_else(|| "n/a".to_owned(), |share| format!("{:.1}%", share * 100.))
+}
+
+/// A weighted count of people, in whole people, with thousands commas.
+fn people(weight: f64) -> String {
+    let digits = format!("{:.0}", weight.max(0.));
+    let mut out = String::new();
+    for (index, digit) in digits.chars().enumerate() {
+        if index > 0 && (digits.len() - index) % 3 == 0 {
+            out.push(',');
+        }
+        out.push(digit);
+    }
+    out
+}
+
+/// `shutout bundle`: write `web/public/bundle.json` and print the table.
 pub fn run() -> Result<()> {
-    let Drugs { mut uses } = read_json(Path::new("data/drugs.json"))?;
-    let facts: Value = read_json(Path::new("data/facts.json"))?;
-    let metadata_path = Path::new("data/trials.json");
+    let table = bundle_at(Path::new("."))?;
+    print!("{table}");
+    Ok(())
+}
+
+/// Build the bundle under `root` and give back the table of its numbers.
+pub fn bundle_at(root: &Path) -> Result<String> {
+    let Drugs { mut uses } = read_json::<Drugs>(&root.join("data/drugs.json"))?;
+    let facts: Value = read_json::<Value>(&root.join("data/facts.json"))?;
+    let fact_list = facts_from(&root.join("data/facts.json"))?;
+    let metadata_path = root.join("data/trials.json");
     let metadata: BTreeMap<String, Value> = if metadata_path.try_exists()? {
-        read_json(metadata_path)?
+        read_json::<BTreeMap<String, Value>>(&metadata_path)?
     } else {
         BTreeMap::new()
     };
+    let rules_dir = root.join("data/rules");
     let mut trials = BTreeMap::<String, Value>::new();
+    let mut readable = BTreeSet::<String>::new();
     for definition in &uses {
-        for nct in rows(definition)?.1 {
-            if trials.contains_key(nct) {
+        let (id, ncts) = rows(definition)?;
+        let mut listed = BTreeSet::new();
+        for nct in ncts {
+            ensure_once(&mut listed, &id, &nct)?;
+            if trials.contains_key(&nct) {
                 continue;
             }
-            ensure!(
-                nct.len() == 11
-                    && nct.starts_with("NCT")
-                    && nct.as_bytes()[3..].iter().all(u8::is_ascii_digit),
-                "invalid trial ID '{nct}'"
-            );
-            let path = Path::new("data/rules").join(format!("{nct}.json"));
-            let rules: Value = read_json(&path)
-                .with_context(|| format!("{nct}: cannot load settled rules file"))?;
-            let trial = trial_record(nct, metadata.get(nct), rules)?;
-            ensure!(
-                trial["rules"]
-                    .as_array()
-                    .is_some_and(|rules| !rules.is_empty()),
-                "{nct}: rules file has no rules"
-            );
-            trials.insert(nct.into(), trial);
+            let record = match read_trial(&rules_dir, &nct, metadata.get(&nct), &fact_list) {
+                Ok(record) => {
+                    readable.insert(nct.clone());
+                    record
+                }
+                Err(reason) => unread_record(&nct, metadata.get(&nct), &reason),
+            };
+            trials.insert(nct, record);
         }
     }
-    let people_path = Path::new("data/people.json");
-    let people = fs::read_to_string(people_path)
+    let people_path = root.join("data/people.json");
+    let people = fs::read_to_string(&people_path)
         .with_context(|| format!("reading {}", people_path.display()))?;
     let made =
         time::OffsetDateTime::now_utc().format(&time::format_description::well_known::Rfc3339)?;
@@ -74,26 +272,69 @@ pub fn run() -> Result<()> {
         json!({ "made": made, "facts": facts["facts"], "uses": uses, "trials": trials });
     let engine =
         Engine::new(&serde_json::to_string(&bundle)?, &people).map_err(anyhow::Error::msg)?;
+    let survey = engine.everyone().people;
     let mut classified = BTreeMap::<String, Vec<Kind>>::new();
+    let mut table_rows = Vec::new();
     for definition in &mut uses {
         let (id, ncts) = rows(definition)?;
         let mut counts = BTreeMap::new();
         let mut listed = BTreeSet::new();
-        for nct in ncts {
-            ensure!(listed.insert(nct), "{id}: duplicate trial '{nct}'");
-            let kinds = engine.kinds(id, nct).map_err(anyhow::Error::msg)?;
+        let mut read = 0usize;
+        let mut trial_rows = Vec::new();
+        for nct in &ncts {
+            ensure_once(&mut listed, &id, nct)?;
+            let record = trials.get(nct).context("trial disappeared from bundle")?;
+            let name = name_of(record, nct);
+            if !readable.contains(nct) {
+                let reason = record["reason"].as_str().unwrap_or(UNREAD).to_owned();
+                trial_rows.push(TrialRow::Unread {
+                    name,
+                    nct: nct.clone(),
+                    reason,
+                });
+                continue;
+            }
+            read += 1;
+            let kinds = engine.kinds(&id, nct).map_err(anyhow::Error::msg)?;
             if let Some(previous) = classified.get(nct) {
                 if previous != kinds {
                     bail!("{nct}: uses disagree on rule kinds and the bundle has one shared rule list");
                 }
             } else {
-                classified.insert(nct.into(), kinds.to_vec());
+                classified.insert(nct.clone(), kinds.to_vec());
             }
-            counts.insert(nct, engine.crowd(id, nct).map_err(anyhow::Error::msg)?);
+            let crowd = engine.crowd(&id, nct).map_err(anyhow::Error::msg)?;
+            trial_rows.push(TrialRow::Read {
+                name,
+                nct: nct.clone(),
+                who: kinds.iter().filter(|kind| **kind == Kind::Who).count(),
+                stage: kinds.iter().filter(|kind| **kind == Kind::Stage).count(),
+                fog: fog_doors(record),
+                shut_who: crowd.shut_who,
+                shut_any: crowd.shut_any,
+            });
+            counts.insert(nct.clone(), crowd);
         }
-        let everywhere = engine.everywhere(id, None).map_err(anyhow::Error::msg)?;
-        let counts = json!({ "trials": counts, "everywhere": everywhere });
-        definition["counts"] = counts;
+        let everywhere = engine.everywhere(&id, None).map_err(anyhow::Error::msg)?;
+        let anywhere = engine.anywhere(&id).map_err(anyhow::Error::msg)?;
+        table_rows.push(UseRow {
+            id: id.clone(),
+            people: anywhere.group.n,
+            weight: anywhere.group.people,
+            survey,
+            read,
+            listed: ncts.len(),
+            shut_who: anywhere.shut_who,
+            shut_any: anywhere.shut_any,
+            everywhere_who: everywhere.shut_everywhere_who,
+            trials: trial_rows,
+        });
+        definition["counts"] = json!({
+            "trials_listed": ncts.len(),
+            "trials_read": read,
+            "trials": counts,
+            "everywhere": everywhere,
+        });
     }
     for (nct, kinds) in classified {
         let rules = trials
@@ -107,45 +348,478 @@ pub fn run() -> Result<()> {
     }
     bundle["uses"] = serde_json::to_value(uses)?;
     bundle["trials"] = serde_json::to_value(trials)?;
-    fs::create_dir_all("web/public")?;
-    fs::copy(people_path, "web/public/people.json")
+    fs::create_dir_all(root.join("web/public"))?;
+    fs::copy(&people_path, root.join("web/public/people.json"))
         .context("copying survey columns into web/public")?;
-    write_json(Path::new("web/public/bundle.json"), &bundle)
+    write_json(&root.join("web/public/bundle.json"), &bundle)?;
+    Ok(table(&table_rows))
 }
 
-fn trial_record(nct: &str, metadata: Option<&Value>, input: Value) -> Result<Value> {
-    let mut record = metadata
-        .and_then(Value::as_object)
-        .cloned()
-        .unwrap_or_default();
-    match input {
-        Value::Array(rules) => {
-            record.insert("rules".into(), Value::Array(rules));
-        }
-        Value::Object(fields) => record.extend(fields),
-        _ => bail!("{nct}: expected a rule list or trial object"),
+/// A trial listed twice by one drug use is a broken `data/drugs.json`.
+fn ensure_once(listed: &mut BTreeSet<String>, id: &str, nct: &str) -> Result<()> {
+    if !listed.insert(nct.to_owned()) {
+        bail!("{id}: duplicate trial '{nct}'");
     }
-    for field in ["name", "title", "source_url"] {
-        ensure!(
-            record
-                .get(field)
-                .and_then(Value::as_str)
-                .is_some_and(|s| !s.is_empty()),
-            "{nct}: missing {field}"
+    Ok(())
+}
+
+/// The table of the numbers, plain text: one line per drug use, then one line
+/// per listed trial under it. Shares are percentages with one decimal.
+fn table(rows: &[UseRow]) -> String {
+    const HEAD: [&str; 8] = [
+        "use",
+        "people",
+        "weighted people",
+        "of survey",
+        "read/listed",
+        "shut_who",
+        "shut_any",
+        "shut_everywhere_who",
+    ];
+    let cells = rows
+        .iter()
+        .map(|row| {
+            [
+                row.id.clone(),
+                row.people.to_string(),
+                people(row.weight),
+                // No share from fewer than 30 unweighted people, this one too.
+                pct((row.people >= 30 && row.survey > 0.).then(|| row.weight / row.survey)),
+                format!("{}/{}", row.read, row.listed),
+                pct(row.shut_who),
+                pct(row.shut_any),
+                pct(row.everywhere_who),
+            ]
+        })
+        .collect::<Vec<_>>();
+    let widths = (0..HEAD.len())
+        .map(|column| {
+            cells
+                .iter()
+                .map(|cell| cell[column].chars().count())
+                .chain([HEAD[column].chars().count()])
+                .max()
+                .unwrap_or(0)
+        })
+        .collect::<Vec<_>>();
+    let print = |out: &mut String, values: &[String]| {
+        let line = values
+            .iter()
+            .enumerate()
+            .map(|(column, value)| format!("{value:<width$}", width = widths[column]))
+            .collect::<Vec<_>>()
+            .join("  ");
+        out.push_str(line.trim_end());
+        out.push('\n');
+    };
+    let mut out = String::new();
+    print(&mut out, &HEAD.map(str::to_owned));
+    for (row, cell) in rows.iter().zip(&cells) {
+        print(&mut out, cell);
+        for trial in &row.trials {
+            match trial {
+                TrialRow::Read {
+                    name,
+                    nct,
+                    who,
+                    stage,
+                    fog,
+                    shut_who,
+                    shut_any,
+                } => out.push_str(&format!(
+                    "  {name}  {nct}  doors {who} who / {stage} stage / {fog} fog  shut_who {}  shut_any {}\n",
+                    pct(*shut_who),
+                    pct(*shut_any),
+                )),
+                TrialRow::Unread { name, nct, reason } => {
+                    out.push_str(&format!("  {name}  {nct}  unread: {reason}\n"))
+                }
+            }
+        }
+    }
+    out.push_str(
+        "\npeople: unweighted people in the label group. of survey: the label group's weighted share of the whole survey.\n",
+    );
+    out.push_str(
+        "shut_who, shut_any: at least one read trial of the drug use has such a door shut for the person.\n",
+    );
+    out.push_str(
+        "shut_everywhere_who: every read trial of the drug use has a who door shut for the person. Unread trials have no doors and no counts.\n",
+    );
+    out.push_str(
+        "fog: doors with settled_by open, forced to fog and never shut. n/a: no share from fewer than 30 unweighted people.\n",
+    );
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use std::path::{Path, PathBuf};
+
+    use serde_json::{json, Value};
+
+    use super::{bundle_at, pct, people};
+
+    /// A small workspace: 40 survey people, one drug use, whatever trials the
+    /// test names. There is no protocol text and no reading: the rules files
+    /// are written by hand, or left out to make a trial unread.
+    struct Fixture {
+        root: PathBuf,
+    }
+
+    impl Drop for Fixture {
+        fn drop(&mut self) {
+            let _ = std::fs::remove_dir_all(&self.root);
+        }
+    }
+
+    fn write(root: &Path, path: &str, value: &Value) {
+        let full = root.join(path);
+        std::fs::create_dir_all(full.parent().expect("parent")).expect("dir");
+        std::fs::write(
+            full,
+            format!("{}\n", serde_json::to_string_pretty(value).unwrap()),
+        )
+        .expect("write");
+    }
+
+    const NCT_READ: &str = "NCT00000001";
+    const NCT_UNREAD: &str = "NCT00000002";
+
+    /// Every survey person is 30 to 69, so `age < 40` shuts exactly 10 of 40.
+    fn fixture(name: &str, uses: Value, trials: &[(&str, Option<Value>)]) -> Fixture {
+        let root = std::env::temp_dir().join(format!("shutout-bundle-{name}"));
+        let _ = std::fs::remove_dir_all(&root);
+        write(
+            &root,
+            "data/facts.json",
+            &json!({"facts": [
+                {"name": "age", "type": "number", "role": "body"},
+                {"name": "bmi", "type": "number", "role": "body"},
+            ]}),
+        );
+        let n = 40;
+        let ages: Vec<u64> = (0..n).map(|i| 30 + i).collect();
+        std::fs::create_dir_all(root.join("data")).expect("dir");
+        std::fs::write(
+            root.join("data/people.json"),
+            json!({
+                "n": n,
+                "weight": vec![1; n as usize],
+                "facts": {"age": ages, "bmi": vec![32; n as usize]},
+            })
+            .to_string(),
+        )
+        .expect("people");
+        write(&root, "data/drugs.json", &json!({"uses": uses}));
+        let mut metadata = serde_json::Map::new();
+        for (index, (nct, rules)) in trials.iter().enumerate() {
+            metadata.insert(
+                (*nct).into(),
+                json!({
+                    "name": format!("TEST-{}", index + 1),
+                    "title": format!("A trial called {nct}"),
+                    "people_in_trial": 100 + index,
+                    "pages": if rules.is_some() { json!([1, 2]) } else { Value::Null },
+                    "source_url": format!("https://example.test/{nct}.pdf"),
+                }),
+            );
+            if let Some(rules) = rules {
+                write(&root, &format!("data/rules/{nct}.json"), rules);
+            }
+        }
+        write(&root, "data/trials.json", &Value::Object(metadata));
+        Fixture { root }
+    }
+
+    /// One door that shuts the ten people under 40.
+    fn shut_ten() -> Value {
+        json!([{"id": "NCT00000001-01", "side": "refuse", "expr": "age < 40",
+                "label": "Too young", "topic": "age", "quotes": [],
+                "settled_by": "both"}])
+    }
+
+    fn use_of(id: &str, trials: &[&str]) -> Value {
+        json!([{"id": id, "for_expr": "true", "target_facts": [], "trials": trials,
+                "for_quotes": []}])
+    }
+
+    fn bundle(root: &Path) -> Value {
+        let text = std::fs::read_to_string(root.join("web/public/bundle.json")).expect("bundle");
+        serde_json::from_str(&text).expect("bundle json")
+    }
+
+    #[test]
+    fn a_use_with_one_read_and_one_unread_trial_keeps_both_and_counts_the_read_one() {
+        let fixture = fixture(
+            "one-and-one",
+            use_of("test-use", &[NCT_READ, NCT_UNREAD]),
+            &[(NCT_READ, Some(shut_ten())), (NCT_UNREAD, None)],
+        );
+        let table = bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        let counts = &bundle["uses"][0]["counts"];
+        assert_eq!(counts["trials_listed"], 2);
+        assert_eq!(counts["trials_read"], 1);
+        // The unread trial is in the bundle with a reason, and has no doors and
+        // no counts of its own.
+        let unread = &bundle["trials"][NCT_UNREAD];
+        assert_eq!(unread["status"], "unread");
+        assert_eq!(unread["reason"], "no readable protocol text");
+        assert_eq!(unread["rules"].as_array().unwrap().len(), 0);
+        assert!(counts["trials"].get(NCT_UNREAD).is_none());
+        let read = &bundle["trials"][NCT_READ];
+        assert_eq!(read["status"], "read");
+        assert_eq!(read["rules"][0]["kind"], "who");
+        // Shares are over the read trial only, out of the whole label group.
+        let everywhere = &counts["everywhere"];
+        assert_eq!(everywhere["n"], 40);
+        assert_eq!(everywhere["shut_everywhere_who"], 0.25);
+        assert_eq!(everywhere["shut_everywhere_any"], 0.25);
+        let crowd = &counts["trials"][NCT_READ];
+        assert_eq!(crowd["n"], 40);
+        assert_eq!(crowd["shut_who"], 0.25);
+        assert_eq!(crowd["doors"][0]["n_shut"], 10);
+        // The table speaks for both trials: one with its doors, one as unread.
+        assert!(table.contains("test-use"));
+        assert!(table.contains(&format!(
+            "TEST-1  {NCT_READ}  doors 1 who / 0 stage / 0 fog"
+        )));
+        assert!(table.contains(&format!(
+            "TEST-2  {NCT_UNREAD}  unread: no readable protocol text"
+        )));
+        assert!(table.contains("1/2"));
+        assert!(table.contains("25.0%"));
+    }
+
+    #[test]
+    fn a_use_with_only_unread_trials_has_no_shares_but_its_people() {
+        let fixture = fixture(
+            "only-unread",
+            use_of("test-use", &[NCT_UNREAD]),
+            &[(NCT_UNREAD, None)],
+        );
+        let table = bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        let counts = &bundle["uses"][0]["counts"];
+        assert_eq!(counts["trials_listed"], 1);
+        assert_eq!(counts["trials_read"], 0);
+        let everywhere = &counts["everywhere"];
+        assert_eq!(everywhere["n"], 40);
+        assert_eq!(everywhere["people"], 40.);
+        assert!(everywhere["shut_everywhere_who"].is_null());
+        assert!(everywhere["shut_everywhere_any"].is_null());
+        assert_eq!(counts["trials"].as_object().unwrap().len(), 0);
+        // The table line has n/a for all three shares, and 0/1 for the trials.
+        let line = table
+            .lines()
+            .find(|line| line.starts_with("test-use"))
+            .expect("use line");
+        let cells = line.split_whitespace().collect::<Vec<_>>();
+        assert_eq!(cells.len(), 8, "{line}");
+        assert_eq!(cells[0], "test-use", "{line}");
+        assert_eq!(cells[4], "0/1", "{line}");
+        assert_eq!(&cells[5..], ["n/a", "n/a", "n/a"], "{line}");
+        assert!(table.contains(&format!(
+            "TEST-1  {NCT_UNREAD}  unread: no readable protocol text"
+        )));
+    }
+
+    #[test]
+    fn a_note_in_trials_json_is_the_reason_instead() {
+        let fixture = fixture(
+            "note",
+            use_of("test-use", &[NCT_UNREAD]),
+            &[(NCT_UNREAD, None)],
+        );
+        let path = fixture.root.join("data/trials.json");
+        let text = std::fs::read_to_string(&path).expect("trials");
+        let mut metadata: Value = serde_json::from_str(&text).expect("trials json");
+        metadata[NCT_UNREAD]["note"] = json!("the protocol PDF is scanned images only");
+        std::fs::write(&path, metadata.to_string()).expect("write");
+        let table = bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        assert_eq!(
+            bundle["trials"][NCT_UNREAD]["reason"],
+            "the protocol PDF is scanned images only"
+        );
+        // The note is kept in the bundle record too.
+        assert_eq!(
+            bundle["trials"][NCT_UNREAD]["note"],
+            "the protocol PDF is scanned images only"
+        );
+        assert!(table.contains("unread: the protocol PDF is scanned images only"));
+    }
+
+    #[test]
+    fn one_bad_trial_file_does_not_stop_the_bundle() {
+        // The first trial's rules file holds nonsense; the second is fine. The
+        // bad one is reported in the table and the bundle is still written.
+        let good = json!([{"id": "NCT00000002-01", "side": "refuse", "expr": "age < 40",
+                           "label": "Too young", "topic": "age", "quotes": [],
+                           "settled_by": "both"}]);
+        let fixture = fixture(
+            "bad-file",
+            use_of("test-use", &[NCT_READ, NCT_UNREAD]),
+            &[(NCT_READ, Some(shut_ten())), (NCT_UNREAD, Some(good))],
+        );
+        std::fs::write(
+            fixture.root.join(format!("data/rules/{NCT_READ}.json")),
+            "{ not json",
+        )
+        .expect("write");
+        let table = bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        assert_eq!(bundle["trials"][NCT_READ]["status"], "unread");
+        assert!(bundle["trials"][NCT_READ]["reason"]
+            .as_str()
+            .unwrap()
+            .starts_with("settled rules file could not be read"));
+        assert_eq!(bundle["trials"][NCT_UNREAD]["status"], "read");
+        assert_eq!(bundle["uses"][0]["counts"]["trials_read"], 1);
+        assert!(table.contains(&format!("{NCT_READ}  unread: settled rules file")));
+        assert!(table.contains(&format!("{NCT_UNREAD}  doors 1 who")));
+    }
+
+    #[test]
+    fn a_missing_input_file_stops_the_bundle() {
+        let fixture = fixture(
+            "missing",
+            use_of("test-use", &[NCT_UNREAD]),
+            &[(NCT_UNREAD, None)],
+        );
+        std::fs::remove_file(fixture.root.join("data/facts.json")).expect("remove");
+        let error = bundle_at(&fixture.root).expect_err("must stop").to_string();
+        assert!(error.contains("data/facts.json"), "{error}");
+    }
+
+    #[test]
+    fn an_open_rule_is_a_fog_door_in_the_bundle_and_the_table() {
+        let open = json!([
+            {"id": "NCT00000001-01", "side": "refuse", "expr": "true",
+             "label": "Unsettled", "topic": "other_illness", "quotes": [],
+             "settled_by": "open", "open_reason": "readers disagreed"},
+            {"id": "NCT00000001-02", "side": "refuse", "expr": "age < 40",
+             "label": "Too young", "topic": "age", "quotes": [],
+             "settled_by": "both"}
+        ]);
+        let fixture = fixture(
+            "open-rule",
+            use_of("test-use", &[NCT_READ]),
+            &[(NCT_READ, Some(open))],
+        );
+        let table = bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        let crowd = &bundle["uses"][0]["counts"]["trials"][NCT_READ];
+        // The open door is fog for everybody, and never shuts anybody.
+        assert_eq!(crowd["doors"][0]["n_shut"], 0);
+        assert_eq!(crowd["doors"][0]["n_fog"], 40);
+        assert_eq!(crowd["doors"][0]["fog_alone"], 1.);
+        assert_eq!(crowd["doors"][1]["n_shut"], 10);
+        // Only the age door shuts people: 10 of 40.
+        assert_eq!(crowd["shut_who"], 0.25);
+        assert_eq!(crowd["shut_any"], 0.25);
+        assert!(table.contains("doors 2 who / 0 stage / 1 fog"));
+        assert!(table.contains("shut_who 25.0%  shut_any 25.0%"));
+    }
+
+    #[test]
+    fn the_under_30_rule_gives_the_count_and_no_share() {
+        // A use whose label group holds only 20 of the 40 survey people.
+        let fixture = fixture(
+            "under-30",
+            json!([{"id": "test-use", "for_expr": "age < 50", "target_facts": [],
+                    "trials": [NCT_READ], "for_quotes": []}]),
+            &[(NCT_READ, Some(shut_ten()))],
+        );
+        let table = bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        let counts = &bundle["uses"][0]["counts"];
+        assert_eq!(counts["trials"][NCT_READ]["n"], 20);
+        assert!(counts["trials"][NCT_READ]["shut_who"].is_null());
+        assert!(counts["trials"][NCT_READ]["shut_any"].is_null());
+        assert!(counts["everywhere"]["shut_everywhere_who"].is_null());
+        // The unweighted counts are still printed.
+        assert_eq!(counts["trials"][NCT_READ]["doors"][0]["n_shut"], 10);
+        let line = table
+            .lines()
+            .find(|line| line.starts_with("test-use"))
+            .unwrap();
+        // No share at all for 20 people: not the trial's, not the use's, and
+        // not the label group's share of the survey.
+        let cells = line.split_whitespace().collect::<Vec<_>>();
+        assert_eq!(cells.len(), 8, "{line}");
+        assert_eq!(&cells[1..2], ["20"], "{line}");
+        assert_eq!(&cells[3..], ["n/a", "1/1", "n/a", "n/a", "n/a"], "{line}");
+        assert!(table.contains("shut_who n/a  shut_any n/a"));
+    }
+
+    #[test]
+    fn a_rules_file_with_no_rules_is_unread_and_says_why() {
+        let fixture = fixture(
+            "empty-rules",
+            use_of("test-use", &[NCT_READ, NCT_UNREAD]),
+            &[(NCT_READ, Some(shut_ten())), (NCT_UNREAD, Some(json!([])))],
+        );
+        bundle_at(&fixture.root).expect("bundle");
+        let bundle = bundle(&fixture.root);
+        assert_eq!(bundle["trials"][NCT_READ]["status"], "read");
+        assert_eq!(bundle["trials"][NCT_UNREAD]["status"], "unread");
+        assert_eq!(
+            bundle["trials"][NCT_UNREAD]["reason"],
+            "settled rules file has no rules"
         );
     }
-    ensure!(
-        record
-            .get("people_in_trial")
-            .and_then(Value::as_u64)
-            .is_some(),
-        "{nct}: missing people_in_trial"
-    );
-    record
-        .entry("source")
-        .or_insert_with(|| Value::String("protocol".into()));
-    record
-        .entry("readers")
-        .or_insert_with(|| Value::Array(Vec::new()));
-    Ok(Value::Object(record))
+
+    /// The whole table, letter for letter, on a fixture of 40 people, one use,
+    /// one read trial and one unread trial.
+    #[test]
+    fn the_whole_table_text_for_a_tiny_fixture() {
+        let fixture = fixture(
+            "tiny-table",
+            use_of("test-use", &[NCT_READ, NCT_UNREAD]),
+            &[(NCT_READ, Some(shut_ten())), (NCT_UNREAD, None)],
+        );
+        let table = bundle_at(&fixture.root).expect("bundle");
+        assert_eq!(
+            table,
+            concat!(
+                "use       people  weighted people  of survey  read/listed  shut_who  shut_any  shut_everywhere_who
+",
+                "test-use  40      40               100.0%     1/2          25.0%     25.0%     25.0%
+",
+                "  TEST-1  NCT00000001  doors 1 who / 0 stage / 0 fog  shut_who 25.0%  shut_any 25.0%
+",
+                "  TEST-2  NCT00000002  unread: no readable protocol text
+",
+                "
+",
+                "people: unweighted people in the label group. of survey: the label group's weighted share of the whole survey.
+",
+                "shut_who, shut_any: at least one read trial of the drug use has such a door shut for the person.
+",
+                "shut_everywhere_who: every read trial of the drug use has a who door shut for the person. Unread trials have no doors and no counts.
+",
+                "fog: doors with settled_by open, forced to fog and never shut. n/a: no share from fewer than 30 unweighted people.
+",
+            )
+        );
+    }
+
+    #[test]
+    fn weighted_people_print_with_thousands_commas() {
+        assert_eq!(people(0.), "0");
+        assert_eq!(people(999.), "999");
+        assert_eq!(people(1000.), "1,000");
+        assert_eq!(people(1234567.), "1,234,567");
+    }
+
+    #[test]
+    fn shares_print_as_percentages_with_one_decimal() {
+        assert_eq!(pct(Some(0.)), "0.0%");
+        assert_eq!(pct(Some(0.25)), "25.0%");
+        assert_eq!(pct(Some(0.12345)), "12.3%");
+        assert_eq!(pct(Some(1.)), "100.0%");
+        assert_eq!(pct(None), "n/a");
+    }
 }
