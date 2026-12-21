@@ -266,3 +266,56 @@ fn takes_atom_is_a_drug_fact_for_the_door_kind() {
         [Kind::Stage, Kind::Who, Kind::Who]
     );
 }
+
+fn unnamed_people() -> String {
+    // Person 0 takes one unnamed medicine (a survey code), person 1 an unnamed
+    // medicine plus metformin, person 2 only metformin, person 3 nothing.
+    json!({
+        "n": 4,
+        "weight": [1, 1, 1, 1],
+        "drugs": ["?", "metformin"],
+        "takes": [[0], [0, 1], [1], []],
+        "facts": {"age": [30, 40, 50, 60], "diabetes": [true, false, true, false]}
+    })
+    .to_string()
+}
+
+#[test]
+fn an_unnamed_medicine_makes_an_unmatched_takes_unknown() {
+    let facts = schema();
+    let source = unnamed_people();
+    let people = People::parse(&source, &facts).unwrap();
+    let taken = |expr: &str| -> Vec<Truth> {
+        let expr = Expression::parse(expr, &facts).unwrap();
+        (0..people.len())
+            .map(|row| people.truth(&expr, row))
+            .collect()
+    };
+    // Only a code: nothing named matches, so unknown rather than false.
+    assert_eq!(
+        taken(r#"takes("metformin")"#),
+        [Truth::Unknown, Truth::True, Truth::True, Truth::False]
+    );
+    // A code plus a non-matching name: still unknown.
+    assert_eq!(
+        taken(r#"takes("warfarin")"#),
+        [Truth::Unknown, Truth::Unknown, Truth::False, Truth::False]
+    );
+    // No code at all: plain false.
+    assert_eq!(
+        taken(r#"not takes("warfarin")"#),
+        [Truth::Unknown, Truth::Unknown, Truth::True, Truth::True]
+    );
+    // The database name for an unnamed medicine never matches a real drug.
+    assert!(!medicine_matches("?", "metformin"));
+    assert!(!medicine_matches("metformin", "?"));
+    // A door whose question is metformin stays open for the person who takes
+    // it, and foggy for the person who takes only an unnamed medicine.
+    let list = [r#"takes("metformin")"#];
+    let engine = Engine::new(&bundle(&list), &source).unwrap();
+    let counts = engine.crowd("use", "trial").unwrap();
+    // Two open, one fog (only an unnamed medicine), one shut.
+    assert_eq!(counts.doors[0].n_fog, 1);
+    assert_eq!(counts.doors[0].n_shut, 1);
+    assert_eq!(counts.doors[0].n_first, 1);
+}

@@ -64,21 +64,66 @@ pub(super) fn compact(text: &str) -> String {
     text.nfkc().filter(|c| !c.is_whitespace()).collect()
 }
 
+/// Lower case with NFKC and runs of spaces collapsed to one space.
+fn spaced(text: &str) -> String {
+    let text = text.nfkc().collect::<String>().to_lowercase();
+    text.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+/// True when no letter continues a match that runs from `start` to `end`.
+fn whole(text: &str, start: usize, end: usize) -> bool {
+    let before = text[..start].chars().next_back();
+    let after = text[end..].chars().next();
+    !before.is_some_and(char::is_alphabetic) && !after.is_some_and(char::is_alphabetic)
+}
+
+/// True when `wanted` stands in `text` as whole words, never inside a longer
+/// word: "carbon" stands in "calcium carbonate" and not in it as "carbonate".
+fn stands_in(text: &str, wanted: &str) -> bool {
+    if wanted.is_empty() {
+        return false;
+    }
+    let mut from = 0;
+    while let Some(offset) = text[from..].find(wanted) {
+        let start = from + offset;
+        let end = start + wanted.len();
+        if whole(text, start, end) {
+            return true;
+        }
+        from = start + text[start..].chars().next().map_or(1, char::len_utf8);
+    }
+    false
+}
+
+/// True when one of the quotes names this medicine.
+///
+/// The name must stand as whole words after lower-casing and collapsing runs
+/// of spaces. A name of more than one word also passes when the quote lost the
+/// spaces inside it ("insulinglargine" for "insulin glargine"), because PDF
+/// text loses spaces; it still never matches inside a longer word.
+fn quoted_name(name: &str, quotes: &[String]) -> bool {
+    let name = spaced(name);
+    if name.is_empty() {
+        return false;
+    }
+    let joined = match name.contains(' ') {
+        true => compact(&name),
+        false => String::new(),
+    };
+    quotes.iter().any(|quote| {
+        let quote = spaced(quote);
+        stands_in(&quote, &name) || (!joined.is_empty() && stands_in(&quote, &joined))
+    })
+}
+
 /// The names a `takes` atom uses that do not stand in the rule's quotes.
 ///
 /// A name must appear in the quoted text, ignoring case and spacing, the same
 /// way a number must come from the quotes.
 fn unquoted_names(expr: &Expression, quotes: &[String]) -> Vec<String> {
-    let quoted = quotes
-        .iter()
-        .map(|quote| compact(&quote.to_lowercase()))
-        .collect::<Vec<_>>();
     expr.taken_names()
         .into_iter()
-        .filter(|name| {
-            let wanted = compact(name);
-            !quoted.iter().any(|text| text.contains(&wanted))
-        })
+        .filter(|name| !quoted_name(name, quotes))
         .map(|name| format!("takes name '{name}' is absent from the quotes"))
         .collect()
 }
@@ -398,6 +443,67 @@ mod tests {
         assert_eq!(
             failed[0].failures,
             ["takes name 'warfarin' is absent from the quotes"]
+        );
+    }
+
+    #[test]
+    fn a_name_never_matches_inside_a_longer_word() {
+        let pages = vec![compact("Do not give to people taking calcium carbonate.")];
+        let bad = [rule(
+            r#"takes("carbon")"#,
+            "people taking calcium carbonate",
+        )];
+        let failed = findings(&bad, &pages, &facts(), &people()).unwrap();
+        assert_eq!(
+            failed[0].failures,
+            ["takes name 'carbon' is absent from the quotes"]
+        );
+        let also_bad = [rule(
+            r#"takes("calcium carbon")"#,
+            "people taking calcium carbonate",
+        )];
+        let failed = findings(&also_bad, &pages, &facts(), &people()).unwrap();
+        assert_eq!(
+            failed[0].failures,
+            ["takes name 'calcium carbon' is absent from the quotes"]
+        );
+        let good = [rule(
+            r#"takes("calcium carbonate")"#,
+            "people taking calcium carbonate",
+        )];
+        let passed = findings(&good, &pages, &facts(), &people()).unwrap();
+        assert!(passed[0].failures.is_empty(), "{:?}", passed[0].failures);
+    }
+
+    #[test]
+    fn a_name_with_a_dose_after_it_stands_as_a_whole_word() {
+        let pages = vec![compact("Take metformin 500 mg twice daily.")];
+        let good = [rule(
+            r#"takes("metformin")"#,
+            "Take metformin 500 mg twice daily",
+        )];
+        let passed = findings(&good, &pages, &facts(), &people()).unwrap();
+        assert!(passed[0].failures.is_empty(), "{:?}", passed[0].failures);
+    }
+
+    #[test]
+    fn a_name_runs_together_when_the_pdf_lost_the_spaces() {
+        let pages = vec![compact("Insulinglargine is given once daily.")];
+        let good = [rule(
+            r#"takes("insulin glargine")"#,
+            "Insulinglargine is given once daily",
+        )];
+        let passed = findings(&good, &pages, &facts(), &people()).unwrap();
+        assert!(passed[0].failures.is_empty(), "{:?}", passed[0].failures);
+        let bad = [rule(
+            r#"takes("insulin glargine")"#,
+            "Insulinglarginex is given once daily",
+        )];
+        let pages = vec![compact("Insulinglarginex is given once daily.")];
+        let failed = findings(&bad, &pages, &facts(), &people()).unwrap();
+        assert_eq!(
+            failed[0].failures,
+            ["takes name 'insulin glargine' is absent from the quotes"]
         );
     }
 }

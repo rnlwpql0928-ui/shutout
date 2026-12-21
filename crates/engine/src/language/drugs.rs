@@ -3,6 +3,10 @@ use std::collections::BTreeMap;
 use super::Answers;
 use crate::Truth;
 
+/// The one entry in `drugs` that stands for a medicine whose name the person
+/// did not give (a survey code such as 55555, 77777 or 99999).
+pub const UNNAMED_MEDICINE: &str = "?";
+
 /// Salt words that may trail a generic name in a prescription list.
 const SALTS: &[&str] = &[
     "hydrochloride",
@@ -90,16 +94,27 @@ pub(crate) fn question(names: &[String]) -> String {
 
 /// The survey's medicines: a list of distinct names and, per person, the
 /// indexes of the ones taken, or no entry at all when the answer is unusable.
+///
+/// One entry of the list may be `?`, `UNNAMED_MEDICINE`: it stands for the
+/// medicine a person takes whose name is unknown. A person who takes it has
+/// at least one medicine we cannot name, so a `takes` atom that finds no
+/// matching name is unknown rather than false.
 #[derive(Default)]
 pub(crate) struct Prescriptions {
     by_name: BTreeMap<String, Vec<u32>>,
+    nameless: Vec<u32>,
     taken: Vec<Option<Vec<u32>>>,
 }
 
 impl Prescriptions {
     pub(crate) fn new(drugs: &[String], taken: Vec<Option<Vec<u32>>>) -> Self {
         let mut by_name = BTreeMap::new();
+        let mut nameless = Vec::new();
         for (position, drug) in drugs.iter().enumerate() {
+            if drug == UNNAMED_MEDICINE {
+                nameless.push(position as u32);
+                continue;
+            }
             for part in parts(drug) {
                 let entry: &mut Vec<u32> = by_name.entry(part).or_default();
                 let position = position as u32;
@@ -112,21 +127,35 @@ impl Prescriptions {
             entry.sort_unstable();
             entry.dedup();
         }
-        Self { by_name, taken }
+        nameless.sort_unstable();
+        nameless.dedup();
+        Self {
+            by_name,
+            nameless,
+            taken,
+        }
     }
 
     /// True when the person takes a matching medicine, false when none of the
-    /// names match, unknown when the person gave no usable answer.
+    /// names match, unknown when the person gave no usable answer or when the
+    /// person takes a medicine whose name we do not have.
     pub(crate) fn truth(&self, row: usize, names: &[String]) -> Truth {
         let Some(list) = self.taken.get(row).and_then(Option::as_ref) else {
             return Truth::Unknown;
         };
-        Truth::from_bool(names.iter().any(|name| {
+        let found = names.iter().any(|name| {
             let name = normalize(name);
             self.by_name
                 .get(&name)
                 .is_some_and(|found| found.iter().any(|id| list.contains(id)))
-        }))
+        });
+        if found {
+            Truth::True
+        } else if self.nameless.iter().any(|id| list.contains(id)) {
+            Truth::Unknown
+        } else {
+            Truth::False
+        }
     }
 }
 
@@ -172,7 +201,46 @@ impl Answers for Visitor<'_> {
 
 #[cfg(test)]
 mod tests {
-    use super::{medicine_matches, parts};
+    use super::{medicine_matches, parts, Prescriptions};
+    use crate::Truth;
+
+    /// Prescriptions from borrowed names: the public constructor takes owned
+    /// names, so the test builds them here.
+    fn list(drugs: &[&str], taken: &[Option<Vec<u32>>]) -> Prescriptions {
+        Prescriptions::new(
+            &drugs.iter().map(|d| (*d).to_owned()).collect::<Vec<_>>(),
+            taken.to_vec(),
+        )
+    }
+
+    #[test]
+    fn unnamed_medicine_makes_an_unmatched_takes_unknown() {
+        let prescriptions = list(
+            &["?", "metformin"],
+            &[
+                Some(vec![0]),
+                Some(vec![0, 1]),
+                Some(vec![1]),
+                Some(vec![]),
+                None,
+            ],
+        );
+        let metformin = ["metformin".to_owned()];
+        let warfarin = ["warfarin".to_owned()];
+        // a person with only a code: no named medicine matches, so unknown
+        assert_eq!(prescriptions.truth(0, &metformin), Truth::Unknown);
+        assert_eq!(prescriptions.truth(0, &warfarin), Truth::Unknown);
+        // a code plus a matching name: true
+        assert_eq!(prescriptions.truth(1, &metformin), Truth::True);
+        // a code plus a non-matching name: unknown, not false
+        assert_eq!(prescriptions.truth(1, &warfarin), Truth::Unknown);
+        // no code: false when nothing matches
+        assert_eq!(prescriptions.truth(2, &warfarin), Truth::False);
+        assert_eq!(prescriptions.truth(2, &metformin), Truth::True);
+        assert_eq!(prescriptions.truth(3, &warfarin), Truth::False);
+        // no usable answer at all: unknown
+        assert_eq!(prescriptions.truth(4, &warfarin), Truth::Unknown);
+    }
 
     #[test]
     fn salts_and_combinations() {

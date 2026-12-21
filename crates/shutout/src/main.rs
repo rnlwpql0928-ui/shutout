@@ -75,10 +75,23 @@ fn write_json(path: &Path, value: &impl Serialize) -> Result<()> {
         .with_context(|| format!("flushing {}", path.display()))
 }
 
+#[derive(Deserialize)]
+struct FactsFile {
+    facts: Vec<Fact>,
+}
+
+fn facts_from(path: &Path) -> Result<Vec<Fact>> {
+    Ok(read_json::<FactsFile>(path)?.facts)
+}
+
 fn facts() -> Result<Vec<Fact>> {
-    #[derive(Deserialize)]
-    struct Definitions {
-        facts: Vec<Fact>,
-    }
-    Ok(read_json::<Definitions>(Path::new("data/facts.json"))?.facts)
+    facts_from(Path::new("data/facts.json"))
+}
+
+/// The facts of `data/facts.json`, found from the crate directory so that
+/// tests do not depend on the working directory.
+#[cfg(test)]
+fn data_facts() -> Vec<Fact> {
+    let path = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../data/facts.json");
+    facts_from(&path).expect("data/facts.json")
 }

@@ -177,6 +177,153 @@ fn ibm(bytes: &[u8]) -> Option<f64> {
     Some(if value.abs() < 1e-70 { 0. } else { value })
 }
 
+/// One hand-made column of an XPORT fixture: numbers with `None` missing, or
+/// text with `None` blank.
+#[cfg(test)]
+pub enum Column<'a> {
+    Numbers(&'a [Option<f64>]),
+    Texts(&'a [Option<&'a str>]),
+}
+
+#[cfg(test)]
+impl Column<'_> {
+    fn len(&self) -> usize {
+        match self {
+            Self::Numbers(values) => values.len(),
+            Self::Texts(values) => values.len(),
+        }
+    }
+
+    /// The width of the field in bytes and its XPORT type (1 number, 2 text).
+    fn shape(&self) -> (u16, usize) {
+        match self {
+            Self::Numbers(_) => (1, 8),
+            Self::Texts(values) => {
+                let longest = values
+                    .iter()
+                    .flatten()
+                    .map(|text| text.len())
+                    .max()
+                    .unwrap_or(0);
+                (2, longest.max(1))
+            }
+        }
+    }
+
+    /// The bytes of one row of this field.
+    fn bytes(&self, row: usize, len: usize) -> Vec<u8> {
+        match self {
+            Self::Numbers(values) => match values.get(row).copied().flatten() {
+                Some(value) => ibm_encode(value).to_vec(),
+                None => {
+                    let mut missing = vec![0u8; len];
+                    missing[0] = b'.';
+                    missing
+                }
+            },
+            Self::Texts(values) => {
+                let mut text = vec![b' '; len];
+                if let Some(value) = values.get(row).copied().flatten() {
+                    let value = value.as_bytes();
+                    let take = value.len().min(len);
+                    text[..take].copy_from_slice(&value[..take]);
+                }
+                text
+            }
+        }
+    }
+}
+
+/// The XPORT bytes of one number, missing or zero handled by the caller.
+#[cfg(test)]
+fn ibm_encode(value: f64) -> [u8; 8] {
+    let mut out = [0u8; 8];
+    if value == 0. {
+        return out;
+    }
+    let mut left = value;
+    let mut sign = 0u8;
+    if left < 0. {
+        sign = 0x80;
+        left = -left;
+    }
+    let mut exponent = 0i32;
+    while left >= 1. {
+        left /= 16.;
+        exponent += 1;
+    }
+    while left < 1. / 16. {
+        left *= 16.;
+        exponent -= 1;
+    }
+    out[0] = sign | (exponent + 64) as u8;
+    for slot in out[1..].iter_mut() {
+        left *= 256.;
+        let digit = left.floor();
+        *slot = digit as u8;
+        left -= digit;
+    }
+    out
+}
+
+#[cfg(test)]
+impl Table {
+    /// A table built from hand-made columns, written as XPORT and read back.
+    pub fn fixture(columns: &[(&str, Column<'_>)]) -> Self {
+        const WIDTH: usize = 140;
+        let count = columns.len();
+        let mut bytes = vec![b' '; 640];
+        put(&mut bytes, 0, b"HEADER RECORD*******LIBRARY HEADER RECORD");
+        put(&mut bytes, 310, format!("{WIDTH:>8}").as_bytes());
+        put(
+            &mut bytes,
+            560,
+            b"HEADER RECORD*******NAMESTR HEADER RECORD",
+        );
+        put(&mut bytes, 614, format!("{count:04}").as_bytes());
+        let mut start = 0usize;
+        for (index, (name, column)) in columns.iter().enumerate() {
+            let (ty, len) = column.shape();
+            let at = 640 + index * WIDTH;
+            bytes.resize(at + WIDTH, b' ');
+            put(&mut bytes, at, &ty.to_be_bytes());
+            put(&mut bytes, at + 4, &(len as u16).to_be_bytes());
+            put(&mut bytes, at + 8, name.as_bytes());
+            put(&mut bytes, at + 84, &(start as u32).to_be_bytes());
+            start += len;
+        }
+        let record = start;
+        let observations = 640 + count * WIDTH;
+        let head = observations.div_ceil(80) * 80;
+        bytes.resize(head + 80, b' ');
+        put(
+            &mut bytes,
+            head,
+            b"HEADER RECORD*******OBS     HEADER RECORD",
+        );
+        let rows = columns.first().map_or(0, |(_, column)| column.len());
+        for row in 0..rows {
+            let row_start = bytes.len();
+            bytes.resize(row_start + record, b' ');
+            let mut at = 0;
+            for (_, column) in columns {
+                let (_, len) = column.shape();
+                let data = column.bytes(row, len);
+                put(&mut bytes, row_start + at, &data);
+                at += len;
+            }
+        }
+        Self::parse(bytes).expect("fixture is valid XPORT")
+    }
+}
+
+/// Write bytes into a window of a buffer, growing nothing.
+#[cfg(test)]
+fn put(bytes: &mut [u8], at: usize, value: &[u8]) {
+    let take = value.len().min(bytes.len() - at);
+    bytes[at..at + take].copy_from_slice(&value[..take]);
+}
+
 #[cfg(test)]
 mod tests {
     use super::ibm;

@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 
 use serde::Serialize;
 
-pub use drugs::medicine_matches;
+pub use drugs::{medicine_matches, UNNAMED_MEDICINE};
 pub(crate) use drugs::{Patient, Prescriptions, Visitor};
 pub(crate) use population::Survey;
 

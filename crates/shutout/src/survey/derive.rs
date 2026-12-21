@@ -89,6 +89,20 @@ pub(super) fn facts(p: &Person<'_>) -> BTreeMap<&'static str, Option<f64>> {
             num("BIOPRO", "LBXSTB").map(|v| v / 1.2),
         ),
         (
+            "glucose_mg_dl",
+            num("BIOPRO", "LBXSGL").filter(|v| *v > 0. && *v <= 1000.),
+        ),
+        (
+            "alkaline_phosphatase_x_upper_limit",
+            num("BIOPRO", "LBXSAPSI")
+                .filter(|v| *v > 0. && *v <= 2000.)
+                .map(|v| v / 120.),
+        ),
+        (
+            "sodium_mmol_l",
+            num("BIOPRO", "LBXSNASI").filter(|v| *v > 0. && *v <= 200.),
+        ),
+        (
             "triglycerides",
             num("TRIGLY", "LBXTR").or_else(|| num("BIOPRO", "LBXSTR")),
         ),
@@ -180,6 +194,7 @@ pub(super) fn facts(p: &Person<'_>) -> BTreeMap<&'static str, Option<f64>> {
             ),
         ),
         ("cancer_ever", cancer),
+        ("breathing_stops_in_sleep_3_nights", apnea(p)),
         ("cancer_other_than_skin_ever", cancer_other(p, cancer)),
         (
             "thoughts_of_death_2_weeks",
@@ -326,6 +341,19 @@ fn menopause(p: &Person<'_>) -> Option<bool> {
     None
 }
 
+/// Snorting, gasping or stopping breathing in sleep on 3 or more nights a week.
+///
+/// SLQ040: 2 and 3 are true, 0 and 1 are false, anything else (7 refused,
+/// 9 don't know, missing) is unknown. Older cycles without the column are
+/// unknown too.
+fn apnea(p: &Person<'_>) -> Option<bool> {
+    match p.number("SLQ", "SLQ040")? {
+        0. | 1. => Some(false),
+        2. | 3. => Some(true),
+        _ => None,
+    }
+}
+
 fn scan(p: &Person<'_>, name: &str) -> Option<f64> {
     if p.number("LUX", "LUAXSTAT") == Some(1.) {
         p.number("LUX", name)
@@ -436,4 +464,148 @@ fn drinks(p: &Person<'_>) -> Option<f64> {
     p.number("ALQ", "ALQ130")
         .filter(|v| (1. ..=776.).contains(v))
         .map(|v| v * days)
+}
+
+#[cfg(test)]
+mod tests {
+    use std::collections::BTreeMap;
+
+    use super::{facts, Person};
+    use crate::survey::xport::{Column, Table};
+
+    /// One person made of the given tables, with row 0 of each.
+    fn person<'a>(tables: &'a BTreeMap<&'static str, Table>) -> Person<'a> {
+        let rows = tables
+            .iter()
+            .filter_map(|(&name, table)| table.person(1).map(|row| (name, row)))
+            .collect();
+        Person {
+            tables,
+            rows,
+            medicines: None,
+            age: 50.,
+            male: Some(true),
+        }
+    }
+
+    fn value(tables: &BTreeMap<&'static str, Table>, name: &str) -> Option<f64> {
+        facts(&person(tables)).get(name).copied().flatten()
+    }
+
+    fn biopro(column: &str, values: &[Option<f64>]) -> BTreeMap<&'static str, Table> {
+        let id = (1..=values.len())
+            .map(|id| Some(id as f64))
+            .collect::<Vec<_>>();
+        let mut tables = BTreeMap::new();
+        tables.insert(
+            "BIOPRO",
+            Table::fixture(&[
+                ("SEQN", Column::Numbers(&id)),
+                (column, Column::Numbers(values)),
+            ]),
+        );
+        tables
+    }
+
+    #[test]
+    fn glucose_is_the_biopro_value() {
+        let tables = biopro("LBXSGL", &[Some(97.5)]);
+        assert_eq!(value(&tables, "glucose_mg_dl"), Some(97.5));
+    }
+
+    #[test]
+    fn glucose_missing_is_null() {
+        let tables = biopro("LBXSGL", &[None]);
+        assert_eq!(value(&tables, "glucose_mg_dl"), None);
+        let empty = BTreeMap::new();
+        assert_eq!(value(&empty, "glucose_mg_dl"), None);
+    }
+
+    #[test]
+    fn alkaline_phosphatase_is_divided_by_120() {
+        let tables = biopro("LBXSAPSI", &[Some(96.)]);
+        assert_eq!(
+            value(&tables, "alkaline_phosphatase_x_upper_limit"),
+            Some(0.8)
+        );
+        let high = biopro("LBXSAPSI", &[Some(600.)]);
+        assert_eq!(value(&high, "alkaline_phosphatase_x_upper_limit"), Some(5.));
+    }
+
+    #[test]
+    fn alkaline_phosphatase_missing_is_null() {
+        let tables = biopro("LBXSAPSI", &[None]);
+        assert_eq!(value(&tables, "alkaline_phosphatase_x_upper_limit"), None);
+    }
+
+    #[test]
+    fn sodium_is_the_biopro_value() {
+        let tables = biopro("LBXSNASI", &[Some(140.)]);
+        assert_eq!(value(&tables, "sodium_mmol_l"), Some(140.));
+    }
+
+    #[test]
+    fn sodium_missing_is_null() {
+        let tables = biopro("LBXSNASI", &[None]);
+        assert_eq!(value(&tables, "sodium_mmol_l"), None);
+    }
+
+    fn slq(codes: &[Option<f64>]) -> BTreeMap<&'static str, Table> {
+        let id = (1..=codes.len())
+            .map(|id| Some(id as f64))
+            .collect::<Vec<_>>();
+        let mut tables = BTreeMap::new();
+        tables.insert(
+            "SLQ",
+            Table::fixture(&[
+                ("SEQN", Column::Numbers(&id)),
+                ("SLQ040", Column::Numbers(codes)),
+            ]),
+        );
+        tables
+    }
+
+    #[test]
+    fn breathing_stops_codes() {
+        let cases = [
+            (Some(0.), Some(0.)),
+            (Some(1.), Some(0.)),
+            (Some(2.), Some(1.)),
+            (Some(3.), Some(1.)),
+            (Some(7.), None),
+            (Some(9.), None),
+            (None, None),
+        ];
+        for (code, expected) in cases {
+            let tables = slq(&[code]);
+            assert_eq!(
+                value(&tables, "breathing_stops_in_sleep_3_nights"),
+                expected,
+                "SLQ040 {code:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn breathing_stops_without_the_column_is_null() {
+        let empty = BTreeMap::new();
+        assert_eq!(value(&empty, "breathing_stops_in_sleep_3_nights"), None);
+        let id = vec![Some(1.)];
+        let mut tables = BTreeMap::new();
+        tables.insert("SLQ", Table::fixture(&[("SEQN", Column::Numbers(&id))]));
+        assert_eq!(value(&tables, "breathing_stops_in_sleep_3_nights"), None);
+    }
+
+    #[test]
+    fn every_fact_has_a_value_for_a_bare_person() {
+        let empty = BTreeMap::new();
+        let derived = facts(&person(&empty));
+        for fact in crate::data_facts() {
+            assert!(
+                derived.contains_key(fact.name.as_str()),
+                "missing mapping for {}",
+                fact.name
+            );
+        }
+    }
 }

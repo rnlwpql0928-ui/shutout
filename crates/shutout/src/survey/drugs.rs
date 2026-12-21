@@ -1,5 +1,7 @@
 use std::collections::{BTreeMap, BTreeSet};
 
+use shutout_engine::UNNAMED_MEDICINE as UNNAMED;
+
 use super::xport::Table;
 
 const DIABETES: u8 = 1;
@@ -66,6 +68,15 @@ fn usable(drug: &str) -> bool {
         && !drug.contains("REFUSED")
         && !drug.contains("DON'T KNOW")
         && !drug.contains("NOT SPECIFIED")
+}
+
+/// The NHANES codes RXQ_RX uses in place of a medicine name: 55555 unknown,
+/// 77777 refused, 99999 don't know.
+///
+/// Such a row means "one medicine whose name we do not have", so it becomes
+/// the shared entry `?` (`UNNAMED_MEDICINE`) in the people file, never a name.
+fn unnamed_code(drug: &str) -> bool {
+    matches!(drug.trim(), "55555" | "77777" | "99999")
 }
 
 impl Medicines {
@@ -151,6 +162,9 @@ pub(super) fn summarize(table: &Table) -> BTreeMap<u32, Medicines> {
                     .filter(|v| !matches!(*v, 77. | 99. | 777. | 999.))
                     .or(person.count);
                 match table.string(row, "RXDDRUG") {
+                    Some(drug) if unnamed_code(drug) => {
+                        person.names.insert(UNNAMED.to_owned());
+                    }
                     Some(drug) if usable(drug) => {
                         person.classes.extend(
                             drug.split(';')
@@ -169,4 +183,108 @@ pub(super) fn summarize(table: &Table) -> BTreeMap<u32, Medicines> {
         }
     }
     people
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{summarize, Medicines};
+    use crate::survey::xport::{Column, Table};
+
+    /// One row of the RXQ_RX fixture: person, RXDUSE, RXDCOUNT, RXDDRUG.
+    type Row<'a> = (u32, Option<f64>, Option<f64>, Option<&'a str>);
+
+    /// One RXQ_RX table of the given rows, in order.
+    fn rxq(rows: &[Row<'_>]) -> Table {
+        let id = rows
+            .iter()
+            .map(|row| Some(f64::from(row.0)))
+            .collect::<Vec<_>>();
+        let used = rows.iter().map(|row| row.1).collect::<Vec<_>>();
+        let count = rows.iter().map(|row| row.2).collect::<Vec<_>>();
+        let drug = rows.iter().map(|row| row.3).collect::<Vec<_>>();
+        Table::fixture(&[
+            ("SEQN", Column::Numbers(&id)),
+            ("RXDUSE", Column::Numbers(&used)),
+            ("RXDCOUNT", Column::Numbers(&count)),
+            ("RXDDRUG", Column::Texts(&drug)),
+        ])
+    }
+
+    /// The names of every person from 1 to `people`.
+    fn names(people: u32, rows: &[Row<'_>]) -> Vec<Option<Vec<String>>> {
+        let recorded = summarize(&rxq(rows));
+        (1..=people)
+            .map(|id| {
+                recorded
+                    .get(&id)
+                    .and_then(Medicines::names)
+                    .map(|names| names.iter().cloned().collect::<Vec<_>>())
+            })
+            .collect()
+    }
+
+    #[test]
+    fn unknown_codes_are_one_unnamed_medicine() {
+        for code in ["55555", "77777", "99999"] {
+            let got = names(1, &[(1, Some(1.), Some(1.), Some(code))]);
+            assert_eq!(got, [Some(vec!["?".to_owned()])], "{code}");
+        }
+    }
+
+    #[test]
+    fn a_code_is_never_a_medicine_name() {
+        let rows = [
+            (1, Some(1.), Some(1.), Some("55555")),
+            (2, Some(1.), Some(1.), Some("77777")),
+            (3, Some(1.), Some(1.), Some("99999")),
+        ];
+        for list in names(3, &rows).into_iter().flatten() {
+            assert!(
+                !list
+                    .iter()
+                    .any(|name| name.chars().all(|c| c.is_ascii_digit())),
+                "{list:?}"
+            );
+            assert_eq!(list, ["?"]);
+        }
+    }
+
+    #[test]
+    fn a_code_plus_a_name_keeps_the_name() {
+        let rows = [
+            (1, Some(1.), Some(2.), Some("55555")),
+            (1, Some(1.), Some(2.), Some("Metformin Hydrochloride")),
+            (2, Some(1.), Some(1.), Some("Metformin Hydrochloride")),
+        ];
+        let got = names(2, &rows);
+        assert_eq!(
+            got[0],
+            Some(vec!["?".to_owned(), "metformin hydrochloride".to_owned()])
+        );
+        assert_eq!(got[1], Some(vec!["metformin hydrochloride".to_owned()]));
+    }
+
+    #[test]
+    fn classes_and_count_ignore_the_code() {
+        let rows = [
+            (1, Some(1.), Some(2.), Some("99999")),
+            (1, Some(1.), Some(2.), Some("METFORMIN")),
+            (2, Some(1.), Some(1.), Some("METFORMIN")),
+        ];
+        let people = summarize(&rxq(&rows));
+        let person = people.get(&1).expect("person 1");
+        assert_eq!(person.names().map(|names| names.len()), Some(2));
+        assert_eq!(person.insulin(), Some(false));
+        assert_eq!(person.any_diabetes(), Some(true));
+        let facts = person.facts().collect::<Vec<_>>();
+        assert_eq!(facts.last().map(|(_, v)| *v), Some(Some(2.)));
+        assert_eq!(
+            facts.iter().filter(|(_, v)| *v == Some(1.)).count(),
+            2,
+            "{facts:?}"
+        );
+        assert!(facts
+            .iter()
+            .any(|(name, v)| *name == "on_metformin" && *v == Some(1.)));
+    }
 }
