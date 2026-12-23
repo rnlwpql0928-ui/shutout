@@ -86,6 +86,6 @@ No model was trusted alone. Each step was built by one and tried by another.
 | Blind reading of every big door | gpt-oss-120b and GLM 5.3 Flash | Claude Opus 5.6 opened the page for every difference |
 | 3D wall | GPT-6.3 Astra | Pictures from a real browser |
 | First full site and first results | Gemini 4 Neon | Claude Opus 5.6. It found that two tests reported as passed had not passed. |
-| Corrections and the site as it is now | Claude Opus 5.6 | 104 tests, the second program, {{REVIEW}} |
+| Corrections and the site as it is now | Claude Opus 5.6 | 104 engine tests, the second program, a code review by Gemini 4 Neon (8 faults, all fixed) and a fact check of every number by DeepSeek V4.1 Flash |
 
 The line we are proudest of is the last but one. One model finished the work and wrote "passed". Another went back to the bar set on the first day, counted again, and wrote "not passed".

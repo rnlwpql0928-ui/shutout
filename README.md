@@ -65,7 +65,7 @@ AI read the protocols, so we wrote down four tests before any reading was used (
 | --- | --- | --- |
 | **1. Twelve counts published by other researchers.** Our answers were locked and hashed before we opened them. | Never more than 3 points too high. Half within 10 points. Closer than three simple answers. | **Not passed.** At most 0.1 too high, half within 5.3. But "nobody could join" is closer, at 1.3, because most papers count among all US adults. |
 | **2. Every big door read again** by two AI models that had not seen our logic. | 95 in 100 match. | **Not passed.** 83 and 77 in 100 matched; 91 matched at least one of the two. We opened the page for every difference and fixed five of our readings. |
-| **3. Every quote is on its page.** | All, letter for letter. | **Passed.** 3,003 quotes. |
+| **3. Every quote is on its page.** | All, letter for letter. | **Passed.** 3,003 quotes: 2,968 letter for letter, 27 the same but for the hidden drug name, 8 where the PDF stores a sign such as "≥" as a broken code. |
 | **4. Did the first two readers agree?** | None. Agreeing proves little. | 89.9 in 100 in the middle trial. |
 
 Test 2 paid for itself. It showed that some rules still asked a person for a blood count the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 64 rules now carry a correction, with the old version and the reason: [`data/corrections.json`](data/corrections.json). The site shows it next to the rule.
