@@ -75,8 +75,8 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     const door=busiest(bundle,use,nct), share=use.counts?.trials?.[nct]?.shut_who??null
     return `<li><button type="button" data-walk="${escape(encodeURIComponent(use.id)+'|'+encodeURIComponent(nct))}">
       <b>${escape(trial.name)}</b>
-      <span>${readable(trial)?'at least '+floor(share)+' shut out':'not read yet'}</span>
-      ${door?`<em>Busiest door: ${escape(door.rule.label)}, ${percent(door.share)}</em>`:'<em>No door here sent anyone home</em>'}
+      <span>${!readable(trial)?'not read yet':share==null?'too few people to show a share':'at least '+floor(share)+' shut out'}</span>
+      ${door?`<em>Busiest door: ${escape(door.rule.label)}, ${percent(door.share)}</em>`:share===0?'<em>No door here sent anyone home</em>':''}
       <i>Walk it →</i></button></li>`
   }).join('')}</ul>`
 

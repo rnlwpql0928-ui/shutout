@@ -86,7 +86,7 @@ export function mountProof(host:HTMLElement, bundle:Bundle, backend:Backend) {
       <header class="view-head">
         <h1>What we checked, and what failed</h1>
         <p class="standfirst">AI read the protocols, so we wrote down how to catch it out before it read a word.
-        ${file?`${counted} of our ${file.tests.length} tests did not pass. ${failed===1?'It comes':'They come'} first.`:''}</p>
+        ${file?`${counted} of our ${file.tests.length} tests did not pass.${failed?failed===1?' It comes first.':' They come first.':''}`:''}</p>
       </header>
       ${[...file?.tests??[]].sort((a,b)=>+(b.verdict==='not passed')-+(a.verdict==='not passed')).map(test=>block(test,file!.papers)).join('')}
       <section class="how"><h2>How a sentence becomes a door</h2>

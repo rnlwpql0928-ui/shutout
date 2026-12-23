@@ -53,7 +53,8 @@ export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
           <button type="button" data-rule="${i}">Read the full rule</button></p>
         </div>
         <p class="rule-mark" style="--share:${share.toFixed(1)}%">${alone>0?`<b>${shown}%</b><span>shut out by this rule alone${rule.kind==='stage'?'. Counted apart, as a stage of illness':''}</span><i></i>`:
-          fog>.995?'<span>The survey cannot tell</span>':'<span>Stops nobody we can see</span>'}</p>
+          fog>.995||door&&c.n>0&&door.n_fog===c.n?'<span>The survey cannot tell</span>':
+          door&&door.n_shut>0?'<span>Too few people to show a share</span>':'<span>Stops nobody we can see</span>'}</p>
       </section>`
     }).join('')}
   </details>`).join('')

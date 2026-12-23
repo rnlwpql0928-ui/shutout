@@ -1,5 +1,5 @@
 import {compile,type Answers,type Facts} from './expression.ts'
-import type {Bundle,Crowd,Personal,Trial,Rule,TrialEngine} from './engine.ts'
+import {readable,type Bundle,type Crowd,type Personal,type Trial,type Rule,type TrialEngine} from './engine.ts'
 import {escape} from './paper.ts'
 import {safety} from './story.ts'
 import {quotes,verdict,stopText,tally,correction} from './words.ts'
@@ -12,7 +12,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
   const contents=document.querySelector<HTMLElement>('#contents')!
   const map=new Map(bundle.facts.map(f=>[f.name,f]))
   let nct=initial.nct, trial=initial.trial, crowd=initial.crowd
-  let rules:Rule[]=trial.rules??[]
+  let rules:Rule[]=readable(trial)?trial.rules??[]:[]
   let questions=rules.map(rule=>compile(rule.expr))
   let facts:Facts={},answers:Answers={},height:number|null=null,medicines=''
   let results:Personal[]=[],stop=-1,current=-1
@@ -132,7 +132,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
     event.preventDefault()
     save()
     panel.close()
-    changed(current<0&&stop>=0?stop:undefined)
+    changed(current<0&&active()?stop:undefined)
   })
   form.addEventListener('click',event=>{
     if ((event.target as HTMLElement).hasAttribute('data-reset')) {
@@ -144,7 +144,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
   // Another drug or trial means new doors. The form listeners above stay as they are.
   function setTrial(next:string, nextTrial:Trial, nextCrowd:Crowd) {
     nct=next; trial=nextTrial; crowd=nextCrowd
-    rules=trial.rules??[]
+    rules=readable(trial)?trial.rules??[]:[]
     questions=rules.map(rule=>compile(rule.expr))
     answers={}
     recompute()

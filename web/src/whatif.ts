@@ -12,10 +12,13 @@ const ranges:Record<string,[number,number,number]> = {
   systolic_bp:[90,220,5], diastolic_bp:[50,130,5], potassium:[3,6.5,.1], ldl:[40,220,5],
   triglycerides:[50,600,10], hemoglobin:[7,18,.5], platelets:[50,400,10], depression_score:[0,27,1]
 }
+// The slider must be able to stand exactly where the protocol put it, so the steps get finer until it can.
 export function rangeFor(fact:string,value:number) {
-  const [lo,hi,step]=ranges[fact]??[0,Math.max(Number.isFinite(value)?value*2:100,1),value<10?.1:1]
-  if (!Number.isFinite(value)) return {min:lo,max:hi,step}
-  return {min:Math.min(lo,value),max:Math.max(hi,value),step}
+  const [lo,hi,wide]=ranges[fact]??[0,Math.max(Number.isFinite(value)?value*2:100,1),value<10?.1:1]
+  if (!Number.isFinite(value)) return {min:lo,max:hi,step:wide}
+  const min=Math.min(lo,value), fits=(step:number)=>Math.abs((value-min)/step-Math.round((value-min)/step))<1e-6
+  const step=[wide,...[5,1,.5,.1,.05,.01,.001].filter(s=>s<wide)].find(fits)??.0001
+  return {min,max:Math.max(hi,value),step}
 }
 const names:Record<string,string>={
   age:'Age',egfr:'Kidney function (eGFR)',bmi:'Body mass index',a1c:'HbA1c, %',
@@ -160,6 +163,11 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
     read(false)
   }
 
+  function shown(input:HTMLInputElement,value:number) {
+    const box=input.closest<HTMLElement>('.limit')!, min=+input.min, max=+input.max
+    box.style.setProperty('--now',((value-min)/(max-min)*100).toFixed(2)+'%')
+    box.querySelector('output')!.textContent=plain(value)
+  }
   host.oninput=event=>{
     const input=event.target as HTMLInputElement, key=input.dataset.limit
     if (!key) return
@@ -167,9 +175,7 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
     if (!Number.isFinite(value)) return
     if (value===Number(input.dataset.value)) moved.delete(key)
     else moved.set(key,value)
-    const {min,max}=input
-    input.closest<HTMLElement>('.limit')!.style.setProperty('--now',((value-+min)/(+max-+min)*100).toFixed(2)+'%')
-    input.closest('.limit')!.querySelector('output')!.textContent=plain(value)
+    shown(input,value)
     request()
   }
   host.onclick=event=>{
@@ -177,9 +183,8 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
     if (target.closest('#whatif-reset')) {
       moved.clear(); off.clear(); quiet=host.querySelector<HTMLDetailsElement>('.idle')?.open??false
       host.querySelectorAll<HTMLInputElement>('[data-limit]').forEach(input=>{
-        if (input.value===input.dataset.value) return
         input.value=input.dataset.value!
-        input.dispatchEvent(new Event('input',{bubbles:true}))
+        shown(input,Number(input.dataset.value))
       })
       request()
       return

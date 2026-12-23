@@ -94,14 +94,21 @@ async function main() {
     invalidate()
     if (mode==='list') {
       updateReader()
-      if (jump!==undefined) {
-        const section=el('door-'+jump)
-        section.closest('details')!.open=true
-        section.focus()
-      }
-    } else if (jump!==undefined) go(jump+1)
-    else draw()
+      if (jump!==undefined) openDoor(jump)
+    } else if (jump===undefined) draw()
+    else {
+      // The answer is shown on the walk. Without graphics the walk is the list.
+      if (mode!=='walk') show('walk')
+      if (mode==='walk') go(jump<0?timeline.last:jump+1)
+      else openDoor(jump)
+    }
   })
+  function openDoor(i:number) {
+    const section=document.getElementById('door-'+i)
+    if (!section) {reading.focus();return}
+    section.closest('details')!.open=true
+    section.focus()
+  }
   body=who.body
 
   function credit() {
@@ -340,10 +347,10 @@ async function main() {
   }
   // Another drug or trial means a new crowd, a new timeline and new printed pages.
   function switchTrial(next:Use, nextNct:string) {
-    const entry=bundle.trials[nextNct]
-    const chosen=entry&&readable(entry)?nextNct:firstReadable(next)??nextNct
-    const picked=bundle.trials[chosen]
-    if (!picked) return
+    const fits=next.trials.includes(nextNct)&&readable(bundle.trials[nextNct])
+    const chosen=fits?nextNct:firstReadable(next)??next.trials.find(id=>bundle.trials[id])
+    const picked=chosen?bundle.trials[chosen]:undefined
+    if (!chosen||!picked) {syncPickers();return}
     pause()
     if (renderer) {renderer.dispose(); renderer=undefined}
     use=next; nct=chosen; trial=picked
@@ -403,7 +410,7 @@ async function main() {
     }
   })
   document.addEventListener('keydown',e=>{
-    if (film||mode!=='walk'||panel.open||e.altKey||e.ctrlKey||e.metaKey||e.target===rail) return
+    if (film||mode!=='walk'||panel.open||e.altKey||e.ctrlKey||e.metaKey||(e.target as Element).closest('input,select,textarea')) return
     if (['ArrowDown','ArrowRight','PageDown'].includes(e.key)) move(1)
     else if (['ArrowUp','ArrowLeft','PageUp'].includes(e.key)) move(-1)
     else if (e.key==='Home') go(0)
