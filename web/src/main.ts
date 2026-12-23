@@ -118,6 +118,8 @@ async function main() {
     return [sample?'Illustration with sample people':'NHANES · 2017 to March 2020',
       bundle.draft?'Draft rules · one reading':'',trial.name,nct].filter(Boolean).join('   /   ')
   }
+  // How the atlas splits people is part of its address, so a comparison can be sent to someone.
+  let atlasCut=params.get('split'), atlas:ReturnType<typeof mountAtlas>|undefined
   function syncUrl() {
     if (film) return
     const next=new URLSearchParams(location.search)
@@ -125,6 +127,8 @@ async function main() {
     next.set('trial',nct)
     if (mode==='walk') next.delete('view')
     else next.set('view',mode)
+    if (mode==='atlas'&&atlasCut) next.set('split',atlasCut)
+    else next.delete('split')
     const query=next.toString()
     history.replaceState(null,'',location.pathname+(query?'?'+query:'')+location.hash)
   }
@@ -271,7 +275,7 @@ async function main() {
   function build(next:View) {
     if (next==='atlas'&&!built.has(next)) {
       built.add(next)
-      mountAtlas(board,bundle,engine,{walk:walkTo,reopen})
+      atlas=mountAtlas(board,bundle,engine,{walk:walkTo,reopen,split:cut=>{atlasCut=cut; syncUrl()}},atlasCut)
     } else if (next==='whatif') {
       built.add(next)
       whatifLab??=mountWhatif(lab,bundle,engine)
@@ -414,6 +418,7 @@ async function main() {
     if (tab) {
       const next=tab.dataset.view as View|undefined
       if (next&&views.includes(next)) show(next)
+      if (tab.dataset.cut) atlas?.cut(tab.dataset.cut)
     }
   })
   document.addEventListener('keydown',e=>{

@@ -1,13 +1,18 @@
 import {readable,type Band,type Bundle,type Everywhere,type Share,type Split,type TrialEngine,type Use} from './engine.ts'
 import {crowdWall,type CrowdWall} from './crowd.ts'
+import {bandsOf,finding,gapOf,loadGaps,parting,type Axis,type Gaps} from './gaps.ts'
 import {escape} from './paper.ts'
 import {number,safety} from './story.ts'
 
-const splits:{key:Split|null,label:string}[]=[
+type Cut=Split|Axis
+const axis=(cut:Cut|null):cut is Axis=>cut==='race'||cut==='sex'
+const splits:{key:Cut|null,label:string}[]=[
   {key:null,label:'Everyone'},
   {key:'age',label:'By age'},
   {key:'kidney',label:'By kidney function'},
-  {key:'conditions',label:'By number of conditions'}
+  {key:'conditions',label:'By number of conditions'},
+  {key:'race',label:'By race and ethnicity'},
+  {key:'sex',label:'By sex'}
 ]
 // The survey behind every figure, so each view can name the same cohort.
 export const cohort={people:8965,adults:247835717}
@@ -40,11 +45,11 @@ function busiest(bundle:Bundle,use:Use,nct:string) {
 }
 
 export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
-                           go:{walk:(use:string,nct:string)=>void, reopen:(use:string)=>void}) {
+                           go:{walk:(use:string,nct:string)=>void, reopen:(use:string)=>void, split:(cut:string|null)=>void}, first?:string|null) {
   const rows=rank(bundle)
   const listed=[...new Set(bundle.uses.flatMap(u=>u.trials))].filter(nct=>readable(bundle.trials[nct]))
   const rules=listed.reduce((n,nct)=>n+(bundle.trials[nct].rules?.length??0),0)
-  let split:Split|null=null
+  let split:Cut|null=null, gaps:Gaps|null=null
   const open=new Set<string>(rows.slice(0,1).map(use=>use.id))
   // Each answer is kept, so pressing the same split twice is instant.
   const cache=new Map<string,Everywhere>()
@@ -55,7 +60,7 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     const kept=cache.get(key)
     if (kept) return kept
     try {
-      const answer=engine.everywhere(use.id,split)
+      const answer=axis(split)?{...use.counts?.everywhere??engine.everywhere(use.id,null),bands:bandsOf(gaps!,split,use.id)}:engine.everywhere(use.id,split)
       cache.set(key,answer)
       return answer
     } catch(error) {
@@ -91,6 +96,7 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
         <span class="share"><small>at least</small>${floor(share)}</span>
       </button>
       ${split?bands(asked.bands??[]):''}
+      ${axis(split)?parting(gaps!,split,use.id,bundle,floor):''}
       <div class="medicine-more"${shown?'':' hidden'}>
         <p>About <b>${millions(asked.people)}</b> American adults fit the label, as near as the survey can tell. ${number(asked.n)} people in the survey stand in for them.
         ${share==null?'':`At least <b>${floor(share)}</b> would have been turned away from ${many?'every one of its '+use.trials.length+' main trials':'its main trial'} by a rule about who they are.`}
@@ -113,6 +119,34 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
       walls.push(wall)
     })
   }
+  // Compared by race or by sex, the widest gap comes first.
+  function order() {
+    if (!axis(split)) return rows
+    const by=new Map(rows.map(use=>[use,gapOf(gaps!,split as Axis,use.id)?.by??-Infinity]))
+    return [...rows].sort((a,b)=>by.get(b)!-by.get(a)!)
+  }
+  // The newest wish wins: a comparison that arrives late does not take the page back. True if the page changed.
+  let wish=0
+  async function cut(next:Cut|null) {
+    const mine=++wish
+    if (axis(next)&&!gaps) try {
+      const read=await loadGaps()
+      gaps=read
+      if (mine!==wish) return false
+    } catch(error) {
+      console.warn('The comparison of groups could not be read.',error)
+      if (mine!==wish) return false
+      host.querySelector<HTMLElement>('#split-note')!.textContent='This comparison could not be read. Please try again.'
+      go.split(split)
+      return false
+    }
+    split=next
+    open.clear()
+    if (!split) rows.slice(0,1).forEach(use=>open.add(use.id))
+    go.split(split)
+    draw()
+    return true
+  }
   function draw() {
     host.innerHTML=`
       <header class="view-head">
@@ -127,8 +161,10 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
         <div class="split" role="group" aria-label="Split people into groups">${splits.map(s=>
           `<button type="button" data-split="${s.key??'overall'}"
             aria-pressed="${s.key===split}">${escape(s.label)}</button>`).join('')}</div>
+        <p id="split-note" class="note" role="status"></p>
+        ${axis(split)?finding(gaps!,split):''}
       </header>
-      <ol class="medicines">${rows.map(row).join('')}</ol>
+      <ol class="medicines">${order().map(row).join('')}</ol>
       <p class="note">${number(bundle.uses.length)} uses of approved drugs, ${number(listed.length)} main trials,
       ${number(rules)} rules. ${number(cohort.people)} adults examined by the US government’s health survey (NHANES, 2017 to March 2020)
       stand in for ${number(cohort.adults)} Americans. These are floors: a rule the survey cannot check never shuts anyone out here.</p>
@@ -139,9 +175,8 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     const target=event.target as HTMLElement
     const choice=target.closest<HTMLElement>('[data-split]')
     if (choice) {
-      split=splits.find(s=>(s.key??'overall')===choice.dataset.split)?.key??null
-      draw()
-      host.querySelector<HTMLElement>(`[data-split="${split??'overall'}"]`)?.focus()
+      const next=splits.find(s=>(s.key??'overall')===choice.dataset.split)?.key??null
+      void cut(next).then(done=>done&&host.querySelector<HTMLElement>(`[data-split="${split??'overall'}"]`)?.focus())
       return
     }
     const walk=target.closest<HTMLElement>('[data-walk]')
@@ -162,4 +197,12 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     item.querySelector<HTMLElement>('.medicine-more')!.hidden=!shown
   }
   draw()
+  const asked=splits.find(s=>s.key!==null&&s.key===first)
+  if (asked) void cut(asked.key)
+  return {cut:(key:string|null)=>{
+    const wanted=splits.find(s=>s.key===key)
+    if (!wanted) return
+    if (wanted.key!==split) void cut(wanted.key)
+    else wish++ // already on the page: a comparison still on its way must not replace it
+  }}
 }

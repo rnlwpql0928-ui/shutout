@@ -1,5 +1,6 @@
-import {readable,type Bundle,type Crowd,type Rule,type Trial,type TrialEngine,type Use} from './engine.ts'
+import {readable,type Bundle,type Crowd,type Personal,type Rule,type Trial,type TrialEngine,type Use} from './engine.ts'
 import {floor} from './atlas.ts'
+import {kinOf} from './kin.ts'
 import {escape,lineOf,pageOf} from './paper.ts'
 import {number} from './story.ts'
 import {source,topicOf} from './words.ts'
@@ -7,6 +8,7 @@ import type {visitor} from './visitor.ts'
 
 type Who=ReturnType<typeof visitor>
 type Door={i:number,rule:Rule,note:string}
+type Other={nct:string,trial:Trial,use:Use,shut:Rule[],fog:number,fits?:Rule}
 type Found={trial:Trial,nct:string,title:string,doors:Door[],unsure:string}
 
 const join=(list:string[])=>list.length<2?list.join(''):list.slice(0,-1).join(', ')+' and '+list.at(-1)
@@ -33,6 +35,11 @@ export function people(rule:Rule|undefined,facts:Record<string,unknown>,label:st
 }
 
 // One page to take to a doctor: the label, the trials, the doors, and what to ask.
+// An example of what is still open, in the rule's own short name.
+const asked=(mine:Personal[],rules:Rule[])=>{
+  const i=mine.findIndex((p,i)=>p.verdict==='fog'&&p.asks.length>0&&rules[i].kind==='who'&&rules[i].settled_by!=='open')
+  return i<0?'':', such as “'+rules[i].label+'”'
+}
 export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:Who,crowdOf:(use:Use,nct:string)=>Crowd) {
   let use:Use=bundle.uses[0], message=''
 
@@ -58,7 +65,22 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
       title:shut.length?`${trial.name} would not have let me in.`:`I found no rule of ${trial.name} that shuts me out.`,
       doors:shut.slice(0,most).map(d=>({...d,note:d.rule.kind==='stage'?'About the stage of the illness':''})),
       unsure:(shut.length>most?`${things(shut.length-most,'more rule')} also ${shut.length-most===1?'shuts':'shut'} me out. `:'')+
-        (fog?`${number(fog)} of its ${number(rules.length)} rules I could not check from my answers.`:'')}
+        (fog?`${number(fog)} of its ${number(rules.length)} rules could not be checked from my answers${asked(mine,rules)}.`:'')}
+  }
+
+  // The other main trials of the same medicine. Did any of them take people like this one?
+  function elsewhere(chief:Rule|undefined):Other[] {
+    const {facts,answers}=who.input, seen=new Set(use.trials), out:Other[]=[]
+    for (const other of bundle.uses) if (other.generic===use.generic) for (const nct of other.trials) {
+      const trial=bundle.trials[nct]
+      if (seen.has(nct)||!readable(trial)) continue
+      seen.add(nct)
+      const rules=trial.rules??[], mine=engine.me(nct,facts,answers)
+      out.push({nct,trial,use:other,shut:rules.filter((_,i)=>mine[i]?.verdict==='shut'),fog:mine.filter(p=>p.verdict==='fog').length,
+        // A rule that asks for the very thing the other trial turned away.
+        fits:chief&&rules.find((rule,i)=>rule.side==='admit'&&rule.settled_by!=='open'&&topicOf(rule)===topicOf(chief)&&mine[i]?.verdict!=='shut')})
+    }
+    return out.sort((a,b)=>a.shut.length-b.shut.length||+!a.fits-+!b.fits)
   }
 
   function show(next:Use) {
@@ -68,25 +90,51 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
     const first=active?found.flatMap(f=>f.doors)[0]:undefined
     const chief=active?found.flatMap(f=>f.doors).find(d=>d.rule.kind==='who'):undefined
     const about=people(chief?.rule,who.body,use.for_expr), closed=found.filter(f=>f.doors.length)
-    const names=found.length>2?'these trials':join(found.map(f=>f.trial.name)), label=use.for_quotes[0]??use.use
+    const names=found.length>2?'these trials':!found.length?'its trials':join(found.map(f=>f.trial.name)), label=use.for_quotes[0]??use.use
     // Trials with no door to show share one line, so the page stays a page.
     const clear=active&&found.length>2?found.filter(f=>!f.doors.length):[]
     const shown=found.filter(f=>!clear.includes(f)), room=found.length>2?130:260
     const title=`Which studies tested ${use.brand} on ${about}?`
     const reason=first?`the rule about ${topicOf(first.rule).toLowerCase()}`:'a rule like these'
     const covers=active?who.covered:null
+    const others=active&&closed.length?elsewhere(chief?.rule):[], open=others.filter(o=>!o.shut.length), barred=others.filter(o=>o.shut.length)
+    // Trials shut by a rule of the same name share a line: "STEP 1, STEP 3 and STEP 4 shut out “Has type 1 or 2 diabetes”."
+    const kinds=new Map<string,Other[]>()
+    for (const o of barred) {
+      const key=o.shut[0].side+o.shut[0].label.toLowerCase()
+      kinds.set(key,[...kinds.get(key)??[],o])
+    }
+    const why=[...kinds.values()].map(list=>{
+      const rule=list[0].shut[0], one=list.length===1
+      return join(list.map(o=>o.trial.name))+(rule.side==='admit'?one?' asks for ':' ask for ':one?' shuts out ':' shut out ')+'“'+rule.label+'”'
+    })
+    const best=open[0], kin=active&&closed.length&&closed.length===found.length?kinOf(use.generic,who.body):undefined
+    // With a study of people like this one to point at, the trials that would not have taken them either only cost room.
+    const place=!others.length||kin&&!best?undefined:best?{
+      title:`${best.trial.name} tested the same medicine for ${best.use.use}. I found no rule of it that shuts me out.`,
+      rule:best.fits,
+      fine:`${best.nct}. ${best.fog?`${number(best.fog)} of its ${number(best.trial.rules!.length)} rules could not be checked from my answers. `:''}It may have used another dose.${open.length>1?' I found no rule that shuts me out in '+join(open.slice(1).map(o=>`${o.trial.name} (${o.use.use})`))+' either.':''}${why.length?' '+why.join('; ')+'.':''}`
+    }:{
+      title:`${others.length===1?`The other trial of ${use.generic} on this site would not have let me in either`:`None of the other ${others.length} trials of ${use.generic} on this site would have let me in`}.`,
+      rule:undefined,fine:why.join('; ')+'.'}
+    // The same medicine under another name, tested on people like this one.
+    const kinTitle=kin?`${kin.brand} is the same medicine. It was tested on ${kin.who}.`:''
+    const kinFine=kin?`${kin.trial} (${kin.nct}): ${number(kin.people)} people, at ${kin.dose}. Its rules are not on this site. From the ${kin.brand} label, ${kin.part}.`:''
     const questions=active&&!closed.length?[
       `What should I know about how ${use.brand} was tested before I ${use.brand==='Paxlovid'?'take':'start or go on taking'} it?`,
       'Is there anything about me that you would check more often?'
     ]:[
+      ...(kin?[`What did ${kin.trial} find, and does it hold for me at my dose?`]:best?[`What did ${best.trial.name} find for ${about}, and is it enough to go on?`]:[]),
       `Do the results of ${names} still hold for me? What makes you think so?`,
       `Was ${reason} there to keep people safe, or to keep the study simple?`,
-      'Is there anything you would check more often, because of this?'
+      ...(best||kin?[]:['Is there anything you would check more often, because of this?'])
     ]
     const rows=who.lines
     message=[title,'',`${use.brand}, for ${use.use}. ${covers?'The label covers me. It says':'The label says'}: "${label}".`,
       ...(rows.length?['','About me: '+rows.map(([k,v])=>k+' '+v).join('; ')+'.']:[]),'',
       ...shown.flatMap(f=>[`${f.title} (${f.nct})`,...f.doors.map(d=>`- Rule ${d.i+1}: "${lineOf(d.rule,room)}"${pageOf(d.rule)===null?'':' Protocol p. '+pageOf(d.rule)}`)]),
+      ...(kin?['',kinTitle,kinFine+' '+kin.url]:[]),
+      ...(place?['',place.title,...(place.rule?[`- It asks for: "${lineOf(place.rule,room)}"${pageOf(place.rule)===null?'':' Protocol p. '+pageOf(place.rule)}`]:[]),place.fine]:[]),
       ...(clear.length?[`I found no rule that shuts me out in ${join(clear.map(f=>f.trial.name))}.`]:[]),'',
       'I would also like to ask:',...questions.map((q,i)=>(i+1)+'. '+q),'','I will not stop or change a medicine because of this page.'].join('\n')
 
@@ -112,8 +160,16 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
               <p>${pageOf(d.rule)===null?'':source(f.trial,pageOf(d.rule)!)}${d.note?`<span>${escape(d.note)}</span>`:''}</p></div></div>`).join('')}
             ${f.unsure?`<p class="ask-fine">${escape(f.unsure)}</p>`:''}</div>`).join('')}
           ${clear.length?`<div class="ask-trial"><h3>I found no rule that shuts me out in ${escape(join(clear.map(f=>f.trial.name)))}.</h3>
-            <p class="ask-fine">Each has rules I could not check from my answers.</p></div>`:''}
+            ${clear.some(f=>f.unsure)?`<p class="ask-fine">${clear.length===1?'It has':clear.every(f=>f.unsure)?'Each has':'Some have'} rules that could not be checked from my answers.</p>`:''}</div>`:''}
         </section>
+        ${kin?`<section class="ask-found ask-other"><h2>Where to look first</h2><div class="ask-trial">
+          <h3>${escape(kinTitle)}</h3>
+          <p class="ask-fine">${escape(kinFine.replace(/From the .*$/,''))}<a target="_blank" rel="noopener noreferrer" href="${escape(kin.url)}">From the ${escape(kin.brand)} label, ${escape(kin.part)}<span aria-hidden="true"> ↗</span></a></p></div></section>`:''}
+        ${place?`<section class="ask-found ask-other"><h2>${best&&!kin?'Where to look first':'The same medicine, elsewhere'}</h2><div class="ask-trial">
+          <h3>${escape(place.title)}</h3>
+          ${place.rule?`<div class="ask-door fits"><span>${best!.trial.rules!.indexOf(place.rule)+1}</span><div><blockquote>${escape(lineOf(place.rule,room))}</blockquote>
+            <p>${pageOf(place.rule)===null?'':source(best!.trial,pageOf(place.rule)!)}<span>It asked for this</span></p></div></div>`:''}
+          <p class="ask-fine">${escape(place.fine)}</p></div></section>`:''}
         <section class="ask-list"><h2>I would also like to ask</h2>
           <ol>${questions.map(q=>`<li>${escape(q)}</li>`).join('')}</ol>
         </section>
@@ -127,7 +183,7 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
     if (button.dataset.ask==='me') who.open(-1,'Fill in my page')
     else if (button.dataset.ask==='print') window.print()
     else {
-      const said=await navigator.clipboard.writeText(message).then(()=>'Copied',()=>'Could not copy')
+      const said=await (async()=>navigator.clipboard.writeText(message))().then(()=>'Copied',()=>'Could not copy')
       button.textContent=said
       setTimeout(()=>{if (button.isConnected) button.textContent='Copy as a message'},1800)
     }

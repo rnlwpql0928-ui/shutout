@@ -76,7 +76,7 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
     const touched=off.size>0||moved.size>0
     wall?.set({share:now,was:touched?was:null},moving)
     const put=(id:string,html:string)=>{const node=host.querySelector('#'+id); if (node) node.innerHTML=html}
-    put('wall-share',`<b>${floor(now)}</b> shut out by who they are`)
+    put('wall-share',`<b>${floor(now)}</b> shut out by who they are${touched&&floor(now)!==floor(was)?', '+((now??0)<(was??0)?'down':'up')+' from '+floor(was):''}`)
     put('wall-back',!touched?`Nothing moved yet. As written, ${escape(trial!.name)} shuts out at least ${floor(was)}.`:
       Math.abs(back)<500?'The wall has not moved. The people behind this door are stopped by other doors too.':
       `<b>${millions(Math.abs(back))}</b> Americans ${back>0?'let back in':'more shut out'}`)

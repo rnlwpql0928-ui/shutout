@@ -2,6 +2,7 @@ import {compile,type Answers,type Facts} from './expression.ts'
 import {readable,type Bundle,type Crowd,type Personal,type Trial,type Rule,type TrialEngine,type Use} from './engine.ts'
 import {readMedicines} from './medicines.ts'
 import {escape} from './paper.ts'
+import {showReadings} from './readings.ts'
 import {safety} from './story.ts'
 import {quotes,verdict,stopText,tally,correction} from './words.ts'
 
@@ -143,8 +144,10 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
         ${correction(rule)}
         <p id="unknown"></p>
         <button class="primary" type="submit">Done</button>
-        <p>${tally(crowd,index)}</p><p class="safety">${safety}</p>`
+        <p>${tally(crowd,index)}</p>
+        <section class="readings" hidden></section><p class="safety">${safety}</p>`
       explain()
+      void showReadings(contents.querySelector<HTMLElement>('.readings')!,nct,rule)
     }
     if (!panel.open) panel.showModal()
     panel.scrollTop=0

@@ -1,4 +1,6 @@
 import type {Crowd,Personal,Rule,Trial,Use} from './engine.ts'
+import {readBy} from './readings.ts'
+import {kinOf} from './kin.ts'
 import {escape, joined, lineOf, pageOf} from './paper.ts'
 import {number,result,safety,type Frame} from './story.ts'
 import {floor,millions} from './atlas.ts'
@@ -55,7 +57,7 @@ export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
           <p class="door-tools"><span class="status" data-index="${i}"></span>
           <button type="button" data-rule="${i}">Read the full rule</button></p>
         </div>
-        <p class="rule-mark" style="--share:${share.toFixed(1)}%">${alone>0?`<b>${shown}</b><span>shut out by this rule alone${rule.kind==='stage'?'. Counted apart, as a stage of illness':''}</span><i></i>`:
+        <p class="rule-mark" style="--share:${share.toFixed(1)}%">${alone>0?`<b>${shown}</b><span>shut out by this rule alone${rule.kind==='stage'?'. Counted separately, as a stage of illness':''}</span><i></i>`:
           fog>.995||door&&c.n>0&&door.n_fog===c.n?'<span>The survey cannot tell</span>':
           door&&door.n_shut>0?'<span>Too few people to show a share</span>':'<span>Stops nobody we can see</span>'}</p>
       </section>`
@@ -84,8 +86,8 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
     <h1>Approved for you.<br>Tested without you.</h1>
     <p class="lead">${sample?number(c.n)+' sample people':'About '+millions(c.people)+' Americans'} fit the label of ${escape(use.brand)} for ${escape(use.use)}. ${use.trials.length>1?`One of its ${counted[use.trials.length]??use.trials.length} main trials`:'Its main trial'}, ${escape(trial.name)}, had ${rules.length} doors.</p>
     <p class="note">Walk through them with ${number(c.n)} ${sample?'sample people':'people from the US health survey'}, and see who is sent home.${!sample&&c.people>0?` Each figure stands for about ${number(Math.max(100,Math.round(c.people/350000)*100))} people.`:''}</p>
-    ${film?'':'<p class="cue">Press Play, scroll, or use the arrow keys.</p>'}`
-  if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample,film?'':'<p class="next"><button type="button" data-view="ask">Take one page to your doctor →</button><button type="button" data-view="whatif">Reopen one of its doors →</button><button type="button" data-view="atlas">See every drug →</button></p>')}
+    ${film?'':'<p class="cue">Press Play, scroll, or use the arrow keys.</p><p class="cue made">Two AI models read every rule without seeing each other’s answers. Code did the counting. <button type="button" data-view="proof">How we checked →</button></p>'}`
+  if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample,film?'':'<p class="next"><button type="button" data-view="ask">Take one page to your doctor →</button><button type="button" data-view="whatif">Reopen one of its doors →</button><button type="button" data-view="atlas">See every drug →</button><button type="button" data-view="atlas" data-cut="race">Who is shut out more →</button></p>')}
     ${active?`<p class="your-stop">${stopText(rules,stop)}</p>`:''}`
   if (f.above) return `${book(trial.name,rules.length+' doors')}
     <h1>Those who stayed behind</h1>
@@ -96,7 +98,8 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
   const status=active?'<p class="personal">For you: '+verdict(v).toLowerCase()+
     (stop>=0&&i>stop?'. You stayed at door '+(stop+1)+'.':'')+'</p>':''
   const personalStop=active && i===stop
-  const outcome=personalStop?'This is your first shut door about who you are.':
+  const kin=personalStop&&/\bdiabetes\b/.test(rule.expr)?kinOf(use.generic,{diabetes:1}):undefined
+  const outcome=personalStop?'This is where you stop.':
     d.n_first>0?'<strong class="figure">'+number(d.n_first)+'</strong> of '+number(c.n)+' '+unit+' stop here.':
       d.n_fog===c.n&&c.n?'The survey cannot tell. Everyone walks on through the mist.':
       d.n_shut===0&&d.n_fog===0?'This door opens for everyone in the group.':
@@ -105,10 +108,11 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
   return `${book('Door '+String(i+1).padStart(2,'0'),kind(rule))}
     <h1>${escape(rule.label)}</h1>
     <p class="lead">${outcome}</p>
-    ${stage?'<p class="note">A rule about the stage of illness, counted apart.</p>':''}
+    ${stage?'<p class="note">A rule about the stage of illness, counted separately.</p>':''}
     ${status}
     <p class="tools">${film?'Protocol p. '+(page??'—'):
       (page===null?'':source(trial,page)+' ')+`<button type="button" data-rule="${i}">${offer?'Answer a question':'Read this rule'}</button>`}</p>
+    ${film?'':`<p class="read-by ${rule.settled_by}"><button type="button" data-rule="${i}">${readBy[rule.settled_by]}</button></p>`}
     <span class="sr">${escape(lineOf(rule))}</span>
-    ${personalStop?(film?'':'<p class="next"><button type="button" data-view="ask">Take this to my doctor →</button></p>')+'<p class="safety">'+safety+'</p>':''}`
+    ${personalStop?(film?'':'<p class="next"><button type="button" data-view="ask">Take this to my doctor →</button></p>')+'<p class="safety">'+(kin?safety.replace('Later studies may cover people like you.',`${kin.brand}, the same medicine at a lower dose, was tested on ${kin.who}.`):safety)+'</p>':''}`
 }

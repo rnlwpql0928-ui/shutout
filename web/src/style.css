@@ -124,7 +124,7 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   #story.ending .safety { padding-top:.6em }
   #story.ending,#story.stopped { text-shadow:0 1px 6px #040c14 }
   #walk:has(.ending) #set { mask-image:linear-gradient(transparent 38%,black 71%) }
-  #story.stopped .lead { display:none }
+  #story.stopped .lead,#story.stopped .book { display:none }
   #story.stopped .personal { margin-top:.27em }
   #story.stopped .personal::after { content:" · Your first stop" }
   #story.stopped .safety { font-size:13px; line-height:1.22; padding-top:.35em; margin-top:0 }
@@ -137,6 +137,15 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   #you:after { height:.8em }
   #set { background:radial-gradient(ellipse 75% 52% at 50% 64%,#5e6470,#16202f 59%,#09111c) }
   #set:after { background:linear-gradient(to top,#060e19 0%,#060e19af 9%,transparent 19%) }
+}
+/* A laptop screen with the browser's bars: the words at your door keep clear of the header and the player. */
+@media(max-height:830px) and (min-aspect-ratio:11/10) {
+  #story.stopped { top:45%; font-size:clamp(13px,2.05vh,16px); line-height:1.36 }
+  #story.stopped h1 { margin:.18em 0 .28em; font-size:min(4.2vw,7.4vh) }
+  #story.stopped .lead { font-size:1.3em }
+  #story.stopped .personal { margin-top:.5em }
+  #story.stopped .tools { margin-top:.2em }
+  #story.stopped .safety { margin-top:1.15em; padding-top:.8em; font-size:max(.84em,12px) }
 }
 @media(max-height:680px) and (min-aspect-ratio:11/10) {
   #mast { top:1vh }
@@ -224,3 +233,7 @@ body:has(#walk:not([hidden]) #story:is(.above,.ending)) #mast::before {
 }
 @media(prefers-reduced-motion:reduce) { #set { transition:none } }
 @media(max-aspect-ratio:11/10) { #walk:has(.above),#walk:has(.ending) { background:#16212d } }
+/* Who read the rules, and who counted. */
+#story .made { margin-top:.35em }
+#story .made button { min-height:0; padding:0; color:#eef0ec; text-decoration:underline; text-decoration-color:#ffffff66 }
+@media(max-height:650px),(max-aspect-ratio:11/10) { #story .made { display:none } }
