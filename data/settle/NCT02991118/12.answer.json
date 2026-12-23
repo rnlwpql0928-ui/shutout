@@ -5,7 +5,7 @@
     {
       "item": "5",
       "side": "refuse",
-      "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "expr": "systolic_bp >= 160 and diastolic_bp >= 100",
       "label": "Blood pressure too high",
       "topic": "blood_pressure",
       "quotes": [
