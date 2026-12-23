@@ -1,6 +1,6 @@
 // Writes web/public/proof.json, the page "What we checked", from the result files alone.
 // usage: node tools/proof.mjs
-//   eval/score.json               shutout score eval/sealed/key.json
+//   eval/score.json               shutout score eval/key.json
 //   eval/audit/adjudication.json  both blind readings, counted, and the second look at every difference
 //   eval/quotes.json              node tools/quotes.mjs
 import {readFileSync, writeFileSync} from 'node:fs'
@@ -12,7 +12,7 @@ const word=v=>['None','One','Two','Three','Four','Five','Six','Seven','Eight','N
 const n=value=>value.toLocaleString('en-US'), in100=(part,whole)=>`${Math.round(100*part/whole)} in 100`
 
 const score=json('eval/score.json'), audit=json('eval/audit/adjudication.json'), quotes=json('eval/quotes.json')
-const key=json('eval/sealed/key.json'), [floor,near,better]=score.conditions
+const key=json('eval/key.json'), [floor,near,better]=score.conditions
 const url=Object.fromEntries(key.map(k=>[k.trial+k.paper,k.url]))
 const papers=score.rows.map(r=>({trial:r.trial,paper:r.paper,url:url[r.trial+r.paper],published:r.published,ours:r.ours}))
 const [oss,glm]=[audit.first['gpt-oss-120b'],audit.first['glm-5.3-flash']]
@@ -65,6 +65,6 @@ const tests=[
     ]}
 ]
 const hashes=[{name:'Our locked answers, SHA-256',sha256:sha('eval/frozen_predictions.json')},
-  {name:'The published numbers, SHA-256',sha256:sha('eval/sealed/key.json')}]
+  {name:'The published numbers, SHA-256',sha256:sha('eval/key.json')}]
 writeFileSync(new URL('../web/public/proof.json',import.meta.url),JSON.stringify({tests,papers,hashes},null,1)+'\n')
 console.log(tests.map(t=>`${t.id} ${t.verdict}`).join('\n'))

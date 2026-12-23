@@ -1,0 +1,4 @@
+# Two of these files are checked by SHA-256, so no line ending may change.
+eval/key.json -text
+eval/frozen_predictions.json -text
+eval/frozen_predictions.sha256 -text

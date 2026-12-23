@@ -86,7 +86,7 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
     ${active?`<p class="your-stop">${stopText(rules,stop)}</p>`:''}`
   if (f.above) return `${book(trial.name,rules.length+' doors')}
     <h1>Those who stayed behind</h1>
-    <p class="lead"><strong class="figure">${number(c.first_shut.filter(i=>i===-1).length)}</strong> of ${number(c.n)} ${unit} reached the end.</p>
+    <p class="lead"><strong class="figure">${number(c.first_shut.filter(i=>i!==-1).length)}</strong> of ${number(c.n)} ${unit}. The other ${number(c.first_shut.filter(i=>i===-1).length)} reached the end.</p>
     <p class="note">Each group stands at the first door that shut on it. The survey left questions open for many of those who got through.</p>`
   const stage=rule.kind==='stage'
   const page=pageOf(rule)

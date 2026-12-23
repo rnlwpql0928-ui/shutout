@@ -1,0 +1,492 @@
+[
+  {
+    "trial": "SPRINT",
+    "nct": "NCT01206062",
+    "paper": "Bress AP, Tanner RM, Hess R, et al., 2016, J Am Coll Cardiol",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5237387/",
+    "nhanes_cycles": [
+      "2007-2008",
+      "2009-2010",
+      "2011-2012"
+    ],
+    "group": "All US adults aged 20 or older (civilian, non-institutionalised; NHANES examination-centre participants with blood pressure measured and antihypertensive-use information)",
+    "share_eligible_percent": 7.6,
+    "eligible_people_millions": 16.8,
+    "group_people_millions": null,
+    "criteria_used": "Age 50 or older; systolic BP 130-180 mm Hg on 0-1 antihypertensive drug classes, 130-170 on up to 2, 130-160 on up to 3, 130-150 on up to 4; at least one high-risk condition: self-reported coronary heart disease (MI, angina or CHD), eGFR 20-59 (MDRD), 10-year Framingham CVD risk 15% or more, or age 75 or older. Excluded: diabetes (treated prior diagnosis, fasting glucose 126 mg/dl or more, non-fasting 200 or more, or HbA1c 6.5% or more), prior stroke, proteinuria over 1 g/24 h, heart failure, dialysis, eGFR below 20.",
+    "criteria_not_checkable": "Reduced left ventricular ejection fraction; subclinical CVD (coronary calcium score, ankle-brachial index, left ventricular hypertrophy); other exclusions such as history of medication non-adherence.",
+    "quote": "In 2007 to 2012, 7.6% (95% CI: 7.0% to 8.3%) of U.S. adults [...] Overall, 16.8 million (95% CI: 15.7 to 17.7 million) U.S. adults met the SPRINT eligibility criteria",
+    "how_sure": "opened full text",
+    "notes": "Quote joins two sentences from the Results section."
+  },
+  {
+    "trial": "SPRINT",
+    "nct": "NCT01206062",
+    "paper": "Li C, Yang C, Shao F, et al., 2023, J Glob Health",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10486303/",
+    "nhanes_cycles": [
+      "2007-2008",
+      "2009-2010",
+      "2011-2012"
+    ],
+    "group": "US adults aged 60 or older (civilian, non-institutionalised)",
+    "share_eligible_percent": 23.77,
+    "eligible_people_millions": 12.46,
+    "group_people_millions": 52.41,
+    "criteria_used": "Systolic BP 130-180 mm Hg depending on number of antihypertensive classes (130-180 on 0-1, 130-170 on up to 2, 130-160 on up to 3, 130-150 on up to 4); one or more of: clinical coronary heart disease, eGFR 20-59, Framingham 10-year CVD risk 15% or more, age 75 or older. Excluded: diabetes, history of stroke, proteinuria over 1 g/24 h, heart failure, eGFR below 20.",
+    "criteria_not_checkable": "Subclinical CVD, reduced left ventricular ejection fraction, history of medication non-adherence.",
+    "quote": "Among the US elderly, 23.77% (95% CI = 22.32-25.28) or 12.46 (95% CI = 11.68-13.24) million individuals were considered candidates for intensive BP treatment (using the SPRINT criteria)",
+    "how_sure": "opened full text",
+    "notes": "The size of the group comes from the first column of the paper's US table."
+  },
+  {
+    "trial": "SPRINT",
+    "nct": "NCT01206062",
+    "paper": "Anderson TS, Odden MC, Penko J, et al., 2021, J Am Heart Assoc",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8174340/",
+    "nhanes_cycles": [
+      "2013-2014",
+      "2015-2016"
+    ],
+    "group": "US adults (over 18) WITHOUT diabetes who have hypertension (BP 130/80 or higher, or taking antihypertensives) and for whom the 2017 ACC/AHA guideline recommends additional antihypertensive drug treatment: BP above 140/90, or 130-139/80-89 with diabetes, age over 65 or 10-year risk over 10%, or already treated but above 130/80",
+    "share_eligible_percent": 26.9,
+    "eligible_people_millions": null,
+    "group_people_millions": 43.5,
+    "criteria_used": "Systolic BP 130 or higher with or without treatment, plus increased cardiovascular risk (self-reported MI, CHD or angina; eGFR 20-59 by MDRD; Framingham 10-year risk 15% or more; or age over 75). Excluded: systolic BP over 180, end-stage renal disease, symptomatic heart failure, cancer other than non-melanoma skin cancer within 2 years, life expectancy under 3 years (Lee index 14 or more), history of stroke, age under 50, and factors limiting adherence: alcohol abuse (5 or more drinks at least twice a week), no routine place of care other than the emergency department, impaired cognition (Animal Fluency score 14 or less, age 60 and over). Missing data were multiply imputed.",
+    "criteria_not_checkable": "Subclinical CVD (coronary calcium score, ankle-brachial index, left ventricular hypertrophy, carotid stenosis); history of poor adherence with medical care. Cognitive testing existed only in 2013-2014 and was imputed for 2015-2016.",
+    "quote": "Among patients without diabetes mellitus, 26.9% would have met SPRINT eligibility criteria (95% CI, 24.0%–29.7%).",
+    "how_sure": "opened full text",
+    "notes": "Stricter version of the SPRINT criteria than the other SPRINT records: adds life expectancy, cancer, alcohol, access to care and cognition. Diabetes defined as self-report or HbA1c 6.5% or more."
+  },
+  {
+    "trial": "ACCORD",
+    "nct": "NCT00000620",
+    "paper": "Anderson TS, Odden MC, Penko J, et al., 2021, J Am Heart Assoc",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8174340/",
+    "nhanes_cycles": [
+      "2013-2014",
+      "2015-2016"
+    ],
+    "group": "US adults (over 18) WITH diabetes (self-reported or HbA1c 6.5% or more) who have hypertension (BP 130/80 or higher, or taking antihypertensives) and for whom the 2017 ACC/AHA guideline recommends additional antihypertensive drug treatment",
+    "share_eligible_percent": 30.7,
+    "eligible_people_millions": null,
+    "group_people_millions": 15.3,
+    "criteria_used": "Systolic BP 130 or higher with or without treatment, plus increased cardiovascular risk: self-reported MI, CHD, angina or stroke, or the presence of '>2' (as printed) of: LDL over 130 mg/dL, HDL under 40 (men) or under 50 (women), systolic BP over 140 or diastolic over 95, current smoking, BMI over 32. Excluded: age under 40 or over 79, BMI over 45, transaminitis, chronic kidney disease, systolic BP over 180, end-stage renal disease, symptomatic heart failure, recent cancer (2 years), life expectancy under 3 years (Lee index 14 or more), and the SPRINT adherence exclusions (alcohol abuse, no routine place of care, impaired cognition). Missing data were multiply imputed.",
+    "criteria_not_checkable": "Subclinical CVD (coronary calcium score, ankle-brachial index, left ventricular hypertrophy, carotid stenosis); history of poor adherence with medical care.",
+    "quote": "Among patients with diabetes mellitus, 30.7% would have met ACCORD eligibility criteria (95% CI, 25.7%–35.7%).",
+    "how_sure": "opened full text",
+    "notes": "This paper uses ACCORD as a blood-pressure trial. It does not list the trial's HbA1c range among the criteria applied, unlike the other ACCORD records."
+  },
+  {
+    "trial": "ACCORD",
+    "nct": "NCT00000620",
+    "paper": "Ikesu R, Wu Y, Zimmerman SC, et al., 2024, Epidemiology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11196194/",
+    "nhanes_cycles": [
+      "2017-March 2020 (pre-pandemic)"
+    ],
+    "group": "US adults aged 40 or older with diabetes (self-report, glucose-lowering drug or insulin use, fasting glucose 126 mg/dL or more, or HbA1c 6.5% or more) AND HbA1c 6.0% or higher",
+    "share_eligible_percent": 12,
+    "eligible_people_millions": 3.600954,
+    "group_people_millions": 29.717406,
+    "criteria_used": "Operational definitions in the paper's Table 1 (and eTable 1, not opened), applied in order: HbA1c 7.5-11.0%; age 40-54 with CVD history, or age 55-79 with CVD history or high CVD risk (cholesterol, blood pressure, smoking, BMI); excluded BMI 45 or more, kidney failure (serum creatinine 1.5 mg/dL or more), active liver disease, heart failure, current pregnancy; and eligible for either the blood-pressure arm (ACCORD-BP) or the lipid arm (ACCORD-Lipid). People with missing values were counted as eligible if they met the other criteria. Fasting-subsample weights used.",
+    "criteria_not_checkable": "Diabetes type could not be distinguished; some criteria not measured, e.g. recent hypoglycaemic coma or seizure; only some of the additional ACCORD-BP and ACCORD-Lipid criteria could be evaluated.",
+    "quote": "Only 12% (95% confidence interval [CI]: 8–18%) of this clinically relevant population met ACCORD eligibility criteria as operationalized in NHANES.",
+    "how_sure": "opened full text",
+    "notes": "The number of eligible people is from Table 2 (weighted N, Eligible column)."
+  },
+  {
+    "trial": "ACCORD",
+    "nct": "NCT00000620",
+    "paper": "Ikesu R, Wu Y, Zimmerman SC, et al., 2024, Epidemiology",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11196194/",
+    "nhanes_cycles": [
+      "2017-March 2020 (pre-pandemic)"
+    ],
+    "group": "US adults aged 40 or older with diabetes (self-report, glucose-lowering drug or insulin use, fasting glucose 126 mg/dL or more, or HbA1c 6.5% or more) AND HbA1c 7.5% or higher",
+    "share_eligible_percent": 39,
+    "eligible_people_millions": null,
+    "group_people_millions": 9.334752,
+    "criteria_used": "Operational definitions in the paper's Table 1 (and eTable 1, not opened), applied in order: HbA1c 7.5-11.0%; age 40-54 with CVD history, or age 55-79 with CVD history or high CVD risk (cholesterol, blood pressure, smoking, BMI); excluded BMI 45 or more, kidney failure (serum creatinine 1.5 mg/dL or more), active liver disease, heart failure, current pregnancy; and eligible for either the blood-pressure arm (ACCORD-BP) or the lipid arm (ACCORD-Lipid). People with missing values were counted as eligible if they met the other criteria. Fasting-subsample weights used.",
+    "criteria_not_checkable": "Diabetes type could not be distinguished; some criteria not measured, e.g. recent hypoglycaemic coma or seizure; only some of the additional ACCORD-BP and ACCORD-Lipid criteria could be evaluated.",
+    "quote": "39% (95% CI: 28–51%) of this clinically relevant population (259 NHANES participants representing 9,334,752 U.S. individuals with diabetes) met ACCORD eligibility criteria",
+    "how_sure": "opened full text",
+    "notes": "Same paper as the previous record with a narrower group."
+  },
+  {
+    "trial": "EMPA-KIDNEY",
+    "nct": "NCT03594110",
+    "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11198316/",
+    "nhanes_cycles": [
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised, not pregnant). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 2.951404,
+    "group_people_millions": null,
+    "criteria_used": "eGFR 20 to under 45 regardless of albuminuria, or eGFR 45 to under 90 with urine albumin-creatinine ratio 200 mg/g or more; treated with a renin-angiotensin system inhibitor. Excluded: type 2 diabetes with eGFR over 60 and prior atherosclerotic CVD (MI, angina or stroke); systolic BP under 90 or over 180.",
+    "criteria_not_checkable": "Not stated in the paper.",
+    "quote": "EMPA-KIDNEY trial criteria applied to 2,951,404 (2,554,433-3,348,374) individuals in the U.S.",
+    "how_sure": "opened full text",
+    "notes": ""
+  },
+  {
+    "trial": "SCORED",
+    "nct": "NCT03315143",
+    "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11198316/",
+    "nhanes_cycles": [
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised, not pregnant). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 2.834935,
+    "group_people_millions": null,
+    "criteria_used": "The main text says the trial's enrolment criteria were separately applied to the same NHANES data but does not list the operational definitions.",
+    "criteria_not_checkable": "Not stated in the paper.",
+    "quote": "SCORED applied to 2,834,935 (2,496,276-3,173,593) individuals",
+    "how_sure": "opened full text",
+    "notes": "Trial criteria have to be taken from the trial itself."
+  },
+  {
+    "trial": "DAPA-CKD",
+    "nct": "NCT03036150",
+    "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11198316/",
+    "nhanes_cycles": [
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised, not pregnant). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 1.626098,
+    "group_people_millions": null,
+    "criteria_used": "The main text says the trial's enrolment criteria were separately applied to the same NHANES data but does not list the operational definitions.",
+    "criteria_not_checkable": "Not stated in the paper.",
+    "quote": "DAPA-CKD applied to 1,626,098 (1,356,610-1,895,587) individuals",
+    "how_sure": "opened full text",
+    "notes": "Trial criteria have to be taken from the trial itself."
+  },
+  {
+    "trial": "CREDENCE",
+    "nct": "NCT02065791",
+    "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11198316/",
+    "nhanes_cycles": [
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised, not pregnant). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 0.599296,
+    "group_people_millions": null,
+    "criteria_used": "The main text says the trial's enrolment criteria were separately applied to the same NHANES data but does not list the operational definitions.",
+    "criteria_not_checkable": "Not stated in the paper.",
+    "quote": "CREDENCE applied to 599,296 (444,509-754,083) individuals",
+    "how_sure": "opened full text",
+    "notes": "Trial criteria have to be taken from the trial itself."
+  },
+  {
+    "trial": "FIDELIO-DKD",
+    "nct": "NCT02540993",
+    "paper": "Chiu N, Aggarwal R, Bakris GL, et al., 2022, J Am Heart Assoc",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075441/",
+    "nhanes_cycles": [
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 1.022705,
+    "group_people_millions": null,
+    "criteria_used": "Type 2 diabetes, serum potassium 4.8 mmol/L or lower, on an ACE inhibitor or angiotensin receptor blocker, no heart failure; and either UACR 30 to under 300 mg/g with eGFR 25 to under 60, or UACR 300-5000 mg/g with eGFR 25 to under 75.",
+    "criteria_not_checkable": "Ejection fraction is not in NHANES, so everyone with heart failure was excluded, whereas the trials excluded only heart failure with reduced ejection fraction.",
+    "quote": "FIDELIO‐DKD trial criteria applied to 1 022 705 (95% CI, 830 876–1 214 533) individuals in the United States",
+    "how_sure": "opened full text",
+    "notes": ""
+  },
+  {
+    "trial": "FIGARO-DKD",
+    "nct": "NCT02545049",
+    "paper": "Chiu N, Aggarwal R, Bakris GL, et al., 2022, J Am Heart Assoc",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075441/",
+    "nhanes_cycles": [
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 1.980176,
+    "group_people_millions": null,
+    "criteria_used": "Type 2 diabetes, serum potassium 4.8 mmol/L or lower, on an ACE inhibitor or angiotensin receptor blocker, no heart failure; and either UACR 30 to under 300 mg/g with eGFR 25-90, or UACR 300-5000 mg/g with eGFR 60 or higher.",
+    "criteria_not_checkable": "Ejection fraction is not in NHANES, so everyone with heart failure was excluded, whereas the trials excluded only heart failure with reduced ejection fraction.",
+    "quote": "FIGARO‐DKD trial criteria applied to 1 980 176 (95% CI, 1 706 544–2 253 807) individuals",
+    "how_sure": "opened full text",
+    "notes": ""
+  },
+  {
+    "trial": "SELECT",
+    "nct": "NCT03574597",
+    "paper": "Lu Y, Liu Y, Jastreboff AM, et al., 2024, Circ Cardiovasc Qual Outcomes",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10782930/",
+    "nhanes_cycles": [
+      "2017-March 2020"
+    ],
+    "group": "US adults aged 45 or older, all (age- and sex-adjusted percentage)",
+    "share_eligible_percent": 4.7,
+    "eligible_people_millions": 6.2,
+    "group_people_millions": null,
+    "criteria_used": "Age 45 or older; BMI 27 or higher; established atherosclerotic CVD by self-reported physician diagnosis of coronary heart disease, heart attack or stroke. Excluded: diabetes (HbA1c 6.5% or more, or any antidiabetic medication). The authors deliberately did not copy uncommon exclusions such as chronic pancreatitis.",
+    "criteria_not_checkable": "Symptomatic peripheral artery disease (not in NHANES 2011-2020); uncommon exclusions such as chronic pancreatitis.",
+    "quote": "6.2 million (95% CI, 4.7-7.8) from 2017 to 2020 [...] by 2017 to 2020, 4.7% (95% CI, 3.5-5.8) of US adults met the main SELECT inclusion criteria",
+    "how_sure": "opened full text",
+    "notes": "The text was corrected by the journal in January 2024 (heart failure had been used in place of heart attack); the record uses the corrected version. The sentence says 'US adults', while the cohort and figure legend are people aged 45 or older. The paper also reports earlier cycles from 2011-2012."
+  },
+  {
+    "trial": "SELECT",
+    "nct": "NCT03574597",
+    "paper": "Nanna MG, Doan QV, Fabricatore A, et al., 2025, Diabetes Obes Metab",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12046440/",
+    "nhanes_cycles": [
+      "2015-2016",
+      "2017-March 2020"
+    ],
+    "group": "US civilian non-institutionalised adults, all, with numbers scaled to 2023 census projections",
+    "share_eligible_percent": 2.39,
+    "eligible_people_millions": 6.164019,
+    "group_people_millions": null,
+    "criteria_used": "Age 45 or older; BMI 27 or higher; established atherosclerotic CVD: self-reported prior myocardial infarction or prior stroke. Excluded: self-reported history of diabetes. Records with missing data were removed.",
+    "criteria_not_checkable": "Peripheral artery disease is not reported in the cycles used; its prevalence was set to zero in the primary analysis.",
+    "quote": "the 6 164 019 US adults (Figure S1) estimated to meet the SELECT inclusion criteria as of 2023, equivalent to 2.39% of the adult US civilian non‐institutionalized population",
+    "how_sure": "opened full text",
+    "notes": "Different denominator from the other SELECT record (all adults rather than 45 and older), and diabetes by self-report only."
+  },
+  {
+    "trial": "STEP 1",
+    "nct": "NCT03548935",
+    "paper": "Wong ND, Karthikeyan H, Fan W, 2025, Cardiovasc Drugs Ther",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11802588/",
+    "nhanes_cycles": [
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "All US adults aged 18 or older",
+    "share_eligible_percent": 38,
+    "eligible_people_millions": 93,
+    "group_people_millions": null,
+    "criteria_used": "Age 18 or older with BMI 30 or higher, or BMI 27 or higher with at least one of: CVD (self-reported coronary heart disease, heart attack, stroke or heart failure), hypertension (BP 130/80 or higher or on medication), dyslipidemia (total cholesterol 200 or more, triglycerides 200 or more, or lipid medication), obstructive sleep apnea (snoring, snorting or stopping breathing at least 3 times a week). Excluded: diabetes (HbA1c 6.5% or more, fasting glucose 126 or more, non-fasting 200 or more, told by a doctor, or on treatment), history of pancreatitis or obesity surgery, eGFR under 15.",
+    "criteria_not_checkable": "Not listed; the paper says it used only the exclusion criteria available in NHANES.",
+    "quote": "We identified 3999 US adults weighted to an estimated population size of 93.0 million [M] (38% of US adults) who fit STEP 1 eligibility criteria.",
+    "how_sure": "opened full text",
+    "notes": "The share is printed in the abstract; the count is in both abstract and full text."
+  },
+  {
+    "trial": "SURMOUNT-1",
+    "nct": "NCT04184622",
+    "paper": "Wong ND, Karthikeyan H, Fan W, 2025, Cardiovasc Drugs Ther",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12296773/",
+    "nhanes_cycles": [
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "All US adults aged 18 or older",
+    "share_eligible_percent": 38,
+    "eligible_people_millions": 93.4,
+    "group_people_millions": null,
+    "criteria_used": "Age 18 or older with BMI 30 or higher, or BMI 27 or higher with at least one of: prior CVD, hypertension (BP 130/80 or higher or on medication), dyslipidemia (total cholesterol 200 or more, triglycerides 200 or more, or on lipid-lowering medication), obstructive sleep apnea (snoring, snorting or stopping breathing at least 3 times a week). Excluded: diabetes (HbA1c 6.5% or more, fasting glucose 126 or more, non-fasting 200 or more, told by a doctor, or on treatment) and history of surgical obesity treatment.",
+    "criteria_not_checkable": "Not stated.",
+    "quote": "We identified 4015 US adults (estimated population size of 93.4 million [M]) to fit SURMOUNT-1 eligibility criteria, representing 38% of US adults.",
+    "how_sure": "opened full text",
+    "notes": "The share is printed in the abstract."
+  },
+  {
+    "trial": "SURPASS-2",
+    "nct": "NCT03987919",
+    "paper": "Chiu N, Aggarwal R, Bhatt DL, 2022, J Am Heart Assoc",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9496310/",
+    "nhanes_cycles": [
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 2.991003,
+    "group_people_millions": null,
+    "criteria_used": "Age 18 or older with type 2 diabetes, HbA1c 7.0-10.5% on metformin, BMI 25 or higher. Excluded: eGFR under 45, history of diabetic retinopathy, any antidiabetes drug other than metformin.",
+    "criteria_not_checkable": "Not stated.",
+    "quote": "2 991 003 (95% CI, 2 496 723–3 485 282) US adults met SURPASS‐2 criteria for initiation of tirzepatide",
+    "how_sure": "opened full text",
+    "notes": "Primary analysis (metformin alone). A sensitivity analysis that allows other antidiabetes drugs gives a different count and is not used here."
+  },
+  {
+    "trial": "SOUL",
+    "nct": "NCT03914326",
+    "paper": "Al-Jarshawi M, Cole A, Bagur R, et al., 2026, Cardiovasc Diabetol Endocrinol Rep",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13196176/",
+    "nhanes_cycles": [
+      "1988-2018 as stated by the authors; single cycles not listed (the weighting section says 1998-2018)"
+    ],
+    "group": "US adult population, all, averaged over the study period",
+    "share_eligible_percent": 2.4,
+    "eligible_people_millions": 6.123945,
+    "group_people_millions": null,
+    "criteria_used": "Age 50 or older; type 2 diabetes (self-reported diagnosis or oral glucose-lowering drug use); HbA1c 6.5-10.0%; at least one of coronary artery disease, cerebrovascular disease, symptomatic peripheral artery disease, or eGFR under 60. Excluded: type 1 diabetes, cancer within 5 years, eGFR under 15, major cardiovascular event within 60 days.",
+    "criteria_not_checkable": "Peripheral artery disease data were unavailable; the authors say some other key clinical variables were missing or inconsistently collected.",
+    "quote": "A total of 6,123,945 U.S. adults are estimated to be eligible [...] representing approximately 2.4% of the U.S. adult population during the study period",
+    "how_sure": "opened full text",
+    "notes": "Pools about three decades of surveys, so the group is not the current US population. Weak record: the paper also gives a single-cycle estimate (2017-2018) that does not agree with its pooled estimate, which points to a weighting problem in the paper."
+  },
+  {
+    "trial": "VICTORION-1 PREVENT",
+    "nct": "NCT05739383",
+    "paper": "Aggarwal R, Bhatt DL, Bonaca MP, et al., 2025, Am J Prev Cardiol",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11995105/",
+    "nhanes_cycles": [
+      "2015-2016",
+      "2017-March 2020"
+    ],
+    "group": "US adults aged 40-79 (fasting subsample)",
+    "share_eligible_percent": 16.7,
+    "eligible_people_millions": 23.83794,
+    "group_people_millions": 142.593754,
+    "criteria_used": "Age 40-79; LDL-C 70-189 mg/dL (Friedewald); 10-year ASCVD risk by the pooled cohort equations 20% or more, or 7.5-19.9% with two risk enhancers (hsCRP 2 mg/L or more, psoriatic or rheumatoid arthritis, eGFR under 60, metabolic syndrome, close relative with heart attack before 50). Excluded: ASCVD (self-reported coronary heart disease, angina, heart attack, stroke), liver disease (ALT or AST 150 U/L or more, or self-report), pregnancy.",
+    "criteria_not_checkable": "Coronary calcification; other risk enhancers such as inflammatory bowel disease or early menopause; peripheral artery disease, carotid disease and ECG data for identifying ASCVD.",
+    "quote": "The V-1P eligible population included 23,837,940 (16.7%) adults, with mean age 65.7 years and 44.2% female.",
+    "how_sure": "opened full text",
+    "notes": "Primary analysis with the pooled cohort equations; a sensitivity analysis with the PREVENT equations gives a different number."
+  },
+  {
+    "trial": "ORION-10",
+    "nct": "NCT03399370",
+    "paper": "Li H, Zhao S, Wu J, et al., 2024, Lipids Health Dis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11430533/",
+    "nhanes_cycles": [
+      "1999-2000",
+      "2001-2002",
+      "2003-2004",
+      "2005-2006",
+      "2007-2008",
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older (civilian, non-institutionalised; fasting subsample, weights pooled over twenty years). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 5,
+    "group_people_millions": null,
+    "criteria_used": "Age 18 or older with a history of ASCVD (coronary heart disease, heart attack, stroke, or peripheral artery disease by ankle-brachial index under 0.9); LDL-C 70 mg/dL or more. Fasting triglycerides under 400 mg/dL; eGFR over 30 (Cockcroft-Gault); currently on a statin. Excluded: NYHA class IV heart failure or ejection fraction under 25%, systolic BP over 180 or diastolic over 110, ALT or AST over 3 times or bilirubin over 2 times the upper limit, severe non-cardiovascular disease with life expectancy under 2 years, history of malignancy, pregnancy, PCSK9 inhibitor use.",
+    "criteria_not_checkable": "Statin dose and tolerability: 'currently receiving statin therapy' replaced 'maximally tolerated dose'. No indicator for familial hypercholesterolemia.",
+    "quote": "579 ASCVD participants, representing 5 million US adults who met the eligibility criteria of the ORION 10 trial",
+    "how_sure": "opened full text",
+    "notes": ""
+  },
+  {
+    "trial": "ORION-11",
+    "nct": "NCT03400800",
+    "paper": "Li H, Zhao S, Wu J, et al., 2024, Lipids Health Dis",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11430533/",
+    "nhanes_cycles": [
+      "1999-2000",
+      "2001-2002",
+      "2003-2004",
+      "2005-2006",
+      "2007-2008",
+      "2009-2010",
+      "2011-2012",
+      "2013-2014",
+      "2015-2016",
+      "2017-2018"
+    ],
+    "group": "US adults aged 18 or older WITHOUT ASCVD but with equivalent risk (civilian, non-institutionalised; fasting subsample, weights pooled over twenty years). The paper gives a count of people, not a share of a stated group.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 2.66,
+    "group_people_millions": null,
+    "criteria_used": "Age 18 or older without ASCVD but with an ASCVD risk equivalent (e.g. type 2 diabetes, or Framingham 10-year risk 20% or more); LDL-C 100 mg/dL or more. Fasting triglycerides under 400 mg/dL; eGFR over 30 (Cockcroft-Gault); currently on a statin. Excluded: NYHA class IV heart failure or ejection fraction under 25%, systolic BP over 180 or diastolic over 110, ALT or AST over 3 times or bilirubin over 2 times the upper limit, severe non-cardiovascular disease with life expectancy under 2 years, history of malignancy, pregnancy, PCSK9 inhibitor use.",
+    "criteria_not_checkable": "Statin dose and tolerability: 'currently receiving statin therapy' replaced 'maximally tolerated dose'. No indicator for familial hypercholesterolemia.",
+    "quote": "382 ASCVD-risk equivalent participants, representing 2.66 million US adults who met the eligibility criteria of the ORION 11 trial",
+    "how_sure": "opened full text",
+    "notes": "Covers only the risk-equivalent part of ORION-11; the registry title shows the trial also enrolled people with ASCVD."
+  },
+  {
+    "trial": "REDUCE-IT",
+    "nct": "NCT01492361",
+    "paper": "Derington CG, Bress AP, Herrick JS, et al., 2022, Am J Prev Cardiol",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097618/",
+    "nhanes_cycles": [
+      "2009-2010",
+      "2011-2012",
+      "2013-2014"
+    ],
+    "group": "US adults (civilian, non-institutionalised). The paper gives a count of people, not a share of a stated population.",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 3.6,
+    "group_people_millions": null,
+    "criteria_used": "An abridged set of the trial criteria using data available in both NHANES and an insurance database (details in the supplement, not opened). Main text: age 50 or older with diabetes and at least one more risk factor, or age 45 or older with ASCVD; fasting triglycerides 135-499 mg/dL; LDL-C 41-100 mg/dL; on a statin. Key trial exclusions: pregnancy, severe heart failure, liver disease, renal disease.",
+    "criteria_not_checkable": "Not itemised; the authors say the abridged criteria probably over-estimate the population.",
+    "quote": "We estimated that treating all 3.6 million REDUCE-IT eligible US adults with IPE for five years",
+    "how_sure": "opened full text",
+    "notes": "The population count comes from NHANES only; the insurance database was used for event rates."
+  },
+  {
+    "trial": "LoDoCo2",
+    "nct": null,
+    "paper": "Buckley LF, Chebrolu B, Al Zaria M, et al., 2025, JACC Adv",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11872516/",
+    "nhanes_cycles": [
+      "2017-March 2020"
+    ],
+    "group": "US adults aged 20 or older with self-reported coronary artery disease, angina or MI who report taking a statin",
+    "share_eligible_percent": null,
+    "eligible_people_millions": 6.9,
+    "group_people_millions": 9.2,
+    "criteria_used": "LoDoCo2 criteria adapted to NHANES data: stable coronary artery disease on a statin; excluded history of heart failure, serum creatinine over 150 micromol/L or eGFR under 50, history of gout or current colchicine use.",
+    "criteria_not_checkable": "The authors say they could not apply all LoDoCo2 criteria because of differences in data type and availability; not itemised.",
+    "quote": "Of those 9.2 million adults, 6.9 million (95% CI: 4.8-8.9 million) may meet the eligibility criteria for the LoDoCo2 trial.",
+    "how_sure": "opened full text",
+    "notes": "No entry for this trial was found on ClinicalTrials.gov, so nct is null. The overall share is not printed but can be computed from the two counts in the sealed key. The paper says '2017 to 2020'."
+  },
+  {
+    "trial": "JUPITER",
+    "nct": "NCT00239681",
+    "paper": "Spatz ES, Canavan ME, Desai MM, 2009, Circ Cardiovasc Qual Outcomes",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/20031811/",
+    "nhanes_cycles": [
+      "1999-2000",
+      "2001-2002",
+      "2003-2004"
+    ],
+    "group": "US men aged 50 or older and women aged 60 or older, all (including people already taking a statin or already indicated for one)",
+    "share_eligible_percent": 13.9,
+    "eligible_people_millions": 8.071,
+    "group_people_millions": null,
+    "criteria_used": "From the abstract: not already on or indicated for a statin; hsCRP 2 mg/L or more and LDL-C under 130 mg/dL ('strict' JUPITER criteria); men 50 or older, women 60 or older. Full list of exclusions not seen.",
+    "criteria_not_checkable": "Not stated in the abstract.",
+    "quote": "This includes 8 071 000 (13.9%; 95% CI, 7 173 000 to 8 969 000) with high-sensitivity C-reactive protein >or=2 mg/L and low-density lipoprotein <130 mg/dL (ie, those meeting \"strict\" JUPITER criteria)",
+    "how_sure": "abstract only",
+    "notes": "Full text not opened."
+  }
+]

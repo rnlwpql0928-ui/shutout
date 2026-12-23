@@ -110,7 +110,7 @@ Count everything again from the settled rules, and run the tests:
 ```bash
 cargo test --workspace
 cargo run --release -p shutout -- bundle               # prints eval/numbers.txt, writes web/public/bundle.json
-cargo run --release -p shutout -- score eval/sealed/key.json
+cargo run --release -p shutout -- score eval/key.json
 cargo run --release -p shutout -- audit score eval/audit/blind-glm-5.3-flash.json
 ```
 
@@ -158,6 +158,6 @@ One student ran this with a team of models. None of them was trusted alone.
 - Survey: [NHANES 2017 to March 2020](https://wwwn.cdc.gov/nchs/nhanes/), US Centers for Disease Control and Prevention. 8,965 examined adults, weighted to 247.8 million.
 - Trial protocols: [ClinicalTrials.gov](https://clinicaltrials.gov/). Each rule links to its page.
 - Labels: FDA prescribing information on [DailyMed](https://dailymed.nlm.nih.gov/dailymed/).
-- Published counts for test 1: listed with links in `eval/sealed/key.json`.
+- Published counts for test 1: listed with links in `eval/key.json`.
 
 Code: MIT. Made for ForgeHacks, December 2026.

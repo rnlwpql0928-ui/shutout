@@ -101,6 +101,11 @@ nav [aria-current=page]:after {
 .film #credit { bottom:3.8vh }
 .film #set:after { background:linear-gradient(0deg,#07101bc7,transparent 16%) }
 body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; left:0; right:0; padding:.65em var(--edge); border-bottom:1px solid #ffffff30 }
+/* Squarer screens: the wall starts further left, so the opening words keep to a narrower column. */
+@media(min-aspect-ratio:11/10) and (max-aspect-ratio:8/5) {
+  #story.opening { width:33.4vw }
+  #story.opening h1 { font-size:clamp(34px,min(3.9vw,8.8vh),170px) }
+}
 @media(max-aspect-ratio:11/10) {
   :root { --edge:6vw }
   #mast { top:1.6vh; font-size:clamp(13px,3.6vw,17px) }
