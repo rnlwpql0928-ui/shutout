@@ -30,6 +30,7 @@ const steps=(n:ReturnType<typeof tally>)=>[
 const limits=[
   'It compares written rules with survey answers. A real trial site might have decided differently.',
   'The survey is one visit, between 2017 and March 2020. A trial often measures twice, and may let you stop a medicine first and come back.',
+  'It lists the prescriptions a person took in the past month. We count those as taken now, also where a trial asks about the last 14 days.',
   'The survey asks people what a doctor told them. Some of them, for example with arthritis, will have the name of their illness wrong.',
   'It has no question about type 1 diabetes. We stand in “told before 30 and on insulin now”.',
   'Two models can misread a sentence in the same way. The checks above catch many of those, and cannot catch all.',

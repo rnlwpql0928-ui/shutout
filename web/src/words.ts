@@ -62,9 +62,9 @@ export function tally(c:Crowd,i:number) {
   const d=c.doors[i]
   return `${number(d.n_first)} stopped here first. ${number(d.n_shut)} would be shut out by this rule alone. ${number(d.n_fog)} unknown.`
 }
-export function headline(c:Crowd,sample:boolean) {
+export function headline(c:Crowd,sample:boolean,next='') {
   const r=result(c,sample)
-  return `<h1>${r.headline}</h1><p>${r.detail}</p><p>${r.end}</p><p class="safety">${safety}</p>`
+  return `<h1>${r.headline}</h1><p>${r.detail}</p>${next}<p class="safety">${safety}</p>`
 }
 export function stopText(rules:Rule[],i:number) {
   return i<0?'No known stop at a rule about who you are. Unknown rules may still apply.':
@@ -81,7 +81,7 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
     <p class="lead">${sample?number(c.n)+' sample people':'About '+millions(c.people)+' Americans'} fit the label of ${escape(use.brand)} for ${escape(use.use)}. ${use.trials.length>1?`One of its ${counted[use.trials.length]??use.trials.length} main trials`:'Its main trial'}, ${escape(trial.name)}, had ${rules.length} doors.</p>
     <p class="note">Walk through them with ${number(c.n)} ${sample?'sample people':'people from the US health survey'}, and see who is sent home.${!sample&&c.people>0?` Each figure stands for about ${number(Math.max(100,Math.round(c.people/350000)*100))} people.`:''}</p>
     ${film?'':'<p class="cue">Press Play, scroll, or use the arrow keys.</p>'}`
-  if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample)}
+  if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample,film?'':'<p class="next"><button type="button" data-view="whatif">Reopen one of its doors →</button><button type="button" data-view="atlas">See every drug →</button></p>')}
     ${active?`<p class="your-stop">${stopText(rules,stop)}</p>`:''}`
   if (f.above) return `${book(trial.name,rules.length+' doors')}
     <h1>Those who stayed behind</h1>

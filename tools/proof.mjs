@@ -31,7 +31,8 @@ const tests=[
     ],
     notes:[
       `Why the last one failed: ${small.length} of the ${papers.length} papers count the people who could join among all US adults. The answer there is under 5 in 100, so “nobody” is nearly right by itself. On the ${word(wide.length).toLowerCase()} papers about obesity, where 38 in 100 could join, we were ${away.join(' and ')} points away and “nobody” was 38. We set this bar ourselves, so the result stands.`,
-      'Where our ceiling is far above the paper, the survey never asked what the trial demanded, such as the highest statin dose a person can take. We leave those people in.'
+      'Where our ceiling is far above the paper, the survey never asked what the trial demanded, such as the highest statin dose a person can take. We leave those people in.',
+      'One thing we did not do as planned: most papers used earlier years of the survey, and we compared all of them with 2017 to March 2020.'
     ]},
   {id:'2',title:'Every big door, read again by someone who had not seen ours',verdict:'not passed',
     said:'A big door is a rule that shuts out more than 1 in 100 people by itself. Two more AI models, from other makers, read only the page and wrote down whom each big door sends home. Code compared their answer with ours for every person in the survey.',
@@ -43,7 +44,7 @@ const tests=[
     ],
     notes:[
       `Then we opened the page for each of the ${audit.rows.length} doors with a difference. ${word(audit.fixed)} of our readings were wrong or too wide, and are fixed. For the other ${audit.kept} the page backs ours: the blind reader had turned the rule round, dropped half of it, or asked which laboratory took the blood. Claude Opus did this second look and knew our answers, so it does not count towards the bar.`,
-      `The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all ${n(quotes.rules)} rules for it. ${quotes.corrected} rules now carry a correction, and each one shows what it said before and why it changed.`
+      `The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all ${n(quotes.rules)} rules for it, and compared trials that use the same sentence. ${quotes.corrected} rules now carry a correction, and each one shows what it said before and why it changed.`
     ]},
   {id:'3',title:'Every quote is on its page',verdict:quotes.missing.length?'not passed':'passed',
     said:'Each rule carries the sentence it came from. Code looks for that sentence on the page it names.',

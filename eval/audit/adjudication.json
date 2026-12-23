@@ -20,26 +20,26 @@
   }
  },
  "now": {
-  "note": "After the fixes. Fixes made 27 more doors big; both readers read those too, still blind.",
+  "note": "After the fixes. Fixes made 33 more doors big; both readers read those too, still blind.",
   "gpt-oss-120b": {
-   "doors": 237,
-   "same": 173,
-   "differ": 56,
-   "unreadable": 8
+   "doors": 244,
+   "same": 175,
+   "differ": 59,
+   "unreadable": 10
   },
   "glm-5.3-flash": {
-   "doors": 238,
-   "same": 194,
-   "differ": 35,
+   "doors": 244,
+   "same": 197,
+   "differ": 38,
    "unreadable": 9
   },
   "either": {
-   "doors": 238,
-   "same": 213
+   "doors": 244,
+   "same": 216
   }
  },
  "fixed": 5,
- "kept": 79,
+ "kept": 84,
  "rows": [
   {
    "rule_id": "NCT02540993-07",
@@ -119,6 +119,13 @@
    "glm-5.3-flash": "same"
   },
   {
+   "rule_id": "NCT02675426-07",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "same"
+  },
+  {
    "rule_id": "NCT02675426-22",
    "finding": "kept",
    "why": "The survey tests for hepatitis C RNA only after a positive antibody test, so the extra antibody question is already answered.",
@@ -137,6 +144,13 @@
    "finding": "kept",
    "why": "The survey knows the year of an event, not the month, so \"within 180 days\" or \"within 6 months\" stays a question.",
    "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02706847-07",
+   "finding": "kept",
+   "why": "A person who takes the medicine on the survey day has taken it inside the window, or would have to stop it first. The blind reader asked again.",
+   "gpt-oss-120b": "unreadable",
    "glm-5.3-flash": "differ"
   },
   {
@@ -434,6 +448,13 @@
    "glm-5.3-flash": "same"
   },
   {
+   "rule_id": "NCT03954834-40",
+   "finding": "kept",
+   "why": "The list names combinations and one high dose. The blind reader counted each ingredient, or every medicine of the class, on its own. Ours shuts out fewer people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
    "rule_id": "NCT03987919-05",
    "finding": "kept",
    "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
@@ -469,6 +490,13 @@
    "glm-5.3-flash": "same"
   },
   {
+   "rule_id": "NCT04019704-38",
+   "finding": "kept",
+   "why": "The metabolic illnesses on this list count only if the investigator finds them serious, which nobody in the survey was asked. The blind reader used one lab value.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
    "rule_id": "NCT04039503-01",
    "finding": "kept",
    "why": "The survey lists insulin glargine by name. The blind reader counted any insulin.",
@@ -487,6 +515,13 @@
    "finding": "kept",
    "why": "The survey lists insulin glargine by name. The blind reader counted any insulin.",
    "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04039503-33",
+   "finding": "kept",
+   "why": "The list names combinations and one high dose. The blind reader counted each ingredient, or every medicine of the class, on its own. Ours shuts out fewer people.",
+   "gpt-oss-120b": "differ",
    "glm-5.3-flash": "differ"
   },
   {

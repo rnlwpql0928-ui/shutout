@@ -150,7 +150,7 @@
     "id": "NCT02706847-07",
     "item": "7",
     "side": "refuse",
-    "expr": "ask(\"Are you currently taking any bDMARD?\") or ask(\"Was your last etanercept dose less than 4 weeks ago?\") or ask(\"Was your most recent dose of adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab less than 8 weeks ago?\") or (ask(\"Was your last rituximab dose less than 1 year ago?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pretreatment level, or to the normal reference range by central lab if pretreatment levels are not available?\"))) or ask(\"Have you taken any other bDMARD without discontinuing it for at least five times its mean terminal elimination half-life?\")",
+    "expr": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Are you currently taking any bDMARD?\") or ask(\"Was your last etanercept dose less than 4 weeks ago?\") or ask(\"Was your most recent dose of adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab less than 8 weeks ago?\") or (ask(\"Was your last rituximab dose less than 1 year ago?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pretreatment level, or to the normal reference range by central lab if pretreatment levels are not available?\"))) or ask(\"Have you taken any other bDMARD without discontinuing it for at least five times its mean terminal elimination half-life?\")",
     "label": "Failed biologic DMARD washout",
     "topic": "other_drugs",
     "quotes": [
@@ -172,7 +172,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Are you currently taking any bDMARD?\") or ask(\"Was your last etanercept dose less than 4 weeks ago?\") or ask(\"Was your most recent dose of adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab less than 8 weeks ago?\") or (ask(\"Was your last rituximab dose less than 1 year ago?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pretreatment level, or to the normal reference range by central lab if pretreatment levels are not available?\"))) or ask(\"Have you taken any other bDMARD without discontinuing it for at least five times its mean terminal elimination half-life?\")",
+      "found_by": "sister trial check",
+      "why": "The page names the medicines, and the survey lists what a person takes. The sister trial SELECT-COMPARE is read this way."
+    }
   },
   {
     "id": "NCT02706847-08",

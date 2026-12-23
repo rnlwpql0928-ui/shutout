@@ -567,7 +567,7 @@
     "id": "NCT04019704-32",
     "item": "12",
     "side": "refuse",
-    "expr": "ask(\"Have you used opioids within 14 days before Visit 1?\")",
+    "expr": "on_opioid or takes(\"codeine\", \"oxycodone\", \"morphine\") or ask(\"Have you used any opioid within 14 days before Visit 1?\")",
     "label": "Recent opioid use",
     "topic": "other_drugs",
     "quotes": [
@@ -577,7 +577,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Have you used opioids within 14 days before Visit 1?\")",
+      "found_by": "sister trial check",
+      "why": "The survey lists the medicines a person takes, opioids among them. The sister trial ASCEND has the same words, and they are now read the same way."
+    }
   },
   {
     "id": "NCT04019704-33",
@@ -675,7 +681,7 @@
     "id": "NCT04019704-38",
     "item": "18",
     "side": "refuse",
-    "expr": "ask(\"Do you have a history of seizure disorder, abrupt withdrawal from alcohol or sedative drugs, or another condition that raises seizure risk?\")",
+    "expr": "ask(\"Do you have a history of seizure disorder?\") or ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\") or stroke_ever or ask(\"Do you have another condition that increases the risk of seizure, such as significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, or neuroleptic malignant syndrome/serotonin syndrome?\") or judge(\"Has clinically significant, as deemed by the investigator, metabolic disorders that increase the risk of seizure (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia)\")",
     "label": "Seizure risk",
     "topic": "other_illness",
     "quotes": [
@@ -685,7 +691,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Do you have a history of seizure disorder, abrupt withdrawal from alcohol or sedative drugs, or another condition that raises seizure risk?\")",
+      "found_by": "sister trial check",
+      "why": "Stroke is on the page's own list, and the survey asks about it. The sister trial ASCEND has the same words, and they are now read the same way."
+    }
   },
   {
     "id": "NCT04019704-39",

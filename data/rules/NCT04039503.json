@@ -701,7 +701,7 @@
     "id": "NCT04039503-33",
     "item": "30",
     "side": "refuse",
-    "expr": "ask(\"Have you been treated with prescription or over-the-counter weight-loss medications within 3 months prior to Visit 1 or between Visit 1 and randomization (Visit 3)?\")",
+    "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription or over-the-counter weight-loss medicine in the past 3 months?\") or not promise(\"avoid taking weight-loss medicines between Visit 1 and Visit 3\")",
     "label": "Recent weight-loss medication",
     "topic": "other_drugs",
     "quotes": [
@@ -715,7 +715,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Have you been treated with prescription or over-the-counter weight-loss medications within 3 months prior to Visit 1 or between Visit 1 and randomization (Visit 3)?\")",
+      "found_by": "sister trial check",
+      "why": "The page names the medicines, and the survey lists what a person takes. The sister trial SURPASS-3 has the same words, and they are now read the same way."
+    }
   },
   {
     "id": "NCT04039503-34",

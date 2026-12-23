@@ -270,3 +270,4 @@ dialog .safety { padding-top:.9rem; border-top:1px solid #1a222940; font-size:.9
 .fine b { font-weight:600; color:#d9dfe2 }
 .fine p+p { margin-top:.35rem }
 .fine a { text-decoration:underline; text-underline-offset:.2em }
+.rule .status:empty { display:none }

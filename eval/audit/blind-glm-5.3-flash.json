@@ -210,6 +210,13 @@
   "expr": "(takes(\"methotrexate\", \"sulfasalazine\", \"leflunomide\", \"hydroxychloroquine\", \"chloroquine\") and ask(\"on csDMARD therapy for at least 3 months at a stable dose for at least 4 weeks before the first study dose\") and (ask(\"has failed methotrexate\") or ask(\"has failed sulfasalazine\") or ask(\"has failed leflunomide\")) and ask(\"doses within allowed limits: methotrexate 15 to 25 mg weekly (or at least 10 mg weekly if intolerant of 15 mg or more), sulfasalazine up to 3000 mg daily, hydroxychloroquine up to 400 mg daily, chloroquine up to 250 mg daily, leflunomide up to 20 mg daily\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")))"
  },
  {
+  "rule_id": "NCT02675426-07",
+  "reader": "glm-5.3-flash",
+  "side": "refuse",
+  "who_shut_out": "People who are still taking a bDMARD or took one too recently to have finished its washout: 4 weeks for etanercept, 8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept or tocilizumab, and 1 year for rituximab (or 6 months if B cells have returned to pre-treatment or normal levels).",
+  "expr": "(takes(\"etanercept\", \"adalimumab\") or takes(\"infliximab\", \"certolizumab\") or takes(\"golimumab\", \"abatacept\") or takes(\"tocilizumab\", \"rituximab\") or ask(\"stopped a bDMARD within its washout: etanercept within 4 weeks, adalimumab, infliximab, certolizumab, golimumab, abatacept or tocilizumab within 8 weeks, or rituximab within 1 year (or 6 months if B cells have returned to pre-treatment or normal reference range)\"))"
+ },
+ {
   "rule_id": "NCT02675426-22",
   "reader": "glm-5.3-flash",
   "side": "refuse",
@@ -236,6 +243,13 @@
   "side": "admit",
   "who_shut_out": "People who have not been receiving csDMARD therapy for at least 3 months at a stable dose for at least 4 weeks before starting study drug, or who take a csDMARD not on the allowed list without adequate washout, or who take more than two allowed csDMARDs, or who combine methotrexate with leflunomide.",
   "expr": "count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) >= 1 and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"receiving csDMARD therapy for at least 3 months\") and ask(\"stable dose for at least 4 weeks prior to first dose of study drug\") and ask(\"csDMARD doses within protocol-specified limits\")"
+ },
+ {
+  "rule_id": "NCT02706847-07",
+  "reader": "glm-5.3-flash",
+  "side": "refuse",
+  "who_shut_out": "A person who is still taking a bDMARD or stopped one too recently for the required washout: less than 4 weeks off etanercept, less than 8 weeks off adalimumab, infliximab, certolizumab, golimumab, abatacept or tocilizumab, or less than 1 year off rituximab (unless at least 6 months off with B cells back to pretreatment or normal levels on central lab).",
+  "expr": "((takes(\"etanercept\") or ask(\"last dose of etanercept was less than 4 weeks before the first dose of study drug\")) or (takes(\"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\") and ask(\"last dose of it was less than 8 weeks before the first dose of study drug\")) or ((takes(\"rituximab\") or ask(\"took rituximab in the past year\")) and not (ask(\"last dose of rituximab was at least 6 months before the first dose of study drug\") and ask(\"B cells have returned to pretreatment level or the normal reference range (central lab)\"))) or ask(\"taking another bDMARD, or stopped one less than five times its mean terminal elimination half-life before the first dose of study drug\"))"
  },
  {
   "rule_id": "NCT02706847-20",
@@ -1183,6 +1197,13 @@
   "expr": "(on_metformin or on_sulfonylurea or on_glitazone or on_dpp4 or on_sglt2 or ask(\"used any oral antidiabetes medicine (OAM) in the 3 months before Visit 1\"))"
  },
  {
+  "rule_id": "NCT03954834-40",
+  "reader": "glm-5.3-flash",
+  "side": "refuse",
+  "who_shut_out": "People who have been treated with any prescription or over-the-counter weight-loss medicine, such as liraglutide 3.0 mg, orlistat, phentermine, or naltrexone/bupropion, within the 3 months before Visit 1 or between Visit 1 and randomization are sent home.",
+  "expr": "(on_glp1 or takes(\"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"used any prescription or OTC weight-loss medication within 3 months before visit 1 or between visit 1 and randomization\"))"
+ },
+ {
   "rule_id": "NCT03987919-02",
   "reader": "glm-5.3-flash",
   "side": "admit",
@@ -1253,11 +1274,25 @@
   "expr": "takes(\"clopidogrel\", \"ticlopidine\") or takes(\"prasugrel\", \"ritonavir\") or takes(\"lopinavir\", \"efavirenz\") or ask(\"takes any other CYP2B6 inhibitor or CYP2B6 inducer\")"
  },
  {
+  "rule_id": "NCT04019704-32",
+  "reader": "glm-5.3-flash",
+  "side": "refuse",
+  "who_shut_out": "A person who has used an opioid painkiller such as codeine, oxycodone or morphine during the 14 days before Visit 1.",
+  "expr": "on_opioid or ask(\"used opioids within 14 days before Visit 1\")"
+ },
+ {
   "rule_id": "NCT04019704-33",
   "reader": "glm-5.3-flash",
   "side": "refuse",
   "who_shut_out": "People who took a prohibited medication, supplement or herbal product, such as an antipsychotic, anticonvulsant or mood stabilizer, anxiolytic, benzodiazepine, antidepressant or augmentation agent, within 1 week or 5 half-lives (4 weeks for T3, 2 weeks for MAOIs) before Visit 2, or are within the 1-week washout after a lithium taper.",
   "expr": "(on_antipsychotic or on_antidepressant or ask(\"took a prohibited medicine, supplement or herb, such as an anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant or augmentation agent (including T3 or a 2nd antidepressant), within 1 week or 5 half-lives (4 weeks for T3, 2 weeks for MAOIs) before Visit 2, or stopped lithium less than 1 week after tapering\"))"
+ },
+ {
+  "rule_id": "NCT04019704-38",
+  "reader": "glm-5.3-flash",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a history of seizure disorder, undergoing abrupt withdrawal from alcohol, benzodiazepines, barbiturates or antiepileptic drugs, or with any other seizure-risk condition such as stroke, significant head injury, CNS tumor or infection, arteriovenous malformation, serotonin or neuroleptic malignant syndrome, or an investigator-judged clinically significant metabolic disorder (hypoglycemia, hyponatremia, severe hepatic impairment, hypoxia).",
+  "expr": "(stroke_ever or ask(\"has ever had a seizure disorder\") or ask(\"undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs\") or ask(\"has had a significant head injury\") or ask(\"has a tumor of the central nervous system\") or ask(\"has an infection of the central nervous system\") or ask(\"has an arteriovenous malformation\") or ask(\"has had neuroleptic malignant syndrome or serotonin syndrome\") or judge(\"investigator deems a clinically significant metabolic disorder such as hypoglycemia, hyponatremia, severe hepatic impairment or hypoxia to increase seizure risk\"))"
  },
  {
   "rule_id": "NCT04039503-01",
@@ -1307,6 +1342,13 @@
   "side": "refuse",
   "who_shut_out": "People are sent home if their eGFR is below 30, or if they take metformin and their eGFR is below 45 (or below the country-specific threshold for the protocol metformin dose).",
   "expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"eGFR below the country-specific threshold for using the protocol-required metformin dose\")))"
+ },
+ {
+  "rule_id": "NCT04039503-33",
+  "reader": "glm-5.3-flash",
+  "side": "refuse",
+  "who_shut_out": "People who have taken prescription or over-the-counter weight-loss drugs (such as liraglutide 3.0 mg, orlistat, sibutramine, phentermine, lorcaserin, phentermine/topiramate, naltrexone/bupropion, or similar) within 3 months before Visit 1 and/or between Visit 1 and randomization.",
+  "expr": "((on_glp1 or takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"took any other prescription or over-the-counter weight-loss drug within 3 months before Visit 1\")) or ask(\"takes any prescription or over-the-counter weight-loss drug between Visit 1 and randomization\"))"
  },
  {
   "rule_id": "NCT04184622-10",

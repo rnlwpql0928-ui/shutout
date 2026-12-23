@@ -10,10 +10,11 @@ export function result(c:Crowd,sample:boolean) {
   return {
     headline:share==null?'Too few people for a share.':
       'At least '+Math.floor(share*100)+' in 100 of the '+(sample?'sample ':'')+'people this drug is for could not have joined this trial.',
-    detail:number(c.n)+' '+basis+' met the label conditions. '+(share==null?'No share is shown.':
-      'Only rules about who you are count here. With stage rules included, at least '+
-      (any==null?'—':Math.floor(any*100))+' in 100 were shut out.'),
-    end:number(c.first_shut.filter(i=>i<0).length)+' reached the end without a known stop. Some rules are still unknown.'
+    detail:share==null?number(c.n)+' '+basis+' fit the label.':
+      'Of '+number(c.n)+' '+basis+' who fit the label, '+number(c.first_shut.filter(i=>i<0).length)+' reached the end. '+
+      (any!=null&&Math.floor(any*100)>Math.floor(share*100)?
+        'Count the stage of their illness too, and at least '+Math.floor(any*100)+' in 100 were shut out. ':'')+
+      'Some rules the survey cannot check, so the true share may be higher.'
   }
 }
 

@@ -376,5 +376,61 @@
   "to": "diabetes and not likely_type1_diabetes",
   "found_by": "review of open doors",
   "why": "The whole sentence reads 'Have Type 1 diabetes mellitus (T1DM) or T2DM'. The third reader was shown only its end."
+ },
+ {
+  "trial": "NCT04019704",
+  "from": "ask(\"Have you used opioids within 14 days before Visit 1?\")",
+  "to": "on_opioid or takes(\"codeine\", \"oxycodone\", \"morphine\") or ask(\"Have you used any opioid within 14 days before Visit 1?\")",
+  "found_by": "sister trial check",
+  "why": "The survey lists the medicines a person takes, opioids among them. The sister trial ASCEND has the same words, and they are now read the same way."
+ },
+ {
+  "trial": "NCT04019704",
+  "from": "ask(\"Do you have a history of seizure disorder, abrupt withdrawal from alcohol or sedative drugs, or another condition that raises seizure risk?\")",
+  "to": "ask(\"Do you have a history of seizure disorder?\") or ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\") or stroke_ever or ask(\"Do you have another condition that increases the risk of seizure, such as significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, or neuroleptic malignant syndrome/serotonin syndrome?\") or judge(\"Has clinically significant, as deemed by the investigator, metabolic disorders that increase the risk of seizure (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia)\")",
+  "found_by": "sister trial check",
+  "why": "Stroke is on the page's own list, and the survey asks about it. The sister trial ASCEND has the same words, and they are now read the same way."
+ },
+ {
+  "trial": "NCT03954834",
+  "from": "ask(\"Have you been treated with prescription drugs that promote weight loss or other weight-loss medications within 3 months prior to Visit 1 or between Visit 1 and Visit 3?\")",
+  "to": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"In the past 3 months, have you taken any other prescription or over-the-counter weight-loss medicines?\") or not promise(\"Not take weight-loss medicines between Visit 1 and Visit 3\")",
+  "found_by": "sister trial check",
+  "why": "The page names the medicines, and the survey lists what a person takes. The sister trial SURPASS-2 has the same words, and they are now read the same way."
+ },
+ {
+  "trial": "NCT04039503",
+  "from": "ask(\"Have you been treated with prescription or over-the-counter weight-loss medications within 3 months prior to Visit 1 or between Visit 1 and randomization (Visit 3)?\")",
+  "to": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription or over-the-counter weight-loss medicine in the past 3 months?\") or not promise(\"avoid taking weight-loss medicines between Visit 1 and Visit 3\")",
+  "found_by": "sister trial check",
+  "why": "The page names the medicines, and the survey lists what a person takes. The sister trial SURPASS-3 has the same words, and they are now read the same way."
+ },
+ {
+  "trial": "NCT02675426",
+  "from": "ask(\"Are you still taking etanercept, or was your last etanercept dose less than 4 weeks ago?\") or ask(\"Are you still taking adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab, or was your last dose of any of them less than 8 weeks ago?\") or (ask(\"Are you still taking rituximab, or was your last rituximab dose less than 1 year ago?\") and not ask(\"Was your last rituximab dose at least 6 months ago, and have B cells returned either to the pre-treatment level or, if pre-treatment levels are not available, to the normal reference range by central lab?\")) or ask(\"For any other bDMARD you have taken, are you still taking it or has less than five times its mean terminal elimination half-life passed since your last dose?\")",
+  "to": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Are you still taking etanercept, or was your last etanercept dose less than 4 weeks ago?\") or ask(\"Are you still taking adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab, or was your last dose of any of them less than 8 weeks ago?\") or (ask(\"Are you still taking rituximab, or was your last rituximab dose less than 1 year ago?\") and not ask(\"Was your last rituximab dose at least 6 months ago, and have B cells returned either to the pre-treatment level or, if pre-treatment levels are not available, to the normal reference range by central lab?\")) or ask(\"For any other bDMARD you have taken, are you still taking it or has less than five times its mean terminal elimination half-life passed since your last dose?\")",
+  "found_by": "sister trial check",
+  "why": "The page names the medicines, and the survey lists what a person takes. The sister trial SELECT-COMPARE is read this way."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "ask(\"Are you currently taking any bDMARD?\") or ask(\"Was your last etanercept dose less than 4 weeks ago?\") or ask(\"Was your most recent dose of adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab less than 8 weeks ago?\") or (ask(\"Was your last rituximab dose less than 1 year ago?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pretreatment level, or to the normal reference range by central lab if pretreatment levels are not available?\"))) or ask(\"Have you taken any other bDMARD without discontinuing it for at least five times its mean terminal elimination half-life?\")",
+  "to": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Are you currently taking any bDMARD?\") or ask(\"Was your last etanercept dose less than 4 weeks ago?\") or ask(\"Was your most recent dose of adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab less than 8 weeks ago?\") or (ask(\"Was your last rituximab dose less than 1 year ago?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pretreatment level, or to the normal reference range by central lab if pretreatment levels are not available?\"))) or ask(\"Have you taken any other bDMARD without discontinuing it for at least five times its mean terminal elimination half-life?\")",
+  "found_by": "sister trial check",
+  "why": "The page names the medicines, and the survey lists what a person takes. The sister trial SELECT-COMPARE is read this way."
+ },
+ {
+  "trial": "NCT03397121",
+  "from": "(hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known current infectious, neoplastic, or metabolic pathology of the liver?\")) or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is any qualifying ALT, AST, or bilirubin elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
+  "to": "(ask(\"Do you have any known current infectious, neoplastic, or metabolic pathology of the liver?\")) or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is any qualifying ALT, AST, or bilirubin elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
+  "found_by": "sister trial check",
+  "why": "The page says \"known\". The survey found some of these infections in blood tests the person may not have known about, so this stays a question. This is the reading that shuts fewer people, and ORION-10 is read this way."
+ },
+ {
+  "trial": "NCT03400800",
+  "from": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any known current infectious, neoplastic, or metabolic liver disease?\") or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is this liver lab elevation unexplained and confirmed by a repeat abnormal test at least 1 week apart?\"))",
+  "to": "ask(\"Do you have any known current infectious, neoplastic, or metabolic liver disease?\") or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is this liver lab elevation unexplained and confirmed by a repeat abnormal test at least 1 week apart?\"))",
+  "found_by": "sister trial check",
+  "why": "The page says \"known\". The survey found some of these infections in blood tests the person may not have known about, so this stays a question. This is the reading that shuts fewer people, and ORION-10 is read this way."
  }
 ]

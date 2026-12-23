@@ -269,7 +269,7 @@
     "id": "NCT03397121-17",
     "item": "7",
     "side": "refuse",
-    "expr": "(hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known current infectious, neoplastic, or metabolic pathology of the liver?\")) or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is any qualifying ALT, AST, or bilirubin elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
+    "expr": "(ask(\"Do you have any known current infectious, neoplastic, or metabolic pathology of the liver?\")) or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is any qualifying ALT, AST, or bilirubin elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
     "label": "Active liver disease or abnormal labs",
     "topic": "liver",
     "quotes": [
@@ -283,7 +283,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "(hepatitis_b_now or hepatitis_c_now or ask(\"Do you have any other known current infectious, neoplastic, or metabolic pathology of the liver?\")) or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is any qualifying ALT, AST, or bilirubin elevation unexplained and confirmed by a repeat abnormal measurement at least 1 week apart?\"))",
+      "found_by": "sister trial check",
+      "why": "The page says \"known\". The survey found some of these infections in blood tests the person may not have known about, so this stays a question. This is the reading that shuts fewer people, and ORION-10 is read this way."
+    }
   },
   {
     "id": "NCT03397121-18",

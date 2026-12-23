@@ -14,6 +14,13 @@
   "expr": "on_statin and ldl > 40 and ldl <= 100 and ask(\"stable statin dose for at least 28 days\") and ( not takes(\"ezetimibe\") or ask(\"stable ezetimibe dose for at least 28 days\") )"
  },
  {
+  "rule_id": "NCT01492361-03",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who are younger than 45 without any documented cardiovascular disease, and those younger than 50 without diabetes, or who have diabetes but lack any of the additional risk factors, are sent home.",
+  "expr": "not ((age >= 45 and (ask(\"documented multivessel CAD\") or ask(\"documented prior MI\") or ask(\"hospitalization for high-risk NSTE-ACS\") or ask(\"documented prior ischemic stroke\") or ask(\"symptomatic carotid artery disease with >=50% stenosis\") or ask(\"asymptomatic carotid artery disease with >=70% stenosis\") or ask(\"history of carotid revascularization\") or (ask(\"ABI <0.9\") and ask(\"symptoms of intermittent claudication\")) or ask(\"history of aorto-iliac or peripheral arterial intervention\"))) or (on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"stopped smoking within 3 months before Visit 1\") or (systolic_bp >= 140) or (diastolic_bp >= 90) or hypertension or on_ace_or_arb or on_diuretic or on_mineralocorticoid_blocker or (male and ask(\"HDL-C <=40 mg/dL\")) or (not male and ask(\"HDL-C <=50 mg/dL\")) or ask(\"Hs-CRP >3.0 mg/L\") or (egfr > 30 and egfr < 60) or diabetic_eye_disease or (urine_albumin_ratio >= 2.5) or ask(\"ABI <0.9 without symptoms of intermittent claudication\"))))"
+ },
+ {
   "rule_id": "NCT01492361-17",
   "reader": "gpt-oss-120b",
   "side": "refuse",
@@ -203,6 +210,13 @@
   "expr": "(ask(\"csDMARD therapy >= 3 months\") and ask(\"stable csDMARD dose >= 4 weeks\") and (ask(\"failed methotrexate\") or ask(\"failed sulfasalazine\") or ask(\"failed leflunomide\")) and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"leflunomide\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")))"
  },
  {
+  "rule_id": "NCT02675426-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone currently taking a bDMARD or whose washout period after a bDMARD is insufficient is sent home.",
+  "expr": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or (ask(\"has taken etanercept\") and ask(\"weeks since last etanercept dose\") < 4) or (ask(\"has taken adalimumab\") and ask(\"weeks since last adalimumab dose\") < 8) or (ask(\"has taken infliximab\") and ask(\"weeks since last infliximab dose\") < 8) or (ask(\"has taken certolizumab\") and ask(\"weeks since last certolizumab dose\") < 8) or (ask(\"has taken golimumab\") and ask(\"weeks since last golimumab dose\") < 8) or (ask(\"has taken abatacept\") and ask(\"weeks since last abatacept dose\") < 8) or (ask(\"has taken tocilizumab\") and ask(\"weeks since last tocilizumab dose\") < 8) or (ask(\"has taken rituximab\") and not (ask(\"weeks since last rituximab dose\") >= 52 or (ask(\"weeks since last rituximab dose\") >= 26 and ask(\"B cells have returned to pre-treatment level or normal reference range\"))))"
+ },
+ {
   "rule_id": "NCT02675426-22",
   "reader": "gpt-oss-120b",
   "side": "refuse",
@@ -229,6 +243,13 @@
   "side": "refuse",
   "who_shut_out": "Subjects who are not on an allowed csDMARD regimen, have been on csDMARDs for less than 3 months, have unstable doses, take more than two csDMARDs, combine methotrexate with leflunomide, take prohibited csDMARDs, or fail required washout periods are sent home.",
   "expr": "(not ask(\"csDMARD therapy duration >= 3 months\") or not ask(\"stable csDMARD dose >= 4 weeks\") or count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) == 0 or count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) > 2 or (takes(\"methotrexate\") and takes(\"leflunomide\")) or (takes(\"methotrexate\") and not ask(\"MTX dose between 7.5 and 25 mg/week\")) or (takes(\"sulfasalazine\") and not ask(\"sulfasalazine dose <= 3000 mg/day\")) or (takes(\"hydroxychloroquine\") and not ask(\"hydroxychloroquine dose <= 400 mg/day\")) or (takes(\"chloroquine\") and not ask(\"chloroquine dose <= 250 mg/day\")) or (takes(\"leflunomide\") and not ask(\"leflunomide dose <= 20 mg/day\")) or ask(\"required csDMARD washout period not met\") or ask(\"prohibited csDMARD taken\"))"
+ },
+ {
+  "rule_id": "NCT02706847-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects who have taken a bDMARD without the required washout period (≥4 weeks for etanercept, ≥8 weeks for adalimumab, infliximab, certolizumab, golimumab, abatacept, tocilizumab, or ≥1 year for rituximab unless B cells have returned after ≥6 months) are sent home.",
+  "expr": "(takes(\"etanercept\") and ask(\"weeks since last dose of etanercept\") < 4) or (takes(\"adalimumab\") and ask(\"weeks since last dose of adalimumab\") < 8) or (takes(\"infliximab\") and ask(\"weeks since last dose of infliximab\") < 8) or (takes(\"certolizumab\") and ask(\"weeks since last dose of certolizumab\") < 8) or (takes(\"golimumab\") and ask(\"weeks since last dose of golimumab\") < 8) or (takes(\"abatacept\") and ask(\"weeks since last dose of abatacept\") < 8) or (takes(\"tocilizumab\") and ask(\"weeks since last dose of tocilizumab\") < 8) or (takes(\"rituximab\") and ask(\"months since last dose of rituximab\") < 12 and ((ask(\"months since last dose of rituximab\") < 6) or (not ask(\"B cells have returned to pretreatment level\") and not ask(\"B cells normal reference range\"))))"
  },
  {
   "rule_id": "NCT02706847-20",
@@ -1176,6 +1197,13 @@
   "expr": "(count(on_metformin, on_sulfonylurea, on_glitazone, on_dpp4, on_sglt2, on_glp1) > 0) or ask(\"used any oral anti-diabetic medication within 3 months before Visit 1\")"
  },
  {
+  "rule_id": "NCT03954834-40",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken prescription weight‑loss medication within 3 months before Visit 1 or between Visit 1 and randomisation is sent home.",
+  "expr": "(takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") and (ask(\"used weight loss medication within 3 months prior to Visit 1\") or ask(\"used weight loss medication between Visit 1 and Visit 3\")))"
+ },
+ {
   "rule_id": "NCT03987919-02",
   "reader": "gpt-oss-120b",
   "side": "admit",
@@ -1246,11 +1274,25 @@
   "expr": "takes(\"clopidogrel\",\"ticlopidene\",\"prasugrel\",\"ritonavir\",\"lopinavir\",\"efavirenz\")"
  },
  {
+  "rule_id": "NCT04019704-32",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who used opioids within 14 days before Visit 1 is sent home.",
+  "expr": "on_opioid or ask(\"used opioids within 14 days\")"
+ },
+ {
   "rule_id": "NCT04019704-33",
   "reader": "gpt-oss-120b",
   "side": "refuse",
   "who_shut_out": "Anyone who has taken any prohibited medication, supplement, or herbal product (including antipsychotics, anticonvulsants/mood stabilizers, anxiolytics, benzodiazepines, ADT, ADT augmentation agents such as T3 or a second antidepressant, lithium, etc.) within the required washout period before Visit 2.",
   "expr": "(on_antipsychotic or ask(\"used antipsychotic within required washout period\") or ask(\"used anticonvulsant or mood stabilizer within required washout period\") or ask(\"used anxiolytic within required washout period\") or ask(\"used benzodiazepine within required washout period\") or ask(\"used ADT within required washout period\") or ask(\"used T3 within 4 weeks prior to Visit 2\") or ask(\"used MAOI within 2 weeks prior to Visit 2\") or ask(\"used lithium with taper and 1-week washout\") or ask(\"used any prohibited supplement or herbal product within 1 week or 5 half-lives prior to Visit 2\"))"
+ },
+ {
+  "rule_id": "NCT04019704-38",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a history of seizure disorder, abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs, or any condition that raises seizure risk (such as stroke, significant head injury, CNS tumor or infection, arteriovenous malformation, neuroleptic malignant syndrome/serotonin syndrome, clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia) is sent home.",
+  "expr": "ask(\"history of seizure disorder\") or ask(\"abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs\") or stroke_ever or ask(\"significant head injury\") or ask(\"CNS tumor\") or ask(\"CNS infection\") or ask(\"arteriovenous malformation\") or ask(\"neuroleptic malignant syndrome\") or ask(\"serotonin syndrome\") or (glucose_mg_dl < 70) or (sodium_mmol_l < 130) or (bilirubin_x_upper_limit > 3) or ask(\"hypoxia\")"
  },
  {
   "rule_id": "NCT04039503-01",
@@ -1300,6 +1342,13 @@
   "side": "refuse",
   "who_shut_out": "Patients with eGFR below 30 mL/min/1.73 m², or patients on metformin with eGFR below 45 mL/min/1.73 m² (or below the local metformin threshold).",
   "expr": "(egfr < 30) or (on_metformin and (egfr < 45 or ask(\"eGFR lower than local metformin threshold\")))"
+ },
+ {
+  "rule_id": "NCT04039503-33",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has been treated with prescription weight‑loss medication within three months before Visit 1 or between Visit 1 and randomisation is excluded.",
+  "expr": "ask(\"treated with prescription weight loss drug within 3 months prior to Visit 1\") or ask(\"treated with prescription weight loss drug between Visit 1 and Visit 3\")"
  },
  {
   "rule_id": "NCT04184622-10",

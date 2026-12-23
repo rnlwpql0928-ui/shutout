@@ -202,3 +202,20 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   #story.opening .lead { font-size:1.12em; line-height:1.28 }
   #story.opening .note { display:none }
 }
+/* Where to go once the walk is over. The tabs do this on a phone. */
+#story.ending .next { display:flex; flex-wrap:wrap; gap:.2em 1.5em; margin-top:.7em; color:#f4f3ec; font-size:1em; font-weight:600 }
+@media(max-aspect-ratio:11/10) { #story.ending .next { display:none } }
+/* Seen from above, the road runs out behind the tabs. */
+body:has(#walk:not([hidden]) #story:is(.above,.ending)) #mast::before {
+  content:""; position:fixed; inset:0 0 auto; height:12.5vh; z-index:-1; pointer-events:none;
+  background:linear-gradient(#141f2b 58%,#141f2b00)
+}
+@media(max-aspect-ratio:11/10) { body:has(#walk:not([hidden]) #story:is(.above,.ending)) #mast::before { display:none } }
+@media(max-aspect-ratio:11/10) {
+  .pickers select { max-width:37vw }
+  .pickers select+select { max-width:25vw }
+  #set { transition:transform .5s }
+  #walk:has(.above) #set,#walk:has(.ending) #set { transform:translateY(3.8vh) }
+}
+@media(prefers-reduced-motion:reduce) { #set { transition:none } }
+@media(max-aspect-ratio:11/10) { #walk:has(.above),#walk:has(.ending) { background:#16212d } }

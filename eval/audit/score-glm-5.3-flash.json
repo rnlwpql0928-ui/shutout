@@ -1,7 +1,7 @@
 {
-  "doors": 238,
-  "same": 194,
-  "differ": 35,
+  "doors": 244,
+  "same": 197,
+  "differ": 38,
   "unreadable": 9,
   "rows": [
     {
@@ -246,6 +246,14 @@
       "blind_expr": "(takes(\"methotrexate\", \"sulfasalazine\", \"leflunomide\", \"hydroxychloroquine\", \"chloroquine\") and ask(\"on csDMARD therapy for at least 3 months at a stable dose for at least 4 weeks before the first study dose\") and (ask(\"has failed methotrexate\") or ask(\"has failed sulfasalazine\") or ask(\"has failed leflunomide\")) and ask(\"doses within allowed limits: methotrexate 15 to 25 mg weekly (or at least 10 mg weekly if intolerant of 15 mg or more), sulfasalazine up to 3000 mg daily, hydroxychloroquine up to 400 mg daily, chloroquine up to 250 mg daily, leflunomide up to 20 mg daily\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")))"
     },
     {
+      "rule_id": "NCT02675426-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Are you still taking etanercept, or was your last etanercept dose less than 4 weeks ago?\") or ask(\"Are you still taking adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab, or was your last dose of any of them less than 8 weeks ago?\") or (ask(\"Are you still taking rituximab, or was your last rituximab dose less than 1 year ago?\") and not ask(\"Was your last rituximab dose at least 6 months ago, and have B cells returned either to the pre-treatment level or, if pre-treatment levels are not available, to the normal reference range by central lab?\")) or ask(\"For any other bDMARD you have taken, are you still taking it or has less than five times its mean terminal elimination half-life passed since your last dose?\")",
+      "blind_expr": "(takes(\"etanercept\", \"adalimumab\") or takes(\"infliximab\", \"certolizumab\") or takes(\"golimumab\", \"abatacept\") or takes(\"tocilizumab\", \"rituximab\") or ask(\"stopped a bDMARD within its washout: etanercept within 4 weeks, adalimumab, infliximab, certolizumab, golimumab, abatacept or tocilizumab within 8 weeks, or rituximab within 1 year (or 6 months if B cells have returned to pre-treatment or normal reference range)\"))"
+    },
+    {
       "rule_id": "NCT02675426-22",
       "verdict": "same",
       "ours_only": 0.0,
@@ -276,6 +284,14 @@
       "blind_only": 0.0,
       "our_expr": "takes(\"methotrexate\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Have you been receiving your allowed csDMARD therapy for at least 3 months and at a stable allowed dose for at least 4 weeks?\") and not ask(\"Are you taking another csDMARD, or did you stop an extra csDMARD without completing its required washout period?\")",
       "blind_expr": "count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) >= 1 and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"receiving csDMARD therapy for at least 3 months\") and ask(\"stable dose for at least 4 weeks prior to first dose of study drug\") and ask(\"csDMARD doses within protocol-specified limits\")"
+    },
+    {
+      "rule_id": "NCT02706847-07",
+      "verdict": "differ",
+      "ours_only": 1.49,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"etanercept\", \"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\", \"rituximab\") or ask(\"Are you currently taking any bDMARD?\") or ask(\"Was your last etanercept dose less than 4 weeks ago?\") or ask(\"Was your most recent dose of adalimumab, infliximab, certolizumab, golimumab, abatacept, or tocilizumab less than 8 weeks ago?\") or (ask(\"Was your last rituximab dose less than 1 year ago?\") and not (ask(\"Was your last rituximab dose at least 6 months ago?\") and ask(\"Have your B cells returned to pretreatment level, or to the normal reference range by central lab if pretreatment levels are not available?\"))) or ask(\"Have you taken any other bDMARD without discontinuing it for at least five times its mean terminal elimination half-life?\")",
+      "blind_expr": "((takes(\"etanercept\") or ask(\"last dose of etanercept was less than 4 weeks before the first dose of study drug\")) or (takes(\"adalimumab\", \"infliximab\", \"certolizumab\", \"golimumab\", \"abatacept\", \"tocilizumab\") and ask(\"last dose of it was less than 8 weeks before the first dose of study drug\")) or ((takes(\"rituximab\") or ask(\"took rituximab in the past year\")) and not (ask(\"last dose of rituximab was at least 6 months before the first dose of study drug\") and ask(\"B cells have returned to pretreatment level or the normal reference range (central lab)\"))) or ask(\"taking another bDMARD, or stopped one less than five times its mean terminal elimination half-life before the first dose of study drug\"))"
     },
     {
       "rule_id": "NCT02706847-20",
@@ -1364,6 +1380,14 @@
       "blind_expr": "(on_metformin or on_sulfonylurea or on_glitazone or on_dpp4 or on_sglt2 or ask(\"used any oral antidiabetes medicine (OAM) in the 3 months before Visit 1\"))"
     },
     {
+      "rule_id": "NCT03954834-40",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 5.53,
+      "our_expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"In the past 3 months, have you taken any other prescription or over-the-counter weight-loss medicines?\") or not promise(\"Not take weight-loss medicines between Visit 1 and Visit 3\")",
+      "blind_expr": "(on_glp1 or takes(\"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"used any prescription or OTC weight-loss medication within 3 months before visit 1 or between visit 1 and randomization\"))"
+    },
+    {
       "rule_id": "NCT03987919-02",
       "verdict": "same",
       "ours_only": 0.0,
@@ -1445,12 +1469,28 @@
       "blind_expr": "takes(\"clopidogrel\", \"ticlopidine\") or takes(\"prasugrel\", \"ritonavir\") or takes(\"lopinavir\", \"efavirenz\") or ask(\"takes any other CYP2B6 inhibitor or CYP2B6 inducer\")"
     },
     {
+      "rule_id": "NCT04019704-32",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_opioid or takes(\"codeine\", \"oxycodone\", \"morphine\") or ask(\"Have you used any opioid within 14 days before Visit 1?\")",
+      "blind_expr": "on_opioid or ask(\"used opioids within 14 days before Visit 1\")"
+    },
+    {
       "rule_id": "NCT04019704-33",
       "verdict": "same",
       "ours_only": 0.4,
       "blind_only": 0.0,
       "our_expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you received any prohibited medication, supplement, or herbal product (including an antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, or antidepressant augmentation agent) within 1 week or 5 half-lives before Visit 2, MAOIs within 2 weeks before Visit 2, or lithium without taper and a 1-week washout?\") or (ask(\"Have you received T3 within 4 weeks before Visit 2?\") and not ask(\"Was the T3 taken as treatment for a thyroid condition?\"))",
       "blind_expr": "(on_antipsychotic or on_antidepressant or ask(\"took a prohibited medicine, supplement or herb, such as an anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant or augmentation agent (including T3 or a 2nd antidepressant), within 1 week or 5 half-lives (4 weeks for T3, 2 weeks for MAOIs) before Visit 2, or stopped lithium less than 1 week after tapering\"))"
+    },
+    {
+      "rule_id": "NCT04019704-38",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ask(\"Do you have a history of seizure disorder?\") or ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\") or stroke_ever or ask(\"Do you have another condition that increases the risk of seizure, such as significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, or neuroleptic malignant syndrome/serotonin syndrome?\") or judge(\"Has clinically significant, as deemed by the investigator, metabolic disorders that increase the risk of seizure (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia)\")",
+      "blind_expr": "(stroke_ever or ask(\"has ever had a seizure disorder\") or ask(\"undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs\") or ask(\"has had a significant head injury\") or ask(\"has a tumor of the central nervous system\") or ask(\"has an infection of the central nervous system\") or ask(\"has an arteriovenous malformation\") or ask(\"has had neuroleptic malignant syndrome or serotonin syndrome\") or judge(\"investigator deems a clinically significant metabolic disorder such as hypoglycemia, hyponatremia, severe hepatic impairment or hypoxia to increase seizure risk\"))"
     },
     {
       "rule_id": "NCT04039503-01",
@@ -1507,6 +1547,14 @@
       "blind_only": 0.0,
       "our_expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"Is your eGFR below the local label threshold for taking your metformin dose?\")))",
       "blind_expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"eGFR below the country-specific threshold for using the protocol-required metformin dose\")))"
+    },
+    {
+      "rule_id": "NCT04039503-33",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 5.53,
+      "our_expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription or over-the-counter weight-loss medicine in the past 3 months?\") or not promise(\"avoid taking weight-loss medicines between Visit 1 and Visit 3\")",
+      "blind_expr": "((on_glp1 or takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"took any other prescription or over-the-counter weight-loss drug within 3 months before Visit 1\")) or ask(\"takes any prescription or over-the-counter weight-loss drug between Visit 1 and randomization\"))"
     },
     {
       "rule_id": "NCT04184622-10",
