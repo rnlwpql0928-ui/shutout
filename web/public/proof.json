@@ -10,7 +10,7 @@
     {
      "text": "Never more than 3 points too high",
      "held": true,
-     "got": "0.1 at most"
+     "got": "0.11 at most"
     },
     {
      "text": "Half the papers within 10 points",
@@ -24,9 +24,9 @@
     }
    ],
    "notes": [
-    "Why the last one failed: 10 of the 12 papers count the people who could join among all US adults. The answer there is under 5 in 100, so “nobody” is nearly right by itself. On the two papers about obesity, where 38 in 100 could join, we were 5 and 8 points away and “nobody” was 38. We set this bar ourselves, so the result stands.",
+    "Why the last one failed: the papers count the people who could join among all US adults, and in 10 of the 12 the answer is under 5 in 100, so “nobody” is nearly right by itself. On the two papers about obesity, where 38 in 100 could join, we were 5 and 8 points away and “nobody” was 38. We set this bar ourselves, so the result stands.",
     "Where our ceiling is far above the paper, the survey never asked what the trial demanded, such as the highest statin dose a person can take. We leave those people in.",
-    "One thing we did not do as planned: most papers used earlier years of the survey, and we compared all of them with 2017 to March 2020."
+    "Two things we did not do as planned: most papers used earlier years of the survey, and we compared all of them with 2017 to March 2020. And we scored all twelve, not only those whose every rule the survey can see."
    ]
   },
   {
@@ -50,8 +50,9 @@
     }
    ],
    "notes": [
-    "Then we opened the page for each of the 89 doors with a difference. Five of our readings were wrong or too wide, and are fixed. For the other 84 the page backs ours: the blind reader had turned the rule round, dropped half of it, or asked which laboratory took the blood. Claude Opus did this second look and knew our answers, so it does not count towards the bar.",
-    "The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all 1,883 rules for it, and compared trials that use the same sentence. 64 rules now carry a correction, and each one shows what it said before and why it changed."
+    "These are the first 211 big doors, before any fix. After the fixes there are 244, and the shares are 81, 72 and 89 in 100.",
+    "We opened the page for each of the 89 doors where a reader differed or wrote something code could not run. Five of our readings were wrong or too wide, and are fixed. For the other 84 the page backs ours: a blind reader had turned the rule round, dropped half of it, asked which laboratory took the blood, or said the same in words our rule language does not have. Claude Opus did this second look and knew our answers, so it does not count towards the bar.",
+    "The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all 1,883 rules for it, and compared trials that use the same sentence. 64 rules now carry a correction with its reason. For 36 of them the formula changed, and the page shows what it said before."
    ]
   },
   {

@@ -85,7 +85,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
         <p id="decision" role="status" class="${me.verdict}">For you: ${verdict(me).toLowerCase()}</p>
         <small>${rule.side==='admit'?'You have to meet this rule.':'This rule keeps people out.'}</small>
         ${prompt}${fields}
-        ${rule.settled_by!=='open'&&/\bon_|takes\(|_kinds\b/.test(rule.expr)?'<p>This rule is about medicines. It is answered from the list in “Add yourself”.</p>':''}
+        ${rule.settled_by!=='open'&&/\bon_|takes\(|_kinds\b/.test(rule.expr)?'<p>This rule is about medicines. It is answered from the medicines you typed in with your answers.</p>':''}
         ${me.promises.map(text=>'<p>You would have to agree to the following.</p><blockquote>'+escape(text)+'</blockquote>').join('')}
         ${rule.settled_by==='open'?'<p>The reading of this rule is unsettled.</p>':''}
         ${correction(rule)}

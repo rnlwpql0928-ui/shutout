@@ -24,7 +24,7 @@ const steps=(n:ReturnType<typeof tally>)=>[
   ['Code checks the copying','Every quote must be on the page it names, with every letter and digit the same. Every number in a rule must be in its quote.'],
   ['Both readings meet real people',`We ran both on ${number(cohort.people)} survey adults. ${number(n.settled.both)} rules gave every single person the same answer twice, and were kept.`],
   ['A third model settles the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} are still open, and an open rule never shuts anyone out.`],
-  ['Our own checks correct the rest',`Checking against the pages put ${number(n.settled.page)} more rules right. Each one keeps what it said before, with the reason.`],
+  ['Our own checks correct the rest',`Checking against the pages settled ${number(n.settled.page)} more. Each one gives its reason, and what it said before if the formula changed.`],
   ['Code does the counting','A small Rust engine answers yes, no or unknown for each person and each door. No AI runs on this page, and nothing you type leaves it.']
 ]
 const limits=[
@@ -38,6 +38,8 @@ const limits=[
 ]
 
 const plain=(v:number)=>v.toFixed(v<10?1:0)+'%'
+// Ours is the most who could join, so it is never rounded down.
+const ceiling=(v:number)=>(v<10?(Math.ceil(v*10-1e-9)/10).toFixed(1):Math.ceil(v-1e-9))+'%'
 // Published share against ours, one line per paper. A longer line is a looser floor.
 function chart(papers:Paper[]) {
   const rows=[...papers].sort((a,b)=>Math.abs(a.ours-a.published)-Math.abs(b.ours-b.published))
@@ -55,7 +57,7 @@ function chart(papers:Paper[]) {
           <text x="0" y="${y+5}" class="trial">${escape(r.trial)}</text>
           <line x1="${x(r.published)}" x2="${x(r.ours)}" y1="${y}" y2="${y}" class="reach"/>
           <circle cx="${x(r.published)}" cy="${y}" r="6" class="pub"/><circle cx="${x(r.ours)}" cy="${y}" r="6" class="ours"/>
-          <text x="${over?x(r.ours)-14:far+14}" y="${over?y-7:y+5}" text-anchor="${over?'end':'start'}" class="value">${plain(r.published)} and ${plain(r.ours)}</text></g>`
+          <text x="${over?x(r.ours)-14:far+14}" y="${over?y-7:y+5}" text-anchor="${over?'end':'start'}" class="value">${plain(r.published)} and ${ceiling(r.ours)}</text></g>`
       }).join('')}
     </svg></figure>`
 }

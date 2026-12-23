@@ -31,44 +31,44 @@ Every number is a floor. "At least 40%" means the survey could show that 40% wou
 
 The last column leaves out every rule about medicines, one day's blood pressure and our stand-in for type 1 diabetes. It is the number to use if you want to be hard on us.
 
-| Drug and use | American adults who fit | Main trials | Shut out of all of them | The strict count |
-| --- | ---: | ---: | ---: | ---: |
-| **Wegovy**, preventing heart attack and stroke | 14.6 million | 1 | **at least 54%** | 52% |
-| **Auvelity**, major depression | 19.9 million | 2 | **at least 50%** | 35% |
-| **Ohtuvayre**, COPD | 20.9 million | 2 | **at least 40%** | 40% |
-| **Jardiance**, heart failure | 6.3 million | 2 | **at least 31%** | 14% |
-| **Kerendia**, heart failure | 6.3 million | 1 | **at least 25%** | 14% |
-| **Zepbound**, weight loss | 126 million | 4 | **at least 16%** | 4.4% |
-| **Gemtesa**, overactive bladder | 12.0 million | 1 | **at least 15%** | 10% |
-| **Rinvoq**, rheumatoid arthritis | 10.5 million | 5 | **at least 15%** | 9.4% |
-| **Farxiga**, heart failure | 6.3 million | 2 | **at least 13%** | 3.5% |
-| **Inpefa**, type 2 diabetes with kidney disease | 10.2 million | 1 | **at least 11%** | 3.1% |
-| **Wegovy**, weight loss | 126 million | 4 | **at least 10%** | 4.2% |
-| **Nexletol**, high LDL cholesterol | 91.8 million | 2 | **at least 10%** | 8.8% |
-| **Kerendia**, kidney disease with type 2 diabetes | 10.2 million | 2 | **at least 5.8%** | 0.1% |
-| **Foundayo**, weight loss | 126 million | 2 | **at least 5.3%** | 5.3% |
-| **Nexletol**, preventing heart attack when statins are not possible | 46.2 million | 1 | **at least 4.6%** | 4.0% |
-| **Paxlovid**, COVID-19 in people at high risk | 214 million | 1 | **at least 4.1%** | 4.1% |
-| **Farxiga**, chronic kidney disease | 33.9 million | 1 | **at least 3.7%** | 1.8% |
-| **Mounjaro**, type 2 diabetes | 26.3 million | 5 | **at least 3.4%** | 1.0% |
-| **Tryvio**, high blood pressure that other drugs do not control | 30.2 million | 1 | **at least 2.6%** | 1.5% |
-| **Vascepa**, preventing heart attack with high triglycerides | 9.5 million | 1 | **at least 1.1%** | 0.6% |
-| **Leqvio**, high LDL cholesterol | 91.8 million | 3 | **at least 1.0%** | 0.2% |
+| Drug and use | People in the survey | American adults they stand for | Main trials | Shut out of all of them | The strict count |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| **Wegovy**, preventing heart attack and stroke | 609 | 14.6 million | 1 | **at least 54%** | 52% |
+| **Auvelity**, major depression | 767 | 19.9 million | 2 | **at least 50%** | 35% |
+| **Ohtuvayre**, COPD | 784 | 20.9 million | 2 | **at least 40%** | 40% |
+| **Jardiance**, heart failure | 324 | 6.3 million | 2 | **at least 31%** | 14% |
+| **Kerendia**, heart failure | 324 | 6.3 million | 1 | **at least 25%** | 14% |
+| **Zepbound**, weight loss | 4,635 | 126 million | 4 | **at least 16%** | 4.4% |
+| **Gemtesa**, overactive bladder | 578 | 12.0 million | 1 | **at least 15%** | 10% |
+| **Rinvoq**, rheumatoid arthritis | 537 | 10.5 million | 5 | **at least 15%** | 9.4% |
+| **Farxiga**, heart failure | 324 | 6.3 million | 2 | **at least 13%** | 3.5% |
+| **Inpefa**, type 2 diabetes with kidney disease | 549 | 10.2 million | 1 | **at least 11%** | 3.1% |
+| **Wegovy**, weight loss | 4,635 | 126 million | 4 | **at least 10%** | 4.2% |
+| **Nexletol**, high LDL cholesterol | 3,451 | 91.8 million | 2 | **at least 10%** | 8.8% |
+| **Kerendia**, kidney disease with type 2 diabetes | 549 | 10.2 million | 2 | **at least 5.8%** | 0.1% |
+| **Foundayo**, weight loss | 4,635 | 126 million | 2 | **at least 5.3%** | 5.3% |
+| **Nexletol**, preventing heart attack when statins are not possible | 1,564 | 46.2 million | 1 | **at least 4.6%** | 4.0% |
+| **Paxlovid**, COVID-19 in people at high risk | 7,885 | 214 million | 1 | **at least 4.1%** | 4.1% |
+| **Farxiga**, chronic kidney disease | 1,623 | 33.9 million | 1 | **at least 3.7%** | 1.8% |
+| **Mounjaro**, type 2 diabetes | 1,271 | 26.3 million | 5 | **at least 3.4%** | 1.0% |
+| **Tryvio**, high blood pressure that other drugs do not control | 1,402 | 30.2 million | 1 | **at least 2.6%** | 1.5% |
+| **Vascepa**, preventing heart attack with high triglycerides | 351 | 9.5 million | 1 | **at least 1.1%** | 0.6% |
+| **Leqvio**, high LDL cholesterol | 3,451 | 91.8 million | 3 | **at least 1.0%** | 0.2% |
 
 Trial by trial: [`eval/numbers.txt`](eval/numbers.txt).
 
 ## What we checked, and what failed
 
-AI read the protocols, so we wrote down four tests before any reading was used ([`eval/PREREG.md`](eval/PREREG.md)). **Two of them did not pass.**
+AI read the protocols, so we wrote down four tests before any reading behind these numbers was made ([`eval/PREREG.md`](eval/PREREG.md); it also names an early probe on 11 diabetes trials, which counts for nothing here). **Two of them did not pass.**
 
 | Test | The bar we set | Result |
 | --- | --- | --- |
-| **1. Twelve counts published by other researchers.** Our answers were locked and hashed before we opened them. | Never more than 3 points too high. Half within 10 points. Closer than three simple answers. | **Not passed.** At most 0.1 too high, half within 5.3. But "nobody could join" is closer, at 1.3, because most papers count among all US adults. |
-| **2. Every big door read again** by two AI models that had not seen our logic. | 95 in 100 match. | **Not passed.** 83 and 77 in 100 matched; 91 matched at least one of the two. We opened the page for every difference and fixed five of our readings. |
-| **3. Every quote is on its page.** | All, letter for letter. | **Passed.** 3,003 quotes: 2,968 letter for letter, 27 the same but for the hidden drug name, 8 where the PDF stores a sign such as "≥" as a broken code. |
-| **4. Did the first two readers agree?** | None. Agreeing proves little. | 89.9 in 100 in the middle trial. |
+| **1. Twelve counts published by other researchers.** Our answers were locked and hashed before we opened them. | Never more than 3 points too high. Half within 10 points. Closer than three simple answers. | **Not passed.** At most 0.11 too high, half within 5.3. But "nobody could join" is closer, at 1.3, because the papers count among all US adults and 10 of the 12 shares are under 5 in 100. We also broke our own plan twice: every paper was compared with the 2017 to March 2020 survey, not its own years, and all 12 papers were used. |
+| **2. Every big door read again** by two AI models that had not seen our logic. | 95 in 100 match. | **Not passed.** On the first 211 big doors, 83 and 77 in 100 matched, and 91 matched at least one of the two. We opened the page for every difference and fixed five of our readings. On all 244 big doors after the fixes: 81, 72 and 89. |
+| **3. Every quote is on its page.** | All, letter for letter. (On 21 December, before the last settling, we let a broken sign pass if every letter and digit is the same.) | **Passed.** 3,003 quotes: 2,968 letter for letter, 27 the same but for the hidden drug name, 8 where the PDF stores a sign such as "≥" as a broken code. |
+| **4. Did the first two readers agree?** | No bar. Agreeing proves little, so this is only reported. | 89.9 in 100 in the middle trial. |
 
-Test 2 paid for itself. It showed that some rules still asked a person for a blood count the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 64 rules now carry a correction, with the old version and the reason: [`data/corrections.json`](data/corrections.json). The site shows it next to the rule.
+Test 2 paid for itself. It showed that some rules still asked a person for a blood count the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 64 rules now carry a correction. For 36 the formula changed. The other 28 had been left open though the formula was right: for 15 a check of ours was too narrow, for 12 the third reader gave no usable answer, and for one it was shown only the end of the sentence. Each one gives its reason in [`data/corrections.json`](data/corrections.json), and the site shows it next to the rule.
 
 ![The page What we checked, and what failed](docs/proof.jpg)
 
@@ -109,9 +109,10 @@ Count everything again from the settled rules, and run the tests:
 
 ```bash
 cargo test --workspace
-cargo run --release -p shutout -- bundle               # prints eval/numbers.txt, writes web/public/bundle.json
+cargo run --release -p shutout -- bundle               # prints the table kept in eval/numbers.txt, writes web/public/bundle.json
 cargo run --release -p shutout -- score eval/key.json
 cargo run --release -p shutout -- audit score eval/audit/blind-glm-5.3-flash.json
+python tools/second_count.py wegovy-heart NCT03574597   # the same count by a second program that shares no code
 ```
 
 Build the browser engine:
@@ -130,7 +131,7 @@ Reading the protocols again needs the PDFs (`data/trials.json` has the address o
 crates/engine        the rule language and the three-valued engine
 crates/engine-wasm   the same engine for the browser
 crates/shutout       the command line: survey, check, settle, bundle, score, audit
-data/rules           the settled rules, one file for each trial
+data/rules           the settled rules, one file for each trial we read
 data/readings        what each model wrote, untouched
 data/settle          how each disagreement was settled
 data/corrections.json  what we put right later, and why
@@ -155,7 +156,7 @@ One student ran this with a team of models. None of them was trusted alone.
 
 ## Sources
 
-- Survey: [NHANES 2017 to March 2020](https://wwwn.cdc.gov/nchs/nhanes/), US Centers for Disease Control and Prevention. 8,965 examined adults, weighted to 247.8 million.
+- Survey: [NHANES 2017 to March 2020](https://wwwn.cdc.gov/nchs/nhanes/), US Centers for Disease Control and Prevention. 8,965 examined adults, weighted to 247.8 million. The survey is older than the labels, so the counts describe the people of those years.
 - Trial protocols: [ClinicalTrials.gov](https://clinicaltrials.gov/). Each rule links to its page.
 - Labels: FDA prescribing information on [DailyMed](https://dailymed.nlm.nih.gov/dailymed/).
 - Published counts for test 1: listed with links in `eval/key.json`.

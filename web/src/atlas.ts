@@ -12,7 +12,8 @@ const splits:{key:Split|null,label:string}[]=[
 // The survey behind every figure, so each view can name the same cohort.
 export const cohort={people:8965,adults:247835717}
 
-export const percent=(share:Share)=>share==null?'—':Math.round(share*100)+'%'
+// Every share on the site is one the survey could show, so it is cut, never rounded up.
+export const percent=(share:Share)=>share==null?'—':share>0&&share<.01?floor(share):Math.floor(share*100+1e-9)+'%'
 // A headline says "at least", so its figure is never rounded up.
 export const floor=(share:Share)=>{
   if (share==null) return '—'

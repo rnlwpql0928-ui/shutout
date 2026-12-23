@@ -1,7 +1,7 @@
 import type {Crowd,Personal,Rule,Trial,Use} from './engine.ts'
 import {escape, joined, lineOf, pageOf} from './paper.ts'
 import {number,result,safety,type Frame} from './story.ts'
-import {millions} from './atlas.ts'
+import {floor,millions} from './atlas.ts'
 
 export function source(trial:Trial,page:number) {
   if (!trial.source_url) return `<span>Protocol p. ${page}</span>`
@@ -25,7 +25,7 @@ const topics:Record<string,string>={
 }
 export const topicName=(topic:string)=>topics[topic]??topic.replaceAll('_',' ')
 const settledBy={both:'Both readers agreed',third:'A third reader settled it',open:'Unsettled, so it shuts nobody out',
-  page:'Corrected against the page'}
+  page:'Settled on the page itself'}
 // What a corrected rule said before, and why it changed.
 export function correction(rule:Rule) {
   const c=rule.corrected
@@ -42,7 +42,7 @@ export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
     <summary><h2>${escape(topicName(topic))}</h2><span>${ids.length} ${ids.length===1?'door':'doors'}</span></summary>
     ${ids.map(i=>{
       const rule=rules[i], page=pageOf(rule), door=c.doors[i], alone=door?.shut_alone??0, fog=door?.fog_alone??0
-      const share=alone*100, shown=share<1&&share>0?share.toFixed(1):Math.round(share)
+      const share=alone*100, shown=share>0&&share<.1?'under 0.1%':floor(alone)
       return `<section id="door-${i}" class="rule ${rule.kind}${alone>0?' shuts':''}" tabindex="0" aria-labelledby="title-${i}">
         <p class="rule-n">${i+1}</p>
         <div class="rule-text">
@@ -52,7 +52,7 @@ export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
           <p class="door-tools"><span class="status" data-index="${i}"></span>
           <button type="button" data-rule="${i}">Read the full rule</button></p>
         </div>
-        <p class="rule-mark" style="--share:${share.toFixed(1)}%">${alone>0?`<b>${shown}%</b><span>shut out by this rule alone${rule.kind==='stage'?'. Counted apart, as a stage of illness':''}</span><i></i>`:
+        <p class="rule-mark" style="--share:${share.toFixed(1)}%">${alone>0?`<b>${shown}</b><span>shut out by this rule alone${rule.kind==='stage'?'. Counted apart, as a stage of illness':''}</span><i></i>`:
           fog>.995||door&&c.n>0&&door.n_fog===c.n?'<span>The survey cannot tell</span>':
           door&&door.n_shut>0?'<span>Too few people to show a share</span>':'<span>Stops nobody we can see</span>'}</p>
       </section>`
