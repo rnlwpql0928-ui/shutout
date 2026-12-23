@@ -1,6 +1,6 @@
 # Shut Out
 
-**Approved for you. Never tested on you.**
+**Approved for you. Tested without you.**
 
 A drug label says who a medicine is for. The trial behind it had its own list of who could join. The two lists are not the same, and nobody shows you the difference.
 

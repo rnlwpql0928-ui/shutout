@@ -78,7 +78,7 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
   const unit=sample?'sample people':'survey participants'
   const book=(left:string,right:string)=>`<div class="book">${escape(left)} <span> / </span> ${escape(right)}</div>`
   if (f.step===0) return `
-    <h1>Approved for you.<br>Never tested on you.</h1>
+    <h1>Approved for you.<br>Tested without you.</h1>
     <p class="lead">${sample?number(c.n)+' sample people':'About '+millions(c.people)+' Americans'} fit the label of ${escape(use.brand)} for ${escape(use.use)}. ${use.trials.length>1?`One of its ${counted[use.trials.length]??use.trials.length} main trials`:'Its main trial'}, ${escape(trial.name)}, had ${rules.length} doors.</p>
     <p class="note">Walk through them with ${number(c.n)} ${sample?'sample people':'people from the US health survey'}, and see who is sent home.${!sample&&c.people>0?` Each figure stands for about ${number(Math.max(100,Math.round(c.people/350000)*100))} people.`:''}</p>
     ${film?'':'<p class="cue">Press Play, scroll, or use the arrow keys.</p>'}`
