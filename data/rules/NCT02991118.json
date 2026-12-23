@@ -429,7 +429,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "found_by": "review of the page",
+      "why": "The rule is written with \"and\": both numbers have to be over their limits. The \"or\" on the page is in a note about a second reading, for people who were over both the first time. The third reader had carried that \"or\" into the rule. As written, the rule shuts fewer people."
+    }
   },
   {
     "id": "NCT02991118-22",

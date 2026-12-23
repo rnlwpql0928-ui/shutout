@@ -432,5 +432,19 @@
   "to": "ask(\"Do you have any known current infectious, neoplastic, or metabolic liver disease?\") or ((alt_x_upper_limit > 3 or ast_x_upper_limit > 3 or bilirubin_x_upper_limit > 2) and ask(\"Is this liver lab elevation unexplained and confirmed by a repeat abnormal test at least 1 week apart?\"))",
   "found_by": "sister trial check",
   "why": "The page says \"known\". The survey found some of these infections in blood tests the person may not have known about, so this stays a question. This is the reading that shuts fewer people, and ORION-10 is read this way."
+ },
+ {
+  "trial": "NCT02666664",
+  "from": "systolic_bp >= 160 or diastolic_bp >= 100",
+  "to": "systolic_bp >= 160 and diastolic_bp >= 100",
+  "found_by": "review of the page",
+  "why": "The rule is written with \"and\": both numbers have to be over their limits. The \"or\" on the page is in a note about a second reading, for people who were over both the first time. The third reader had carried that \"or\" into the rule. As written, the rule shuts fewer people."
+ },
+ {
+  "trial": "NCT02991118",
+  "from": "systolic_bp >= 160 or diastolic_bp >= 100",
+  "to": "systolic_bp >= 160 and diastolic_bp >= 100",
+  "found_by": "review of the page",
+  "why": "The rule is written with \"and\": both numbers have to be over their limits. The \"or\" on the page is in a note about a second reading, for people who were over both the first time. The third reader had carried that \"or\" into the rule. As written, the rule shuts fewer people."
  }
 ]

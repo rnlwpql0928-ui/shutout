@@ -21,6 +21,7 @@ Take Wegovy for preventing heart attack and stroke. About 14.6 million American 
 | **Atlas** | See all 21 uses on one page, split by age, kidney function or number of conditions. |
 | **Reopen a door** | Move a limit or open a door, and watch how many Americans come back in. |
 | **Add yourself** | Answer a few questions and find the first door that shuts on you. Nothing you type leaves the page. |
+| **Ask** | Take one page to your doctor or pharmacist: which trials would not have let you in, the sentence and page that did it, and what to ask. Print it, or copy it as a message. |
 | **Proof** | See how we tried to catch our own mistakes, and which tests we failed. |
 
 ![Six hundred figures and a wall. Most of the crowd that was shut out now stands on the open side](docs/reopen.jpg)
@@ -68,7 +69,7 @@ AI read the protocols, so we wrote down four tests before any reading behind the
 | **3. Every quote is on its page.** | All, letter for letter. (On 21 December, before the last settling, we let a broken sign pass if every letter and digit is the same.) | **Passed.** 3,003 quotes: 2,968 letter for letter, 27 the same but for the hidden drug name, 8 where the PDF stores a sign such as "≥" as a broken code. |
 | **4. Did the first two readers agree?** | No bar. Agreeing proves little, so this is only reported. | 89.9 in 100 in the middle trial. |
 
-Test 2 paid for itself. It showed that some rules still asked a person for a blood count the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 64 rules now carry a correction. For 36 the formula changed. The other 28 had been left open though the formula was right: for 15 a check of ours was too narrow, for 12 the third reader gave no usable answer, and for one it was shown only the end of the sentence. Each one gives its reason in [`data/corrections.json`](data/corrections.json), and the site shows it next to the rule.
+Test 2 paid for itself. It showed that some rules still asked a person for a blood count the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 66 rules now carry a correction. For 38 the formula changed. In two of them, about blood pressure, a third model had turned an "and" into an "or"; the page says "and". Over the 8,965 adults in the survey, that one word is the difference between 96 people shut out and 538. The other 28 had been left open though the formula was right: for 15 a check of ours was too narrow, for 12 the third reader gave no usable answer, and for one it was shown only the end of the sentence. Each one gives its reason in [`data/corrections.json`](data/corrections.json), and the site shows it next to the rule.
 
 ![The page What we checked, and what failed](docs/proof.jpg)
 

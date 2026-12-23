@@ -95,7 +95,7 @@ export function mountProof(host:HTMLElement, bundle:Bundle, backend:Backend) {
     host.innerHTML=`
       <header class="view-head">
         <h1>What we checked, and what failed</h1>
-        <p class="standfirst">AI read the protocols, so we wrote down how to catch it out before it read a word.
+        <p class="standfirst">AI read the protocols, so we wrote down how to catch it out before any reading on this site was made.
         ${file?`${counted} of our ${file.tests.length} tests did not pass.${failed?failed===1?' It comes first.':' They come first.':''}`:''}</p>
       </header>
       ${ordered.length?board(ordered):''}
