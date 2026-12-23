@@ -8,12 +8,14 @@ export type Light='open'|'fog'|'shut'
 // A sentence broken up by a list or a page turn is stored as several quotes, so they are
 // read out together, up to a length that still fits.
 export function lineOf(rule:Rule,most=190) {
-  const parts=rule.quotes.map(q=>(q.shown??q.text).trim()).filter(Boolean)
-  if (!parts.length) return rule.label
-  let line=parts[0]
-  for (const part of parts.slice(1)) {
-    if (line.length+part.length>most) return line+' …'
-    line+=/[.:;,]$/.test(line)?' '+part:' … '+part
+  return joined(rule.quotes,most)||rule.label
+}
+export function joined(quotes:Rule['quotes'],most=Infinity) {
+  let line=''
+  for (const q of quotes) {
+    const part=(q.shown??q.text).trim()
+    if (line&&line.length+part.length>most) return line+' …'
+    line+=!line?part:/[.:;,]$/.test(line)?' '+part:' … '+part
   }
   return line
 }

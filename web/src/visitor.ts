@@ -30,11 +30,23 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
     return Object.values(facts).some(v=>v!=null) || Object.keys(answers).length>0 || medicines.trim()!==''
   }
   function pick(text:string,key:string,value:unknown,items=['Yes','No']) {
-    return `<label>${escape(text)}<select name="${escape(key)}">
-      <option value="">Not answered</option>
-      <option value="1" ${value===1||value===true?'selected':''}>${items[0]}</option>
-      <option value="0" ${value===0||value===false?'selected':''}>${items[1]}</option>
-    </select></label>`
+    const yes=value===1||value===true, no=value===0||value===false
+    const option=(name:string,at:string,on:boolean)=>
+      `<label><input type="radio" name="${escape(key)}" value="${at}"${on?' checked':''}><span>${name}</span></label>`
+    return `<fieldset class="pick"><legend>${escape(text)}</legend>
+      <div>${option(items[0],'1',yes)}${option(items[1],'0',no)}${option('Skip','',!yes&&!no)}</div></fieldset>`
+  }
+  // Only what decides a door of this trial is asked, the busiest doors first.
+  function telling() {
+    const weight=new Map<string,number>()
+    rules.forEach((rule,i)=>{
+      if (rule.settled_by==='open'||rule.kind!=='who') return
+      const share=crowd.doors[i]?.shut_alone??0
+      for (const name of questions[i].names) weight.set(name,Math.max(weight.get(name)??0,share))
+    })
+    for (const name of ['age','male','bmi','height','weight_kg']) weight.delete(name)
+    return [...weight].filter(([name])=>map.has(name)).sort((a,b)=>b[1]-a[1]).slice(0,9).map(([name])=>name)
+      .sort((a,b)=>+(map.get(a)!.type!=='bool')-+(map.get(b)!.type!=='bool'))
   }
   function field(key:string) {
     const def=map.get(key)
@@ -47,15 +59,17 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
   function open(index=-1) {
     current=index
     if (index<0) {
-      title.textContent='Walk with the crowd'
-      contents.innerHTML=`<p>Share only what you want. Your answers stay in this tab. Blank answers stay unknown.</p>
-        <div class="pair">${['age','male','height','weight_kg'].map(field).join('')}</div>
-        ${['pregnant','diabetes','hypertension','high_cholesterol','on_metformin','on_any_diabetes_drug','on_steroid_pills','on_thyroid_hormone'].map(field).join('')}
-        <label>Prescription medicines you take<textarea name="medicines" rows="2" spellcheck="false"
+      title.textContent='Would '+trial.name+' have let you in?'
+      const asked=telling(), numbers=asked.filter(name=>map.get(name)!.type!=='bool')
+      contents.innerHTML=`<p class="card-lead">Fill in what you like and skip the rest. Nothing you write here leaves this tab.</p>
+        <div class="pair">${['age','height','weight_kg'].map(field).join('')}</div>
+        ${field('male')}
+        ${asked.filter(name=>map.get(name)!.type==='bool').map(field).join('')}
+        ${numbers.length?`<p class="card-part">If you know these numbers</p><div class="pair">${numbers.map(field).join('')}</div>`:''}
+        <label>Prescription medicines you take, with commas between them<textarea name="medicines" rows="2" spellcheck="false"
           placeholder="metformin, lisinopril">${escape(medicines)}</textarea></label>
-        <small>Write them separated by commas. Leave it blank if you would rather not say.</small>
-        <button class="primary" type="submit">Show my walk</button>
-        <button type="button" data-reset>Clear my answers</button>
+        <button class="primary" type="submit">Walk to my first shut door</button>
+        ${active()?'<button type="button" data-reset>Clear my answers</button>':''}
         <p class="safety">${safety}</p>`
     } else {
       const rule=rules[index], me=results[index], expr=questions[index]
@@ -67,7 +81,8 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
       const prompt=asks.map((q,i)=>pick(q,'ask'+i,answers[q])).join('')
       const fields=rule.settled_by==='open'?'':[...names].map(field).join('')
       contents.innerHTML=`
-        <p id="decision" role="status" class="person">For you · ${verdict(me)}</p>
+        ${quotes(trial,rule)}
+        <p id="decision" role="status" class="${me.verdict}">For you: ${verdict(me).toLowerCase()}</p>
         <small>${rule.side==='admit'?'You have to meet this rule.':'This rule keeps people out.'}</small>
         ${prompt}${fields}
         ${rule.settled_by==='open'?'':'<p>Some questions are about the medicines you take. They are answered from the list in “Add yourself”.</p>'}
@@ -75,17 +90,19 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
         ${rule.settled_by==='open'?'<p>The reading of this rule is unsettled.</p>':''}
         <p id="unknown"></p>
         <button class="primary" type="submit">Done</button>
-        <p>${tally(crowd,index)}</p>
-        ${quotes(trial,rule)}<p class="safety">${safety}</p>`
+        <p>${tally(crowd,index)}</p><p class="safety">${safety}</p>`
       explain()
     }
     if (!panel.open) panel.showModal()
     panel.scrollTop=0
+    contents.querySelector<HTMLElement>('input,button')?.focus({preventScroll:true})
   }
   function explain() {
     const me=results[current]
     if (!me) return
-    contents.querySelector('#decision')!.textContent='For you · '+verdict(me)
+    const decision=contents.querySelector<HTMLElement>('#decision')!
+    decision.textContent='For you: '+verdict(me).toLowerCase()
+    decision.className=me.verdict
     const message=me.verdict==='fog' ?
       me.asks.length?'An unanswered question may change this result.':'Some facts or a judgment are still missing.':''
     contents.querySelector('#unknown')!.textContent=message

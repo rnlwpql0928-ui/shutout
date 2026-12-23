@@ -20,7 +20,7 @@ export function tally(bundle:Bundle) {
 }
 
 const steps=(n:ReturnType<typeof tally>)=>[
-  ['Two models read each protocol','Gemini 4 Neon and DeepSeek 1214 worked apart, with the drug’s name hidden. Each turned every entry rule into a test a person can pass or fail, and copied the sentence it came from.'],
+  ['Two models read each protocol','Gemini 4 Neon and DeepSeek V4.1 Flash worked apart, with the drug’s name hidden. Each turned every entry rule into a test a person can pass or fail, and copied the sentence it came from.'],
   ['Code checks the copying','Every quote must be on the page it names, letter for letter. Every number in a rule must be in its quote.'],
   ['Both readings meet real people',`We ran both on ${number(cohort.people)} survey adults. ${number(n.settled.both)} rules gave every single person the same answer twice, and were kept.`],
   ['A third model settles the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} stayed open, and an open rule never shuts anyone out.`],

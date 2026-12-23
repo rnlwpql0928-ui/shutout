@@ -101,18 +101,6 @@ nav [aria-current=page]:after {
 .film #credit { bottom:3.8vh }
 .film #set:after { background:linear-gradient(0deg,#07101bc7,transparent 16%) }
 body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; left:0; right:0; padding:.65em var(--edge); border-bottom:1px solid #ffffff30 }
-dialog { width:min(34rem,94vw); max-height:89dvh; border:1px solid #626f78; color:inherit; background:#111c28; padding:0 1.75rem 1.65rem; overscroll-behavior:contain }
-dialog::backdrop { background:#030811da }
-dialog header { position:sticky; z-index:2; top:0; display:flex; align-items:center; justify-content:space-between; gap:1em; padding:.85rem 0; background:#111c28; border-bottom:1px solid #606b77 }
-dialog h2 { font-size:1.8rem }
-dialog label { display:grid; gap:.35rem; font-size:.96rem; margin:.72rem 0; scroll-margin:6rem }
-dialog select,dialog input,dialog textarea { width:100%; min-height:45px; border:1px solid #76858f; border-radius:2px; background:#0e1823; padding:.4rem .6rem; font-size:1rem; color:inherit }
-dialog textarea { min-height:4.2rem; resize:vertical }
-.pair { display:grid; grid-template-columns:1fr 1fr; gap:0 1rem }
-.pair label { display:flex; flex-direction:column; justify-content:space-between }
-dialog #contents .primary { display:block; background:#f2f2ed; color:#101b24; border:0; text-decoration:none; width:100%; margin:1rem 0 .3rem; padding:.8rem; font-weight:600 }
-dialog #contents small { color:var(--muted); font-size:.88rem }
-dialog .safety { font-size:.92rem }
 @media(max-aspect-ratio:11/10) {
   :root { --edge:6vw }
   #mast { top:1.6vh; font-size:clamp(13px,3.6vw,17px) }
@@ -144,8 +132,6 @@ dialog .safety { font-size:.92rem }
   #you:after { height:.8em }
   #set { background:radial-gradient(ellipse 75% 52% at 50% 64%,#5e6470,#16202f 59%,#09111c) }
   #set:after { background:linear-gradient(to top,#060e19 0%,#060e19af 9%,transparent 19%) }
-  dialog { padding:0 1.1rem 1.2rem }
-  dialog h2 { font-size:1.46rem }
 }
 @media(max-height:680px) and (min-aspect-ratio:11/10) {
   #mast { top:1vh }
@@ -200,14 +186,19 @@ dialog .safety { font-size:.92rem }
   .opening .unit { display:none }
   #story.ending .safety { font-size:12px }
 }
+/* Phones: three thin rows at the top, then the words, then the wall. */
 @media(max-aspect-ratio:11/10) {
-  #mast { flex-wrap:wrap; gap:.5rem 1rem; row-gap:.3rem }
-  .pickers { order:3; flex:1 1 100%; flex-wrap:wrap }
-  .pickers select { max-width:none; flex:1 1 11rem; min-width:0; font-size:.9em }
-  nav { gap:.9rem 1.1rem; font-size:.92em; justify-content:flex-start }
-  body.list #mast,body.page #mast { position:static }
-}
-@media(max-width:390px) {
-  :root { font-size:16px }
-  nav { gap:.5rem .9rem; font-size:.86em }
+  #mast { display:grid; grid-template-columns:auto minmax(0,1fr) minmax(0,auto); align-items:center; gap:0 .7rem; font-size:15px }
+  #home { font-size:1.42em; padding:0; min-height:40px }
+  .pickers { grid-column:2/4; gap:.4rem; justify-content:flex-end }
+  .pickers select { flex:0 1 auto; width:auto; max-width:46vw; min-height:32px; font-size:12.5px; padding-block:.1em }
+  .pickers select+select { max-width:26vw }
+  nav { grid-column:1/-1; flex-wrap:nowrap; justify-content:space-between; gap:.9rem; overflow-x:auto; scrollbar-width:none; font-size:14px }
+  nav button { flex:none; min-height:40px }
+  nav .person { order:-1 }
+  body.list #mast,body.page #mast { position:static; padding:.5rem var(--edge) 0 }
+  #story,#story.opening,#story.above,#story.ending { top:calc(1.6vh + 92px) }
+  #story.opening h1 { font-size:min(4.6vh,8.7vw); line-height:1.02; margin:0 0 .4em }
+  #story.opening .lead { font-size:1.12em; line-height:1.28 }
+  #story.opening .note { display:none }
 }

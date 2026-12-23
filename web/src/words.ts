@@ -1,5 +1,5 @@
 import type {Crowd,Personal,Rule,Trial,Use} from './engine.ts'
-import {escape, lineOf, pageOf} from './paper.ts'
+import {escape, joined, lineOf, pageOf} from './paper.ts'
 import {number,result,safety,type Frame} from './story.ts'
 import {millions} from './atlas.ts'
 
@@ -7,8 +7,11 @@ export function source(trial:Trial,page:number) {
   if (!trial.source_url) return `<span>Protocol p. ${page}</span>`
   return `<a target="_blank" rel="noopener noreferrer" href="${escape(trial.source_url)}#page=${page}">Protocol p. ${page}<span aria-hidden="true"> ↗</span></a>`
 }
-export const quotes=(trial:Trial,rule:Rule)=>rule.quotes.map(q=>
-  `<blockquote>${escape(q.shown??q.text)}</blockquote>${source(trial,q.page)}`).join('')
+// Everything the rule rests on, one block for each page it stands on.
+export function quotes(trial:Trial,rule:Rule) {
+  const pages=[...new Set(rule.quotes.map(q=>q.page))]
+  return pages.map(page=>`<blockquote>${escape(joined(rule.quotes.filter(q=>q.page===page)))}</blockquote>${source(trial,page)}`).join('')
+}
 export function verdict(p:Personal) {
   return p.verdict==='fog'?'Unknown':p.verdict==='shut'?'Shut':'Open'
 }
@@ -74,22 +77,22 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
   if (f.above) return `${book(trial.name,rules.length+' doors')}
     <h1>Those who stayed behind</h1>
     <p class="lead"><strong class="figure">${number(c.first_shut.filter(i=>i===-1).length)}</strong> of ${number(c.n)} ${unit} reached the end.</p>
-    <p class="note">Each group stands by its first shut door. The people who walked through mist still have unanswered questions.</p>`
+    <p class="note">Each group stands at the first door that shut on it. The survey left questions open for many of those who got through.</p>`
   const stage=rule.kind==='stage'
   const page=pageOf(rule)
-  const status=active?'<p class="personal">For you · '+verdict(v)+
-    (stop>=0&&i>stop?' · You stayed at door '+(stop+1)+'.':'')+'</p>':''
+  const status=active?'<p class="personal">For you: '+verdict(v).toLowerCase()+
+    (stop>=0&&i>stop?'. You stayed at door '+(stop+1)+'.':'')+'</p>':''
   const personalStop=active && i===stop
   const outcome=personalStop?'This is your first shut door about who you are.':
     d.n_first>0?'<strong class="figure">'+number(d.n_first)+'</strong> of '+number(c.n)+' '+unit+' stop here.':
-      d.n_fog===c.n&&c.n?'We can’t tell from these records. Everyone walks through the mist.':
+      d.n_fog===c.n&&c.n?'The survey cannot tell. Everyone walks on through the mist.':
       d.n_shut===0&&d.n_fog===0?'This door opens for everyone in the group.':
-      number(d.n_fog)+' unknown. No one stopped here first.'
+      d.n_fog?'Nobody new is stopped here. For '+number(d.n_fog)+' people the survey cannot say.':'Everyone this door would stop was stopped before it.'
   const offer=v.verdict==='fog'&&v.asks.length>0
   return `${book('Door '+String(i+1).padStart(2,'0'),kind(rule))}
     <h1>${escape(rule.label)}</h1>
     <p class="lead">${outcome}</p>
-    ${stage?'<p class="note">Stage rules are counted separately.</p>':''}
+    ${stage?'<p class="note">A rule about the stage of illness, counted apart.</p>':''}
     ${status}
     <p class="tools">${film?'Protocol p. '+(page??'—'):
       (page===null?'':source(trial,page)+' ')+`<button type="button" data-rule="${i}">${offer?'Answer a question':'Read this rule'}</button>`}</p>
