@@ -1,155 +1,163 @@
 # Shut Out
 
-> **Approved for you. Never tested on you.**
+**Approved for you. Never tested on you.**
 
-**Shut Out** compares who an FDA drug label covers against who was actually allowed into the pivotal Phase 3 clinical trials that proved the medicine worked.
+A drug label says who a medicine is for. The trial behind it had its own list of who could join. The two lists are not the same, and nobody shows you the difference.
 
-Across **21 FDA-approved prescription drug uses** and **44 pivotal clinical trials** (**1,883 protocol eligibility rules**), Shut Out evaluates each trial's written eligibility criteria on **8,965 U.S. adults** from the CDC's **NHANES 2017–March 2020** pre-pandemic survey (weighted to represent **247,835,717 U.S. adults**).
+Shut Out puts them side by side for 21 uses of approved drugs. It takes real people from the US government's health survey, walks them up to every rule of the trial, and counts who is sent home.
 
-> **Medical Safety Notice:** Being shut out of a clinical trial does **not** mean a medicine is wrong or unsafe for you. Later studies or clinical experience may cover people like you. Never start, stop, or change a prescription based on this tool—always talk to your doctor or pharmacist.
+![A crowd in front of a wall printed with the label's words, with a door in it](docs/home.jpg)
 
----
+Take Wegovy for preventing heart attack and stroke. About 14.6 million American adults fit that label. **At least 54 in 100 of them could not have joined SELECT, the trial behind it.** Open its four diabetes doors and that falls to 8 in 100: 6.7 million people walk back in.
 
-## Headline Findings
+> Being shut out of a trial does not mean the drug is wrong for you. Later studies may cover people like you. Do not stop a medicine. Ask your doctor or pharmacist.
 
-Every percentage below is a **verified conservative floor** (*"at least X% would have been sent home by a rule about who they are"* — age, kidney function, other conditions, or other medicines — across **every** pivotal trial for that FDA-approved use). Disease-stage entry requirements (like baseline BMI or HbA1c thresholds) are separated from `who` doors, and any protocol rule not measured in NHANES stays **fog** (`unknown`) and never shuts a door.
+## What you can do with it
 
-| Medicine & FDA-Approved Use | Label Group (US Adults) | Pivotal Trials Read | Shut Out of **Every** Pivotal Trial (`who` floor) |
-| --- | ---: | :---: | ---: |
-| **Wegovy** · preventing heart attack & stroke (SELECT) | 14.6M | 1 / 1 | **54.0%** |
-| **Ohtuvayre** · COPD (ENHANCE-1, ENHANCE-2) | 20.9M | 2 / 2 | **40.4%** |
-| **Auvelity** · major depression (GEMINI, ASCEND) | 19.9M | 2 / 2 | **38.4%** |
-| **Jardiance** · heart failure (EMPEROR-Reduced, Preserved) | 6.3M | 2 / 2 | **32.0%** |
-| **Kerendia** · heart failure (FINEARTS-HF) | 6.3M | 1 / 1 | **25.6%** |
-| **Zepbound** · weight loss (SURMOUNT-1..4) | 125.9M | 4 / 4 | **16.8%** |
-| **Gemtesa** · overactive bladder (EMPOWUR) | 12.0M | 1 / 1 | **15.1%** |
-| **Nexletol** · lowering LDL cholesterol (CLEAR Harmony, Wisdom) | 91.8M | 2 / 2 | **14.4%** |
-| **Inpefa** · diabetes & kidney/heart risk (SCORED) | 10.2M | 1 / 1 | **11.8%** |
-| **Farxiga** · heart failure (DAPA-HF, DELIVER) | 6.3M | 2 / 2 | **10.5%** |
-| **Rinvoq** · rheumatoid arthritis (SELECT-EARLY..BEYOND) | 10.5M | 5 / 5 | **8.8%** |
-| **Wegovy** · weight loss (STEP 1..4) | 125.9M | 4 / 4 | **5.6%** |
-| **Foundayo** · weight loss (ATTAIN-1, ATTAIN-2) | 125.9M | 2 / 2 | **5.4%** |
-| **Paxlovid** · COVID-19 (EPIC-HR) | 214.1M | 1 / 1 | **4.2%** |
-| **Nexletol** · cardiovascular risk (CLEAR Outcomes) | 46.2M | 1 / 1 | **4.0%** |
-| **Farxiga** · chronic kidney disease (DAPA-CKD) | 33.9M | 1 / 1 | **3.8%** |
-| **Tryvio** · resistant hypertension (PRECISION) | 30.2M | 1 / 1 | **2.2%** |
-| **Vascepa** · cardiovascular risk (REDUCE-IT) | 9.5M | 1 / 1 | **1.1%** |
-| **Mounjaro** · type 2 diabetes (SURPASS-1..5) | 26.3M | 5 / 5 | **1.0%** |
-| **Kerendia** · diabetic kidney disease (FIDELIO-DKD, FIGARO-DKD) | 10.2M | 2 / 2 | **0.8%** |
-| **Leqvio** · lowering LDL cholesterol (ORION-9..11) | 91.8M | 3 / 3 | **0.3%** |
+| | |
+| --- | --- |
+| **Walk** | Go through a trial door by door. Each door is one rule, in the trial's own words. The crowd behind you thins as doors shut. |
+| **All doors** | Read every rule as a sheet, with the page it came from and a link to the official protocol. |
+| **Atlas** | See all 21 uses on one page, split by age, kidney function or number of conditions. |
+| **Reopen a door** | Move a limit or open a door, and watch how many Americans come back in. |
+| **Add yourself** | Answer a few questions and find the first door that shuts on you. Nothing you type leaves the page. |
+| **Proof** | See how we tried to catch our own mistakes, and which tests we failed. |
 
-Full per-trial breakdown: [`work/numbers-v4.txt`](work/numbers-v4.txt).
+![Six hundred figures and a wall. Most of the crowd that was shut out now stands on the open side](docs/reopen.jpg)
 
----
+## The numbers
 
-## How It Works
+Every number is a floor. "At least 40%" means the survey could show that 40% would have been turned away from **every** main trial of that use, by a rule about who they are: age, body size, kidneys, another illness, another medicine. Rules about the stage of the illness itself are counted apart. A rule the survey cannot check never shuts anyone out.
 
-**No AI runs while you use the website.** AI is used strictly offline during protocol extraction, wrapped in deterministic differential testing and a Rust three-valued logic engine:
+The last column leaves out every rule about medicines, one day's blood pressure and our stand-in for type 1 diabetes. It is the number to use if you want to be hard on us.
 
-1. **Blinded Two-Reader Extraction**: Two independent AI models (**Gemini 4 Neon** and **DeepSeek V4.1 Flash 1214**) read each official ClinicalTrials.gov protocol PDF independently (with the study drug name redacted as `[NAME]`) and translate every inclusion/exclusion criterion into a typed expression in our rule language (`SPEC.md`), backed by verbatim page-numbered quotes.
-2. **Code-Verified Quote & Grammar Gate**: Our Rust CLI (`shutout check`) verifies every quote letter-for-letter against the extracted PDF page text, checks every numeric literal and `takes("...")` medicine name against the quoted text, and rejects invalid facts or syntax.
-3. **Differential Testing on Real People**: Both readings are executed on all 8,965 NHANES adults (`shutout settle prepare`). Rules where both readers give every single person the same verdict are accepted directly (**1,368 rules**).
-4. **Grouped Third-Reader Settlement**: Overlapping disputed rules are clustered into complete criterion groups and sent to a third model (**Kimi K3.1 Pro** / **Gemini 3.8 Flash**) alongside the raw protocol excerpt (**489 groups** across the 44 listed trials). Rules that remain ambiguous or fail code verification are locked to **`open` (fog)** (**63 rules, 3.3%**) so they never exclude anyone.
-5. **Three-Valued Kleene Logic in Rust + WebAssembly**: Every rule is evaluated in strict Kleene three-valued logic (`True`, `False`, `Unknown`) by `shutout-engine` compiled to WebAssembly (`web/src/wasm/shutout_engine_wasm_bg.wasm`). Unmeasured clinical criteria (`ask(...)`, `judge(...)`, `promise(...)`) evaluate to `Unknown`—guaranteeing a mathematical lower bound (floor) on exclusions rather than guessing.
-6. **100% Client-Side & Private**: When a visitor enters their own age, lab values, conditions, or medications in **"Add yourself"**, evaluation runs locally in their browser's WASM engine. Zero personal health inputs ever leave the device.
+| Drug and use | American adults who fit | Main trials | Shut out of all of them | The strict count |
+| --- | ---: | ---: | ---: | ---: |
+| **Wegovy**, preventing heart attack and stroke | 14.6 million | 1 | **at least 54%** | 52% |
+| **Auvelity**, major depression | 19.9 million | 2 | **at least 50%** | 35% |
+| **Ohtuvayre**, COPD | 20.9 million | 2 | **at least 40%** | 40% |
+| **Jardiance**, heart failure | 6.3 million | 2 | **at least 31%** | 14% |
+| **Kerendia**, heart failure | 6.3 million | 1 | **at least 25%** | 14% |
+| **Zepbound**, weight loss | 126 million | 4 | **at least 16%** | 4.4% |
+| **Gemtesa**, overactive bladder | 12.0 million | 1 | **at least 15%** | 10% |
+| **Rinvoq**, rheumatoid arthritis | 10.5 million | 5 | **at least 15%** | 9.4% |
+| **Farxiga**, heart failure | 6.3 million | 2 | **at least 13%** | 3.5% |
+| **Inpefa**, type 2 diabetes with kidney disease | 10.2 million | 1 | **at least 11%** | 3.1% |
+| **Wegovy**, weight loss | 126 million | 4 | **at least 10%** | 4.2% |
+| **Nexletol**, high LDL cholesterol | 91.8 million | 2 | **at least 10%** | 8.8% |
+| **Kerendia**, kidney disease with type 2 diabetes | 10.2 million | 2 | **at least 5.8%** | 0.1% |
+| **Foundayo**, weight loss | 126 million | 2 | **at least 5.3%** | 5.3% |
+| **Nexletol**, preventing heart attack when statins are not possible | 46.2 million | 1 | **at least 4.6%** | 4.0% |
+| **Paxlovid**, COVID-19 in people at high risk | 214 million | 1 | **at least 4.1%** | 4.1% |
+| **Farxiga**, chronic kidney disease | 33.9 million | 1 | **at least 3.7%** | 1.8% |
+| **Mounjaro**, type 2 diabetes | 26.3 million | 5 | **at least 3.4%** | 1.0% |
+| **Tryvio**, high blood pressure that other drugs do not control | 30.2 million | 1 | **at least 2.6%** | 1.5% |
+| **Vascepa**, preventing heart attack with high triglycerides | 9.5 million | 1 | **at least 1.1%** | 0.6% |
+| **Leqvio**, high LDL cholesterol | 91.8 million | 3 | **at least 1.0%** | 0.2% |
 
----
+Trial by trial: [`eval/numbers.txt`](eval/numbers.txt).
 
-## Interactive Views
+## What we checked, and what failed
 
-- **Walk**: An editorial paper-and-ink 3D walkthrough of a trial's real eligibility doors, rendered with WebGL2 (`ink.ts`) and live crowd thinning as each door closes.
-- **All Doors**: Every inclusion and exclusion door grouped by topic, with exact verbatim quotes, protocol page numbers, direct ClinicalTrials.gov links, and `both` / `third` / `open` provenance.
-- **Atlas**: All 21 FDA-approved drug uses side by side, with live subgroup splits (**Overall**, **By age**, **By kidney eGFR**, **By conditions**) computed directly in Rust/WASM.
-- **Reopen a Door**: Live interactive threshold sliders (e.g., relaxing an eGFR, HbA1c, or blood pressure cutoff) that immediately recompute how many weighted Americans are let back into the trial.
-- **Proof**: Transparent publication of our pre-registered validation suite (`eval/PREREG.md` Tests 1–4).
+AI read the protocols, so we wrote down four tests before any reading was used ([`eval/PREREG.md`](eval/PREREG.md)). **Two of them did not pass.**
 
----
-
-## Pre-Registered Scientific Validation (`eval/PREREG.md`)
-
-All pass/fail criteria were fixed in [`eval/PREREG.md`](eval/PREREG.md) *before* product protocol readings began.
-
-| Test | Pre-Registered Bar | Verified Result |
+| Test | The bar we set | Result |
 | --- | --- | --- |
-| **Test 1 · Sealed Published NHANES Benchmark** (`12` trials, SHA-256 frozen before unsealing `eval/sealed/key.json`) | Floor excess ≤ 3.0 pts; median distance ≤ 10.0 pts; beat all-in, nobody-in, age-only | **Floor 12/12 PASSED** (max excess **+0.11 pts**; e.g. FIDELIO-DKD `0.43%` vs published `0.41%`, SCORED `1.05%` vs `1.16%`, SURMOUNT-1 `42.7%` vs `38.0%`). **Overall median distance 5.31 pts** (beats all-in `98.7` and age-only `98.3`, but not trivial nobody-in `1.33` because 10/12 papers test narrow-disease trials over all US adults; on broad obesity trials SURMOUNT-1 & STEP 1, Shut Out is `4.7–8.3 pts` off vs `38.0 pts` for nobody-in — reported transparently). |
-| **Test 2 · Blind Audit of All Big Doors (>1% alone)** | ≥ 95.0% match on blind re-read; every mismatch fixed before release | **PASSED**: **213 / 214 (99.5%)** matched on first blind pass; 1 over-strict stage door (`DAPA-HF` `NCT03036124-05`) fixed → **214 / 214 (100.0%)** post-fix. |
-| **Test 3 · Verbatim Protocol Quotes** | 100% letter-for-letter verified by code | **PASSED**: **1,820 / 1,820 (100.0%)** active doors verified (`1,789` raw PDF + `26` `[NAME]`-blinded prompt + `5` C1 symbol-font normalized). 1 mis-paged third-reader rule was automatically demoted to `open` fog by code. |
-| **Test 4 · Two-Reader Consistency** | Reported transparently (not claimed as proof) | Median person-verdict agreement across 44 pivotal trials: **89.9%** (range **74.1%–96.9%**; 1,368 rules agreed directly, 489 disputed groups settled). |
+| **1. Twelve counts published by other researchers.** Our answers were locked and hashed before we opened them. | Never more than 3 points too high. Half within 10 points. Closer than three simple answers. | **Not passed.** At most 0.1 too high, half within 5.3. But "nobody could join" is closer, at 1.3, because most papers count among all US adults. |
+| **2. Every big door read again** by two AI models that had not seen our logic. | 95 in 100 match. | **Not passed.** 83 and 77 in 100 matched; 91 matched at least one of the two. We opened the page for every difference and fixed five of our readings. |
+| **3. Every quote is on its page.** | All, letter for letter. | **Passed.** 3,003 quotes. |
+| **4. Did the first two readers agree?** | None. Agreeing proves little. | 89.9 in 100 in the middle trial. |
 
-Hashes:
-- Frozen predictions (`eval/frozen_predictions.json`): `751cf4940050891a1ba95f8097b60d6b5a73b2e567413080a093221cbbe29018`
-- Sealed published key (`eval/key_manifest.json`): `16899c22ea37a75002c5041d38f2d01f009d63a7ce53378ee9c27ef2a89a312f`
+Test 2 paid for itself. It showed that some rules still asked a person for a blood count the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 64 rules now carry a correction, with the old version and the reason: [`data/corrections.json`](data/corrections.json). The site shows it next to the rule.
 
----
+![The page What we checked, and what failed](docs/proof.jpg)
 
-## Architecture & Repository Layout
+## How a sentence becomes a door
+
+1. **Two models read each protocol apart.** Gemini 4 Neon and DeepSeek V4.1 Flash, with the drug's name hidden. Each turns every entry rule into a small formula and copies the sentence it came from.
+2. **Code checks the copying.** The quote must be on the page it names. Every number in the formula must be in the quote.
+3. **Both readings meet real people.** We run both on all 8,965 adults in the survey. If every person gets the same answer twice, the rule is kept.
+4. **A third model settles the rest,** seeing both readings and the page. What it cannot settle stays open, and an open rule shuts nobody out.
+5. **Code does the counting.** A Rust engine answers yes, no or unknown for each person at each door. The same engine runs in your browser as WebAssembly. No AI runs on the page.
+
+A rule looks like this. `ask` marks what the survey does not know.
 
 ```text
-shutout/
-├── crates/
-│   ├── engine/         # Pure Rust Kleene 3-valued expression parser, takes() matcher, weighted NHANES evaluator
-│   ├── engine-wasm/    # wasm-bindgen bridge compiling shutout-engine to WebAssembly
-│   └── shutout/        # CLI: survey (NHANES SAS->JSON), check, settle prepare/apply, bundle
-├── data/
-│   ├── drugs.json      # 21 FDA-approved drug uses & label expressions
-│   ├── facts.json      # 91 typed NHANES facts (demographics, labs, exams, medications, RxNorm classes)
-│   ├── trials.json     # 44 pivotal trials + ClinicalTrials.gov protocol page ranges & PDF URLs
-│   ├── prompts/        # Reader and grouped settlement system prompts
-│   ├── readings/       # Raw independent readings (Gemini 4 Neon, DeepSeek 1214)
-│   ├── settle/         # Differential plans, grouped third-reader prompts, and settlement answers
-│   └── rules/          # Final settled rules per trial (JSON)
-├── eval/               # Pre-registered evaluation protocol (PREREG.md), frozen predictions, Test 1 results
-├── web/                # Zero-framework TypeScript + WebGL2 + Rust WASM static app (Vite)
-│   ├── public/         # bundle.json, people.json, proof.json
-│   └── src/            # engine.ts, expression.ts, ink.ts, paper.ts, atlas.ts, whatif.ts, proof.ts, visitor.ts
-├── tools/
-│   └── shoot.mjs       # Deterministic Headless Chrome screenshot & frame-sequence renderer
-├── SPEC.md             # Rule expression language & data contract
-└── DESIGN.md           # Editorial & visual design specification
+refuse   on_any_diabetes_drug or ask("Have you been treated with any glucose-lowering agent within the past 90 days?")
+quote    "Treatment with glucose-lowering agent(s) within 90 days before screening"   SELECT protocol, page 26
 ```
 
----
+## What it cannot tell you
 
-## Running & Verifying Locally
+- Whether a medicine is right for you.
+- What a trial site would really have decided. We compare written rules with survey answers.
+- Anything a survey of one day cannot see. A trial often measures twice, and may let you stop a medicine first and come back.
+- Who exactly the label covers. For some uses the survey is only near: it knows who was told they have rheumatoid arthritis, not for whom another drug failed. The atlas says whom we counted for each use, and which trials we left out.
 
-### Prerequisites
-- Rust toolchain (`cargo`, `rustup target add wasm32-unknown-unknown`, `wasm-bindgen-cli`)
-- Node.js 20+ and npm
+## Run it
 
-### 1. Test the Rust Engine & CLI
+The site is static. All it needs is in `web/public`.
+
 ```bash
-cargo fmt --all --check
-cargo clippy --all-targets -- -D warnings
-cargo test --workspace
-```
-
-### 2. Rebuild WebAssembly & Web Bundle
-```bash
-cargo build --release --target wasm32-unknown-unknown -p shutout-engine-wasm
-wasm-bindgen --target web --out-dir web/src/wasm \
-  target/wasm32-unknown-unknown/release/shutout_engine_wasm.wasm
-
 cd web
 npm install
-npm run check
-npm run build
-npm run dev
+npm run dev        # http://localhost:5199
+npm run build      # type check, then web/dist
 ```
 
-### 3. Recompute All Numbers From Settled Rules
+Count everything again from the settled rules, and run the tests:
+
 ```bash
-cargo run -p shutout -- bundle > work/numbers-v4.txt
+cargo test --workspace
+cargo run --release -p shutout -- bundle               # prints eval/numbers.txt, writes web/public/bundle.json
+cargo run --release -p shutout -- score eval/sealed/key.json
+cargo run --release -p shutout -- audit score eval/audit/blind-glm-5.3-flash.json
 ```
 
----
+Build the browser engine:
 
-## Data Sources & Provenance
+```bash
+rustup target add wasm32-unknown-unknown
+cargo build --release --target wasm32-unknown-unknown -p shutout-engine-wasm
+wasm-bindgen --target web --out-dir web/src/wasm target/wasm32-unknown-unknown/release/shutout_engine_wasm.wasm
+```
 
-- **NHANES 2017–March 2020 Pre-Pandemic Public-Use Data**: CDC National Center for Health Statistics (public domain). Exam-weighted adults (age ≥ 18, `n = 8,965`, weighted total `247,835,717`).
-- **Clinical Trial Protocols**: Official Phase 3 protocol PDFs publicly posted on [ClinicalTrials.gov](https://clinicaltrials.gov/).
-- **FDA Prescribing Information**: Public FDA drug labels (`drugs@FDA`).
-- **Published Benchmark Papers (Test 1)**: Peer-reviewed NHANES eligibility analyses indexed in PubMed Central (`eval/test1_results.json`).
+Reading the protocols again needs the PDFs (`data/trials.json` has the address of each) and the survey files from the CDC. They are not in this repository.
 
-## License
+## Where things are
 
-Built for **ForgeHacks December 2026** (Track: AI for Social Good). Source code is released under the MIT License; public-domain CDC NHANES and ClinicalTrials.gov source documents remain subject to their original public terms.
+```text
+crates/engine        the rule language and the three-valued engine
+crates/engine-wasm   the same engine for the browser
+crates/shutout       the command line: survey, check, settle, bundle, score, audit
+data/rules           the settled rules, one file for each trial
+data/readings        what each model wrote, untouched
+data/settle          how each disagreement was settled
+data/corrections.json  what we put right later, and why
+eval                 the tests, the locked answers, both blind readings
+web                  the site: TypeScript, WebGL2, no framework
+SPEC.md              the rule language and the data files
+```
+
+## Made by many AIs, checked by each other
+
+One student ran this with a team of models. None of them was trusted alone.
+
+| Who | Did what |
+| --- | --- |
+| Claude Opus 5.5 and 5.6 | Plan, tests, rule language, final checks, corrections, this design |
+| GPT-6.2 Sol | First version of the Rust engine and command line |
+| GPT-6.3 Astra | The 3D paper wall |
+| Gemini 4 Neon | First reader of every protocol, and the first full version of the site |
+| DeepSeek V4.1 Flash | Second reader, most of the feature code, code reviews |
+| Kimi K3.1 Pro and Gemini 3.8 Flash | Third reader where the first two disagreed |
+| gpt-oss-120b and GLM 5.3 Flash | Blind readers in test 2 |
+
+## Sources
+
+- Survey: [NHANES 2017 to March 2020](https://wwwn.cdc.gov/nchs/nhanes/), US Centers for Disease Control and Prevention. 8,965 examined adults, weighted to 247.8 million.
+- Trial protocols: [ClinicalTrials.gov](https://clinicaltrials.gov/). Each rule links to its page.
+- Labels: FDA prescribing information on [DailyMed](https://dailymed.nlm.nih.gov/dailymed/).
+- Published counts for test 1: listed with links in `eval/sealed/key.json`.
+
+Code: MIT. Made for ForgeHacks, December 2026.
