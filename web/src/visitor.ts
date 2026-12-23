@@ -1,28 +1,52 @@
 import {compile,type Answers,type Facts} from './expression.ts'
-import {readable,type Bundle,type Crowd,type Personal,type Trial,type Rule,type TrialEngine} from './engine.ts'
+import {readable,type Bundle,type Crowd,type Personal,type Trial,type Rule,type TrialEngine,type Use} from './engine.ts'
+import {readMedicines} from './medicines.ts'
 import {escape} from './paper.ts'
 import {safety} from './story.ts'
 import {quotes,verdict,stopText,tally,correction} from './words.ts'
 
-export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,trial:Trial,crowd:Crowd},
+// "Has a doctor told you that you have diabetes?" becomes "Diabetes".
+export function brief(ask:string) {
+  const text=ask.replace(/\?$/,'').replace(/^Has a doctor told you that your cholesterol is high$/,'High cholesterol')
+    .replace(/^(Has a doctor told you that you have|Have you ever had|Have you had|Do you have|Do you take|Do you use|Are you|What is your|What was your last|What was your|What are your|How many|Do you|Have you) /,'')
+    .replace(/^(an?|any) /,'').replace(/,? in [^ ]+$/,'').replace(/ now$/,'')
+  return text[0].toUpperCase()+text.slice(1)
+}
+
+export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,trial:Trial,crowd:Crowd,use:Use,drugs:string[]},
   changed:(jump?:number)=>void) {
   const panel=document.querySelector<HTMLDialogElement>('#panel')!
   const form=document.querySelector<HTMLFormElement>('#form')!
   const title=document.querySelector<HTMLElement>('#dialog-title')!
   const contents=document.querySelector<HTMLElement>('#contents')!
   const map=new Map(bundle.facts.map(f=>[f.name,f]))
-  let nct=initial.nct, trial=initial.trial, crowd=initial.crowd
+  let nct=initial.nct, trial=initial.trial, crowd=initial.crowd, use=initial.use
+  const named=new Set(initial.drugs.flatMap(name=>name.split('; ')))
   let rules:Rule[]=readable(trial)?trial.rules??[]:[]
   let questions=rules.map(rule=>compile(rule.expr))
   let facts:Facts={},answers:Answers={},height:number|null=null,medicines=''
   let results:Personal[]=[],stop=-1,current=-1
+  const taken=()=>medicines.split(',').map(name=>name.trim()).filter(Boolean)
+  // Everything we know: what was answered outright, and what the medicine list says where nothing was answered.
+  function known():Facts {
+    const list=taken(), said=Object.fromEntries(Object.entries(facts).filter(([,v])=>v!=null))
+    return list.length?{...readMedicines(list,named).facts,...said}:said
+  }
+  // What the engine is asked with. A blank medicine list is left out, so those questions stay unknown.
+  function input() {
+    const list=taken()
+    return {facts:JSON.stringify(list.length?{...known(),medicines:readMedicines(list,named).names}:known()),answers:JSON.stringify(answers)}
+  }
+  // Whether the label itself covers this person, as far as the answers go.
+  function covered():boolean|null {
+    const now=known(), value=compile(use.for_expr).run(name=>now[name]==null?null:Number(now[name]),answers,null)
+    return value===1?true:value===0?false:null
+  }
   const recompute=()=>{
     // A trial that has not been read has no rules to answer for.
     if (!rules.length) {results=[];stop=-1;return}
-    const list=medicines.split(',').map(name=>name.trim()).filter(Boolean)
-    // A blank medicine list is left out, so those questions stay unknown.
-    const asked:Facts=list.length?{...facts,medicines:list as unknown as number}:facts
-    results=engine.me(nct,JSON.stringify(asked),JSON.stringify(answers))
+    const asked=input()
+    results=engine.me(nct,asked.facts,asked.answers)
     stop=results.findIndex((p,i)=>p.verdict==='shut'&&rules[i]?.kind==='who')
   }
   recompute()
@@ -36,6 +60,26 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
     return `<fieldset class="pick"><legend>${escape(text)}</legend>
       <div>${option(items[0],'1',yes)}${option(items[1],'0',no)}${option('Skip','',!yes&&!no)}</div></fieldset>`
   }
+  // The answers as short lines, for the page a visitor can print.
+  function lines():[string,string][] {
+    const out:[string,string][]=[], no:string[]=[]
+    for (const key of ['age','male','bmi']) {
+      const value=facts[key]
+      if (value==null) continue
+      out.push(key==='age'?['Age',String(value)]:key==='male'?['Sex at birth',value?'male':'female']:['Body mass index',Number(value).toFixed(1)])
+    }
+    for (const [key,value] of Object.entries(facts)) {
+      const def=map.get(key)
+      if (value==null||!def||['age','male','bmi','weight_kg'].includes(key)) continue
+      if (def.type!=='bool') out.push([brief(def.ask),value+(def.unit&&def.unit.length<8?' '+def.unit:'')])
+      else if (value) out.push([brief(def.ask),'yes'])
+      else no.push(brief(def.ask))
+    }
+    if (no.length) out.push(['I answered no to',no.map(text=>/^[A-Z][a-z]/.test(text)?text[0].toLowerCase()+text.slice(1):text).join(', ')])
+    const list=taken()
+    if (list.length) out.push(['Medicines I take',list.join(', ')])
+    return out
+  }
   // Only what decides a door of this trial is asked, the busiest doors first.
   function telling() {
     const weight=new Map<string,number>()
@@ -44,6 +88,9 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
       const share=crowd.doors[i]?.shut_alone??0
       for (const name of questions[i].names) weight.set(name,Math.max(weight.get(name)??0,share))
     })
+    // The label comes first: is this medicine for you at all?
+    for (const name of compile(use.for_expr).names.filter(name=>map.get(name)?.type==='bool').slice(0,4))
+      weight.set(name,1+(weight.get(name)??0))
     for (const name of ['age','male','bmi','height','weight_kg']) weight.delete(name)
     return [...weight].filter(([name])=>map.has(name)).sort((a,b)=>b[1]-a[1]).slice(0,9).map(([name])=>name)
       .sort((a,b)=>+(map.get(a)!.type!=='bool')-+(map.get(b)!.type!=='bool'))
@@ -56,7 +103,11 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
     const extra=key==='age'?'min="0" step="1"':key==='height'||key==='weight_kg'?'min=".01" step="any"':'step="any"'
     return `<label>${escape(text)}<input type="number" inputmode="decimal" name="${escape(key)}" ${extra} value="${escape(String(value??''))}"></label>`
   }
-  function open(index=-1) {
+  function strange() {
+    const list=readMedicines(taken(),named).strangers
+    return list.length?`<small>We do not know ${escape(list.join(', '))}, so rules about medicines may stay unknown. Try the generic name.</small>`:''
+  }
+  function open(index=-1,send='Walk to my first shut door') {
     current=index
     if (index<0) {
       title.textContent='Would '+trial.name+' have let you in?'
@@ -67,8 +118,9 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
         ${asked.filter(name=>map.get(name)!.type==='bool').map(field).join('')}
         ${numbers.length?`<p class="card-part">If you know these numbers</p><div class="pair">${numbers.map(field).join('')}</div>`:''}
         <label>Prescription medicines you take, with commas between them<textarea name="medicines" rows="2" spellcheck="false"
-          placeholder="metformin, lisinopril">${escape(medicines)}</textarea></label>
-        <button class="primary" type="submit">Walk to my first shut door</button>
+          placeholder="metformin, Lipitor">${escape(medicines)}</textarea></label>
+        ${strange()}
+        <button class="primary" type="submit">${send}</button>
         ${active()?'<button type="button" data-reset>Clear my answers</button>':''}
         <p class="safety">${safety}</p>`
     } else {
@@ -142,14 +194,14 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
   })
   document.querySelector('#close')!.addEventListener('click',()=>panel.close())
   // Another drug or trial means new doors. The form listeners above stay as they are.
-  function setTrial(next:string, nextTrial:Trial, nextCrowd:Crowd) {
-    nct=next; trial=nextTrial; crowd=nextCrowd
+  function setTrial(next:string, nextTrial:Trial, nextCrowd:Crowd, nextUse:Use) {
+    nct=next; trial=nextTrial; crowd=nextCrowd; use=nextUse
     rules=readable(trial)?trial.rules??[]:[]
     questions=rules.map(rule=>compile(rule.expr))
     answers={}
     recompute()
   }
-  return {open,active,setTrial,get results(){return results},get stop(){return stop},
+  return {open,active,setTrial,get input(){return input()},get lines(){return lines()},get covered(){return covered()},get results(){return results},get stop(){return stop},
     get description(){return stopText(rules,stop)},
     get body(){return Object.fromEntries(Object.entries(facts).filter(([,v])=>v!=null).map(([k,v])=>[k,Number(v)]))}}
 }

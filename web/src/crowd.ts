@@ -64,10 +64,11 @@ export function crowdWall(canvas:HTMLCanvasElement,look:Look) {
     sway:random(i+400)-.5, tile:Math.floor(random(i+900)*64)
   })).sort((a,b)=>a.row-b.row||a.rank-b.rank)
   let shown:Wall={share:null}, goal:Wall={share:null}, from:Wall={share:null}
-  let started=0, running=0
+  let started=0, running=0, lasts=620
   const still=matchMedia('(prefers-reduced-motion: reduce)')
 
-  function paint(wall:Wall) {
+  // While the wall moves, whoever it passes takes a moment to step by it and change colour.
+  function paint(wall:Wall,passing=0) {
     const box=canvas.getBoundingClientRect()
     const w=box.width||canvas.clientWidth, h=box.height||canvas.clientHeight
     if (!w||!h) return
@@ -80,7 +81,8 @@ export function crowdWall(canvas:HTMLCanvasElement,look:Look) {
     const {rows,tall}=look, none=wall.share==null
     const share=none?0:clamp(wall.share!), gap=none?0:look.gap
     const pad=tall*.2, room=w-gap-pad*2
-    const at=(rank:number)=>pad+rank*room+(rank<share||none?0:gap)
+    const past=(rank:number)=>none?0:passing?ease((rank-share)/passing+.5):rank<share?0:1
+    const at=(rank:number)=>pad+rank*room+past(rank)*gap
     const edge=pad+share*room+gap/2
     const ground=h-tall*.05, step=(h-tall-6)/Math.max(1,rows-1)
     if (look.floor&&!none) {
@@ -115,11 +117,15 @@ export function crowdWall(canvas:HTMLCanvasElement,look:Look) {
       const tint:Tint=none?'ghost':shut?strict?'shut':'loose':back_?'lit':'free'
       // The wall stands in the middle of the crowd: rows behind it are drawn first.
       if (!raised&&near>=.55) {raised=true; slab(edge,1)}
-      pen.globalAlpha=(.5+.5*near)*(shut||back_?1:.82)
-      const width=size*.5
-      pen.drawImage(sheet(tint),(person.tile%8)*TILE[0],Math.floor(person.tile/8)*TILE[1],TILE[0],TILE[1],
-        x-width/2,y-size,width,size)
-      pen.globalAlpha=1
+      const width=size*.5, stamp=(name:Tint,alpha:number)=>{
+        pen.globalAlpha=(.5+.5*near)*alpha
+        pen.drawImage(sheet(name),(person.tile%8)*TILE[0],Math.floor(person.tile/8)*TILE[1],TILE[0],TILE[1],
+          x-width/2,y-size,width,size)
+        pen.globalAlpha=1
+      }
+      stamp(tint,shut||back_?1:.82)
+      const through=past(person.rank)
+      if (passing&&back_&&through<1) stamp('shut',1-through)
       if (index===people.length-1&&!raised) {raised=true; slab(edge,1)}
     })
     if (wall.was!=null&&!none&&Math.abs(wall.was-share)>.002) {
@@ -130,9 +136,9 @@ export function crowdWall(canvas:HTMLCanvasElement,look:Look) {
   }
   const mix=(a:number|null|undefined,b:number|null|undefined,t:number)=>a==null||b==null?b:a+(b-a)*t
   function step(now:number) {
-    const t=ease((now-started)/620)
+    const t=ease((now-started)/lasts)
     shown={share:mix(from.share,goal.share,t)??null,strict:mix(from.strict,goal.strict,t),was:goal.was}
-    paint(shown)
+    paint(shown,t<1?.07:0)
     if (t<1) running=requestAnimationFrame(step)
     else running=0
   }
@@ -145,6 +151,8 @@ export function crowdWall(canvas:HTMLCanvasElement,look:Look) {
       return
     }
     from=shown; started=performance.now()
+    // A long way takes longer, so the eye can follow it.
+    lasts=620+1900*Math.abs(next.share-shown.share)
     if (!running) running=requestAnimationFrame(step)
   }
   const watch=new ResizeObserver(()=>paint(shown))

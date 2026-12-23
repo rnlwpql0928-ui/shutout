@@ -22,6 +22,7 @@ const away=wide.map(p=>Math.round(p.ours-p.published)).sort((a,b)=>a-b)
 
 const tests=[
   {id:'1',title:'Against numbers other researchers counted',verdict:score.passed?'passed':'not passed',
+    short:`Our count against ${word(papers.length).toLowerCase()} published ones`,mark:`${score.conditions.filter(c=>c.held).length} of ${score.conditions.length} bars held`,
     said:`${word(papers.length)} published counts of who could have joined one of these trials, made from the same national survey. We locked our answers before we opened them. The locked answers are scored here, not the rules as we corrected them later.`,
     bar:'We never claim more than 3 points too many people were shut out. Half the papers are within 10 points. We are closer than three simple answers.',
     conditions:[
@@ -36,6 +37,7 @@ const tests=[
       'Two things we did not do as planned: most papers used earlier years of the survey, and we compared all of them with 2017 to March 2020. And we scored all twelve, not only those whose every rule the survey can see.'
     ]},
   {id:'2',title:'Every big door, read again by someone who had not seen ours',verdict:'not passed',
+    short:'Every big door, read again by two other AIs',mark:`${Math.round(100*glm.same/glm.doors)} and ${Math.round(100*oss.same/oss.doors)} in 100 matched. The bar was 95`,
     said:'A big door is a rule that shuts out more than 1 in 100 people by itself. Two more AI models, from other makers, read only the page and wrote down whom each big door sends home. Code compared their answer with ours for every person in the survey.',
     bar:'At least 95 in 100 big doors match.',
     figures:[
@@ -49,6 +51,7 @@ const tests=[
       `The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all ${n(quotes.rules)} rules for it, and compared trials that use the same sentence. ${quotes.corrected} rules now carry a correction with its reason. For ${changed} of them the formula changed, and the page shows what it said before.`
     ]},
   {id:'3',title:'Every quote is on its page',verdict:quotes.missing.length?'not passed':'passed',
+    short:'Every quote is on its page',mark:`${n(quotes.quotes-quotes.missing.length)} of ${n(quotes.quotes)}`,
     said:'Each rule carries the sentence it came from. Code looks for that sentence on the page it names.',
     bar:'All of them, letter for letter.',
     figures:[
@@ -58,6 +61,7 @@ const tests=[
       {n:n(quotes.sign_unreadable),label:'the same letters and digits, but the PDF stores a sign such as ≥ as a broken code'}
     ]},
   {id:'4',title:'Did the first two readers agree?',verdict:'reported',
+    short:'How often the first two readers agreed',mark:`${quotes.agreement.median} in 100, in the middle trial`,
     said:'Before any third reader, we ran both readings on every person in the survey and counted how often they gave the same answer about a rule.',
     bar:'None. Two models can share a mistake, so agreeing proves little.',
     figures:[

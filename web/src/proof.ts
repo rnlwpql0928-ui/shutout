@@ -4,7 +4,7 @@ import {escape} from './paper.ts'
 import {number,safety} from './story.ts'
 
 type Condition={text:string,held:boolean,got:string}
-type Test={id:string,title:string,verdict:'passed'|'not passed'|'reported',bar:string,said:string,
+type Test={id:string,title:string,short?:string,mark?:string,verdict:'passed'|'not passed'|'reported',bar:string,said:string,
   conditions?:Condition[],figures?:{n:string,label:string}[],notes?:string[]}
 type Paper={trial:string,paper:string,url?:string,published:number,ours:number}
 type ProofFile={tests:Test[],papers:Paper[],hashes?:{name:string,sha256:string}[]}
@@ -62,9 +62,16 @@ function chart(papers:Paper[]) {
     </svg></figure>`
 }
 
+const stamp=(test:Test)=>test.verdict==='passed'?'Passed':test.verdict==='not passed'?'Did not pass':'Reported only'
+const kindOf=(test:Test)=>test.verdict.replace(' ','-')
+// All the tests in one look, before the long account of each.
+function board(tests:Test[]) {
+  return `<ol class="verdicts" aria-label="The tests in short">${tests.map(t=>`<li class="${kindOf(t)}"><a href="#test-${escape(t.id)}">
+    <b>${stamp(t)}</b><span>${escape(t.short??t.title)}</span>${t.mark?`<em>${escape(t.mark)}</em>`:''}</a></li>`).join('')}</ol>`
+}
 function block(test:Test,papers:Paper[]) {
-  return `<section class="test ${test.verdict.replace(' ','-')}">
-    <header><p class="stamp">${test.verdict==='passed'?'Passed':test.verdict==='not passed'?'Did not pass':'Reported only'}</p>
+  return `<section class="test ${kindOf(test)}" id="test-${escape(test.id)}" tabindex="-1">
+    <header><p class="stamp">${stamp(test)}</p>
       <h2>${escape(test.title)}</h2></header>
     <div>
       <p class="said">${escape(test.said)}</p>
@@ -83,6 +90,7 @@ export function mountProof(host:HTMLElement, bundle:Bundle, backend:Backend) {
   let file:ProofFile|null=null
   function draw() {
     const failed=file?.tests.filter(t=>t.verdict==='not passed').length??0
+    const ordered=[...file?.tests??[]].sort((a,b)=>+(b.verdict==='not passed')-+(a.verdict==='not passed'))
     const counted=['None','One','Two','Three','Four'][failed]??String(failed)
     host.innerHTML=`
       <header class="view-head">
@@ -90,7 +98,8 @@ export function mountProof(host:HTMLElement, bundle:Bundle, backend:Backend) {
         <p class="standfirst">AI read the protocols, so we wrote down how to catch it out before it read a word.
         ${file?`${counted} of our ${file.tests.length} tests did not pass.${failed?failed===1?' It comes first.':' They come first.':''}`:''}</p>
       </header>
-      ${[...file?.tests??[]].sort((a,b)=>+(b.verdict==='not passed')-+(a.verdict==='not passed')).map(test=>block(test,file!.papers)).join('')}
+      ${ordered.length?board(ordered):''}
+      ${ordered.map(test=>block(test,file!.papers)).join('')}
       <section class="how"><h2>How a sentence becomes a door</h2>
         <ol>${steps(n).map(([title,text])=>`<li><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol></section>
       <section class="limits"><h2>What this cannot tell you</h2>

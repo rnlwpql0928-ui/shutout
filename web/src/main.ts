@@ -5,13 +5,14 @@ import {filmControl,filmMarks} from './film.ts'
 import {aerial,escape,page,type Light} from './paper.ts'
 import {clock,dolly,ease,layout,number,walkers} from './story.ts'
 import {visitor} from './visitor.ts'
-import {headline,readerDoors,story,topicName,verdict} from './words.ts'
+import {headline,readerDoors,story,topicOf,verdict} from './words.ts'
 import {mountAtlas} from './atlas.ts'
 import {mountWhatif} from './whatif.ts'
 import {mountProof} from './proof.ts'
+import {mountAsk} from './ask.ts'
 
-type View='walk'|'list'|'atlas'|'whatif'|'proof'
-const views:View[]=['walk','list','atlas','whatif','proof']
+type View='walk'|'list'|'atlas'|'whatif'|'ask'|'proof'
+const views:View[]=['walk','list','atlas','whatif','ask','proof']
 // What the page opens on when the link says nothing else.
 const HOME={use:'wegovy-heart',trial:'NCT03574597'}
 
@@ -68,7 +69,7 @@ async function main() {
   const paper=el('wall'), sky=el('sky'), canvas=el<HTMLCanvasElement>('ink')
   const rail=el<HTMLInputElement>('position'), panel=el<HTMLDialogElement>('panel')
   const reading=el('reading'), walk=el('walk'), copy=el('story'), board=el('atlas')
-  const lab=el('whatif'), proof=el('proof')
+  const lab=el('whatif'), proof=el('proof'), letter=el('ask')
   const drugSelect=el<HTMLSelectElement>('drug-select'), trialSelect=el<HTMLSelectElement>('trial-select')
   const context=document.createElement('canvas').getContext('2d')
   const measure=(text:string,size:number)=>{
@@ -88,11 +89,13 @@ async function main() {
   let previous=-1, lastPage='', scheduled=0, start=0, warmed=0
   const pages=new Map<string,string>()
   let body:Record<string,number>={}
+  let whatifLab:ReturnType<typeof mountWhatif>|undefined, askPage:ReturnType<typeof mountAsk>|undefined
 
-  const who=visitor(bundle,engine,{nct,trial,crowd},jump=>{
+  const who=visitor(bundle,engine,{nct,trial,crowd,use,drugs:people.drugs??[]},jump=>{
     el('profile').textContent=who.active()?'Your answers':'Add yourself'
     invalidate()
-    if (mode==='list') {
+    if (mode==='ask') askPage?.show(use)
+    else if (mode==='list') {
       updateReader()
       if (jump!==undefined) openDoor(jump)
     } else if (jump===undefined) draw()
@@ -136,14 +139,14 @@ async function main() {
   }
   function invalidate(){ previous=-1; body=who.body }
   function makeReader() {
-    const topics=[...new Set(rules.map(rule=>rule.topic))]
+    const topics=[...new Set(rules.map(topicOf))]
     reading.innerHTML=`${reason?'<p class="fallback" role="status">'+escape(reason)+'</p>':''}
       <header class="sheet-head">
         <p class="folio"><span>${escape(trial.name)}</span><span>${escape(nct)}</span></p>
         <h1>${rules.length} doors, in the trial’s own words</h1>
         <p class="sheet-lead">The label says ${escape(use.brand)} is for “${escape(label())}”. ${number(crowd.n)} ${sample?'sample people':'people in the survey'} fit that. To join ${escape(trial.name)}, each of them had to get past every rule on this sheet.</p>
         <p id="my-stop" class="your-stop"></p>
-        <nav class="sheet-topics" aria-label="Topics">${topics.map((topic,i)=>`<button type="button" data-topic-jump="${i}">${escape(topicName(topic))}</button>`).join('')}</nav>
+        <nav class="sheet-topics" aria-label="Topics">${topics.map((topic,i)=>`<button type="button" data-topic-jump="${i}">${escape(topic)}</button>`).join('')}</nav>
       </header>
       ${readerDoors(trial,rules,crowd)}
       <section id="result" tabindex="-1">${headline(crowd,sample).replace('<h1>','<h2>').replace('</h1>','</h2>')}</section>`
@@ -250,6 +253,7 @@ async function main() {
     board.hidden=next!=='atlas'
     lab.hidden=next!=='whatif'
     proof.hidden=next!=='proof'
+    letter.hidden=next!=='ask'
     document.body.classList.toggle('list',next!=='walk')
     document.body.classList.toggle('page',next!=='walk'&&next!=='list')
     el('mast').hidden=film&&next!=='list'
@@ -263,7 +267,6 @@ async function main() {
     })
   }
   // The three added views are built the first time they are asked for.
-  let whatifLab:ReturnType<typeof mountWhatif>|undefined
   const built=new Set<View>()
   function build(next:View) {
     if (next==='atlas'&&!built.has(next)) {
@@ -273,6 +276,9 @@ async function main() {
       built.add(next)
       whatifLab??=mountWhatif(lab,bundle,engine)
       whatifLab.show(use,nct)
+    } else if (next==='ask') {
+      askPage??=mountAsk(letter,bundle,engine,who,crowdFor)
+      askPage.show(use)
     } else if (next==='proof'&&!built.has(next)) {
       built.add(next)
       mountProof(proof,bundle,backend)
@@ -310,7 +316,7 @@ async function main() {
         show('list',focus)
       }
     } else if (focus) {
-      const host=next==='atlas'?board:next==='whatif'?lab:proof
+      const host=next==='atlas'?board:next==='whatif'?lab:next==='ask'?letter:proof
       host.focus()
     }
   }
@@ -361,7 +367,7 @@ async function main() {
     playState='paused'
     controls()
     time=pinned?Math.min(timeline.duration,Math.max(0,Number(params.get('t')))):0
-    who.setTrial(nct,trial,crowd)
+    who.setTrial(nct,trial,crowd,use)
     el('ticks').innerHTML=timeline.beats.map((_,s)=>'<i class="'+(rules[s-1]?.kind??'')+'"></i>').join('')
     rail.max=String(timeline.last)
     rail.value='0'
@@ -371,6 +377,7 @@ async function main() {
     syncPickers()
     invalidate()
     if (whatifLab) whatifLab.show(use,nct)
+    if (mode==='ask') askPage?.show(use)
     if (mode==='walk') show('walk',false)
     else if (mode==='list') makeReader()
     syncUrl()
@@ -383,7 +390,7 @@ async function main() {
   el('prev').onclick=()=>move(-1)
   el('next').onclick=()=>move(1)
   el('home').onclick=()=>mode==='walk'?go(0):show('walk')
-  el('profile').onclick=()=>{pause();who.open()}
+  el('profile').onclick=()=>{pause();mode==='ask'?who.open(-1,'Fill in my page'):who.open()}
   el('skip').onclick=e=>{e.preventDefault();show('list')}
   drugSelect.onchange=()=>{
     const next=bundle.uses.find(u=>u.id===drugSelect.value)

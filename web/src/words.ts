@@ -21,9 +21,12 @@ const topics:Record<string,string>={
   pregnancy:'Pregnancy and breastfeeding',diabetes:'Diabetes',kidney:'Kidneys',gut:'Digestion',
   other_drugs:'Medicines',other_illness:'Other conditions',mind:'Mental health',
   blood_pressure:'Blood pressure',heart:'Heart',stroke:'Stroke',liver:'Liver',cancer:'Cancer',
-  habits:'Habits',blood:'Blood',paperwork:'Study participation'
+  habits:'Habits',blood:'Blood',paperwork:'Study participation',lungs:'Lungs',infection:'Infections',
+  cardiovascular:'Heart','recent cardiovascular events':'Heart',laboratory:'Blood',other:'Other conditions',
+  adherence:'Study participation',treatment_adherence:'Study participation'
 }
-export const topicName=(topic:string)=>topics[topic]??topic.replaceAll('_',' ')
+export const topicName=(topic:string)=>topics[topic]??topic[0].toUpperCase()+topic.slice(1).replaceAll('_',' ')
+export const topicOf=(rule:Rule)=>topicName(rule.topic)
 const settledBy={both:'Both readers agreed',third:'A third reader settled it',open:'Unsettled, so it shuts nobody out',
   page:'Settled on the page itself'}
 // What a corrected rule said before, and why it changed.
@@ -37,9 +40,9 @@ export const demand=(r:Rule)=>r.side==='admit'?'You must meet this':'This keeps 
 // The protocol as a marked-up sheet: its own words in the middle, our count in the margin.
 export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
   const groups=new Map<string,number[]>()
-  rules.forEach((rule,i)=>groups.set(rule.topic,[...groups.get(rule.topic)??[],i]))
+  rules.forEach((rule,i)=>groups.set(topicOf(rule),[...groups.get(topicOf(rule))??[],i]))
   return [...groups].map(([topic,ids])=>`<details class="topic" open>
-    <summary><h2>${escape(topicName(topic))}</h2><span>${ids.length} ${ids.length===1?'door':'doors'}</span></summary>
+    <summary><h2>${escape(topic)}</h2><span>${ids.length} ${ids.length===1?'door':'doors'}</span></summary>
     ${ids.map(i=>{
       const rule=rules[i], page=pageOf(rule), door=c.doors[i], alone=door?.shut_alone??0, fog=door?.fog_alone??0
       const share=alone*100, shown=share>0&&share<.1?'under 0.1%':floor(alone)
@@ -82,7 +85,7 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
     <p class="lead">${sample?number(c.n)+' sample people':'About '+millions(c.people)+' Americans'} fit the label of ${escape(use.brand)} for ${escape(use.use)}. ${use.trials.length>1?`One of its ${counted[use.trials.length]??use.trials.length} main trials`:'Its main trial'}, ${escape(trial.name)}, had ${rules.length} doors.</p>
     <p class="note">Walk through them with ${number(c.n)} ${sample?'sample people':'people from the US health survey'}, and see who is sent home.${!sample&&c.people>0?` Each figure stands for about ${number(Math.max(100,Math.round(c.people/350000)*100))} people.`:''}</p>
     ${film?'':'<p class="cue">Press Play, scroll, or use the arrow keys.</p>'}`
-  if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample,film?'':'<p class="next"><button type="button" data-view="whatif">Reopen one of its doors →</button><button type="button" data-view="atlas">See every drug →</button></p>')}
+  if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample,film?'':'<p class="next"><button type="button" data-view="ask">Take one page to your doctor →</button><button type="button" data-view="whatif">Reopen one of its doors →</button><button type="button" data-view="atlas">See every drug →</button></p>')}
     ${active?`<p class="your-stop">${stopText(rules,stop)}</p>`:''}`
   if (f.above) return `${book(trial.name,rules.length+' doors')}
     <h1>Those who stayed behind</h1>
@@ -107,5 +110,5 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
     <p class="tools">${film?'Protocol p. '+(page??'—'):
       (page===null?'':source(trial,page)+' ')+`<button type="button" data-rule="${i}">${offer?'Answer a question':'Read this rule'}</button>`}</p>
     <span class="sr">${escape(lineOf(rule))}</span>
-    ${personalStop?'<p class="safety">'+safety+'</p>':''}`
+    ${personalStop?(film?'':'<p class="next"><button type="button" data-view="ask">Take this to my doctor →</button></p>')+'<p class="safety">'+safety+'</p>':''}`
 }
