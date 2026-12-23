@@ -97,8 +97,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 2 absent on page 32 and the next page"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")))",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because one quote had lost its symbols on the page."
+    }
   },
   {
     "id": "NCT02545049-06",
@@ -388,7 +393,7 @@
     "id": "NCT02545049-23",
     "item": "4",
     "side": "refuse",
-    "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
+    "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
     "label": "Uncontrolled high blood pressure",
     "topic": "blood_pressure",
     "quotes": [
@@ -398,14 +403,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 33 and the next page"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
+      "found_by": "blind audit",
+      "why": "The page sets two limits: 170 over 110 at the first visit, and 160 over 100 at the screening visit that follows a run-in of some weeks, in which blood pressure medicines may be adjusted. The survey is one visit, so only the first limit can shut anyone. This is the reading that shuts fewer people."
+    }
   },
   {
     "id": "NCT02545049-24",
     "item": "4",
     "side": "refuse",
-    "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
+    "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
     "label": "Blood pressure too high",
     "topic": "blood_pressure",
     "quotes": [
@@ -415,8 +425,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: quote 1 absent on page 33 and the next page"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
+      "found_by": "blind audit",
+      "why": "The page sets two limits: 170 over 110 at the first visit, and 160 over 100 at the screening visit that follows a run-in of some weeks, in which blood pressure medicines may be adjusted. The survey is one visit, so only the first limit can shut anyone. This is the reading that shuts fewer people."
+    }
   },
   {
     "id": "NCT02545049-25",

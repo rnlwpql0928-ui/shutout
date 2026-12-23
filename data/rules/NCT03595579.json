@@ -505,8 +505,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you taken any prohibited medication, supplement, or herbal product (including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, antidepressant augmentation agent, T3 not for a thyroid condition, MAOI, or lithium) within the required washout period prior to Visit 2?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03595579-28",

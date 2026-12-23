@@ -792,7 +792,7 @@
     "id": "NCT02629159-45",
     "item": "21d",
     "side": "refuse",
-    "expr": "ask(\"Is your total white blood cell count (WBC) below 2,500/μL?\")",
+    "expr": "white_cells < 2.5",
     "label": "White blood cells too low",
     "topic": "blood",
     "quotes": [
@@ -802,13 +802,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your total white blood cell count (WBC) below 2,500/μL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02629159-46",
     "item": "21e",
     "side": "refuse",
-    "expr": "ask(\"Is your absolute neutrophil count (ANC) below 1,500/μL?\")",
+    "expr": "neutrophils < 1.5",
     "label": "Neutrophils too low",
     "topic": "blood",
     "quotes": [
@@ -818,13 +824,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your absolute neutrophil count (ANC) below 1,500/μL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02629159-47",
     "item": "21f",
     "side": "refuse",
-    "expr": "ask(\"Is your platelet count below 100,000/μL?\")",
+    "expr": "platelets < 100",
     "label": "Platelets too low",
     "topic": "blood",
     "quotes": [
@@ -834,13 +846,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your platelet count below 100,000/μL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02629159-48",
     "item": "21g",
     "side": "refuse",
-    "expr": "ask(\"Is your absolute lymphocyte count below 800/μL?\")",
+    "expr": "lymphocytes < 0.8",
     "label": "Lymphocytes too low",
     "topic": "blood",
     "quotes": [
@@ -850,7 +868,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your absolute lymphocyte count below 800/μL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02629159-49",

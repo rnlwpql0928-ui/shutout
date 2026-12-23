@@ -513,8 +513,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "not male and not past_menopause and not promise(\"use a highly effective contraceptive method\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03574597-29",

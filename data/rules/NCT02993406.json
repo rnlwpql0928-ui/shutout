@@ -243,7 +243,7 @@
     "id": "NCT02993406-10",
     "item": "2",
     "side": "refuse",
-    "expr": "ask(\"Do you have renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome?\") or ask(\"Was your eGFR, determined by the central laboratory using the MDRD formula, less than 30 mL/min/1.73 m2 at Week -5 (Visit S1)?\")",
+    "expr": "ask(\"Do you have renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome?\") or egfr < 30",
     "label": "Renal dysfunction or low eGFR",
     "topic": "kidney",
     "quotes": [
@@ -253,7 +253,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Do you have renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome?\") or ask(\"Was your eGFR, determined by the central laboratory using the MDRD formula, less than 30 mL/min/1.73 m2 at Week -5 (Visit S1)?\")",
+      "found_by": "question scan",
+      "why": "The survey measured kidney filtration. The page names another formula (MDRD) for the same measurement."
+    }
   },
   {
     "id": "NCT02993406-11",

@@ -1,0 +1,1661 @@
+[
+ {
+  "rule_id": "NCT01492361-01",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose fasting triglyceride level is below 135 mg/dL or 500 mg/dL or higher are sent home.",
+  "expr": "triglycerides >= 135 and triglycerides < 500 and ask(\"fasting triglycerides measured\")"
+ },
+ {
+  "rule_id": "NCT01492361-02",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who are not on a stable statin regimen for at least 28 days, or who are on ezetimibe without a stable ezetimibe dose for at least 28 days, or whose LDL‑C is ≤40 mg/dL or >100 mg/dL, are sent home.",
+  "expr": "on_statin and ldl > 40 and ldl <= 100 and ask(\"stable statin dose for at least 28 days\") and ( not takes(\"ezetimibe\") or ask(\"stable ezetimibe dose for at least 28 days\") )"
+ },
+ {
+  "rule_id": "NCT01492361-17",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with Hemoglobin A1c greater than 10.0% at screening are sent home.",
+  "expr": "a1c > 10.0"
+ },
+ {
+  "rule_id": "NCT02540993-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who do not meet the DKD criteria (persistent high albuminuria with eGFR 25–60 and diabetic retinopathy, or persistent very high albuminuria with eGFR 25–75) are sent home.",
+  "expr": "not ( ((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and ask(\"UACR persistent high albuminuria in 2 of 3 first morning void samples\")) and (egfr >= 25 and egfr < 60) and diabetic_eye_disease) or ((urine_albumin_ratio >= 300 and ask(\"UACR persistent very high albuminuria in 2 of 3 first morning void samples\")) and (egfr >= 25 and egfr < 75)) )"
+ },
+ {
+  "rule_id": "NCT02540993-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects who were not on an ACE inhibitor or ARB for at least 4 weeks before the Run-in visit, who are not on an ACE inhibitor or ARB at the Run-in visit, who are taking both an ACE inhibitor and an ARB at the Run-in visit, or whose ACEI/ARB dose is outside the labeled range.",
+  "expr": "not (ask(\"treated with ACEI or ARB for at least 4 weeks prior to Run-in\") and on_ace_or_arb and not ask(\"currently taking both ACEI and ARB\") and ask(\"dose is at least minimal labeled dose\") and ask(\"dose is at most maximum tolerated dose\"))"
+ },
+ {
+  "rule_id": "NCT02540993-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose serum potassium is above 4.8 mmol/L at either the Run-in or the Screening visit.",
+  "expr": "(potassium > 4.8) or ask(\"potassium > 4.8 at the Screening Visit\")"
+ },
+ {
+  "rule_id": "NCT02540993-10",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a urine albumin-to-creatinine ratio greater than 5000 mg/g at the Run‑in or Screening visit are excluded.",
+  "expr": "urine_albumin_ratio > 5000"
+ },
+ {
+  "rule_id": "NCT02540993-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an HbA1c greater than 12% at the Run-in or Screening visit is excluded and sent home.",
+  "expr": "a1c > 12"
+ },
+ {
+  "rule_id": "NCT02540993-12",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with uncontrolled arterial hypertension meeting the specified blood pressure thresholds at the Run-in or Screening visit are excluded from the study.",
+  "expr": "(systolic_bp >= 170 or diastolic_bp >= 110) or (systolic_bp >= 160 or diastolic_bp >= 100)"
+ },
+ {
+  "rule_id": "NCT02545049-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects who do not meet the DKD criteria of persistent high or very high albuminuria with the required eGFR ranges, or who lack the required two of three UACR measurements, are sent home.",
+  "expr": "not(((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90) or (urine_albumin_ratio >= 300 and egfr >= 60)) and ask(\"UACR measured in at least 2 of 3 first morning void samples\"))"
+ },
+ {
+  "rule_id": "NCT02545049-06",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who have not been on an ACE inhibitor or ARB as required are sent home.",
+  "expr": "on_ace_or_arb and not ask(\"treated with both ACEI and ARB at Run-in\") and ask(\"treated with ACEI or ARB for at least 4 weeks prior to Run-in\") and ask(\"treated with maximum tolerated labeled dose of only ACEI or ARB for at least 4 weeks prior to Screening\") and not ask(\"treated with both ACEI and ARB at Screening\")"
+ },
+ {
+  "rule_id": "NCT02545049-07",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose serum potassium is above 4.8 mmol/L at either the Run-in or the Screening visit are sent home.",
+  "expr": "potassium <= 4.8 and ask(\"potassium at Run-in visit <= 4.8\")"
+ },
+ {
+  "rule_id": "NCT02545049-10",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a urine albumin-to-creatinine ratio greater than 5000 mg/g is excluded from the study.",
+  "expr": "urine_albumin_ratio > 5000"
+ },
+ {
+  "rule_id": "NCT02545049-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose HbA1c is greater than 12% at the Run-in or Screening Visit are sent home.",
+  "expr": "a1c > 12"
+ },
+ {
+  "rule_id": "NCT02545049-23",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone whose mean sitting systolic blood pressure is ≥170 mmHg or diastolic blood pressure is ≥110 mmHg at the Run‑in Visit, or whose systolic is ≥160 mmHg or diastolic is ≥100 mmHg at the Screening Visit, is sent home.",
+  "expr": "(ask(\"Run-in Visit\") and (systolic_bp >= 170 or diastolic_bp >= 110)) or (ask(\"Screening Visit\") and (systolic_bp >= 160 or diastolic_bp >= 100))"
+ },
+ {
+  "rule_id": "NCT02545049-24",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with SBP ≥170 mmHg or DBP ≥110 mmHg at the Run-in Visit, or SBP ≥160 mmHg or DBP ≥100 mmHg at the Screening Visit are excluded.",
+  "expr": "((systolic_bp >= 170 or diastolic_bp >= 110) and ask(\"Run-in Visit\")) or ((systolic_bp >= 160 or diastolic_bp >= 100) and ask(\"Screening Visit\"))"
+ },
+ {
+  "rule_id": "NCT02629159-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who is currently taking or has taken a csDMARD (other than methotrexate) within the required washout period, or who used leflunomide within 8 weeks without an appropriate elimination procedure.",
+  "expr": "(takes(\"minocycline\") or ask(\"used minocycline within 4 weeks\") or takes(\"penicillamine\") or ask(\"used penicillamine within 4 weeks\") or takes(\"sulfasalazine\") or ask(\"used sulfasalazine within 4 weeks\") or takes(\"hydroxychloroquine\") or ask(\"used hydroxychloroquine within 4 weeks\") or takes(\"chloroquine\") or ask(\"used chloroquine within 4 weeks\") or takes(\"azathioprine\") or ask(\"used azathioprine within 4 weeks\") or takes(\"gold formulations\") or ask(\"used gold formulations within 4 weeks\") or takes(\"cyclophosphamide\") or ask(\"used cyclophosphamide within 4 weeks\") or takes(\"tacrolimus\") or ask(\"used tacrolimus within 4 weeks\") or takes(\"cyclosporine\") or ask(\"used cyclosporine within 4 weeks\") or takes(\"mycophenolate\") or ask(\"used mycophenolate within 4 weeks\") or takes(\"leflunomide\") or (ask(\"used leflunomide within 8 weeks\") and not ask(\"adhered to leflunomide elimination procedure\")))"
+ },
+ {
+  "rule_id": "NCT02629159-26",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with detectable hepatitis C RNA (active HCV infection) is sent home.",
+  "expr": "hepatitis_c_now"
+ },
+ {
+  "rule_id": "NCT02629159-44",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an estimated glomerular filtration rate below 40 mL/min/1.73 m² are sent home.",
+  "expr": "egfr < 40"
+ },
+ {
+  "rule_id": "NCT02629159-46",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an absolute neutrophil count below 1,500 per microliter is sent home.",
+  "expr": "neutrophils < 1.5"
+ },
+ {
+  "rule_id": "NCT02629159-49",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with hemoglobin below 10 g/dL is sent home.",
+  "expr": "hemoglobin < 10"
+ },
+ {
+  "rule_id": "NCT02629159-55",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose systolic blood pressure exceeds 160 mmHg or whose diastolic blood pressure exceeds 100 mmHg are sent home.",
+  "expr": "(systolic_bp > 160) or (diastolic_bp > 100)"
+ },
+ {
+  "rule_id": "NCT02666664-05",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Patients whose fasting LDL‑C at Week ‑2 (or the average of two LDL‑C measurements) is below 70 mg/dL are sent home.",
+  "expr": "(not ask(\"repeat LDL-C performed\") and ldl >= 70) or (ask(\"repeat LDL-C performed\") and ask(\"mean LDL-C value\") >= 70)"
+ },
+ {
+  "rule_id": "NCT02666664-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients who are not on a maximally tolerated statin or fibrate for the required duration, or who are taking gemfibrozil, are sent home.",
+  "expr": "not judge(\"maximally tolerated lipid-modifying therapy\") or (not (on_statin or takes(\"fenofibrate\"))) or takes(\"gemfibrozil\") or (on_statin and not ask(\"on statin for at least 4 weeks\")) or (takes(\"fenofibrate\") and not ask(\"on fenofibrate for at least 6 weeks\"))"
+ },
+ {
+  "rule_id": "NCT02666664-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a fasting triglyceride level of 500 mg/dL or higher at the screening visit (Week -2) are sent home.",
+  "expr": "triglycerides >= 500 and ask(\"triglycerides measured at Week -2 (Visit S1)\")"
+ },
+ {
+  "rule_id": "NCT02666664-12",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a BMI of 50 kg/m² or higher are excluded from the study.",
+  "expr": "bmi >= 50"
+ },
+ {
+  "rule_id": "NCT02666664-18",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with an HbA1c of 10% or higher at the screening visit are sent home.",
+  "expr": "a1c >= 10"
+ },
+ {
+  "rule_id": "NCT02666664-20",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with hepatitis B surface antigen positivity, hepatitis C RNA positivity, ALT or AST at least twice the upper limit of normal, or total bilirubin at least 1.2 times the upper limit of normal is excluded from the study.",
+  "expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or bilirubin_x_upper_limit >= 1.2"
+ },
+ {
+  "rule_id": "NCT02675426-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Subjects who have not been on csDMARD therapy for at least 3 months, have not been on a stable csDMARD dose for at least 4 weeks, have not failed methotrexate, sulfasalazine, or leflunomide, are taking more than two csDMARDs, or are taking both methotrexate and leflunomide are sent home.",
+  "expr": "(ask(\"csDMARD therapy >= 3 months\") and ask(\"stable csDMARD dose >= 4 weeks\") and (ask(\"failed methotrexate\") or ask(\"failed sulfasalazine\") or ask(\"failed leflunomide\")) and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"leflunomide\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")))"
+ },
+ {
+  "rule_id": "NCT02675426-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects with active hepatitis C virus infection (detectable HCV RNA) are excluded.",
+  "expr": "hepatitis_c_now and ask(\"anti-HCV antibody positive\")"
+ },
+ {
+  "rule_id": "NCT02675426-35",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects with any of the specified abnormal laboratory values are sent home.",
+  "expr": "(ast_x_upper_limit > 2) or (alt_x_upper_limit > 2) or (egfr < 40) or (white_cells < 2.5) or (neutrophils < 1.5) or (platelets < 100) or (lymphocytes < 0.85) or (hemoglobin < 10)"
+ },
+ {
+  "rule_id": "NCT02675426-36",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with moderate to severe congestive heart failure, a recent cerebrovascular accident, recent myocardial infarction, recent coronary stenting, uncontrolled hypertension, or any other condition the Investigator deems risky is sent home.",
+  "expr": "(heart_failure and ask(\"moderate to severe congestive heart failure (NYHA class III or IV)\")) or (stroke_ever and ask(\"cerebrovascular accident within past 6 months\")) or (heart_attack_ever and ask(\"myocardial infarction within past 6 months\")) or ask(\"coronary stenting within past 6 months\") or (systolic_bp > 160) or (diastolic_bp > 100) or ask(\"any other condition that would put the subject at risk according to the Investigator\")"
+ },
+ {
+  "rule_id": "NCT02706847-04",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects who are not on an allowed csDMARD regimen, have been on csDMARDs for less than 3 months, have unstable doses, take more than two csDMARDs, combine methotrexate with leflunomide, take prohibited csDMARDs, or fail required washout periods are sent home.",
+  "expr": "(not ask(\"csDMARD therapy duration >= 3 months\") or not ask(\"stable csDMARD dose >= 4 weeks\") or count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) == 0 or count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) > 2 or (takes(\"methotrexate\") and takes(\"leflunomide\")) or (takes(\"methotrexate\") and not ask(\"MTX dose between 7.5 and 25 mg/week\")) or (takes(\"sulfasalazine\") and not ask(\"sulfasalazine dose <= 3000 mg/day\")) or (takes(\"hydroxychloroquine\") and not ask(\"hydroxychloroquine dose <= 400 mg/day\")) or (takes(\"chloroquine\") and not ask(\"chloroquine dose <= 250 mg/day\")) or (takes(\"leflunomide\") and not ask(\"leflunomide dose <= 20 mg/day\")) or ask(\"required csDMARD washout period not met\") or ask(\"prohibited csDMARD taken\"))"
+ },
+ {
+  "rule_id": "NCT02706847-20",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects with active hepatitis B, active hepatitis C, HBcAb positivity, a history of herpes zoster or herpes simplex, or HIV infection are excluded.",
+  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"HBcAb positive\") or ask(\"herpes zoster\") or ask(\"herpes simplex\") or ask(\"HIV positive\")"
+ },
+ {
+  "rule_id": "NCT02706847-34",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an estimated glomerular filtration rate below 40 mL/min/1.73 m² are sent home.",
+  "expr": "egfr < 40"
+ },
+ {
+  "rule_id": "NCT02706847-36",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an absolute neutrophil count below 1,500/µL is excluded and sent home.",
+  "expr": "neutrophils < 1500"
+ },
+ {
+  "rule_id": "NCT02706847-39",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with hemoglobin less than 10 g/dL are sent home.",
+  "expr": "hemoglobin < 10"
+ },
+ {
+  "rule_id": "NCT02706847-45",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a systolic blood pressure > 160 mmHg or a diastolic blood pressure > 100 mmHg is sent home.",
+  "expr": "(systolic_bp > 160) or (diastolic_bp > 100)"
+ },
+ {
+  "rule_id": "NCT02706873-25",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects with anti‑HCV antibody (active hepatitis C infection) are sent home.",
+  "expr": "ask(\"anti-HCV antibody positive\")"
+ },
+ {
+  "rule_id": "NCT02706873-40",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an estimated glomerular filtration rate below 40 mL/min/1.73 m² are sent home.",
+  "expr": "egfr < 40"
+ },
+ {
+  "rule_id": "NCT02706873-42",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an absolute neutrophil count below 1,500 per microliter is sent home.",
+  "expr": "neutrophils < 1.5"
+ },
+ {
+  "rule_id": "NCT02706873-45",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects with hemoglobin less than 10 g/dL are sent home.",
+  "expr": "hemoglobin < 10"
+ },
+ {
+  "rule_id": "NCT02706873-48",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with uncontrolled hypertension (systolic BP > 160 mmHg or diastolic BP > 100 mmHg) are sent home.",
+  "expr": "(systolic_bp > 160) or (diastolic_bp > 100)"
+ },
+ {
+  "rule_id": "NCT02706951-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Subjects who have not been on oral or parenteral methotrexate for at least 3 months at a stable dose as required are sent home.",
+  "expr": "takes(\"methotrexate\") and ask(\"MTX therapy duration >= 3 months\") and ask(\"stable MTX dose for >= 4 weeks\") and (ask(\"MTX dose >= 15 mg/week and <= 25 mg/week\") or (ask(\"MTX dose >= 10 mg/week\") and ask(\"intolerant of MTX at doses >= 12.5 mg/week\")))"
+ },
+ {
+  "rule_id": "NCT02706951-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects with hepatitis C virus infection (detectable HCV RNA) are sent home.",
+  "expr": "hepatitis_c_now"
+ },
+ {
+  "rule_id": "NCT02706951-39",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an estimated glomerular filtration rate below 40 mL/min/1.73 m² is sent home.",
+  "expr": "egfr < 40"
+ },
+ {
+  "rule_id": "NCT02706951-41",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an absolute neutrophil count below 1500/µL is sent home.",
+  "expr": "neutrophils < 1.5"
+ },
+ {
+  "rule_id": "NCT02706951-43",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a hemoglobin level below 10 g/dL is sent home.",
+  "expr": "hemoglobin < 10"
+ },
+ {
+  "rule_id": "NCT02706951-48",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose systolic blood pressure exceeds 160 mmHg or whose diastolic blood pressure exceeds 100 mmHg are sent home.",
+  "expr": "systolic_bp > 160 or diastolic_bp > 100"
+ },
+ {
+  "rule_id": "NCT02991118-05",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose fasting LDL-C at Week -5 is below 100 mg/dL or whose fasting LDL-C at Week -1 is below 70 mg/dL are sent home.",
+  "expr": "(ask(\"LDL-C at Week -5\") >= 100) and (ask(\"LDL-C at Week -1\") >= 70)"
+ },
+ {
+  "rule_id": "NCT02991118-10",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a fasting triglyceride level of 500 mg/dL or higher at the screening visit (Week -5, Visit S1) is excluded.",
+  "expr": "triglycerides >= 500 and ask(\"fasting for at least 10 hours\")"
+ },
+ {
+  "rule_id": "NCT02991118-12",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a BMI of 50 kg/m2 or higher is sent home.",
+  "expr": "bmi >= 50"
+ },
+ {
+  "rule_id": "NCT02991118-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with HbA1c ≥10% at Week -5 (Visit S1) are sent home.",
+  "expr": "a1c >= 10"
+ },
+ {
+  "rule_id": "NCT02991118-24",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with liver disease, hepatitis B or C infection, ALT or AST ≥2× ULN, or total bilirubin ≥1.2× ULN (unless they have Gilbert’s disease) is sent home.",
+  "expr": "liver_disease_now or hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or (bilirubin_x_upper_limit >= 1.2 and not ask(\"history of Gilbert's disease\"))"
+ },
+ {
+  "rule_id": "NCT02993406-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose fasting LDL‑C is below 100 mg/dL or who are not on stable, optimized LDL‑C‑lowering therapy (statin, ezetimibe, niacin, bile‑acid resin, fibrate, or PCSK9 inhibitor) are sent home.",
+  "expr": "(ldl < 100) or not((on_statin or takes(\"ezetimibe\",\"niacin\",\"bile acid resin\",\"fibrate\",\"PCSK9 inhibitor\")) and ask(\"taking stable LDL‑C‑lowering therapy for 4 weeks prior to Visit S1\"))"
+ },
+ {
+  "rule_id": "NCT02993406-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a total fasting triglyceride level greater than 500 mg/dL at the screening visit (Week -5, Visit S1) is sent home.",
+  "expr": "ask(\"fasting triglycerides >500 mg/dL at Week -5 (Visit S1)\")"
+ },
+ {
+  "rule_id": "NCT02993406-17",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an HbA1c of 10% or higher at Week -5 (Visit S1) are sent home.",
+  "expr": "a1c >= 10"
+ },
+ {
+  "rule_id": "NCT02993406-19",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with hepatitis B surface antigen positivity, hepatitis C RNA positivity, or ALT/AST ≥ 2 × the upper limit of normal is sent home.",
+  "expr": "(hepatitis_b_now) or (ask(\"hepatitis C antibody positive\") and hepatitis_c_now) or (alt_x_upper_limit >= 2.0) or (ast_x_upper_limit >= 2.0)"
+ },
+ {
+  "rule_id": "NCT03036124-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an eGFR below 30 ml/min/1.73 m² are sent home.",
+  "expr": "egfr < 30"
+ },
+ {
+  "rule_id": "NCT03036124-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken an SGLT2 inhibitor within the past 8 weeks or has previously been intolerant to an SGLT2 inhibitor is sent home.",
+  "expr": "on_sglt2 or ask(\"used SGLT2 inhibitor within 8 weeks prior to enrolment\") or ask(\"previous intolerance of an SGLT2 inhibitor\")"
+ },
+ {
+  "rule_id": "NCT03036124-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with type 1 diabetes mellitus are excluded from the study.",
+  "expr": "likely_type1_diabetes"
+ },
+ {
+  "rule_id": "NCT03036124-10",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with symptomatic hypotension or with a systolic blood pressure below 95 mmHg on at least two of three readings at either visit 1 or visit 2 is excluded.",
+  "expr": "ask(\"symptomatic hypotension\") or ask(\"systolic BP <95 mmHg at 2 out of 3 measurements at visit 1\") or ask(\"systolic BP <95 mmHg at 2 out of 3 measurements at visit 2\")"
+ },
+ {
+  "rule_id": "NCT03036124-29",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with eGFR less than 30 mL/min/1.73 m² or with unstable or rapidly progressing renal disease at randomisation is sent home.",
+  "expr": "(egfr < 30) or ask(\"unstable or rapidly progressing renal disease at randomisation\")"
+ },
+ {
+  "rule_id": "NCT03036150-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose eGFR is less than 25 or greater than 75 mL/min/1.73 m² are sent home.",
+  "expr": "(egfr >= 25 and egfr <= 75)"
+ },
+ {
+  "rule_id": "NCT03036150-04",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Anyone lacking evidence of increased albuminuria at least three months before visit 1 or whose UACR is not between 200 and 5000 mg/g at visit 1 is sent home.",
+  "expr": "ask(\"increased albuminuria 3 months before visit 1\") and urine_albumin_ratio >= 200 and urine_albumin_ratio <= 5000"
+ },
+ {
+  "rule_id": "NCT03036150-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has received therapy with an SGLT2 inhibitor within the past 8 weeks is sent home.",
+  "expr": "on_sglt2 or ask(\"used SGLT2 inhibitor within 8 weeks prior to enrolment\")"
+ },
+ {
+  "rule_id": "NCT03036150-13",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with type 1 diabetes mellitus is sent home.",
+  "expr": "likely_type1_diabetes"
+ },
+ {
+  "rule_id": "NCT03057951-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with a BMI of 45 kg/m2 or higher at Visit 1 are sent home.",
+  "expr": "bmi >= 45"
+ },
+ {
+  "rule_id": "NCT03057951-21",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with SBP ≥ 180 mmHg at Visit 2, or with SBP > 150 mmHg and < 180 mmHg at Visit 2 who are not on at least three antihypertensive drugs.",
+  "expr": "(systolic_bp >= 180) or (systolic_bp > 150 and systolic_bp < 180 and blood_pressure_drug_kinds < 3)"
+ },
+ {
+  "rule_id": "NCT03057951-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with symptomatic hypotension or a systolic blood pressure below 100 mmHg at Visit 1 or Visit 2 is sent home.",
+  "expr": "ask(\"symptomatic hypotension\") or (systolic_bp < 100) or ask(\"SBP < 100 mmHg at Visit 2\")"
+ },
+ {
+  "rule_id": "NCT03057951-25",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with eGFR less than 20 mL/min/1.73 m2 or who are on dialysis are sent home.",
+  "expr": "(egfr < 20) or dialysis"
+ },
+ {
+  "rule_id": "NCT03057951-26",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with hemoglobin less than 9 g/dL at Visit 1 is sent home.",
+  "expr": "hemoglobin < 9"
+ },
+ {
+  "rule_id": "NCT03057951-33",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who is currently taking or has used an SGLT‑2 inhibitor or a combined SGLT‑1/2 inhibitor within 12 weeks before Visit 1 or during the screening period until randomisation is excluded.",
+  "expr": "on_sglt2 or takes(\"sotagliflozin\") or ask(\"used SGLT-2 inhibitor within 12 weeks prior to Visit 1 or during screening period until Visit 2\") or ask(\"used combined SGLT-1 and 2 inhibitor within 12 weeks prior to Visit 1 or during screening period until Visit 2\")"
+ },
+ {
+  "rule_id": "NCT03057977-08",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with a BMI of 45 kg/m² or higher are sent home.",
+  "expr": "bmi < 45"
+ },
+ {
+  "rule_id": "NCT03057977-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with SBP ≥ 180 mmHg, or with SBP > 150 mmHg and < 180 mmHg who are on fewer than three antihypertensive drugs",
+  "expr": "(systolic_bp >= 180) or (systolic_bp > 150 and systolic_bp < 180 and blood_pressure_drug_kinds < 3)"
+ },
+ {
+  "rule_id": "NCT03057977-23",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with symptomatic hypotension or a systolic blood pressure below 100 mmHg at either Visit 1 or Visit 2 is sent home.",
+  "expr": "(ask(\"symptomatic hypotension\") or systolic_bp < 100 or ask(\"SBP < 100 at other visit\"))"
+ },
+ {
+  "rule_id": "NCT03057977-26",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with eGFR less than 20 mL/min/1.73 m² or who are on dialysis are sent home.",
+  "expr": "egfr < 20 or dialysis"
+ },
+ {
+  "rule_id": "NCT03057977-27",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with hemoglobin less than 9 g/dL at Visit 1 are sent home.",
+  "expr": "hemoglobin < 9"
+ },
+ {
+  "rule_id": "NCT03057977-34",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone currently taking or who has used an SGLT‑2 inhibitor (or combined SGLT‑1/2 inhibitor) within the last 12 weeks is excluded.",
+  "expr": "on_sglt2 or takes(\"empagliflozin\", \"dapagliflozin\", \"canagliflozin\", \"ertugliflozin\", \"sotagliflozin\") or ask(\"used SGLT-2 inhibitor or combined SGLT-1/2 inhibitor within 12 weeks prior to Visit 1 or during screening period until Visit 2\")"
+ },
+ {
+  "rule_id": "NCT03315143-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People without type 2 diabetes or with an HbA1c below 7% at screening are sent home.",
+  "expr": "not (diabetes and not likely_type1_diabetes and a1c >= 7)"
+ },
+ {
+  "rule_id": "NCT03315143-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with an estimated glomerular filtration rate less than 25 or greater than 60 mL/min/1.73 m² are sent home.",
+  "expr": "egfr >= 25 and egfr <= 60"
+ },
+ {
+  "rule_id": "NCT03315143-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken an SGLT2 inhibitor within one month before the screening visit or between screening and randomization is excluded and sent home.",
+  "expr": "on_sglt2 or ask(\"used SGLT2 inhibitor within 1 month prior to screening\") or ask(\"used SGLT2 inhibitor between screening and randomization\")"
+ },
+ {
+  "rule_id": "NCT03315143-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with blood pressure ≥180 mmHg systolic or ≥110 mmHg diastolic at both the screening and randomization visits are sent home.",
+  "expr": "((systolic_bp >= 180 or diastolic_bp >= 110) and (ask(\"systolic_bp >= 180 at Randomization\") or ask(\"diastolic_bp >= 110 at Randomization\")))"
+ },
+ {
+  "rule_id": "NCT03315143-15",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients who have been on dialysis within the past year are sent home.",
+  "expr": "dialysis"
+ },
+ {
+  "rule_id": "NCT03397121-04",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose LDL-C is less than 100 mg/dL at screening are sent home.",
+  "expr": "ldl < 100"
+ },
+ {
+  "rule_id": "NCT03397121-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose fasting triglyceride at screening is 400 mg/dL or higher, or whose fasting status is unknown, are sent home.",
+  "expr": "(triglycerides >= 400) or not ask(\"fasting triglyceride measured\")"
+ },
+ {
+  "rule_id": "NCT03399370-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with LDL‑C below 70 mg/dL are sent home.",
+  "expr": "ldl >= 70"
+ },
+ {
+  "rule_id": "NCT03399370-04",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose fasting triglyceride level is 400 mg/dL or higher, or whose fasting triglyceride measurement is unknown, are sent home.",
+  "expr": "(triglycerides >= 400 or ask(\"fasting triglyceride measured at screening\"))"
+ },
+ {
+  "rule_id": "NCT03400800-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People without a history of ASCVD or ASCVD‑risk equivalents, or whose LDL‑C is below the required level for their risk group, are sent home.",
+  "expr": "((heart_attack_ever or stroke_ever or coronary_disease or angina) and ldl >= 70) or ((diabetes or ask(\"familial hypercholesterolemia\") or ask(\"10-year CV risk target LDL-C <100 mg/dL\")) and ldl >= 100)"
+ },
+ {
+  "rule_id": "NCT03400800-04",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with fasting triglycerides ≥ 400 mg/dL are sent home.",
+  "expr": "triglycerides < 400 and ask(\"fasting triglycerides measured at screening\")"
+ },
+ {
+  "rule_id": "NCT03492281-20",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with uncontrolled hyperglycemia (fasting glucose > 150 mg/dL or non‑fasting glucose > 200 mg/dL) or judged by the investigator to be uncontrolled is sent home.",
+  "expr": "(ask(\"fasting blood glucose > 150 mg/dL\") or glucose_mg_dl > 200) or judge(\"uncontrolled hyperglycemia\")"
+ },
+ {
+  "rule_id": "NCT03492281-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who is pregnant, breastfeeding, or planning to conceive during the study is sent home.",
+  "expr": "pregnant or breastfeeding or ask(\"planning to conceive within the projected duration of the study\")"
+ },
+ {
+  "rule_id": "NCT03492281-25",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a systolic blood pressure of 180 mmHg or higher, a diastolic blood pressure of 100 mmHg or higher, or a resting pulse over 100 beats per minute is sent home.",
+  "expr": "(systolic_bp >= 180) or (diastolic_bp >= 100) or (resting_pulse > 100)"
+ },
+ {
+  "rule_id": "NCT03492281-26",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with systolic blood pressure ≥ 180 mmHg, diastolic blood pressure ≥ 100 mmHg, or a resting pulse > 100 beats per minute are sent home.",
+  "expr": "(systolic_bp >= 180) or (diastolic_bp >= 100) or (resting_pulse > 100)"
+ },
+ {
+  "rule_id": "NCT03492281-31",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a known history of liver disease is sent home.",
+  "expr": "liver_disease_now or cirrhosis or hepatitis_b_now or hepatitis_c_now"
+ },
+ {
+  "rule_id": "NCT03492281-37",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an estimated glomerular filtration rate (eGFR) less than 30 mL/min/1.73 m² are sent home.",
+  "expr": "egfr < 30"
+ },
+ {
+  "rule_id": "NCT03541174-04",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Anyone who has not been treated with at least three antihypertensive drug classes for at least four weeks before the screening visit is sent home.",
+  "expr": "(blood_pressure_drug_kinds >= 3) and ask(\"treated with antihypertensive therapies for at least 4 weeks before screening\")"
+ },
+ {
+  "rule_id": "NCT03541174-05",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Anyone with a mean seated systolic blood pressure measured by AOBPM at screening below 140 mmHg is sent home.",
+  "expr": "(systolic_bp >= 140 and ask(\"Mean SiSBP measured by AOBPM at screening visit\"))"
+ },
+ {
+  "rule_id": "NCT03541174-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose mean trough seated systolic blood pressure measured by AOBPM at the medication switch is less than 140 mmHg, or who are on fewer than three classes of antihypertensive drugs.",
+  "expr": "(systolic_bp < 140) or (blood_pressure_drug_kinds < 3)"
+ },
+ {
+  "rule_id": "NCT03541174-10",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose mean trough seated systolic blood pressure measured by AOBPM is below 140 mmHg are sent home.",
+  "expr": "ask(\"Mean trough SiSBP measured by AOBPM\") >= 140"
+ },
+ {
+  "rule_id": "NCT03541174-11",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose mean trough seated systolic blood pressure measured by AOBPM is less than 140 mmHg are sent home.",
+  "expr": "systolic_bp >= 140"
+ },
+ {
+  "rule_id": "NCT03541174-24",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People without Type 1 diabetes are sent home.",
+  "expr": "not likely_type1_diabetes"
+ },
+ {
+  "rule_id": "NCT03548935-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an HbA1c of 48 mmol/mol (6.5 %) or higher measured at screening is sent home.",
+  "expr": "a1c >= 6.5"
+ },
+ {
+  "rule_id": "NCT03548935-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a history of type 1 or type 2 diabetes mellitus is excluded and sent home.",
+  "expr": "diabetes"
+ },
+ {
+  "rule_id": "NCT03548935-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken a glucose‑lowering medication within the past 90 days is excluded.",
+  "expr": "on_any_diabetes_drug or ask(\"used glucose-lowering agent within 90 days before screening\")"
+ },
+ {
+  "rule_id": "NCT03548935-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has been treated with a GLP-1 receptor agonist within the past 180 days is excluded from the trial.",
+  "expr": "on_glp1 or ask(\"treated with GLP-1 receptor agonist within 180 days before screening\")"
+ },
+ {
+  "rule_id": "NCT03548935-15",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with a PHQ-9 score of 15 or higher at screening are sent home.",
+  "expr": "depression_score >= 15"
+ },
+ {
+  "rule_id": "NCT03548935-37",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Females who are pregnant, breastfeeding, intend to become pregnant, or are of child‑bearing potential and are not using a highly effective contraceptive method are excluded.",
+  "expr": "(not male) and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or not past_menopause) and not ask(\"using a highly effective contraceptive method\")"
+ },
+ {
+  "rule_id": "NCT03548935-38",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Women who are pregnant, breastfeeding, intend to become pregnant, or are of child‑bearing potential and are not using a highly effective contraceptive method are excluded.",
+  "expr": "not male and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or ask(\"of child-bearing potential\")) and not ask(\"using a highly effective contraceptive method\")"
+ },
+ {
+  "rule_id": "NCT03548935-39",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Women who are pregnant, breastfeeding, intend to become pregnant, or have child‑bearing potential without using a highly effective contraceptive method are sent home.",
+  "expr": "(not male) and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or ((not past_menopause) and not ask(\"using a highly effective contraceptive method\")))"
+ },
+ {
+  "rule_id": "NCT03548935-40",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Women who are pregnant, breastfeeding, intend to become pregnant, or have child‑bearing potential and are not using a highly effective contraceptive method are sent home.",
+  "expr": "(not male) and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or not past_menopause) and not ask(\"using a highly effective contraceptive method\")"
+ },
+ {
+  "rule_id": "NCT03548987-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone whose HbA1c is 48 mmol/mol (6.5 %) or higher as measured by a central laboratory at screening is excluded and sent home.",
+  "expr": "a1c >= 6.5 and ask(\"HbA1c measured by central laboratory at screening\")"
+ },
+ {
+  "rule_id": "NCT03548987-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a history of type 1 or type 2 diabetes mellitus are excluded from the trial.",
+  "expr": "diabetes"
+ },
+ {
+  "rule_id": "NCT03548987-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken a glucose‑lowering medication within the past 90 days is sent home.",
+  "expr": "on_any_diabetes_drug or ask(\"used glucose lowering agent within 90 days\")"
+ },
+ {
+  "rule_id": "NCT03548987-14",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a PHQ-9 score of 15 or greater at screening is sent home.",
+  "expr": "depression_score >= 15"
+ },
+ {
+  "rule_id": "NCT03548987-35",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Female participants who are pregnant, breastfeeding, intend to become pregnant, or are of child‑bearing potential and are not using a highly effective contraceptive method are excluded.",
+  "expr": "(not male) and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or ask(\"child-bearing potential\")) and not ask(\"using highly effective contraceptive method\")"
+ },
+ {
+  "rule_id": "NCT03548987-38",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with a PHQ-9 score of 15 or higher are sent home.",
+  "expr": "depression_score < 15"
+ },
+ {
+  "rule_id": "NCT03552757-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who are not diagnosed with type 2 diabetes at least 180 days before screening (including those without diabetes, with type 1 diabetes, or diagnosed less than 180 days ago).",
+  "expr": "not (diabetes and not likely_type1_diabetes and years_since_diabetes_found >= 0.5)"
+ },
+ {
+  "rule_id": "NCT03552757-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone not on diet/exercise alone, or taking more than three of the allowed oral agents (metformin, sulfonylurea, SGLT2 inhibitor, glitazone), or using insulin, GLP‑1 agonists, or DPP‑4 inhibitors is sent home.",
+  "expr": "not ((not on_any_diabetes_drug) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) >= 1 and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and not on_insulin and not on_glp1 and not on_dpp4))"
+ },
+ {
+  "rule_id": "NCT03552757-07",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose HbA1c is below 7% or above 10% are sent home.",
+  "expr": "a1c >= 7 and a1c <= 10"
+ },
+ {
+  "rule_id": "NCT03552757-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken a diabetes medication other than metformin, sulfonylurea, SGLT2 inhibitor, or glitazone, or any obesity medication, within the past 90 days before screening, is sent home.",
+  "expr": "(on_any_diabetes_drug and not (on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone)) or ask(\"used any obesity medication within 90 days\")"
+ },
+ {
+  "rule_id": "NCT03552757-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has been treated with a GLP-1 receptor agonist within 180 days prior to screening is excluded.",
+  "expr": "on_glp1 or ask(\"treated with GLP-1 receptor agonist within 180 days\")"
+ },
+ {
+  "rule_id": "NCT03552757-19",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a PHQ-9 score of 15 or higher at screening is sent home.",
+  "expr": "depression_score >= 15"
+ },
+ {
+  "rule_id": "NCT03574597-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People younger than 45 years are sent home.",
+  "expr": "age < 45"
+ },
+ {
+  "rule_id": "NCT03574597-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with HbA1c of 48 mmol/mol (6.5%) or higher measured by the central laboratory at screening are sent home.",
+  "expr": "a1c >= 6.5 and ask(\"HbA1c measured by central lab at screening\")"
+ },
+ {
+  "rule_id": "NCT03574597-12",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a history of type 1 or type 2 diabetes are sent home.",
+  "expr": "diabetes"
+ },
+ {
+  "rule_id": "NCT03574597-13",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who have taken any glucose‑lowering medication within 90 days before screening are sent home.",
+  "expr": "on_any_diabetes_drug or ask(\"used glucose‑lowering agent within 90 days before screening\")"
+ },
+ {
+  "rule_id": "NCT03574597-14",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has been treated with a GLP-1 receptor agonist within the 90 days before screening is sent home.",
+  "expr": "on_glp1 or ask(\"treated with GLP-1RA within 90 days before screening\")"
+ },
+ {
+  "rule_id": "NCT03595579-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who are not outpatients or whose age is less than 18 or greater than 65 are sent home.",
+  "expr": "not (age >= 18 and age <= 65 and ask(\"outpatient\"))"
+ },
+ {
+  "rule_id": "NCT03595579-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose BMI is less than 18 or greater than 40 kg/m2 are sent home.",
+  "expr": "(bmi < 18) or (bmi > 40)"
+ },
+ {
+  "rule_id": "NCT03595579-23",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People taking strong CYP2D6 inhibitor drugs such as fluoxetine, paroxetine, or quinidine are sent home.",
+  "expr": "takes(\"fluoxetine\", \"paroxetine\", \"quinidine\")"
+ },
+ {
+  "rule_id": "NCT03595579-24",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone taking a CYP2B6 inhibitor or inducer such as clopidogrel, ticlopidene, prasugrel, ritonavir, lopinavir, or efavirenz is sent home.",
+  "expr": "takes(\"clopidogrel\", \"ticlopidene\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\")"
+ },
+ {
+  "rule_id": "NCT03595579-26",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who used an opioid within 14 days before Visit 1 is sent home.",
+  "expr": "on_opioid or ask(\"used opioids within 14 days before Visit 1\")"
+ },
+ {
+  "rule_id": "NCT03595579-27",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken any prohibited medication, supplement, or herbal product (including antipsychotics, antidepressants, anticonvulsants/mood stabilizers, anxiolytics, benzodiazepines, T3, MAOIs, or lithium) within the required washout period before Visit 2.",
+  "expr": "(on_antipsychotic or on_antidepressant or ask(\"used anticonvulsant or mood stabilizer within required washout\") or ask(\"used anxiolytic within required washout\") or ask(\"used benzodiazepine within required washout\") or ask(\"used T3 within 4 weeks before Visit 2\") or ask(\"used MAOI within 2 weeks before Visit 2\") or ask(\"used lithium within 1 week after taper before Visit 2\"))"
+ },
+ {
+  "rule_id": "NCT03595579-32",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a history of seizure disorder, abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs, stroke, significant head injury, CNS tumor or infection, arteriovenous malformation, neuroleptic malignant or serotonin syndrome, or clinically significant metabolic disorders (hypoglycemia, hyponatremia, severe hepatic impairment, hypoxia) is excluded.",
+  "expr": "(ask(\"history of seizure disorder\") or ask(\"abrupt discontinuation of alcohol, benzodiazepines, barbiturates or antiepileptic drugs\") or stroke_ever or ask(\"significant head injury\") or ask(\"tumor or infection of the central nervous system\") or ask(\"arteriovenous malformation\") or ask(\"neuroleptic malignant syndrome or serotonin syndrome\") or (glucose_mg_dl < 70) or (sodium_mmol_l < 130) or (bilirubin_x_upper_limit > 3) or ask(\"hypoxia\"))"
+ },
+ {
+  "rule_id": "NCT03595579-46",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Subjects with any liver enzyme (ALT, AST, or bilirubin) more than 2.0 times the upper limit of normal are sent home.",
+  "expr": "(alt_x_upper_limit > 2) or (ast_x_upper_limit > 2) or (bilirubin_x_upper_limit > 2)"
+ },
+ {
+  "rule_id": "NCT03611582-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with HbA1c ≥ 48 mmol/mol (6.5%) measured at screening is sent home.",
+  "expr": "a1c >= 6.5"
+ },
+ {
+  "rule_id": "NCT03611582-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a history of type 1 or type 2 diabetes mellitus is sent home.",
+  "expr": "diabetes"
+ },
+ {
+  "rule_id": "NCT03611582-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken a glucose‑lowering medication within the past 90 days before screening is sent home.",
+  "expr": "(on_any_diabetes_drug or ask(\"used glucose‑lowering agent within 90 days before screening\"))"
+ },
+ {
+  "rule_id": "NCT03611582-14",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with a PHQ-9 score of 15 or higher are sent home.",
+  "expr": "depression_score >= 15"
+ },
+ {
+  "rule_id": "NCT03611582-43",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Subjects with a PHQ-9 score of 15 or higher are sent home.",
+  "expr": "depression_score < 15"
+ },
+ {
+  "rule_id": "NCT03619213-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients younger than 40 years are sent home.",
+  "expr": "age < 40"
+ },
+ {
+  "rule_id": "NCT03619213-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients who have taken an SGLT2 inhibitor within the last 4 weeks or who have previously been intolerant to an SGLT2 inhibitor are excluded.",
+  "expr": "(on_sglt2 or ask(\"used SGLT2 inhibitor within 4 weeks prior to randomisation\") or ask(\"previous intolerance to an SGLT2 inhibitor\"))"
+ },
+ {
+  "rule_id": "NCT03619213-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with type 1 diabetes mellitus are sent home.",
+  "expr": "likely_type1_diabetes"
+ },
+ {
+  "rule_id": "NCT03619213-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with an eGFR less than 25 mL/min/1.73 m² at Visit 1 are sent home.",
+  "expr": "egfr < 25"
+ },
+ {
+  "rule_id": "NCT03619213-10",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients whose systolic blood pressure falls below 95 mmHg on two consecutive measurements taken five minutes apart at either Visit 1 or Visit 2 are excluded.",
+  "expr": "ask(\"systolic BP <95 mmHg on two consecutive measurements at 5‑minute intervals at Visit 1\") or ask(\"systolic BP <95 mmHg on two consecutive measurements at 5‑minute intervals at Visit 2\")"
+ },
+ {
+  "rule_id": "NCT03619213-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a systolic blood pressure >=160 mmHg without at least three blood pressure‑lowering medications, or >=180 mmHg regardless of treatment, confirmed on two consecutive 5‑minute‑interval measurements at Visit 1 or Visit 2, is sent home.",
+  "expr": "((systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or (systolic_bp >= 180)) and (ask(\"two consecutive systolic BP measurements at 5-minute intervals at Visit 1\") or ask(\"two consecutive systolic BP measurements at 5-minute intervals at Visit 2\"))"
+ },
+ {
+  "rule_id": "NCT03619213-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with a BMI over 50 kg/m2 are excluded.",
+  "expr": "bmi > 50"
+ },
+ {
+  "rule_id": "NCT03730662-02",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Anyone with HbA1c below 7.5% or above 10.5% at screening is sent home.",
+  "expr": "a1c >= 7.5 and a1c <= 10.5"
+ },
+ {
+  "rule_id": "NCT03730662-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who are not on a stable dose of 1–3 oral antihyperglycemic drugs limited to metformin, SGLT‑2 inhibitors, or sulfonylureas for at least three months before Visit 1.",
+  "expr": "(count(on_metformin, on_sglt2, on_sulfonylurea) >= 1) and (count(on_metformin, on_sglt2, on_sulfonylurea) <= 3) and not (on_glp1 or on_dpp4 or on_glitazone) and ask(\"stable dose unchanged for at least 3 months before Visit 1\")"
+ },
+ {
+  "rule_id": "NCT03730662-04",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken a glucose‑lowering medication other than metformin, SGLT‑2 inhibitor, or sulfonylurea within the past 3 months.",
+  "expr": "(count(on_insulin, on_glp1, on_dpp4, on_glitazone) > 0) or ask(\"used any other glucose‑lowering agent within 3 months\")"
+ },
+ {
+  "rule_id": "NCT03730662-07",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a BMI less than 25 kg/m2 at Visit 1 are sent home.",
+  "expr": "bmi < 25"
+ },
+ {
+  "rule_id": "NCT03730662-23",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with acute or chronic hepatitis, any other liver disease, or an ALT level above three times the upper limit of normal is sent home.",
+  "expr": "hepatitis_b_now or hepatitis_c_now or ask(\"has acute or chronic hepatitis\") or liver_disease_now or alt_x_upper_limit > 3.0"
+ },
+ {
+  "rule_id": "NCT03730662-36",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has used a weight‑loss medication within the three months prior to Visit 1 is sent home.",
+  "expr": "on_glp1 or takes(\"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"used any weight loss medication within 3 months prior to Visit 1\")"
+ },
+ {
+  "rule_id": "NCT03882970-02",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose HbA1c is below 7.0% or above 10.5% are sent home.",
+  "expr": "(a1c >= 7.0) and (a1c <= 10.5)"
+ },
+ {
+  "rule_id": "NCT03882970-03",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who are on insulin and are not pregnant and have not used insulin only for a short‑term acute condition (≤14 days) are sent home.",
+  "expr": "on_insulin and not (pregnant or ask(\"used insulin for acute condition within 14 days\"))"
+ },
+ {
+  "rule_id": "NCT03882970-04",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who are not on stable metformin treatment (metformin dose at least 1500 mg/day, not exceeding the maximum approved dose, and taken for at least 3 months before Visit 1 and continuously between Visit 1 and Visit 3) are sent home.",
+  "expr": "not (on_metformin and (ask(\"metformin dose mg per day\") >= 1500) and (ask(\"metformin dose mg per day\") <= ask(\"maximum approved metformin dose mg per day\")) and (ask(\"metformin treatment duration prior to Visit 1 months\") >= 3) and (ask(\"metformin treatment duration between Visit 1 and Visit 3 months\") >= 3))"
+ },
+ {
+  "rule_id": "NCT03882970-05",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients using any glucose‑lowering medication other than metformin alone or metformin combined with an SGLT‑2 inhibitor are excluded.",
+  "expr": "count(on_insulin, on_glp1, on_dpp4, on_sulfonylurea, on_glitazone, (on_sglt2 and not on_metformin), ask(\"used any other glucose‑lowering agent besides metformin or SGLT‑2i\")) > 0"
+ },
+ {
+  "rule_id": "NCT03882970-07",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose BMI is less than 25 kg/m2 at Visit 1 are sent home.",
+  "expr": "bmi >= 25"
+ },
+ {
+  "rule_id": "NCT03882970-27",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an estimated glomerular filtration rate less than 45 mL/min/1.73 m² are sent home.",
+  "expr": "egfr < 45"
+ },
+ {
+  "rule_id": "NCT03882970-37",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who have taken prescription or over‑the‑counter weight‑loss drugs (e.g., liraglutide, orlistat, sibutramine, phenylpropanolamine, mazindol, phentermine, lorcaserin, topiramate, naltrexone, bupropion) within 3 months before Visit 1 or between Visit 1 and randomization.",
+  "expr": "(takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"used weight loss medication within 3 months prior to Visit 1\") or ask(\"used weight loss medication between Visit 1 and Visit 3\"))"
+ },
+ {
+  "rule_id": "NCT03954834-02",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who have used any injectable diabetes therapy (insulin or GLP‑1 agonist) are sent home.",
+  "expr": "not (on_insulin or on_glp1 or ask(\"used any diabetes injectable therapy before\"))"
+ },
+ {
+  "rule_id": "NCT03954834-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "Anyone who has used any oral anti-diabetic medication in the three months before Visit 1 is sent home.",
+  "expr": "not (on_metformin or on_sulfonylurea or on_glitazone or on_dpp4 or on_sglt2 or on_glp1 or ask(\"used any OAM within 90 days\"))"
+ },
+ {
+  "rule_id": "NCT03954834-04",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose HbA1c is below 7.0% or above 9.5%, or who are not on diet and exercise treatment, are sent home.",
+  "expr": "(a1c >= 7.0 and a1c <= 9.5 and ask(\"on diet and exercise treatment\"))"
+ },
+ {
+  "rule_id": "NCT03954834-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a BMI less than 23 kg/m2 at Visit 1 are sent home.",
+  "expr": "bmi < 23"
+ },
+ {
+  "rule_id": "NCT03954834-27",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with acute or chronic hepatitis, any liver disease other than NAFLD, or an ALT level more than three times the upper limit of normal is sent home.",
+  "expr": "(hepatitis_b_now or hepatitis_c_now) or (liver_disease_now and not ask(\"has NAFLD\")) or (alt_x_upper_limit > 3.0)"
+ },
+ {
+  "rule_id": "NCT03954834-28",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an estimated glomerular filtration rate below 30 mL/min/1.73 m² at Visit 1 are sent home.",
+  "expr": "egfr < 30"
+ },
+ {
+  "rule_id": "NCT03954834-38",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who used any oral anti-diabetic medication within the three months before Visit 1 is sent home.",
+  "expr": "(count(on_metformin, on_sulfonylurea, on_glitazone, on_dpp4, on_sglt2, on_glp1) > 0) or ask(\"used any oral anti-diabetic medication within 3 months before Visit 1\")"
+ },
+ {
+  "rule_id": "NCT03987919-02",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose HbA1c is below 7.0% or above 10.5% are sent home.",
+  "expr": "a1c >= 7.0 and a1c <= 10.5"
+ },
+ {
+  "rule_id": "NCT03987919-04",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with a BMI less than 25 kg/m2 at Visit 1 are sent home.",
+  "expr": "bmi >= 25"
+ },
+ {
+  "rule_id": "NCT03987919-05",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who have not been on a stable metformin dose of at least 1500 mg per day for the three months before Visit 1 and between Visits 1 and 3 are excluded.",
+  "expr": "takes(\"metformin\") and ask(\"stable metformin dose >=1500 mg/day during the 3 months prior to Visit 1 and between Visits 1 and 3\")"
+ },
+ {
+  "rule_id": "NCT03987919-29",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with an eGFR less than 45 mL/min/1.73 m² (or below the local metformin discontinuation threshold) is sent home.",
+  "expr": "egfr < 45 or ask(\"egfr below local metformin discontinuation threshold\")"
+ },
+ {
+  "rule_id": "NCT03987919-38",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who have been treated with any antihyperglycemic medication other than metformin within the three months before Visit 1, unless the only such medication is insulin used for gestational diabetes or short‑term acute conditions, are sent home.",
+  "expr": "( (on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or on_insulin or ask(\"treated with any antihyperglycemic medication other than metformin within 3 months prior to Visit 1\")) and not (on_insulin and (ask(\"used insulin for gestational diabetes\") or ask(\"used insulin for acute condition <14 days\")) and not (on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone)) )"
+ },
+ {
+  "rule_id": "NCT03987919-39",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken prescription or over‑the‑counter weight‑loss medication within the past three months before Visit 1 or between Visit 1 and randomisation is sent home.",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"topiramate\", \"naltrexone\", \"bupropion\") or ask(\"used any prescription or OTC weight loss medication within 3 months prior to Visit 1 or between Visit 1 and randomisation\")"
+ },
+ {
+  "rule_id": "NCT04019704-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People younger than 18 or older than 65 are sent home.",
+  "expr": "age < 18 or age > 65"
+ },
+ {
+  "rule_id": "NCT04019704-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People whose BMI is less than 18 or greater than 40 are sent home.",
+  "expr": "bmi < 18 or bmi > 40"
+ },
+ {
+  "rule_id": "NCT04019704-29",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People taking fluoxetine, paroxetine, or quinidine are sent home.",
+  "expr": "takes(\"flufluence\",\"paroxetine\",\"quinidine\")"
+ },
+ {
+  "rule_id": "NCT04019704-30",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Use of CYP2B6 inhibitors or inducers excludes the participant",
+  "expr": "takes(\"clopidogrel\",\"ticlopidene\",\"prasugrel\",\"ritonavir\",\"lopinavir\",\"efavirenz\")"
+ },
+ {
+  "rule_id": "NCT04019704-33",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken any prohibited medication, supplement, or herbal product (including antipsychotics, anticonvulsants/mood stabilizers, anxiolytics, benzodiazepines, ADT, ADT augmentation agents such as T3 or a second antidepressant, lithium, etc.) within the required washout period before Visit 2.",
+  "expr": "(on_antipsychotic or ask(\"used antipsychotic within required washout period\") or ask(\"used anticonvulsant or mood stabilizer within required washout period\") or ask(\"used anxiolytic within required washout period\") or ask(\"used benzodiazepine within required washout period\") or ask(\"used ADT within required washout period\") or ask(\"used T3 within 4 weeks prior to Visit 2\") or ask(\"used MAOI within 2 weeks prior to Visit 2\") or ask(\"used lithium with taper and 1-week washout\") or ask(\"used any prohibited supplement or herbal product within 1 week or 5 half-lives prior to Visit 2\"))"
+ },
+ {
+  "rule_id": "NCT04039503-01",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who are not diagnosed with type 2 diabetes, have type 1 diabetes, are not taking insulin glargine, or have not been on insulin glargine once daily for at least three months before Visit 1 are sent home.",
+  "expr": "(not diabetes) or likely_type1_diabetes or (not takes(\"insulin glargine\")) or ask(\"insulin glargine used <3 months prior to Visit 1 or not once daily\")"
+ },
+ {
+  "rule_id": "NCT04039503-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients who are not on insulin glargine (U100) or who have used any glucose‑lowering medication other than insulin glargine (with or without metformin) within 3 months before Visit 1 or between Visit 1 and Visit 3 are sent home.",
+  "expr": "not takes(\"insulin glargine\") or ask(\"used any glucose‑lowering agent other than insulin glargine or metformin within 3 months prior to Visit 1\") or ask(\"used any glucose‑lowering agent other than insulin glargine or metformin between Visit 1 and Visit 3\")"
+ },
+ {
+  "rule_id": "NCT04039503-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People whose HbA1c is less than 7.0% or greater than 10.5% are sent home.",
+  "expr": "a1c >= 7.0 and a1c <= 10.5"
+ },
+ {
+  "rule_id": "NCT04039503-04",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who do not meet the stable insulin glargine dose criteria (>0.25 U/kg/day or >20 U/day, within ±20% of the common dose and below the maximum approved dose) or who are on metformin without a stable dose ≥1500 mg/day are sent home.",
+  "expr": "not (takes(\"insulin glargine\") and ask(\"insulin glargine dose stable for 3 months prior to Visit 1\") and (ask(\"insulin glargine dose (U/kg/day)\") > 0.25 or ask(\"insulin glargine dose (U/day)\") > 20) and (ask(\"insulin glargine dose (U/day)\") >= 0.8 * ask(\"most common insulin glargine dose (U/day)\") and ask(\"insulin glargine dose (U/day)\") <= 1.2 * ask(\"most common insulin glargine dose (U/day)\")) and ask(\"insulin glargine dose (U/day)\") <= ask(\"maximum approved insulin glargine dose (U/day)\") and (not takes(\"metformin\") or (takes(\"metformin\") and ask(\"metformin dose stable for 3 months prior to Visit 1\") and ask(\"metformin dose (mg/day)\") >= 1500)))"
+ },
+ {
+  "rule_id": "NCT04039503-07",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with a BMI below 23 kg/m2 at Visit 1 are sent home.",
+  "expr": "bmi >= 23"
+ },
+ {
+  "rule_id": "NCT04039503-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with acute or chronic hepatitis, any non‑NAFLD liver disease, or ALT > 3 × ULN are excluded.",
+  "expr": "(hepatitis_b_now or hepatitis_c_now or (liver_disease_now and not ask(\"has NAFLD\")) or alt_x_upper_limit > 3.0)"
+ },
+ {
+  "rule_id": "NCT04039503-23",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with eGFR below 30 mL/min/1.73 m², or patients on metformin with eGFR below 45 mL/min/1.73 m² (or below the local metformin threshold).",
+  "expr": "(egfr < 30) or (on_metformin and (egfr < 45 or ask(\"eGFR lower than local metformin threshold\")))"
+ },
+ {
+  "rule_id": "NCT04184622-10",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who does not have type 1 or type 2 diabetes, a history of ketoacidosis, or a hyperosmolar state/coma is excluded.",
+  "expr": "not (diabetes or ask(\"history of ketoacidosis\") or ask(\"hyperosmolar state/coma\"))"
+ },
+ {
+  "rule_id": "NCT04184622-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People without laboratory evidence of diabetes (no HbA1c ≥ 6.5%, no fasting glucose ≥ 126 mg/dL, no random glucose ≥ 200 mg/dL, and no 2‑hour OGTT ≥ 200 mg/dL) are sent home.",
+  "expr": "not (a1c >= 6.5 or ask(\"fasting glucose >=126 mg/dL\") or glucose_mg_dl >= 200 or ask(\"2-hour OGTT glucose >=200 mg/dL\"))"
+ },
+ {
+  "rule_id": "NCT04184622-25",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients with a PHQ‑9 score of 15 or higher at Visit 1 or Visit 3 before randomization are sent home.",
+  "expr": "depression_score >= 15 and (ask(\"visit is 1\") or ask(\"visit is 3\")) and ask(\"prior to randomization\")"
+ },
+ {
+  "rule_id": "NCT04184622-27",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with uncontrolled hypertension (SBP >= 160 mmHg or DBP >= 100 mmHg) are sent home.",
+  "expr": "systolic_bp >= 160 or diastolic_bp >= 100"
+ },
+ {
+  "rule_id": "NCT04184622-48",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who is currently taking or has taken within the past 3 months any of the listed weight‑gain‑inducing medications (e.g., imipramine, amitriptyline, mirtazapine, paroxetine, phenelzine, chlorpromazine, thioridazine, clozapine, olanzapine, valproic acid, lithium) is sent home.",
+  "expr": "takes(\"imipramine\") or takes(\"amitriptyline\") or takes(\"mirtazapine\") or takes(\"paroxetine\") or takes(\"phenelzine\") or takes(\"chlorpromazine\") or takes(\"thioridazine\") or takes(\"clozapine\") or takes(\"olanzapine\") or takes(\"valproic acid\") or takes(\"lithium\") or ask(\"used any listed weight‑gain causing medication within 3 months\")"
+ },
+ {
+  "rule_id": "NCT04184622-49",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken any weight‑loss medication in the past 3 months or is using any glucose‑lowering drug (including metformin) is sent home.",
+  "expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or ask(\"taken weight loss medication within 3 months\") or on_any_diabetes_drug"
+ },
+ {
+  "rule_id": "NCT04435626-01",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People younger than 40 years are sent home.",
+  "expr": "age < 40"
+ },
+ {
+  "rule_id": "NCT04435626-03",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who are not on a diuretic for at least 30 days prior to randomization are sent home.",
+  "expr": "on_diuretic and ask(\"on diuretic for at least 30 days prior to randomization\")"
+ },
+ {
+  "rule_id": "NCT04435626-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with eGFR less than 25 mL/min/1.73 m² are sent home.",
+  "expr": "egfr < 25"
+ },
+ {
+  "rule_id": "NCT04435626-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with serum/plasma potassium greater than 5.0 mmol/L are sent home.",
+  "expr": "potassium > 5.0"
+ },
+ {
+  "rule_id": "NCT04435626-19",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with hemoglobin less than 10 g/dL are sent home.",
+  "expr": "hemoglobin < 10"
+ },
+ {
+  "rule_id": "NCT04435626-21",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a BMI greater than 50 kg/m2 at screening are excluded and sent home.",
+  "expr": "bmi > 50"
+ },
+ {
+  "rule_id": "NCT04435626-22",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with SBP ≥160 mmHg who are on fewer than three blood‑pressure‑lowering drugs, or anyone with SBP ≥180 mmHg, when measured on two consecutive readings at least two minutes apart.",
+  "expr": "((systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or (systolic_bp >= 180)) and ask(\"SBP measured on 2 consecutive occasions at least 2 minutes apart\")"
+ },
+ {
+  "rule_id": "NCT04435626-41",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who have been on a mineralocorticoid receptor antagonist continuously for at least 90 days in the past year, with the last dose at least 30 days before randomization, and who have not stopped it to enroll.",
+  "expr": "takes(\"spironolactone\", \"eplerenone\", \"canrenone\", \"esaxerenone\") and ask(\"continuous MRA treatment for at least 90 days within 12 months prior to screening\") and ask(\"last MRA intake at least 30 days before randomization\") and ask(\"MRA treatment not interrupted for enrollment purpose\")"
+ },
+ {
+  "rule_id": "NCT04535986-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Patients younger than 40 or older than 80 years at screening are sent home.",
+  "expr": "not (age >= 40 and age <= 80)"
+ },
+ {
+  "rule_id": "NCT04535986-04",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who are not current smokers, or who are former smokers who quit less than six months ago, or who have less than ten pack‑year smoking history are sent home.",
+  "expr": "(smoker_now or (smoked_ever and ask(\"quit smoking >= 6 months ago\"))) and ask(\"pack years >= 10\")"
+ },
+ {
+  "rule_id": "NCT04535986-21",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a current diagnosis of asthma is excluded and sent home.",
+  "expr": "asthma_now"
+ },
+ {
+  "rule_id": "NCT04535986-45",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with ALT ≥ 2× ULN, alkaline phosphatase > 1.5× ULN, or bilirubin > 1.5× ULN (unless isolated bilirubin is fractionated with direct bilirubin <35%).",
+  "expr": "(alt_x_upper_limit >= 2) or (alkaline_phosphatase_x_upper_limit >= 1.5) or (bilirubin_x_upper_limit >= 1.5 and not ((alt_x_upper_limit < 2 and alkaline_phosphatase_x_upper_limit < 1.5) and ask(\"bilirubin fractionated and direct bilirubin <35%\")))"
+ },
+ {
+  "rule_id": "NCT04542057-02",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People younger than 40 or older than 80 are sent home.",
+  "expr": "age >= 40 and age <= 80"
+ },
+ {
+  "rule_id": "NCT04542057-05",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People who are not current or former cigarette smokers with at least 10 pack‑years of smoking are sent home.",
+  "expr": "((smoker_now) or (smoked_ever and not smoker_now and ask(\"stopped smoking for at least 6 months\"))) and ask(\"cigarette pack years\") >= 10"
+ },
+ {
+  "rule_id": "NCT04542057-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who are not current smokers or former smokers with at least 10 pack‑year smoking history are sent home.",
+  "expr": "not(((smoker_now) or (smoked_ever and ask(\"stopped smoking for at least 6 months\"))) and ask(\"cigarette pack years\") >= 10)"
+ },
+ {
+  "rule_id": "NCT04542057-23",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a current diagnosis of asthma, active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung diseases, unstable sleep apnea, alpha‑1 antitrypsin deficiency, core pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or any other active pulmonary disease is sent home.",
+  "expr": "asthma_now or ask(\"active tuberculosis\") or ask(\"lung cancer\") or ask(\"sarcoidosis\") or ask(\"lung fibrosis\") or ask(\"interstitial lung diseases\") or ask(\"unstable sleep apnea\") or ask(\"alpha-1 antitrypsin deficiency\") or ask(\"core pulmonale\") or ask(\"clinically significant pulmonary hypertension\") or ask(\"clinically significant bronchiectasis\") or ask(\"other active pulmonary diseases\")"
+ },
+ {
+  "rule_id": "NCT04542057-44",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with ALT ≥ 2× ULN, alkaline phosphatase > 1.5× ULN, or bilirubin > 1.5× ULN (unless fractionated bilirubin with direct bilirubin <35%) is sent home.",
+  "expr": "(alt_x_upper_limit >= 2) or (alkaline_phosphatase_x_upper_limit > 1.5) or (bilirubin_x_upper_limit > 1.5 and not ask(\"bilirubin fractionated and direct bilirubin <35%\"))"
+ },
+ {
+  "rule_id": "NCT04657003-02",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who lack a type‑2 diabetes diagnosis, have HbA1c outside 7‑10%, are on insulin, DPP‑4 inhibitors or GLP‑1 agonists, or have not been on stable therapy for the past 3 months.",
+  "expr": "(not diabetes) or likely_type1_diabetes or a1c < 7 or a1c > 10 or on_insulin or on_glp1 or on_dpp4 or not ask(\"stable diabetes therapy for last 3 months\")"
+ },
+ {
+  "rule_id": "NCT04657003-14",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken a DPP-4 inhibitor, an oral GLP-1 receptor agonist, or any injectable therapy for type 2 diabetes within the past three months is sent home.",
+  "expr": "(on_dpp4 or ask(\"used DPP-4 inhibitor within 3 months prior to Visit 1\") or on_insulin or on_glp1 or ask(\"used injectable T2DM therapy within 3 months prior to Visit 1\") or takes(\"semaglutide\") or ask(\"used oral GLP-1R agonist within 3 months prior to Visit 1\"))"
+ },
+ {
+  "rule_id": "NCT04657003-26",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a PHQ‑9 score of 15 or higher on or before Visit 3 are sent home.",
+  "expr": "depression_score >= 15 and ask(\"PHQ-9 measured on or before Visit 3\")"
+ },
+ {
+  "rule_id": "NCT04657003-28",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone whose systolic blood pressure is 160 mmHg or higher, or whose diastolic blood pressure is 100 mmHg or higher, is sent home.",
+  "expr": "(systolic_bp >= 160) or (diastolic_bp >= 100)"
+ },
+ {
+  "rule_id": "NCT04657003-47",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken or used any of the listed weight‑gain causing medications within the past three months is sent home.",
+  "expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"used any weight‑gain causing medication within 3 months\")"
+ },
+ {
+  "rule_id": "NCT04657016-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with type 1 or type 2 diabetes are excluded from the study.",
+  "expr": "diabetes"
+ },
+ {
+  "rule_id": "NCT04657016-09",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with type 2 diabetes mellitus is sent home.",
+  "expr": "ask(\"type 2 diabetes mellitus\")"
+ },
+ {
+  "rule_id": "NCT04657016-12",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a laboratory value indicating diabetes (HbA1c ≥6.5% or fasting glucose ≥126 mg/dL or random glucose ≥200 mg/dL) is excluded.",
+  "expr": "(a1c >= 6.5) or (glucose_mg_dl >= 126 and ask(\"fasting glucose measured\")) or (glucose_mg_dl >= 200 and ask(\"random glucose measured\"))"
+ },
+ {
+  "rule_id": "NCT04657016-24",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a PHQ-9 score of 15 or higher at Visit 1 is sent home.",
+  "expr": "depression_score >= 15"
+ },
+ {
+  "rule_id": "NCT04657016-26",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a systolic blood pressure of 160 mmHg or higher, or a diastolic blood pressure of 100 mmHg or higher",
+  "expr": "systolic_bp >= 160 or diastolic_bp >= 100"
+ },
+ {
+  "rule_id": "NCT04657016-46",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone currently taking or who has taken within the past 3 months any of the listed weight‑gain‑inducing medications (tricyclic antidepressants, atypical antipsychotics, or mood stabilizers) is sent home.",
+  "expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"took any of the listed weight‑gain‑inducing medications within 3 months prior to Visit 2\")"
+ },
+ {
+  "rule_id": "NCT04657016-47",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken any listed weight‑loss medication within the past 3 months or is on any glucose‑lowering drug (including metformin) is sent home.",
+  "expr": "(takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phendimetrazine\") or takes(\"phentermine/topiramate\") or takes(\"naltrexone/bupropion\") or on_any_diabetes_drug or ask(\"taken any weight‑loss medication within 3 months prior to Visit 2\"))"
+ },
+ {
+  "rule_id": "NCT04660643-10",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with type 1 or type 2 diabetes mellitus is sent home",
+  "expr": "diabetes"
+ },
+ {
+  "rule_id": "NCT04660643-12",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People who have at least one laboratory value suggestive of diabetes (HbA1c ≥6.5%, fasting glucose ≥126 mg/dL, or random glucose ≥200 mg/dL) are excluded.",
+  "expr": "a1c >= 6.5 or glucose_mg_dl >= 200 or ask(\"fasting glucose >=126 mg/dL\")"
+ },
+ {
+  "rule_id": "NCT04660643-23",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a PHQ-9 score of 15 or higher on or before Visit 2 is sent home.",
+  "expr": "depression_score >= 15"
+ },
+ {
+  "rule_id": "NCT04660643-25",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a systolic blood pressure of 160 mmHg or higher or a diastolic blood pressure of 100 mmHg or higher are sent home.",
+  "expr": "(systolic_bp >= 160) or (diastolic_bp >= 100)"
+ },
+ {
+  "rule_id": "NCT04660643-45",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone currently taking or who has taken within the past 3 months any of the listed weight‑gain‑inducing medications (imipramine, amitriptyline, mirtazapine, paroxetine, phenelzine, chlorpromazine, thioridazine, clozapine, olanzapine, valproic acid, or lithium) is sent home.",
+  "expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"used any of the listed weight‑gain medications (imipramine, amitriptyline, mirtazapine, paroxetine, phenelzine, chlorpromazine, thioridazine, clozapine, olanzapine, valproic acid, lithium) within 3 months prior to Visit 2\")"
+ },
+ {
+  "rule_id": "NCT04660643-46",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken any weight‑loss medication or any glucose‑lowering medication (including metformin) within 3 months before Visit 2 is sent home.",
+  "expr": "(takes(\"liraglutide\",\"orlistat\",\"sibutramine\",\"phenylpropanolamine\",\"mazindol\",\"phentermine\",\"lorcaserin\",\"phendimetrazine\",\"phentermine/topiramate\",\"naltrexone/bupropion\") or ask(\"took any weight‑loss medication within 3 months prior to Visit 2\") or on_any_diabetes_drug or ask(\"took any glucose‑lowering medication within 3 months prior to Visit 2\"))"
+ },
+ {
+  "rule_id": "NCT04960202-12",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone receiving dialysis or with eGFR less than 45 mL/min/1.73 m² is excluded.",
+  "expr": "dialysis or egfr < 45"
+ },
+ {
+  "rule_id": "NCT04960202-27",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Females who are pregnant or breastfeeding are sent home.",
+  "expr": "(not male) and (pregnant or breastfeeding)"
+ },
+ {
+  "rule_id": "NCT05869903-08",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with type 1, type 2, or any other non‑gestational diabetes is excluded from the trial.",
+  "expr": "diabetes"
+ },
+ {
+  "rule_id": "NCT05869903-11",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with an HbA1c of 6.5% or higher at either Visit 1 or Visit 2 are excluded from the study.",
+  "expr": "(a1c >= 6.5) or ask('HbA1c >=6.5% at Visit 1') or ask('HbA1c >=6.5% at Visit 2')"
+ },
+ {
+  "rule_id": "NCT05869903-42",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone with a PHQ‑9 score of 15 or higher at either Visit 1 or Visit 3 is excluded and sent home.",
+  "expr": "ask(\"PHQ-9 score >= 15 at Visit 1\") or ask(\"PHQ-9 score >= 15 at Visit 3\")"
+ },
+ {
+  "rule_id": "NCT05869903-50",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Anyone who has taken metformin or any glucose‑lowering medication within 90 days before Visit 1 or between Visit 1 and Visit 3 is sent home.",
+  "expr": "(on_metformin or on_any_diabetes_drug) or ask(\"received metformin or any glucose‑lowering medication within 90 days prior to Visit 1\") or ask(\"received metformin or any glucose‑lowering medication between Visit 1 and Visit 3\")"
+ },
+ {
+  "rule_id": "NCT05872620-04",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People without a T2D diagnosis or with HbA1c outside the 7%–10% range at Visit 1 are sent home.",
+  "expr": "(not diabetes) or likely_type1_diabetes or a1c < 7 or a1c > 10"
+ },
+ {
+  "rule_id": "NCT05872620-05",
+  "reader": "gpt-oss-120b",
+  "side": "admit",
+  "who_shut_out": "People with T2D who are not on stable treatment for at least 90 days before Visit 1, or who are taking insulin, GLP‑1 receptor agonists, DPP‑4 inhibitors, or more than three oral diabetes drug classes, are sent home.",
+  "expr": "diabetes and not likely_type1_diabetes and (not on_any_diabetes_drug or (not on_insulin and not on_glp1 and not on_dpp4 and diabetes_pill_kinds <= 3)) and ask(\"stable T2D treatment for at least 90 days prior to Visit 1\")"
+ },
+ {
+  "rule_id": "NCT05872620-06",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "Female participants who are pregnant, intend to become pregnant, are breastfeeding, or intend to breastfeed are sent home.",
+  "expr": "(not male) and (pregnant or ask(\"intending to be pregnant\") or breastfeeding or ask(\"intending to breastfeed\"))"
+ },
+ {
+  "rule_id": "NCT05872620-42",
+  "reader": "gpt-oss-120b",
+  "side": "refuse",
+  "who_shut_out": "People with a PHQ-9 score of 15 or higher at Visit 1 or Visit 3 are sent home.",
+  "expr": "(depression_score >= 15) or ask(\"PHQ-9 score >= 15 at Visit 1\") or ask(\"PHQ-9 score >= 15 at Visit 3\")"
+ }
+]

@@ -595,7 +595,7 @@
     "id": "NCT03541174-35",
     "item": "16",
     "side": "refuse",
-    "expr": "ask(\"Is your hemoglobin less than 100 g/L?\")",
+    "expr": "hemoglobin < 10",
     "label": "Low hemoglobin",
     "topic": "blood",
     "quotes": [
@@ -609,7 +609,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your hemoglobin less than 100 g/L?\")",
+      "found_by": "question scan",
+      "why": "The survey measured hemoglobin; 100 g/L is 10 g/dL."
+    }
   },
   {
     "id": "NCT03541174-36",
@@ -635,7 +641,7 @@
     "id": "NCT03541174-37",
     "item": "18",
     "side": "refuse",
-    "expr": "ask(\"Is your hemoglobin less than 100 g/L?\")",
+    "expr": "hemoglobin < 10",
     "label": "Low hemoglobin at randomization",
     "topic": "blood",
     "quotes": [
@@ -649,7 +655,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your hemoglobin less than 100 g/L?\")",
+      "found_by": "question scan",
+      "why": "The survey measured hemoglobin; 100 g/L is 10 g/dL."
+    }
   },
   {
     "id": "NCT03541174-38",

@@ -841,6 +841,8 @@ pub struct Counts {
     pub third: usize,
     pub open: usize,
     pub dropped: usize,
+    /// Rules put right afterwards by `data/corrections.json`.
+    pub corrected: usize,
 }
 
 /// The rules of one side of a disputed item, as far as they can be read.
@@ -885,6 +887,31 @@ fn blank_rule() -> Rule {
         topic: None,
         quotes: Vec::new(),
     }
+}
+
+/// A rule put right after it was settled. The readers' own record in
+/// `data/settle` stays as they left it; `from` is the expression that record
+/// gives and `to` is the one the words on the page call for.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct Correction {
+    trial: String,
+    from: String,
+    to: String,
+    found_by: String,
+    why: String,
+}
+
+/// Every correction of one trial in `data/corrections.json`; none when the file
+/// does not exist.
+fn corrections(root: &Path, nct: &str) -> Result<Vec<Correction>> {
+    let path = root.join("data/corrections.json");
+    if !path.try_exists()? {
+        return Ok(Vec::new());
+    }
+    let mut all: Vec<Correction> = read_json(&path)?;
+    all.retain(|correction| correction.trial == nct);
+    Ok(all)
 }
 
 struct Final {
@@ -943,6 +970,7 @@ pub fn apply(nct: &str) -> Result<()> {
     println!("  third       {:>4}", counts.third);
     println!("  open        {:>4}", counts.open);
     println!("  dropped     {:>4}", counts.dropped);
+    println!("  corrected   {:>4}", counts.corrected);
     println!(
         "  rules       {:>4}  in data/rules/{nct}.json",
         counts.rules
@@ -1123,8 +1151,35 @@ pub fn apply_at(root: &Path, nct: &str) -> Result<Counts> {
     }
 
     finals.sort_by(|left, right| left.key.cmp(&right.key));
+    let corrections = corrections(root, nct)?;
+    for correction in &corrections {
+        // A correction that fits no rule, or that is no expression, is a stale
+        // file: it must never pass in silence.
+        if !finals
+            .iter()
+            .any(|final_| final_.rule.expr == correction.from)
+        {
+            bail!(
+                "data/corrections.json: no rule of {nct} reads {}",
+                correction.from
+            );
+        }
+        if let Err(error) = Expression::parse(&correction.to, &facts) {
+            bail!("data/corrections.json: {}: {error}", correction.to);
+        }
+    }
     let mut rules = Vec::with_capacity(finals.len());
-    for (index, final_) in finals.iter().enumerate() {
+    for (index, final_) in finals.iter_mut().enumerate() {
+        let corrected = corrections
+            .iter()
+            .find(|correction| correction.from == final_.rule.expr);
+        let settled_before = final_.settled_by;
+        if let Some(correction) = corrected {
+            final_.rule.expr.clone_from(&correction.to);
+            final_.settled_by = "page";
+            final_.open_reason = None;
+            counts.corrected += 1;
+        }
         let side = final_.rule.side().unwrap_or(shutout_engine::Side::Refuse);
         let expr = Expression::parse(&final_.rule.expr, &facts)
             .unwrap_or_else(|_| Expression::parse("true", &facts).expect("true parses"));
@@ -1157,6 +1212,17 @@ pub fn apply_at(root: &Path, nct: &str) -> Result<Counts> {
         record.insert("settled_by".into(), final_.settled_by.into());
         if let Some(reason) = &final_.open_reason {
             record.insert("open_reason".into(), reason.clone().into());
+        }
+        if let Some(correction) = corrected {
+            record.insert(
+                "corrected".into(),
+                serde_json::json!({
+                    "was": settled_before,
+                    "from": correction.from,
+                    "found_by": correction.found_by,
+                    "why": correction.why,
+                }),
+            );
         }
         rules.push(Value::Object(record));
     }
@@ -1400,6 +1466,54 @@ mod tests {
         let plan = plan(&fixture.root);
         assert_eq!(plan["agreed"][0]["source"], "a");
         assert_eq!(plan["agreed"][0]["rule"]["expr"], "bmi >= 30");
+    }
+
+    /// A correction changes the expression and leaves its own trace; the
+    /// readers' record keeps what they said, and the kind follows the new
+    /// words. A rule left open by a check that was too narrow is settled so.
+    #[test]
+    fn a_correction_replaces_the_expression_and_says_why() {
+        let asked = r#"ask("Is your BMI at least 30?")"#;
+        let fixture = fixture(
+            "corrected",
+            json!([bmi_rule(asked)]),
+            json!([bmi_rule(asked)]),
+        );
+        prepare(&fixture.root);
+        let correction = |from: &str, to: &str| {
+            write(
+                &fixture.root,
+                "data/corrections.json",
+                &json!([
+                    { "trial": NCT, "from": from, "to": to, "found_by": "scan",
+                      "why": "the survey measured it" },
+                    { "trial": "NCT99999999", "from": "x", "to": "y", "found_by": "scan",
+                      "why": "another trial's correction is not looked at" },
+                ])
+                .to_string(),
+            );
+        };
+        let plain = apply_at(&fixture.root, NCT).expect("apply");
+        assert_eq!((plain.both, plain.corrected), (1, 0));
+        assert_eq!(rules(&fixture.root)[0]["kind"], "who");
+
+        correction(asked, "bmi >= 30");
+        let counts = apply_at(&fixture.root, NCT).expect("apply");
+        assert_eq!((counts.both, counts.corrected), (1, 1));
+        let rule = &rules(&fixture.root)[0];
+        assert_eq!(rule["expr"], "bmi >= 30");
+        assert_eq!(rule["settled_by"], "page");
+        assert_eq!(rule["kind"], "stage");
+        assert_eq!(rule["corrected"]["was"], "both");
+        assert_eq!(rule["corrected"]["from"], asked);
+        assert_eq!(rule["corrected"]["why"], "the survey measured it");
+        assert_eq!(plan(&fixture.root)["agreed"][0]["rule"]["expr"], asked);
+
+        // A correction that fits nothing, or is no expression, stops the run.
+        correction("bmi >= 31", "bmi >= 30");
+        assert!(apply_at(&fixture.root, NCT).is_err());
+        correction(asked, "bmi >=");
+        assert!(apply_at(&fixture.root, NCT).is_err());
     }
 
     #[test]

@@ -1,0 +1,122 @@
+{
+  "conditions": [
+    {
+      "text": "floor never more than 3 points too high",
+      "got": 0.11,
+      "held": true
+    },
+    {
+      "text": "median distance 10 points or less",
+      "got": 5.32,
+      "held": true
+    },
+    {
+      "text": "closer than all three simple answers",
+      "held": false,
+      "got": {
+        "everybody gets in": 98.67,
+        "nobody gets in": 1.33,
+        "age limits only": 98.26
+      }
+    }
+  ],
+  "passed": false,
+  "rows": [
+    {
+      "trial": "SCORED",
+      "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+      "published": 1.16,
+      "ours": 1.05,
+      "excess": 0.11,
+      "distance": 0.11
+    },
+    {
+      "trial": "DAPA-CKD",
+      "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+      "published": 0.67,
+      "ours": 1.76,
+      "excess": -1.09,
+      "distance": 1.09
+    },
+    {
+      "trial": "FIDELIO-DKD",
+      "paper": "Chiu N, Aggarwal R, Bakris GL, et al., 2022, J Am Heart Assoc",
+      "published": 0.41,
+      "ours": 0.43,
+      "excess": -0.02,
+      "distance": 0.02
+    },
+    {
+      "trial": "FIGARO-DKD",
+      "paper": "Chiu N, Aggarwal R, Bakris GL, et al., 2022, J Am Heart Assoc",
+      "published": 0.8,
+      "ours": 5.84,
+      "excess": -5.04,
+      "distance": 5.04
+    },
+    {
+      "trial": "SELECT",
+      "paper": "Lu Y, Liu Y, Jastreboff AM, et al., 2024, Circ Cardiovasc Qual Outcomes",
+      "published": 4.7,
+      "ours": 45.75,
+      "excess": -41.05,
+      "distance": 41.05
+    },
+    {
+      "trial": "SELECT",
+      "paper": "Nanna MG, Doan QV, Fabricatore A, et al., 2025, Diabetes Obes Metab",
+      "published": 2.39,
+      "ours": 24.83,
+      "excess": -22.44,
+      "distance": 22.44
+    },
+    {
+      "trial": "STEP 1",
+      "paper": "Wong ND, Karthikeyan H, Fan W, 2025, Cardiovasc Drugs Ther",
+      "published": 38.0,
+      "ours": 46.33,
+      "excess": -8.33,
+      "distance": 8.33
+    },
+    {
+      "trial": "SURMOUNT-1",
+      "paper": "Wong ND, Karthikeyan H, Fan W, 2025, Cardiovasc Drugs Ther",
+      "published": 38.0,
+      "ours": 42.72,
+      "excess": -4.72,
+      "distance": 4.72
+    },
+    {
+      "trial": "SURPASS-2",
+      "paper": "Chiu N, Aggarwal R, Bhatt DL, 2022, J Am Heart Assoc",
+      "published": 1.21,
+      "ours": 2.53,
+      "excess": -1.32,
+      "distance": 1.32
+    },
+    {
+      "trial": "ORION-10",
+      "paper": "Li H, Zhao S, Wu J, et al., 2024, Lipids Health Dis",
+      "published": 2.02,
+      "ours": 91.31,
+      "excess": -89.29,
+      "distance": 89.29
+    },
+    {
+      "trial": "ORION-11",
+      "paper": "Li H, Zhao S, Wu J, et al., 2024, Lipids Health Dis",
+      "published": 1.17,
+      "ours": 90.75,
+      "excess": -89.58,
+      "distance": 89.58
+    },
+    {
+      "trial": "REDUCE-IT",
+      "paper": "Derington CG, Bress AP, Herrick JS, et al., 2022, Am J Prev Cardiol",
+      "published": 1.45,
+      "ours": 7.04,
+      "excess": -5.59,
+      "distance": 5.59
+    }
+  ]
+}

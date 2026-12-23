@@ -230,8 +230,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "pregnant",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03987919-10",
@@ -251,8 +256,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "breastfeeding",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03987919-11",
@@ -848,8 +858,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the answer holds no list of rules"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin and not on_insulin) or (on_insulin and not ask(\"Was your insulin use only for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery?\")) or ask(\"In the past 3 months, have you taken any other blood-sugar-lowering medicine besides metformin (excluding insulin for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery)?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03987919-39",

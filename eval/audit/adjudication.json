@@ -1,0 +1,633 @@
+{
+ "judge": "Claude Opus 5.6, reading the page. This judge had seen our logic, so this step is not blind.",
+ "first": {
+  "note": "Before any fix of this audit. The same 211 big doors for both readers.",
+  "gpt-oss-120b": {
+   "doors": 211,
+   "same": 162,
+   "differ": 43,
+   "unreadable": 6
+  },
+  "glm-5.3-flash": {
+   "doors": 211,
+   "same": 175,
+   "differ": 29,
+   "unreadable": 7
+  },
+  "either": {
+   "doors": 211,
+   "same": 192
+  }
+ },
+ "now": {
+  "note": "After the fixes. Fixes made 27 more doors big; both readers read those too, still blind.",
+  "gpt-oss-120b": {
+   "doors": 237,
+   "same": 173,
+   "differ": 56,
+   "unreadable": 8
+  },
+  "glm-5.3-flash": {
+   "doors": 238,
+   "same": 194,
+   "differ": 35,
+   "unreadable": 9
+  },
+  "either": {
+   "doors": 238,
+   "same": 213
+  }
+ },
+ "fixed": 5,
+ "kept": 79,
+ "rows": [
+  {
+   "rule_id": "NCT02540993-07",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT02540993-12",
+   "finding": "fixed",
+   "why": "Our reading was wrong or too wide and was put right; data/corrections.json says how.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02545049-23",
+   "finding": "fixed",
+   "why": "Our reading was wrong or too wide and was put right; data/corrections.json says how.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02545049-24",
+   "finding": "fixed",
+   "why": "Our reading was wrong or too wide and was put right; data/corrections.json says how.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02629159-09",
+   "finding": "kept",
+   "why": "A person who takes the medicine on the survey day has taken it inside the window, or would have to stop it first. The blind reader asked again.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02629159-26",
+   "finding": "kept",
+   "why": "The survey tests for hepatitis C RNA only after a positive antibody test, so the extra antibody question is already answered.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02666664-05",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02666664-07",
+   "finding": "kept",
+   "why": "The blind reader wrote the rule the wrong way round: it shuts out the people the sentence lets in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02666664-09",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02666664-20",
+   "finding": "kept",
+   "why": "The blind reader added a demand that another door of the same trial already makes. Counting both doors gives the same people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02675426-03",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02675426-22",
+   "finding": "kept",
+   "why": "The survey tests for hepatitis C RNA only after a positive antibody test, so the extra antibody question is already answered.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02675426-35",
+   "finding": "fixed",
+   "why": "Our reading was wrong or too wide and was put right; data/corrections.json says how.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02675426-36",
+   "finding": "kept",
+   "why": "The survey knows the year of an event, not the month, so \"within 180 days\" or \"within 6 months\" stays a question.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02706847-36",
+   "finding": "kept",
+   "why": "The blind reader mixed up the unit: the survey counts thousands of cells.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02706873-25",
+   "finding": "kept",
+   "why": "The survey tests for hepatitis C RNA only after a positive antibody test, so the extra antibody question is already answered.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02706951-22",
+   "finding": "kept",
+   "why": "The survey tests for hepatitis C RNA only after a positive antibody test, so the extra antibody question is already answered.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02991118-05",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02991118-10",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT02991118-24",
+   "finding": "kept",
+   "why": "The blind reader added a demand that another door of the same trial already makes. Counting both doors gives the same people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02993406-06",
+   "finding": "kept",
+   "why": "The words let a treatment in, they do not demand it (\"may include\"). The blind reader made it a demand.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT02993406-09",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03036124-10",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT03315143-11",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03397121-05",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03400800-03",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03492281-25",
+   "finding": "kept",
+   "why": "The blind reader added a demand that another door of the same trial already makes. Counting both doors gives the same people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03492281-31",
+   "finding": "fixed",
+   "why": "Our reading was wrong or too wide and was put right; data/corrections.json says how.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03541174-08",
+   "finding": "kept",
+   "why": "The blind reader added a demand that another door of the same trial already makes. Counting both doors gives the same people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03541174-10",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT03541174-24",
+   "finding": "kept",
+   "why": "The blind reader wrote the rule the wrong way round: it shuts out the people the sentence lets in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03548935-37",
+   "finding": "kept",
+   "why": "Not using birth control shuts out only women who can become pregnant. The blind reader also applied it to women who are pregnant or breastfeeding now, and so let some of them in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03548935-38",
+   "finding": "kept",
+   "why": "Not using birth control shuts out only women who can become pregnant. The blind reader also applied it to women who are pregnant or breastfeeding now, and so let some of them in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03548935-40",
+   "finding": "kept",
+   "why": "Not using birth control shuts out only women who can become pregnant. The blind reader also applied it to women who are pregnant or breastfeeding now, and so let some of them in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03548987-05",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03548987-35",
+   "finding": "kept",
+   "why": "Not using birth control shuts out only women who can become pregnant. The blind reader also applied it to women who are pregnant or breastfeeding now, and so let some of them in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03552757-05",
+   "finding": "kept",
+   "why": "The survey knows the year of an event, not the month, so \"within 180 days\" or \"within 6 months\" stays a question.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03552757-06",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03552757-08",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03552757-11",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT03574597-11",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03595579-24",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT03595579-27",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT03595579-32",
+   "finding": "kept",
+   "why": "The metabolic illnesses on this list count only if the investigator finds them serious, which nobody in the survey was asked. The blind reader used one lab value.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03619213-10",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03619213-11",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03730662-03",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT03730662-04",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03730662-23",
+   "finding": "kept",
+   "why": "Fatty liver alone is let in when ALT is low enough. The survey cannot tell which liver illness it is, so that part stays a question. The blind reader shut everyone out.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03730662-36",
+   "finding": "kept",
+   "why": "The list names combinations and one high dose. The blind reader counted each ingredient, or every medicine of the class, on its own. Ours shuts out fewer people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03882970-03",
+   "finding": "kept",
+   "why": "The blind reader wrote the rule the wrong way round: it shuts out the people the sentence lets in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03882970-04",
+   "finding": "kept",
+   "why": "The blind reader wrote the rule the wrong way round: it shuts out the people the sentence lets in.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03882970-05",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03882970-37",
+   "finding": "kept",
+   "why": "The list names combinations and one high dose. The blind reader counted each ingredient, or every medicine of the class, on its own. Ours shuts out fewer people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03954834-03",
+   "finding": "kept",
+   "why": "The blind reader wrote the rule the wrong way round: it shuts out the people the sentence lets in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03954834-38",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03987919-05",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT03987919-38",
+   "finding": "kept",
+   "why": "A person who takes the medicine on the survey day has taken it inside the window, or would have to stop it first. The blind reader asked again.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT03987919-39",
+   "finding": "kept",
+   "why": "The list names combinations and one high dose. The blind reader counted each ingredient, or every medicine of the class, on its own. Ours shuts out fewer people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04019704-29",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT04019704-33",
+   "finding": "kept",
+   "why": "A person who takes the medicine on the survey day has taken it inside the window, or would have to stop it first. The blind reader asked again.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04039503-01",
+   "finding": "kept",
+   "why": "The survey lists insulin glargine by name. The blind reader counted any insulin.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04039503-02",
+   "finding": "kept",
+   "why": "The blind reader added a demand that another door of the same trial already makes. Counting both doors gives the same people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04039503-04",
+   "finding": "kept",
+   "why": "The survey lists insulin glargine by name. The blind reader counted any insulin.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04184622-10",
+   "finding": "kept",
+   "why": "The blind reader wrote the rule the wrong way round: it shuts out the people the sentence lets in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04184622-11",
+   "finding": "kept",
+   "why": "The blind reader wrote the rule the wrong way round: it shuts out the people the sentence lets in.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04184622-25",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04184622-48",
+   "finding": "kept",
+   "why": "The words name newer antipsychotics; the survey fact covers old and new. We count only the medicines the page names and leave the rest a question. Ours shuts out fewer people.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04435626-22",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04435626-41",
+   "finding": "kept",
+   "why": "A person who takes the medicine on the survey day has taken it inside the window, or would have to stop it first. The blind reader asked again.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04535986-45",
+   "finding": "kept",
+   "why": "\"ALT ≥ 2 x ULN, alkaline phosphatase and/or bilirubin > 1.5 x ULN\" is a list of separate limits: the page then lets a lone raised bilirubin in, which would mean nothing if ALT had to be raised as well.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04542057-05",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04542057-08",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04542057-44",
+   "finding": "kept",
+   "why": "\"ALT ≥ 2 x ULN, alkaline phosphatase and/or bilirubin > 1.5 x ULN\" is a list of separate limits: the page then lets a lone raised bilirubin in, which would mean nothing if ALT had to be raised as well.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04657003-26",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04657003-47",
+   "finding": "kept",
+   "why": "The words name newer antipsychotics; the survey fact covers old and new. We count only the medicines the page names and leave the rest a question. Ours shuts out fewer people.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04657016-09",
+   "finding": "kept",
+   "why": "The blind reader left out part of the sentence, or asked for something the survey knows.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT04657016-46",
+   "finding": "kept",
+   "why": "The words name newer antipsychotics; the survey fact covers old and new. We count only the medicines the page names and leave the rest a question. Ours shuts out fewer people.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04657016-47",
+   "finding": "kept",
+   "why": "The list names combinations and one high dose. The blind reader counted each ingredient, or every medicine of the class, on its own. Ours shuts out fewer people.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04660643-45",
+   "finding": "kept",
+   "why": "The words name newer antipsychotics; the survey fact covers old and new. We count only the medicines the page names and leave the rest a question. Ours shuts out fewer people.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "differ"
+  },
+  {
+   "rule_id": "NCT04660643-46",
+   "finding": "kept",
+   "why": "The blind answer is not in our rule language, so code could not run it. Read by eye, it says the same as ours.",
+   "gpt-oss-120b": "same",
+   "glm-5.3-flash": "unreadable"
+  },
+  {
+   "rule_id": "NCT05869903-11",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "unreadable",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT05869903-42",
+   "finding": "kept",
+   "why": "The blind reader asked a question about how or when the value was taken (which laboratory, which visit, how many readings). The survey measured the same thing once, and we use it.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  },
+  {
+   "rule_id": "NCT05872620-05",
+   "finding": "kept",
+   "why": "The blind reader added a demand that another door of the same trial already makes. Counting both doors gives the same people.",
+   "gpt-oss-120b": "differ",
+   "glm-5.3-flash": "same"
+  }
+ ]
+}

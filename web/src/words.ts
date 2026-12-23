@@ -24,7 +24,15 @@ const topics:Record<string,string>={
   habits:'Habits',blood:'Blood',paperwork:'Study participation'
 }
 export const topicName=(topic:string)=>topics[topic]??topic.replaceAll('_',' ')
-const settledBy={both:'Both readers agreed',third:'A third reader settled it',open:'Unsettled, so it shuts nobody out'}
+const settledBy={both:'Both readers agreed',third:'A third reader settled it',open:'Unsettled, so it shuts nobody out',
+  page:'Corrected against the page'}
+// What a corrected rule said before, and why it changed.
+export function correction(rule:Rule) {
+  const c=rule.corrected
+  if (!c) return ''
+  return `<div class="correction"><p><b>Corrected after our own check.</b> ${escape(c.why)}</p>${c.from===rule.expr?'':
+    `<details><summary>What it said before</summary><code>${escape(c.from)}</code><p>Now</p><code>${escape(rule.expr)}</code></details>`}</div>`
+}
 export const demand=(r:Rule)=>r.side==='admit'?'You must meet this':'This keeps you out'
 // The protocol as a marked-up sheet: its own words in the middle, our count in the margin.
 export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
@@ -62,6 +70,7 @@ export function stopText(rules:Rule[],i:number) {
   return i<0?'No known stop at a rule about who you are. Unknown rules may still apply.':
     'Your first stop is door '+(i+1)+', '+escape(rules[i].label)+'.'
 }
+const counted=['','one','two','three','four','five']
 export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Personal[],sample:boolean,
   stop:number,active:boolean,film:boolean) {
   const i=f.index, rule=rules[i], v=me[i], d=c.doors[i]
@@ -69,7 +78,7 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
   const book=(left:string,right:string)=>`<div class="book">${escape(left)} <span> / </span> ${escape(right)}</div>`
   if (f.step===0) return `
     <h1>Approved for you.<br>Never tested on you.</h1>
-    <p class="lead">${sample?number(c.n)+' sample people':'About '+millions(c.people)+' Americans'} fit the label of ${escape(use.brand)} for ${escape(use.use)}. The trial behind it, ${escape(trial.name)}, had ${rules.length} doors.</p>
+    <p class="lead">${sample?number(c.n)+' sample people':'About '+millions(c.people)+' Americans'} fit the label of ${escape(use.brand)} for ${escape(use.use)}. ${use.trials.length>1?`One of its ${counted[use.trials.length]??use.trials.length} main trials`:'Its main trial'}, ${escape(trial.name)}, had ${rules.length} doors.</p>
     <p class="note">Walk through them with ${number(c.n)} ${sample?'sample people':'people from the US health survey'}, and see who is sent home.${!sample&&c.people>0?` Each figure stands for about ${number(Math.max(100,Math.round(c.people/350000)*100))} people.`:''}</p>
     ${film?'':'<p class="cue">Press Play, scroll, or use the arrow keys.</p>'}`
   if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample)}

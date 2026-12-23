@@ -58,6 +58,9 @@ pub enum Kind {
 enum Settlement {
     Both,
     Third,
+    /// Put right against the page after the readings were settled; the record
+    /// of what it was before travels with the rule as `corrected`.
+    Page,
     Open,
 }
 

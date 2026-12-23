@@ -117,7 +117,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Are you receiving background standard of care for HFrEF according to locally recognized guidelines with both drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before visit 1, with this requirement not applying to diuretics?\") and (on_ace_or_arb or takes(\"sacubitril/valsartan\") or ask(\"Is treatment with an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated or not tolerated?\")) and (not judge(\"Does the patient's treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated or not tolerated?\")) and on_diuretic and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
+      "found_by": "review of open doors",
+      "why": "The page asks for a mineralocorticoid blocker only 'if considered appropriate' and says 'most patients' need a diuretic, so lacking either shuts nobody out. The survey lists sacubitril and valsartan by their own names."
+    }
   },
   {
     "id": "NCT03036124-06",
@@ -191,7 +197,7 @@
     "id": "NCT03036124-10",
     "item": "3",
     "side": "refuse",
-    "expr": "ask(\"Do you have symptomatic hypotension?\") or ask(\"Was your systolic blood pressure below 95 mmHg at 2 out of 3 measurements at either visit 1 or visit 2?\")",
+    "expr": "ask(\"Do you have symptomatic hypotension?\") or systolic_bp < 95",
     "label": "Symptomatic or repeated low blood pressure",
     "topic": "blood_pressure",
     "quotes": [
@@ -201,7 +207,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Do you have symptomatic hypotension?\") or ask(\"Was your systolic blood pressure below 95 mmHg at 2 out of 3 measurements at either visit 1 or visit 2?\")",
+      "found_by": "question scan",
+      "why": "The survey measured systolic pressure as the mean of several readings, and the sister trial DELIVER reads the same limit this way."
+    }
   },
   {
     "id": "NCT03036124-11",

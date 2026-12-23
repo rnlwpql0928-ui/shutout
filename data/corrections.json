@@ -1,0 +1,380 @@
+[
+ {
+  "trial": "NCT02629159",
+  "from": "ask(\"Is your total white blood cell count (WBC) below 2,500/μL?\")",
+  "to": "white_cells < 2.5",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02629159",
+  "from": "ask(\"Is your absolute neutrophil count (ANC) below 1,500/μL?\")",
+  "to": "neutrophils < 1.5",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02629159",
+  "from": "ask(\"Is your platelet count below 100,000/μL?\")",
+  "to": "platelets < 100",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02629159",
+  "from": "ask(\"Is your absolute lymphocyte count below 800/μL?\")",
+  "to": "lymphocytes < 0.8",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02675426",
+  "from": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or ask(\"Is your estimated glomerular filtration rate by the simplified 4-variable MDRD formula < 40 mL/min/1.73 m2?\") or ask(\"Is your total white blood cell count < 2,500/µL?\") or ask(\"Is your absolute neutrophil count < 1,500/µL?\") or ask(\"Is your platelet count < 100,000/µL?\") or ask(\"Is your absolute lymphocyte count < 850/µL?\") or hemoglobin < 10",
+  "to": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or egfr < 40 or white_cells < 2.5 or neutrophils < 1.5 or platelets < 100 or lymphocytes < 0.85 or hemoglobin < 10",
+  "found_by": "blind audit",
+  "why": "The survey measured every value on this list. The page gives cells per µL and the survey thousands per µL; it names another formula (MDRD) for the same kidney measurement."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "ask(\"During the Screening period before the first dose of study drug, was your estimated GFR by the simplified 4-variable MDRD formula less than 40 mL/min/1.73 m2?\")",
+  "to": "egfr < 40",
+  "found_by": "question scan",
+  "why": "The survey measured kidney filtration. The page names another formula (MDRD) for the same measurement."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "ask(\"Is your total white blood cell (WBC) count below 2,500/µL?\")",
+  "to": "white_cells < 2.5",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "ask(\"Is your absolute neutrophil count (ANC) below 1,500/µL?\")",
+  "to": "neutrophils < 1.5",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "ask(\"Is your platelet count below 100,000/µL?\")",
+  "to": "platelets < 100",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+  "to": "lymphocytes < 0.8",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with HBV DNA detected on a qualitative PCR test?\") or (hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")) or ask(\"Have you ever had recurrent herpes zoster, or disseminated herpes zoster even once?\") or ask(\"Have you ever had disseminated herpes simplex, even once?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or (ask(\"Do you have any active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\"))",
+  "to": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with HBV DNA detected on a qualitative PCR test?\") or hepatitis_c_now or ask(\"Have you ever had recurrent herpes zoster, or disseminated herpes zoster even once?\") or ask(\"Have you ever had disseminated herpes simplex, even once?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or (ask(\"Do you have any active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\"))",
+  "found_by": "question scan",
+  "why": "The survey looks for hepatitis C RNA only in people whose antibody test was positive, so a positive RNA result already answers the antibody question."
+ },
+ {
+  "trial": "NCT02706873",
+  "from": "hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")",
+  "to": "hepatitis_c_now",
+  "found_by": "question scan",
+  "why": "The survey looks for hepatitis C RNA only in people whose antibody test was positive, so a positive RNA result already answers the antibody question."
+ },
+ {
+  "trial": "NCT02706873",
+  "from": "white_cells < 2.5",
+  "to": "white_cells < 2.5",
+  "found_by": "review of open doors",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706873",
+  "from": "platelets < 100",
+  "to": "platelets < 100",
+  "found_by": "review of open doors",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706873",
+  "from": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+  "to": "neutrophils < 1.5",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706873",
+  "from": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+  "to": "lymphocytes < 0.8",
+  "found_by": "question scan",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706951",
+  "from": "white_cells < 2.5",
+  "to": "white_cells < 2.5",
+  "found_by": "review of open doors",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706951",
+  "from": "neutrophils < 1.5",
+  "to": "neutrophils < 1.5",
+  "found_by": "review of open doors",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706951",
+  "from": "lymphocytes < 0.8",
+  "to": "lymphocytes < 0.8",
+  "found_by": "review of open doors",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02706951",
+  "from": "platelets < 100",
+  "to": "platelets < 100",
+  "found_by": "review of open doors",
+  "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+ },
+ {
+  "trial": "NCT02991118",
+  "from": "ask(\"Was your LDL-C at Week -5 (Visit S1), after at least 10 hours of fasting, at least 100 mg/dL?\") and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
+  "to": "ldl >= 100 and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
+  "found_by": "question scan",
+  "why": "The survey measured LDL cholesterol. The second value, after the run-in, stays a question."
+ },
+ {
+  "trial": "NCT02991118",
+  "from": "ask(\"At Week -5 (Visit S1), was your total triglyceride at least 500 mg/dL after fasting for at least 10 hours?\")",
+  "to": "triglycerides >= 500",
+  "found_by": "question scan",
+  "why": "The survey measured triglycerides, and the sister trial CLEAR Harmony reads the same words this way."
+ },
+ {
+  "trial": "NCT02993406",
+  "from": "ask(\"Do you have renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome?\") or ask(\"Was your eGFR, determined by the central laboratory using the MDRD formula, less than 30 mL/min/1.73 m2 at Week -5 (Visit S1)?\")",
+  "to": "ask(\"Do you have renal dysfunction or a glomerulonephropathy defined as either nephritic or nephrotic syndrome?\") or egfr < 30",
+  "found_by": "question scan",
+  "why": "The survey measured kidney filtration. The page names another formula (MDRD) for the same measurement."
+ },
+ {
+  "trial": "NCT03036124",
+  "from": "ask(\"Do you have symptomatic hypotension?\") or ask(\"Was your systolic blood pressure below 95 mmHg at 2 out of 3 measurements at either visit 1 or visit 2?\")",
+  "to": "ask(\"Do you have symptomatic hypotension?\") or systolic_bp < 95",
+  "found_by": "question scan",
+  "why": "The survey measured systolic pressure as the mean of several readings, and the sister trial DELIVER reads the same limit this way."
+ },
+ {
+  "trial": "NCT03036124",
+  "from": "ask(\"Are you receiving background standard of care for HFrEF according to locally recognized guidelines with both drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before visit 1, with this requirement not applying to diuretics?\") and (on_ace_or_arb or takes(\"sacubitril/valsartan\") or ask(\"Is treatment with an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated or not tolerated?\")) and (not judge(\"Does the patient's treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated or not tolerated?\")) and on_diuretic and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
+  "to": "ask(\"Are you receiving background standard of care for HFrEF according to locally recognized guidelines with both drugs and devices as appropriate, with guideline-recommended medicines at recommended doses unless contraindicated or not tolerated?\") and ask(\"Has your therapy been individually optimized and stable for at least 4 weeks before visit 1, with this requirement not applying to diuretics?\") and (on_ace_or_arb or takes(\"sacubitril\", \"valsartan\") or ask(\"Is treatment with an ACE inhibitor, ARB, or sacubitril/valsartan contraindicated or not tolerated?\")) and (ask(\"Are you taking a beta-blocker?\") or ask(\"Is a beta-blocker contraindicated or not tolerated?\")) and (not judge(\"Does the patient's treating physician consider a mineralocorticoid receptor antagonist appropriate?\") or on_mineralocorticoid_blocker or ask(\"Is a mineralocorticoid receptor antagonist contraindicated or not tolerated?\")) and (on_diuretic or ask(\"Do you not need a diuretic for optimal fluid/volume status?\")) and ask(\"Is your diuretic regimen aimed at achieving optimal fluid/volume status for you?\")",
+  "found_by": "review of open doors",
+  "why": "The page asks for a mineralocorticoid blocker only 'if considered appropriate' and says 'most patients' need a diuretic, so lacking either shuts nobody out. The survey lists sacubitril and valsartan by their own names."
+ },
+ {
+  "trial": "NCT03541174",
+  "from": "ask(\"Is your hemoglobin less than 100 g/L?\")",
+  "to": "hemoglobin < 10",
+  "found_by": "question scan",
+  "why": "The survey measured hemoglobin; 100 g/L is 10 g/dL."
+ },
+ {
+  "trial": "NCT03954834",
+  "from": "ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+  "to": "diabetes_pill_kinds > 0 or ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+  "found_by": "question scan",
+  "why": "A person who takes a diabetes pill now has used one in the last 3 months."
+ },
+ {
+  "trial": "NCT03492281",
+  "from": "liver_disease_now or ask(\"Have you ever been told you have liver disease?\")",
+  "to": "liver_disease_now or cirrhosis or ask(\"Have you ever been told you have liver disease?\")",
+  "found_by": "blind audit",
+  "why": "A person told of cirrhosis has a known history of liver disease."
+ },
+ {
+  "trial": "NCT03492281",
+  "from": "diastolic_bp >= 100 or vague(\"Systolic blood pressure limit is incomplete in the text ('Has 0 mmHg')\")",
+  "to": "systolic_bp >= 180 or diastolic_bp >= 100",
+  "found_by": "review of open doors",
+  "why": "The page's text layer lost the '≥' signs and one number. The printed page reads: 'systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg'."
+ },
+ {
+  "trial": "NCT03492281",
+  "from": "systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100",
+  "to": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
+  "found_by": "review of open doors",
+  "why": "The page's text layer lost the '≥' signs and one number. The printed page reads: 'systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg'."
+ },
+ {
+  "trial": "NCT02540993",
+  "from": "systolic_bp >= 160 or diastolic_bp >= 100",
+  "to": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
+  "found_by": "blind audit",
+  "why": "The page sets two limits: 170 over 110 at the first visit, and 160 over 100 at the screening visit that follows a run-in of some weeks, in which blood pressure medicines may be adjusted. The survey is one visit, so only the first limit can shut anyone. This is the reading that shuts fewer people."
+ },
+ {
+  "trial": "NCT02545049",
+  "from": "systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100",
+  "to": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
+  "found_by": "blind audit",
+  "why": "The page sets two limits: 170 over 110 at the first visit, and 160 over 100 at the screening visit that follows a run-in of some weeks, in which blood pressure medicines may be adjusted. The survey is one visit, so only the first limit can shut anyone. This is the reading that shuts fewer people."
+ },
+ {
+  "trial": "NCT03397121",
+  "from": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
+  "to": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds >= 1",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('at least one blood pressure drug') that the page gives in words ('despite anti-hypertensive therapy')."
+ },
+ {
+  "trial": "NCT03399370",
+  "from": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
+  "to": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('at least one blood pressure drug') that the page gives in words ('despite anti-hypertensive therapy')."
+ },
+ {
+  "trial": "NCT03400800",
+  "from": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
+  "to": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('at least one blood pressure drug') that the page gives in words ('despite anti-hypertensive therapy')."
+ },
+ {
+  "trial": "NCT01492361",
+  "from": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
+  "to": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('on antihypertensive medication') that the page gives in words."
+ },
+ {
+  "trial": "NCT02545049",
+  "from": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")))",
+  "to": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")))",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because one quote had lost its symbols on the page."
+ },
+ {
+  "trial": "NCT03552757",
+  "from": "(not on_any_diabetes_drug and ask(\"Are you treating your diabetes with diet and exercise alone?\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) == 1 and diabetes_pill_kinds == 1 and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"stable treatment\")) or ((on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone) and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and diabetes_pill_kinds == count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"according to local label\"))",
+  "to": "(not on_any_diabetes_drug and ask(\"Are you treating your diabetes with diet and exercise alone?\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) == 1 and diabetes_pill_kinds == 1 and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"stable treatment\")) or ((on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone) and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and diabetes_pill_kinds == count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"according to local label\"))",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('single agent therapy') that the page gives in words."
+ },
+ {
+  "trial": "NCT03552757",
+  "from": "on_insulin or on_glp1 or on_dpp4 or diabetes_pill_kinds > count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) or (on_any_diabetes_drug and not (on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone)) or ask(\"Have you taken any diabetes medication other than metformin, a sulfonylurea, an SGLT2 inhibitor, or a glitazone, or any obesity medication, in the past 90 days?\")",
+  "to": "on_insulin or on_glp1 or on_dpp4 or diabetes_pill_kinds > count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) or (on_any_diabetes_drug and not (on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone)) or ask(\"Have you taken any diabetes medication other than metformin, a sulfonylurea, an SGLT2 inhibitor, or a glitazone, or any obesity medication, in the past 90 days?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT02706847",
+  "from": "takes(\"methotrexate\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Have you been receiving your allowed csDMARD therapy for at least 3 months and at a stable allowed dose for at least 4 weeks?\") and not ask(\"Are you taking another csDMARD, or did you stop an extra csDMARD without completing its required washout period?\")",
+  "to": "takes(\"methotrexate\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Have you been receiving your allowed csDMARD therapy for at least 3 months and at a stable allowed dose for at least 4 weeks?\") and not ask(\"Are you taking another csDMARD, or did you stop an extra csDMARD without completing its required washout period?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03987919",
+  "from": "pregnant",
+  "to": "pregnant",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03987919",
+  "from": "breastfeeding",
+  "to": "breastfeeding",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03987919",
+  "from": "on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin and not on_insulin) or (on_insulin and not ask(\"Was your insulin use only for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery?\")) or ask(\"In the past 3 months, have you taken any other blood-sugar-lowering medicine besides metformin (excluding insulin for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery)?\")",
+  "to": "on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin and not on_insulin) or (on_insulin and not ask(\"Was your insulin use only for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery?\")) or ask(\"In the past 3 months, have you taken any other blood-sugar-lowering medicine besides metformin (excluding insulin for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery)?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03954834",
+  "from": "diabetes and not likely_type1_diabetes",
+  "to": "diabetes and not likely_type1_diabetes",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03954834",
+  "from": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
+  "to": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03954834",
+  "from": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+  "to": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03954834",
+  "from": "pregnant",
+  "to": "pregnant",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03954834",
+  "from": "breastfeeding",
+  "to": "breastfeeding",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03595579",
+  "from": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you taken any prohibited medication, supplement, or herbal product (including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, antidepressant augmentation agent, T3 not for a thyroid condition, MAOI, or lithium) within the required washout period prior to Visit 2?\")",
+  "to": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you taken any prohibited medication, supplement, or herbal product (including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, antidepressant augmentation agent, T3 not for a thyroid condition, MAOI, or lithium) within the required washout period prior to Visit 2?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT03574597",
+  "from": "not male and not past_menopause and not promise(\"use a highly effective contraceptive method\")",
+  "to": "not male and not past_menopause and not promise(\"use a highly effective contraceptive method\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+ },
+ {
+  "trial": "NCT02675426",
+  "from": "(takes(\"methotrexate\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"leflunomide\")) and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks prior to the first dose of study drug?\") and ask(\"Have you failed at least one of MTX, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Is your background csDMARD regimen limited to no more than two drugs, using only these allowed drugs and doses: oral or parenteral MTX at 15 to 25 mg/week, or at least 10 mg/week if you are intolerant of MTX at doses of at least 15 mg/week; sulfasalazine at no more than 3000 mg/day; hydroxychloroquine at no more than 400 mg/day; chloroquine at no more than 250 mg/day; and leflunomide at no more than 20 mg/day?\")",
+  "to": "(takes(\"methotrexate\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"leflunomide\")) and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks prior to the first dose of study drug?\") and ask(\"Have you failed at least one of MTX, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Is your background csDMARD regimen limited to no more than two drugs, using only these allowed drugs and doses: oral or parenteral MTX at 15 to 25 mg/week, or at least 10 mg/week if you are intolerant of MTX at doses of at least 15 mg/week; sulfasalazine at no more than 3000 mg/day; hydroxychloroquine at no more than 400 mg/day; chloroquine at no more than 250 mg/day; and leflunomide at no more than 20 mg/day?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the page writes MTX for methotrexate, and the name check looks for the whole word."
+ },
+ {
+  "trial": "NCT02706951",
+  "from": "takes(\"methotrexate\") and ask(\"Have you been on oral or parenteral methotrexate therapy for at least 3 months?\") and ask(\"Have you been on a stable methotrexate dose of 15 to 25 mg/week (or at least 10 mg/week if intolerant of doses of 12.5 mg/week or more) for at least 4 weeks prior to the first dose of study drug?\")",
+  "to": "takes(\"methotrexate\") and ask(\"Have you been on oral or parenteral methotrexate therapy for at least 3 months?\") and ask(\"Have you been on a stable methotrexate dose of 15 to 25 mg/week (or at least 10 mg/week if intolerant of doses of 12.5 mg/week or more) for at least 4 weeks prior to the first dose of study drug?\")",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the page writes MTX for methotrexate, and the name check looks for the whole word."
+ },
+ {
+  "trial": "NCT04039503",
+  "from": "takes(\"insulin glargine\") and ask(\"Have you been on a stable once-daily insulin glargine dose (>0.25 U/kg/day or >20 U/day, with all doses within 20% of your most common dose) for the past 3 months?\") and (not on_metformin or ask(\"Have all your prescribed metformin doses during the past 3 months been at least 1500 mg/day and no higher than the locally approved maximum dose?\"))",
+  "to": "takes(\"insulin glargine\") and ask(\"Have you been on a stable once-daily insulin glargine dose (>0.25 U/kg/day or >20 U/day, with all doses within 20% of your most common dose) for the past 3 months?\") and (not on_metformin or ask(\"Have all your prescribed metformin doses during the past 3 months been at least 1500 mg/day and no higher than the locally approved maximum dose?\"))",
+  "found_by": "review of open doors",
+  "why": "Both the words and the reading are clear. The door was left open because the page's text layer runs its words together, and the name check could not find 'insulin glargine'."
+ },
+ {
+  "trial": "NCT04657016",
+  "from": "diabetes and not likely_type1_diabetes",
+  "to": "diabetes and not likely_type1_diabetes",
+  "found_by": "review of open doors",
+  "why": "The whole sentence reads 'Have Type 1 diabetes mellitus (T1DM) or T2DM'. The third reader was shown only its end."
+ }
+]

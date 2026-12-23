@@ -89,8 +89,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: takes name 'insulin glargine' is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "takes(\"insulin glargine\") and ask(\"Have you been on a stable once-daily insulin glargine dose (>0.25 U/kg/day or >20 U/day, with all doses within 20% of your most common dose) for the past 3 months?\") and (not on_metformin or ask(\"Have all your prescribed metformin doses during the past 3 months been at least 1500 mg/day and no higher than the locally approved maximum dose?\"))",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the page's text layer runs its words together, and the name check could not find 'insulin glargine'."
+    }
   },
   {
     "id": "NCT04039503-05",

@@ -13,17 +13,18 @@ type ProofFile={tests:Test[],papers:Paper[],hashes?:{name:string,sha256:string}[
 export function tally(bundle:Bundle) {
   const listed=[...new Set(bundle.uses.flatMap(u=>u.trials))]
   const read=listed.filter(nct=>readable(bundle.trials[nct]))
-  const settled={both:0,third:0,open:0}
+  const settled={both:0,third:0,page:0,open:0}
   for (const nct of read) for (const rule of bundle.trials[nct].rules??[]) settled[rule.settled_by]++
   return {uses:bundle.uses.length,listed:listed.length,read:read.length,
-    rules:settled.both+settled.third+settled.open,settled}
+    rules:settled.both+settled.third+settled.page+settled.open,settled}
 }
 
 const steps=(n:ReturnType<typeof tally>)=>[
   ['Two models read each protocol','Gemini 4 Neon and DeepSeek V4.1 Flash worked apart, with the drug’s name hidden. Each turned every entry rule into a test a person can pass or fail, and copied the sentence it came from.'],
   ['Code checks the copying','Every quote must be on the page it names, letter for letter. Every number in a rule must be in its quote.'],
   ['Both readings meet real people',`We ran both on ${number(cohort.people)} survey adults. ${number(n.settled.both)} rules gave every single person the same answer twice, and were kept.`],
-  ['A third model settles the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} stayed open, and an open rule never shuts anyone out.`],
+  ['A third model settles the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} are still open, and an open rule never shuts anyone out.`],
+  ['Our own checks correct the rest',`Checking against the pages put ${number(n.settled.page)} more rules right. Each one keeps what it said before, with the reason.`],
   ['Code does the counting','A small Rust engine answers yes, no or unknown for each person and each door. No AI runs on this page, and nothing you type leaves it.']
 ]
 const limits=[

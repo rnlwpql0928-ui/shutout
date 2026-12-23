@@ -1,0 +1,1921 @@
+{
+  "doors": 238,
+  "same": 194,
+  "differ": 35,
+  "unreadable": 9,
+  "rows": [
+    {
+      "rule_id": "NCT01492361-01",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "triglycerides >= 135 and triglycerides < 500",
+      "blind_expr": "(triglycerides >= 135 and triglycerides < 500)"
+    },
+    {
+      "rule_id": "NCT01492361-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_statin and ask(\"Have you been on the same daily dose of the same statin for at least 28 days?\") and (not takes(\"ezetimibe\") or ask(\"Have you been on the same daily dose of ezetimibe for at least 28 days?\")) and ldl > 40 and ldl <= 100",
+      "blind_expr": "on_statin and (ldl > 40) and (ldl <= 100) and ask(\"same statin at the same daily dose for at least 28 days before the lipid qualification measurements\") and (not takes(\"ezetimibe\") or ask(\"same ezetimibe daily dose for at least 28 days before the lipid qualification measurements\"))"
+    },
+    {
+      "rule_id": "NCT01492361-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
+      "blind_expr": "((age >= 45) and (heart_attack_ever or coronary_disease or stroke_ever or ask(\"documented multivessel CAD: >50% stenoses in two major epicardial coronary arteries\") or ask(\"hospitalization for high-risk NSTE-ACS with objective evidence of ischemia\") or ask(\"symptomatic carotid artery disease with >=50% stenosis\") or ask(\"asymptomatic carotid stenosis >=70% on angiography or duplex ultrasound\") or ask(\"history of carotid revascularization, catheter-based or surgical\") or ask(\"ABI <0.9 with symptoms of intermittent claudication\") or ask(\"history of aorto-iliac or peripheral arterial intervention\"))) or (((diabetes and on_any_diabetes_drug) and (age >= 50)) and ((male and age >= 55) or ((not male) and age >= 65) or smoker_now or ask(\"stopped smoking within 3 months before Visit 1\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or ((not male) and hdl <= 50) or ask(\"hs-CRP above 3.0 mg/L\") or (egfr > 30 and egfr < 60) or diabetic_eye_disease or ask(\"history of retinal photocoagulation\") or urine_albumin_ratio >= 22 or ask(\"albuminuria (micro or macro) confirmed on at least two successive occasions\") or ask(\"ABI <0.9 without symptoms of intermittent claudication\")))"
+    },
+    {
+      "rule_id": "NCT01492361-17",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c > 10.0",
+      "blind_expr": "a1c > 10.0"
+    },
+    {
+      "rule_id": "NCT02540993-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr < 60 and diabetic_eye_disease) or (urine_albumin_ratio >= 300 and egfr >= 25 and egfr < 75)) and ask(\"Has your urine albumin ratio been at this level in 2 out of 3 first morning void samples?\")",
+      "blind_expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr < 60 and diabetic_eye_disease) or (urine_albumin_ratio >= 300 and egfr >= 25 and egfr < 75)) and ask(\"UACR in the required range in 2 of 3 first morning void samples at the Run-in and Screening visits\")"
+    },
+    {
+      "rule_id": "NCT02540993-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_ace_or_arb and ask(\"Have you taken an ACE inhibitor or ARB for at least 4 weeks before the Run-in Visit?\") and ask(\"Are you taking only one ACE inhibitor or ARB at the maximum tolerated labeled dose, but not below the minimal labeled dose?\")",
+      "blind_expr": "on_ace_or_arb and ask(\"treated with an ACEI or ARB for at least 4 weeks before the run-in visit and from the run-in visit with only an ACEI or an ARB, not both, at the maximum tolerated labeled dose\")"
+    },
+    {
+      "rule_id": "NCT02540993-07",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "potassium <= 4.8",
+      "blind_expr": "potassium <= 4.8 and ask('serum potassium also <= 4.8 at the other of the two visits')",
+      "why": "column 26: expected a quoted string"
+    },
+    {
+      "rule_id": "NCT02540993-10",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "urine_albumin_ratio > 5000",
+      "blind_expr": "urine_albumin_ratio > 5000"
+    },
+    {
+      "rule_id": "NCT02540993-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c > 12",
+      "blind_expr": "a1c > 12"
+    },
+    {
+      "rule_id": "NCT02540993-12",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 5.51,
+      "our_expr": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
+      "blind_expr": "(systolic_bp >= 170 or diastolic_bp >= 110) or (systolic_bp >= 160 or diastolic_bp >= 100)"
+    },
+    {
+      "rule_id": "NCT02545049-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"Was this UACR level found in 2 out of 3 first morning void samples at the Run-in and Screening Visit?\")))",
+      "blind_expr": "((urine_albumin_ratio >= 30 and urine_albumin_ratio < 300 and egfr >= 25 and egfr <= 90 and ask(\"UACR 30 to under 300 mg/g in 2 of 3 first morning void samples at both the Run-in and Screening Visit\")) or (urine_albumin_ratio >= 300 and egfr >= 60 and ask(\"UACR 300 mg/g or more in 2 of 3 first morning void samples at both the Run-in and Screening Visit\")))"
+    },
+    {
+      "rule_id": "NCT02545049-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_ace_or_arb and ask(\"Were you treated with an ACE inhibitor or ARB, or both, for at least 4 weeks before the Run-in Visit?\") and ask(\"Starting with the Run-in Visit, are you treated with only an ACE inhibitor or only an ARB?\") and ask(\"Have you been treated for at least 4 weeks before the Screening Visit with the maximum tolerated labeled dose (but not below the minimal labeled dose) of only an ACE inhibitor or an ARB, not both?\")",
+      "blind_expr": "on_ace_or_arb and ask(\"was treated with an ACEI or ARB, or both, for at least 4 weeks before the Run-in Visit\") and ask(\"since the Run-in Visit has been treated with only one drug, a single ACEI or ARB, not both\") and ask(\"for at least 4 weeks before the Screening Visit has been treated with the maximum tolerated labeled dose, not below the minimal labeled dose, of only one ACEI or ARB\")"
+    },
+    {
+      "rule_id": "NCT02545049-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "potassium <= 4.8",
+      "blind_expr": "potassium <= 4.8 and ask(\"serum potassium <= 4.8 mmol/L also measured at the Run-in Visit\")"
+    },
+    {
+      "rule_id": "NCT02545049-10",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "urine_albumin_ratio > 5000",
+      "blind_expr": "urine_albumin_ratio > 5000"
+    },
+    {
+      "rule_id": "NCT02545049-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c > 12",
+      "blind_expr": "a1c > 12"
+    },
+    {
+      "rule_id": "NCT02545049-23",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 5.51,
+      "our_expr": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
+      "blind_expr": "(systolic_bp >= 170 or diastolic_bp >= 110 or systolic_bp >= 160 or diastolic_bp >= 100)"
+    },
+    {
+      "rule_id": "NCT02545049-24",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
+      "blind_expr": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"mean sitting SBP >= 160 mmHg or mean sitting DBP >= 100 mmHg at the Screening Visit\")"
+    },
+    {
+      "rule_id": "NCT02629159-09",
+      "verdict": "differ",
+      "ours_only": 6.2,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"minocycline\") or takes(\"penicillamine\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"azathioprine\") or takes(\"cyclophosphamide\") or takes(\"tacrolimus\") or takes(\"cyclosporine\") or takes(\"mycophenolate\") or takes(\"leflunomide\") or ask(\"Was your last dose of minocycline, penicillamine, sulfasalazine, hydroxychloroquine, chloroquine, azathioprine, gold formulations, cyclophosphamide, tacrolimus, cyclosporine, or mycophenolate less than 4 weeks before the first dose of study drug?\") or (ask(\"Was leflunomide last taken less than 8 weeks before the first dose of study drug?\") and not ask(\"Was a leflunomide elimination procedure followed (11 days with colestyramine, 30 days washout with activated charcoal, or per local label)?\")) or ask(\"Have you taken any csDMARD other than MTX that is not one of the specifically listed drugs without discontinuing it for at least five times its mean terminal elimination half-life before the first dose of study drug?\")",
+      "blind_expr": "((takes(\"minocycline\") or takes(\"penicillamine\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"azathioprine\") or takes(\"gold\") or takes(\"cyclophosphamide\") or takes(\"tacrolimus\") or takes(\"cyclosporine\") or takes(\"mycophenolate\")) and ask(\"taken within 4 weeks before the first study dose\")) or (takes(\"leflunomide\") and ask(\"taken within 8 weeks before the first study dose\") and not ask(\"finished a leflunomide elimination procedure (11 days of colestyramine or 30 days of activated charcoal)\"))"
+    },
+    {
+      "rule_id": "NCT02629159-26",
+      "verdict": "differ",
+      "ours_only": 2.12,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_c_now",
+      "blind_expr": "hepatitis_c_now and ask(\"anti-HCV antibody positive\")"
+    },
+    {
+      "rule_id": "NCT02629159-44",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 40",
+      "blind_expr": "egfr < 40"
+    },
+    {
+      "rule_id": "NCT02629159-46",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "neutrophils < 1.5",
+      "blind_expr": "neutrophils < 1.5"
+    },
+    {
+      "rule_id": "NCT02629159-49",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hemoglobin < 10",
+      "blind_expr": "hemoglobin < 10"
+    },
+    {
+      "rule_id": "NCT02629159-55",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp > 160 or diastolic_bp > 100",
+      "blind_expr": "(systolic_bp > 160 or diastolic_bp > 100)"
+    },
+    {
+      "rule_id": "NCT02666664-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ldl >= 70",
+      "blind_expr": "ldl >= 70"
+    },
+    {
+      "rule_id": "NCT02666664-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.35,
+      "our_expr": "on_statin and judge(\"On maximally tolerated lipid-modifying therapy including a maximally tolerated statin\") and ask(\"Have your lipid-modifying therapy doses been stable for at least 4 weeks prior to screening (or 6 weeks for fibrates)?\")",
+      "blind_expr": "on_statin and judge(\"investigator judges the statin and lipid-lowering regimen maximally tolerated\") and ask(\"on stable doses of lipid-modifying therapy for at least 4 weeks before screening, or 6 weeks if on a fibrate\") and not takes(\"gemfibrozil\")"
+    },
+    {
+      "rule_id": "NCT02666664-09",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "triglycerides >= 500",
+      "blind_expr": "triglycerides >= 500"
+    },
+    {
+      "rule_id": "NCT02666664-12",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 50",
+      "blind_expr": "bmi >= 50"
+    },
+    {
+      "rule_id": "NCT02666664-18",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 10",
+      "blind_expr": "a1c >= 10"
+    },
+    {
+      "rule_id": "NCT02666664-20",
+      "verdict": "differ",
+      "ours_only": 3.32,
+      "blind_only": 1.8,
+      "our_expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
+      "blind_expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or bilirubin_x_upper_limit >= 1.2"
+    },
+    {
+      "rule_id": "NCT02675426-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "(takes(\"methotrexate\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"leflunomide\")) and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks prior to the first dose of study drug?\") and ask(\"Have you failed at least one of MTX, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Is your background csDMARD regimen limited to no more than two drugs, using only these allowed drugs and doses: oral or parenteral MTX at 15 to 25 mg/week, or at least 10 mg/week if you are intolerant of MTX at doses of at least 15 mg/week; sulfasalazine at no more than 3000 mg/day; hydroxychloroquine at no more than 400 mg/day; chloroquine at no more than 250 mg/day; and leflunomide at no more than 20 mg/day?\")",
+      "blind_expr": "(takes(\"methotrexate\", \"sulfasalazine\", \"leflunomide\", \"hydroxychloroquine\", \"chloroquine\") and ask(\"on csDMARD therapy for at least 3 months at a stable dose for at least 4 weeks before the first study dose\") and (ask(\"has failed methotrexate\") or ask(\"has failed sulfasalazine\") or ask(\"has failed leflunomide\")) and ask(\"doses within allowed limits: methotrexate 15 to 25 mg weekly (or at least 10 mg weekly if intolerant of 15 mg or more), sulfasalazine up to 3000 mg daily, hydroxychloroquine up to 400 mg daily, chloroquine up to 250 mg daily, leflunomide up to 20 mg daily\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")))"
+    },
+    {
+      "rule_id": "NCT02675426-22",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_c_now",
+      "blind_expr": "hepatitis_c_now"
+    },
+    {
+      "rule_id": "NCT02675426-35",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or egfr < 40 or white_cells < 2.5 or neutrophils < 1.5 or platelets < 100 or lymphocytes < 0.85 or hemoglobin < 10",
+      "blind_expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or egfr < 40 or white_cells < 2.5 or neutrophils < 1.5 or platelets < 100 or lymphocytes < 0.85 or hemoglobin < 10"
+    },
+    {
+      "rule_id": "NCT02675426-36",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 0.85,
+      "our_expr": "ask(\"Have you ever had moderate to severe congestive heart failure (New York Heart Association class III or IV)?\") or (stroke_ever and ask(\"Was your cerebrovascular accident within the past 6 months?\")) or (heart_attack_ever and ask(\"Was your myocardial infarction within the past 6 months?\")) or ask(\"Have you had coronary stenting within the past 6 months?\") or (systolic_bp > 160 or diastolic_bp > 100) or judge(\"Does any other condition put you at risk by participating in the protocol, in the opinion of the Investigator?\")",
+      "blind_expr": "(heart_failure and ask(\"the heart failure was NYHA class III or IV\")) or (stroke_ever and years_since_stroke < 0.5) or (heart_attack_ever and years_since_heart_attack < 0.5) or ask(\"a coronary stent was placed within the past 6 months\") or systolic_bp > 160 or diastolic_bp > 100 or judge(\"any other condition puts the subject at risk by participating in the protocol\")"
+    },
+    {
+      "rule_id": "NCT02706847-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"methotrexate\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Have you been receiving your allowed csDMARD therapy for at least 3 months and at a stable allowed dose for at least 4 weeks?\") and not ask(\"Are you taking another csDMARD, or did you stop an extra csDMARD without completing its required washout period?\")",
+      "blind_expr": "count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) >= 1 and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"receiving csDMARD therapy for at least 3 months\") and ask(\"stable dose for at least 4 weeks prior to first dose of study drug\") and ask(\"csDMARD doses within protocol-specified limits\")"
+    },
+    {
+      "rule_id": "NCT02706847-20",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with HBV DNA detected on a qualitative PCR test?\") or hepatitis_c_now or ask(\"Have you ever had recurrent herpes zoster, or disseminated herpes zoster even once?\") or ask(\"Have you ever had disseminated herpes simplex, even once?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or (ask(\"Do you have any active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\"))",
+      "blind_expr": "hepatitis_b_now or hepatitis_c_now or ask(\"HBV DNA detected on PCR in a hepatitis B core antibody positive person\") or ask(\"recurrent or disseminated herpes zoster, even a single episode\") or ask(\"disseminated herpes simplex, even a single episode\") or ask(\"known history of HIV\") or judge(\"active or recurrent viral infection makes the person unsuitable for the study\")"
+    },
+    {
+      "rule_id": "NCT02706847-34",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 40",
+      "blind_expr": "egfr < 40"
+    },
+    {
+      "rule_id": "NCT02706847-36",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "neutrophils < 1.5",
+      "blind_expr": "neutrophils < 1.5"
+    },
+    {
+      "rule_id": "NCT02706847-39",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hemoglobin < 10",
+      "blind_expr": "hemoglobin < 10"
+    },
+    {
+      "rule_id": "NCT02706847-45",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp > 160 or diastolic_bp > 100",
+      "blind_expr": "systolic_bp > 160 or diastolic_bp > 100"
+    },
+    {
+      "rule_id": "NCT02706873-25",
+      "verdict": "differ",
+      "ours_only": 2.12,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_c_now",
+      "blind_expr": "hepatitis_c_now and ask(\"anti-HCV antibody positive\")"
+    },
+    {
+      "rule_id": "NCT02706873-40",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 40",
+      "blind_expr": "egfr < 40"
+    },
+    {
+      "rule_id": "NCT02706873-42",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "neutrophils < 1.5",
+      "blind_expr": "neutrophils < 1.5"
+    },
+    {
+      "rule_id": "NCT02706873-45",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hemoglobin < 10",
+      "blind_expr": "hemoglobin < 10"
+    },
+    {
+      "rule_id": "NCT02706873-48",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp > 160 or diastolic_bp > 100",
+      "blind_expr": "systolic_bp > 160 or diastolic_bp > 100"
+    },
+    {
+      "rule_id": "NCT02706951-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"methotrexate\") and ask(\"Have you been on oral or parenteral methotrexate therapy for at least 3 months?\") and ask(\"Have you been on a stable methotrexate dose of 15 to 25 mg/week (or at least 10 mg/week if intolerant of doses of 12.5 mg/week or more) for at least 4 weeks prior to the first dose of study drug?\")",
+      "blind_expr": "(takes(\"methotrexate\") and ask(\"has taken methotrexate by mouth or injection for at least 3 months\") and ask(\"methotrexate dose stable for at least 4 weeks before first study dose\") and (ask(\"stable methotrexate dose is 15 to 25 mg per week\") or (ask(\"intolerant of methotrexate at doses of 12.5 mg per week or more\") and ask(\"stable methotrexate dose is at least 10 mg per week\"))))"
+    },
+    {
+      "rule_id": "NCT02706951-22",
+      "verdict": "differ",
+      "ours_only": 2.12,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_c_now",
+      "blind_expr": "hepatitis_c_now and ask(\"anti-HCV antibody positive\")"
+    },
+    {
+      "rule_id": "NCT02706951-39",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 40",
+      "blind_expr": "egfr < 40"
+    },
+    {
+      "rule_id": "NCT02706951-41",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "neutrophils < 1.5",
+      "blind_expr": "neutrophils < 1.5"
+    },
+    {
+      "rule_id": "NCT02706951-43",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hemoglobin < 10",
+      "blind_expr": "hemoglobin < 10"
+    },
+    {
+      "rule_id": "NCT02706951-48",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp > 160 or diastolic_bp > 100",
+      "blind_expr": "systolic_bp > 160 or diastolic_bp > 100"
+    },
+    {
+      "rule_id": "NCT02991118-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ldl >= 100 and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
+      "blind_expr": "ldl >= 100 and ldl >= 70 and ask(\"each blood draw was taken after fasting at least 10 hours\")"
+    },
+    {
+      "rule_id": "NCT02991118-10",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "triglycerides >= 500",
+      "blind_expr": "triglycerides >= 500 or ask(\"triglyceride 500 mg/dL or more on a blood test after a 10-hour fast at the screening visit\")"
+    },
+    {
+      "rule_id": "NCT02991118-12",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 50",
+      "blind_expr": "bmi >= 50"
+    },
+    {
+      "rule_id": "NCT02991118-22",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 10",
+      "blind_expr": "a1c >= 10"
+    },
+    {
+      "rule_id": "NCT02991118-24",
+      "verdict": "differ",
+      "ours_only": 0.18,
+      "blind_only": 1.01,
+      "our_expr": "liver_disease_now or cirrhosis or ask(\"Do you have any other liver disease or liver dysfunction?\")",
+      "blind_expr": "liver_disease_now or hepatitis_b_now or hepatitis_c_now or ask(\"hepatitis C antibody positive with reflex RNA not negative\") or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2 or (bilirubin_x_upper_limit >= 1.2 and ask(\"bilirubin elevation not consistent with Gilbert's disease\"))"
+    },
+    {
+      "rule_id": "NCT02993406-06",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 89.37,
+      "our_expr": "ldl >= 100 and ask(\"Have your background LDL-lowering therapies been stable for at least 4 weeks?\") and vague(\"optimized background LDL-C-lowering therapies\")",
+      "blind_expr": "ldl >= 100 and (on_statin or takes(\"ezetimibe\", \"niacin\", \"bile acid resin\", \"fibrate\", \"PCSK9 inhibitor\")) and judge(\"background LDL-C-lowering therapy was stable and optimized for the 4 weeks before Visit S1\")"
+    },
+    {
+      "rule_id": "NCT02993406-09",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "triglycerides > 500",
+      "blind_expr": "triglycerides > 500"
+    },
+    {
+      "rule_id": "NCT02993406-17",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 10",
+      "blind_expr": "a1c >= 10"
+    },
+    {
+      "rule_id": "NCT02993406-19",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit >= 2 or ast_x_upper_limit >= 2",
+      "blind_expr": "hepatitis_b_now or hepatitis_c_now or (ask(\"hepatitis C antibody positive\") and not ask(\"reflexive hepatitis C RNA test negative\")) or alt_x_upper_limit >= 2.0 or ast_x_upper_limit >= 2.0"
+    },
+    {
+      "rule_id": "NCT03036124-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr >= 30",
+      "blind_expr": "egfr >= 30"
+    },
+    {
+      "rule_id": "NCT03036124-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_sglt2 or ask(\"Have you received therapy with an SGLT2 inhibitor within the last 8 weeks?\") or ask(\"Have you previously been intolerant of an SGLT2 inhibitor?\")",
+      "blind_expr": "on_sglt2 or ask(\"took an SGLT2 inhibitor within 8 weeks before enrolment\") or ask(\"was previously intolerant of an SGLT2 inhibitor\")"
+    },
+    {
+      "rule_id": "NCT03036124-09",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "likely_type1_diabetes",
+      "blind_expr": "likely_type1_diabetes or ask(\"told they have type 1 diabetes mellitus\")"
+    },
+    {
+      "rule_id": "NCT03036124-10",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ask(\"Do you have symptomatic hypotension?\") or systolic_bp < 95",
+      "blind_expr": "ask('has symptomatic hypotension') or (systolic_bp < 95 and ask('systolic BP < 95 mmHg on 2 of 3 measurements at visit 1 or visit 2'))",
+      "why": "column 5: expected a quoted string"
+    },
+    {
+      "rule_id": "NCT03036124-29",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 30 or ask(\"At the time of randomisation, do you have unstable or rapidly progressing renal disease?\")",
+      "blind_expr": "(egfr < 30) or judge(\"renal disease is unstable or rapidly progressing at the time of randomisation\")"
+    },
+    {
+      "rule_id": "NCT03036150-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr >= 25 and egfr <= 75",
+      "blind_expr": "egfr >= 25 and egfr <= 75"
+    },
+    {
+      "rule_id": "NCT03036150-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ask(\"Did you have evidence of increased albumin in your urine 3 months or more ago?\") and urine_albumin_ratio >= 200 and urine_albumin_ratio <= 5000",
+      "blind_expr": "ask(\"evidence of increased albuminuria 3 months or more before visit 1\") and urine_albumin_ratio >= 200 and urine_albumin_ratio <= 5000"
+    },
+    {
+      "rule_id": "NCT03036150-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_sglt2 or ask(\"Have you taken an SGLT2 inhibitor within the last 8 weeks?\")",
+      "blind_expr": "on_sglt2 or ask(\"used an SGLT2 inhibitor within 8 weeks before enrolment\")"
+    },
+    {
+      "rule_id": "NCT03036150-13",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "likely_type1_diabetes",
+      "blind_expr": "likely_type1_diabetes"
+    },
+    {
+      "rule_id": "NCT03057951-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi < 45",
+      "blind_expr": "bmi < 45"
+    },
+    {
+      "rule_id": "NCT03057951-21",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 180 or (systolic_bp > 150 and systolic_bp < 180 and blood_pressure_drug_kinds < 3)",
+      "blind_expr": "systolic_bp >= 180 or (systolic_bp > 150 and systolic_bp < 180 and blood_pressure_drug_kinds < 3)"
+    },
+    {
+      "rule_id": "NCT03057951-22",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ask(\"Do you have symptomatic low blood pressure?\") or systolic_bp < 100",
+      "blind_expr": "(ask(\"symptomatic hypotension\") or systolic_bp < 100)"
+    },
+    {
+      "rule_id": "NCT03057951-25",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 20 or dialysis",
+      "blind_expr": "(egfr < 20 or dialysis)"
+    },
+    {
+      "rule_id": "NCT03057951-26",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hemoglobin < 9",
+      "blind_expr": "hemoglobin < 9"
+    },
+    {
+      "rule_id": "NCT03057951-33",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_sglt2 or ask(\"Have you used an SGLT-2 inhibitor or combined SGLT-1 and 2 inhibitor within the past 12 weeks, during screening, or stopped one in order to enrol in this study?\")",
+      "blind_expr": "on_sglt2 or ask(\"took an SGLT-2 inhibitor or combined SGLT-1/2 inhibitor within 12 weeks before Visit 1 or during screening\")"
+    },
+    {
+      "rule_id": "NCT03057977-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi < 45",
+      "blind_expr": "bmi >= 45"
+    },
+    {
+      "rule_id": "NCT03057977-22",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 180 or (systolic_bp > 150 and systolic_bp < 180 and blood_pressure_drug_kinds < 3)",
+      "blind_expr": "(systolic_bp >= 180) or ((systolic_bp > 150) and (systolic_bp < 180) and (blood_pressure_drug_kinds < 3))"
+    },
+    {
+      "rule_id": "NCT03057977-23",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp < 100 or ask(\"Do you have low blood pressure that causes symptoms?\")",
+      "blind_expr": "ask(\"symptomatic hypotension at a visit\") or systolic_bp < 100"
+    },
+    {
+      "rule_id": "NCT03057977-26",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 20 or dialysis",
+      "blind_expr": "(egfr < 20 or dialysis)"
+    },
+    {
+      "rule_id": "NCT03057977-27",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hemoglobin < 9",
+      "blind_expr": "hemoglobin < 9"
+    },
+    {
+      "rule_id": "NCT03057977-34",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_sglt2 or ask(\"Have you taken an SGLT-2 inhibitor or combined SGLT-1 and SGLT-2 inhibitor within the past 12 weeks or during the screening period?\")",
+      "blind_expr": "on_sglt2 or ask(\"took an SGLT-2 inhibitor or a combined SGLT-1/2 inhibitor (e.g. empagliflozin, dapagliflozin, canagliflozin, sotagliflozin) within the 12 weeks before Visit 1 or during screening up to Visit 2, or stopped one only to enrol in the study\")"
+    },
+    {
+      "rule_id": "NCT03315143-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes and not likely_type1_diabetes and a1c >= 7",
+      "blind_expr": "diabetes and not likely_type1_diabetes and a1c >= 7"
+    },
+    {
+      "rule_id": "NCT03315143-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr >= 25 and egfr <= 60",
+      "blind_expr": "egfr >= 25 and egfr <= 60"
+    },
+    {
+      "rule_id": "NCT03315143-09",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_sglt2 or ask(\"Have you taken any SGLT2 inhibitor <1 month prior to the Screening Visit, or between Screening and Randomization?\")",
+      "blind_expr": "on_sglt2 or ask(\"took any SGLT2 inhibitor within 1 month before the screening visit or between screening and randomization\")"
+    },
+    {
+      "rule_id": "NCT03315143-11",
+      "verdict": "differ",
+      "ours_only": 2.37,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 180 or diastolic_bp >= 110",
+      "blind_expr": "((systolic_bp >= 180 or diastolic_bp >= 110) and ask(\"blood pressure was also that high at the other of the screening and randomization visits\"))"
+    },
+    {
+      "rule_id": "NCT03315143-15",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "dialysis",
+      "blind_expr": "dialysis"
+    },
+    {
+      "rule_id": "NCT03397121-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ldl >= 100",
+      "blind_expr": "ldl >= 100"
+    },
+    {
+      "rule_id": "NCT03397121-05",
+      "verdict": "differ",
+      "ours_only": 2.89,
+      "blind_only": 0.0,
+      "our_expr": "triglycerides < 400",
+      "blind_expr": "triglycerides < 400 or ask(\"fasting triglyceride at screening below 4.52 mmol/L (400 mg/dL)\")"
+    },
+    {
+      "rule_id": "NCT03399370-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ldl >= 70",
+      "blind_expr": "ldl >= 70"
+    },
+    {
+      "rule_id": "NCT03399370-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "triglycerides < 400 and ask(\"Was your triglyceride test done fasting?\")",
+      "blind_expr": "(triglycerides < 400 and ask(\"the triglyceride sample was taken after fasting\"))"
+    },
+    {
+      "rule_id": "NCT03400800-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "((coronary_disease or heart_attack_ever or angina or stroke_ever or ask(\"Have you had a transient ischemic attack or other cerebrovascular disease?\") or ask(\"Have you been told you have peripheral artery disease?\")) and ldl >= 70) or (((diabetes and not likely_type1_diabetes) or ask(\"Have you been told you have familial hypercholesterolemia?\") or ask(\"Has your 10-year risk of a cardiovascular event, assessed by Framingham Risk Score or equivalent, given you a target LDL cholesterol of less than 100 mg/dL?\")) and ldl >= 100)",
+      "blind_expr": "(((heart_attack_ever or coronary_disease or angina or stroke_ever or ask(\"has peripheral artery disease\")) and ldl >= 70) or (((diabetes and not likely_type1_diabetes) or ask(\"has familial hypercholesterolemia\") or ask(\"10-year Framingham risk gives an LDL-C target under 100 mg/dL\")) and ldl >= 100))"
+    },
+    {
+      "rule_id": "NCT03400800-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "triglycerides < 400 and ask(\"Was your triglyceride level measured while fasting?\")",
+      "blind_expr": "triglycerides < 400"
+    },
+    {
+      "rule_id": "NCT03492281-20",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ask(\"Is your fasting blood glucose greater than 150 mg/dL (8.33 mmol/L)?\") or glucose_mg_dl > 200 or judge(\"hyperglycemia is uncontrolled in the opinion of the Investigator\")",
+      "blind_expr": "(ask(\"fasting blood glucose more than 150 mg/dL\") or glucose_mg_dl > 200 or judge(\"the Investigator thinks the hyperglycemia is uncontrolled\"))"
+    },
+    {
+      "rule_id": "NCT03492281-22",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "pregnant or breastfeeding or ask(\"Are you planning to conceive within the projected duration of the study?\")",
+      "blind_expr": "pregnant or breastfeeding or ask(\"planning to conceive within the projected duration of the study\")"
+    },
+    {
+      "rule_id": "NCT03492281-25",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 0.83,
+      "our_expr": "systolic_bp >= 180 or diastolic_bp >= 100",
+      "blind_expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100"
+    },
+    {
+      "rule_id": "NCT03492281-26",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
+      "blind_expr": "(systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100)"
+    },
+    {
+      "rule_id": "NCT03492281-31",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "liver_disease_now or cirrhosis or ask(\"Have you ever been told you have liver disease?\")",
+      "blind_expr": "(liver_disease_now or cirrhosis or ask(\"ever told by a doctor of having liver disease\"))"
+    },
+    {
+      "rule_id": "NCT03492281-37",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 30",
+      "blind_expr": "egfr < 30"
+    },
+    {
+      "rule_id": "NCT03541174-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "blood_pressure_drug_kinds >= 3 and ask(\"Have you been treated with at least 3 blood pressure therapies of different classes for at least 4 weeks before screening?\")",
+      "blind_expr": "blood_pressure_drug_kinds >= 3 and ask(\"on all of these blood pressure drugs for at least 4 weeks before Visit 1\")"
+    },
+    {
+      "rule_id": "NCT03541174-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 140",
+      "blind_expr": "systolic_bp >= 140"
+    },
+    {
+      "rule_id": "NCT03541174-08",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 37.55,
+      "our_expr": "systolic_bp >= 140",
+      "blind_expr": "systolic_bp >= 140 and blood_pressure_drug_kinds >= 3"
+    },
+    {
+      "rule_id": "NCT03541174-10",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 140",
+      "blind_expr": "systolic_bp >= 140 and ask('trough sitting systolic BP measured by automated office BP monitoring (AOBPM) at the run-in entry visit')",
+      "why": "column 28: expected a quoted string"
+    },
+    {
+      "rule_id": "NCT03541174-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 140",
+      "blind_expr": "systolic_bp >= 140"
+    },
+    {
+      "rule_id": "NCT03541174-24",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "likely_type1_diabetes",
+      "blind_expr": "likely_type1_diabetes"
+    },
+    {
+      "rule_id": "NCT03548935-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5",
+      "blind_expr": "a1c >= 6.5"
+    },
+    {
+      "rule_id": "NCT03548935-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes",
+      "blind_expr": "diabetes"
+    },
+    {
+      "rule_id": "NCT03548935-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")",
+      "blind_expr": "on_any_diabetes_drug or ask(\"took any glucose-lowering agent within 90 days before screening\")"
+    },
+    {
+      "rule_id": "NCT03548935-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_glp1 or ask(\"Have you been treated with a GLP-1 receptor agonist within the past 180 days?\")",
+      "blind_expr": "on_glp1 or ask(\"took a GLP-1 receptor agonist within 180 days before screening\")"
+    },
+    {
+      "rule_id": "NCT03548935-15",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    },
+    {
+      "rule_id": "NCT03548935-37",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (ask(\"Are you of child-bearing potential?\") and not promise(\"Use a highly effective contraceptive method\")))",
+      "blind_expr": "(not male) and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or (ask(\"is of child-bearing potential\") and not promise(\"uses a highly effective contraceptive method\")))"
+    },
+    {
+      "rule_id": "NCT03548935-38",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not ask(\"Are you using a highly effective contraceptive method?\")))",
+      "blind_expr": "not male and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or (ask(\"is of child-bearing potential\") and ask(\"is not using a highly effective contraceptive method\")))"
+    },
+    {
+      "rule_id": "NCT03548935-39",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (ask(\"Are you of child-bearing potential?\") and not ask(\"Are you using a highly effective contraceptive method?\")))",
+      "blind_expr": "(not male) and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or ((not past_menopause and ask(\"not surgically sterilised\")) and ask(\"not using a highly effective contraceptive method\")))"
+    },
+    {
+      "rule_id": "NCT03548935-40",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and ask(\"Are you of child-bearing potential?\") and not promise(\"Use a highly effective contraceptive method\")))",
+      "blind_expr": "(not male) and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or (ask(\"is of child-bearing potential\") and not ask(\"uses a highly effective contraceptive method\")))"
+    },
+    {
+      "rule_id": "NCT03548987-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5",
+      "blind_expr": "a1c >= 6.5"
+    },
+    {
+      "rule_id": "NCT03548987-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes",
+      "blind_expr": "diabetes"
+    },
+    {
+      "rule_id": "NCT03548987-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_any_diabetes_drug or ask(\"Have you taken any blood sugar lowering medicine within the past 90 days?\")",
+      "blind_expr": "(on_any_diabetes_drug or ask(\"treated with a glucose lowering agent within 90 days before screening\"))"
+    },
+    {
+      "rule_id": "NCT03548987-14",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    },
+    {
+      "rule_id": "NCT03548987-35",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not male and (pregnant or breastfeeding or ask(\"Do you intend to become pregnant?\") or (not past_menopause and not promise(\"Use a highly effective contraceptive method\")))",
+      "blind_expr": "not male and (pregnant or breastfeeding or ask(\"intends to become pregnant\") or (ask(\"is of child-bearing potential\") and not ask(\"uses a highly effective contraceptive method\")))"
+    },
+    {
+      "rule_id": "NCT03548987-38",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score < 15",
+      "blind_expr": "depression_score < 15"
+    },
+    {
+      "rule_id": "NCT03552757-05",
+      "verdict": "differ",
+      "ours_only": 0.75,
+      "blind_only": 1.12,
+      "our_expr": "diabetes and not likely_type1_diabetes and ask(\"Were you diagnosed with type 2 diabetes at least 180 days ago?\")",
+      "blind_expr": "diabetes and years_since_diabetes_found >= 0.5"
+    },
+    {
+      "rule_id": "NCT03552757-06",
+      "verdict": "differ",
+      "ours_only": 1.47,
+      "blind_only": 0.0,
+      "our_expr": "(not on_any_diabetes_drug and ask(\"Are you treating your diabetes with diet and exercise alone?\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) == 1 and diabetes_pill_kinds == 1 and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"stable treatment\")) or ((on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone) and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and diabetes_pill_kinds == count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"according to local label\"))",
+      "blind_expr": "(not on_any_diabetes_drug) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) == 1 and diabetes_pill_kinds == 1 and ask(\"metformin, SU, SGLT2i or glitazone treatment is stable\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) >= 1 and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and diabetes_pill_kinds == count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) and not on_insulin and not on_glp1 and ask(\"each OAD is dosed according to the local label\"))"
+    },
+    {
+      "rule_id": "NCT03552757-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 7 and a1c <= 10",
+      "blind_expr": "a1c >= 7 and a1c <= 10"
+    },
+    {
+      "rule_id": "NCT03552757-08",
+      "verdict": "same",
+      "ours_only": 0.35,
+      "blind_only": 0.0,
+      "our_expr": "on_insulin or on_glp1 or on_dpp4 or diabetes_pill_kinds > count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) or (on_any_diabetes_drug and not (on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone)) or ask(\"Have you taken any diabetes medication other than metformin, a sulfonylurea, an SGLT2 inhibitor, or a glitazone, or any obesity medication, in the past 90 days?\")",
+      "blind_expr": "(on_insulin or on_glp1 or on_dpp4 or ask(\"took any medicine for diabetes or obesity other than metformin, a sulfonylurea, an SGLT2 inhibitor or a glitazone within the past 90 days before screening\"))"
+    },
+    {
+      "rule_id": "NCT03552757-11",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_glp1 or ask(\"Have you been treated with a GLP-1 receptor agonist within the past 180 days?\")",
+      "blind_expr": "(on_glp1 or ask('used a GLP-1 receptor agonist within 180 days before screening'))",
+      "why": "column 17: expected a quoted string"
+    },
+    {
+      "rule_id": "NCT03552757-19",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    },
+    {
+      "rule_id": "NCT03574597-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "age >= 45",
+      "blind_expr": "age >= 45"
+    },
+    {
+      "rule_id": "NCT03574597-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5",
+      "blind_expr": "a1c >= 6.5"
+    },
+    {
+      "rule_id": "NCT03574597-12",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes",
+      "blind_expr": "diabetes"
+    },
+    {
+      "rule_id": "NCT03574597-13",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering agent within the past 90 days?\")",
+      "blind_expr": "on_any_diabetes_drug or ask(\"used a glucose-lowering agent within 90 days before screening\")"
+    },
+    {
+      "rule_id": "NCT03574597-14",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_glp1 or ask(\"Have you been treated with any GLP-1 receptor agonist within the past 90 days?\")",
+      "blind_expr": "on_glp1 or ask(\"treated with a GLP-1 receptor agonist within 90 days before screening\")"
+    },
+    {
+      "rule_id": "NCT03595579-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")",
+      "blind_expr": "(age >= 18 and age <= 65)"
+    },
+    {
+      "rule_id": "NCT03595579-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 18 and bmi <= 40",
+      "blind_expr": "bmi >= 18 and bmi <= 40"
+    },
+    {
+      "rule_id": "NCT03595579-23",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"fluoxetine\", \"paroxetine\", \"quinidine\") or ask(\"Do you use any other drug that is a strong inhibitor of CYP2D6?\")",
+      "blind_expr": "(takes(\"fluoxetine\", \"paroxetine\", \"quinidine\") or ask(\"takes any other strong CYP2D6 inhibitor\"))"
+    },
+    {
+      "rule_id": "NCT03595579-24",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"clopidogrel\", \"ticlopidene\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you use any other drug that is an inhibitor or inducer of CYP2B6?\")",
+      "blind_expr": "or(takes(\"clopidogrel\", \"ticlopidine\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\"), ask(\"takes any other CYP2B6 inhibitor or inducer\"))",
+      "why": "column 1: unknown fact 'or'"
+    },
+    {
+      "rule_id": "NCT03595579-26",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_opioid or takes(\"codeine\", \"oxycodone\", \"morphine\") or ask(\"Have you used any opioid within 14 days before Visit 1?\")",
+      "blind_expr": "(on_opioid or ask(\"used an opioid such as codeine, oxycodone or morphine within 14 days before Visit 1\"))"
+    },
+    {
+      "rule_id": "NCT03595579-27",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you taken any prohibited medication, supplement, or herbal product (including any antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, antidepressant augmentation agent, T3 not for a thyroid condition, MAOI, or lithium) within the required washout period prior to Visit 2?\")",
+      "blind_expr": "(or (or on_antipsychotic ask(\"took an antipsychotic within 1 week or 5 half-lives, whichever is longer, before Visit 2\")) (or on_antidepressant ask(\"took an antidepressant (ADT) within 1 week or 5 half-lives, whichever is longer, before Visit 2\")) ask(\"took an anticonvulsant or mood stabilizer within 1 week or 5 half-lives, whichever is longer, before Visit 2\") ask(\"took an anxiolytic or benzodiazepine within 1 week or 5 half-lives, whichever is longer, before Visit 2\") ask(\"took another ADT augmentation agent, such as a second antidepressant, within 1 week or 5 half-lives, whichever is longer, before Visit 2\") ask(\"took a prohibited supplement or herbal product within 1 week or 5 half-lives, whichever is longer, before Visit 2\") ask(\"took T3 (liothyronine) not as treatment for a thyroid condition within 4 weeks before Visit 2\") ask(\"took an MAOI or linezolid-class drug within 2 weeks before Visit 2\") ask(\"took lithium without tapering it off followed by a 1-week washout before Visit 2\"))",
+      "why": "column 2: unknown fact 'or'"
+    },
+    {
+      "rule_id": "NCT03595579-32",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "ask(\"Do you have a history of seizure disorder?\") or ask(\"Are you undergoing abrupt discontinuation of alcohol, benzodiazepines, barbiturates, or antiepileptic drugs?\") or stroke_ever or ask(\"Do you have another condition that increases the risk of seizure, such as significant head injury, tumor or infection of the central nervous system, arteriovenous malformation, or neuroleptic malignant syndrome/serotonin syndrome?\") or judge(\"Has clinically significant, as deemed by the investigator, metabolic disorders that increase the risk of seizure (e.g., clinically significant hypoglycemia, hyponatremia, severe hepatic impairment, or hypoxia)\")",
+      "blind_expr": "ask(\"history of seizure disorder\") or ask(\"undergoing abrupt discontinuation of alcohol\") or ((takes(\"benzodiazepine\") or takes(\"barbiturate\") or takes(\"antiepileptic drug\")) and ask(\"abruptly stopping it right now\")) or stroke_ever or ask(\"significant head injury\") or ask(\"tumor or infection of the central nervous system\") or ask(\"arteriovenous malformation\") or ask(\"neuroleptic malignant syndrome or serotonin syndrome\") or judge(\"investigator deems a clinically significant metabolic disorder that increases seizure risk, e.g. severe hypoglycemia, hyponatremia, severe hepatic impairment or hypoxia\")"
+    },
+    {
+      "rule_id": "NCT03595579-46",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "alt_x_upper_limit > 2.0 or ast_x_upper_limit > 2.0 or bilirubin_x_upper_limit > 2.0",
+      "blind_expr": "(alt_x_upper_limit > 2.0 or ast_x_upper_limit > 2.0 or bilirubin_x_upper_limit > 2.0)"
+    },
+    {
+      "rule_id": "NCT03611582-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5",
+      "blind_expr": "a1c >= 6.5"
+    },
+    {
+      "rule_id": "NCT03611582-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes",
+      "blind_expr": "diabetes"
+    },
+    {
+      "rule_id": "NCT03611582-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_any_diabetes_drug or ask(\"Have you been treated with any glucose-lowering medicine within the past 90 days?\")",
+      "blind_expr": "(on_any_diabetes_drug or ask(\"took a glucose-lowering agent within 90 days before screening\"))"
+    },
+    {
+      "rule_id": "NCT03611582-14",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    },
+    {
+      "rule_id": "NCT03611582-43",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score < 15",
+      "blind_expr": "depression_score < 15"
+    },
+    {
+      "rule_id": "NCT03619213-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "age >= 40",
+      "blind_expr": "age >= 40"
+    },
+    {
+      "rule_id": "NCT03619213-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_sglt2 or ask(\"Did you take an SGLT2 inhibitor within 4 weeks before randomisation?\") or ask(\"Have you ever had intolerance to an SGLT2 inhibitor?\")",
+      "blind_expr": "(on_sglt2 or ask(\"took an SGLT2 inhibitor within 4 weeks before randomisation\")) or ask(\"previously could not tolerate an SGLT2 inhibitor\")"
+    },
+    {
+      "rule_id": "NCT03619213-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "likely_type1_diabetes",
+      "blind_expr": "likely_type1_diabetes or ask(\"told they have type 1 diabetes\")"
+    },
+    {
+      "rule_id": "NCT03619213-09",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 25",
+      "blind_expr": "egfr < 25"
+    },
+    {
+      "rule_id": "NCT03619213-10",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp < 95",
+      "blind_expr": "systolic_bp < 95"
+    },
+    {
+      "rule_id": "NCT03619213-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "(systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180",
+      "blind_expr": "((systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180)"
+    },
+    {
+      "rule_id": "NCT03619213-22",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi > 50",
+      "blind_expr": "bmi > 50"
+    },
+    {
+      "rule_id": "NCT03730662-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 7.5 and a1c <= 10.5",
+      "blind_expr": "a1c >= 7.5 and a1c <= 10.5"
+    },
+    {
+      "rule_id": "NCT03730662-03",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes_pill_kinds >= 1 and diabetes_pill_kinds <= 3 and diabetes_pill_kinds == count(on_metformin, on_sglt2, on_sulfonylurea) and ask(\"Have you been on a stable, unchanged dose of these oral diabetes medicines for at least 3 months?\")",
+      "blind_expr": "diabetes_pill_kinds >= 1 and diabetes_pill_kinds <= 3 and (on_metformin or on_sglt2 or on_sulfonylurea) and not on_dpp4 and not on_glitazone and ask('takes no oral antihyperglycemic drugs other than metformin, SGLT-2 inhibitors or sulfonylureas') and ask('same drugs at unchanged doses for at least 3 months before Visit 1')",
+      "why": "column 150: expected a quoted string"
+    },
+    {
+      "rule_id": "NCT03730662-04",
+      "verdict": "differ",
+      "ours_only": 0.72,
+      "blind_only": 0.0,
+      "our_expr": "on_dpp4 or on_glp1 or on_glitazone or on_insulin or (diabetes_pill_kinds > count(on_metformin, on_sglt2, on_sulfonylurea)) or ask(\"Have you taken any diabetes medicine other than metformin, an SGLT-2 inhibitor, or a sulfonylurea in the last 3 months?\")",
+      "blind_expr": "(on_dpp4 or on_glp1 or on_glitazone or on_insulin or ask(\"took any glucose-lowering drug other than metformin, an SGLT2 inhibitor, or a sulfonylurea in the 3 months before Visit 1\"))"
+    },
+    {
+      "rule_id": "NCT03730662-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 25",
+      "blind_expr": "bmi >= 25"
+    },
+    {
+      "rule_id": "NCT03730662-23",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_b_now or hepatitis_c_now or alt_x_upper_limit > 3.0 or ((cirrhosis or liver_disease_now) and not (ask(\"Is nonalcoholic fatty liver disease your only liver condition?\") and alt_x_upper_limit <= 3.0)) or ask(\"Do you have acute or chronic hepatitis, or signs or symptoms of any other liver disease?\")",
+      "blind_expr": "(hepatitis_b_now or hepatitis_c_now or ask(\"has acute hepatitis\") or ask(\"has signs or symptoms of any other liver disease\") or alt_x_upper_limit > 3)"
+    },
+    {
+      "rule_id": "NCT03730662-36",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 5.53,
+      "our_expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any weight-loss medicines, including over-the-counter weight-loss products, in the last 3 months?\")",
+      "blind_expr": "((on_glp1 or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phentermine\", \"topiramate\") or takes(\"naltrexone\", \"bupropion\")) or ask(\"used any prescription or over-the-counter weight-loss medication within the past 3 months\"))"
+    },
+    {
+      "rule_id": "NCT03882970-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 7.0 and a1c <= 10.5",
+      "blind_expr": "a1c >= 7.0 and a1c <= 10.5"
+    },
+    {
+      "rule_id": "NCT03882970-03",
+      "verdict": "differ",
+      "ours_only": 24.32,
+      "blind_only": 0.0,
+      "our_expr": "not on_insulin and ask(\"Have you never used insulin, except for gestational diabetes or short-term use (14 days or less) for acute conditions?\")",
+      "blind_expr": "(not on_insulin) or ask(\"insulin only for gestational diabetes\") or ask(\"insulin only short-term, 14 days or less, for an acute condition\")"
+    },
+    {
+      "rule_id": "NCT03882970-04",
+      "verdict": "differ",
+      "ours_only": 34.5,
+      "blind_only": 0.0,
+      "our_expr": "on_metformin and not on_insulin and not on_glp1 and not on_dpp4 and not on_sulfonylurea and not on_glitazone and diabetes_pill_kinds <= count(on_metformin, on_sglt2) and ask(\"Have you been on a stable dose of metformin of at least 1500 mg/day (and not above the maximum approved dose), alone or with an SGLT-2 inhibitor, for at least 3 months?\") and promise(\"stay on your stable diabetes treatment between Visit 1 and Visit 3\")",
+      "blind_expr": "not(on_metformin and ask(\"metformin dose is at least 1500 mg/day and no more than the country-approved maximum\") and ask(\"this treatment has been stable for at least 3 months before Visit 1 and continues between Visit 1 and Visit 3\"))"
+    },
+    {
+      "rule_id": "NCT03882970-05",
+      "verdict": "differ",
+      "ours_only": 0.61,
+      "blind_only": 0.6,
+      "our_expr": "on_insulin or on_glp1 or on_dpp4 or on_sulfonylurea or on_glitazone or diabetes_pill_kinds > count(on_metformin, on_sglt2) or ask(\"Have you taken any blood-sugar-lowering medicine other than metformin or an SGLT-2 inhibitor in the past 3 months?\") or not promise(\"avoid taking any blood-sugar-lowering medicine other than metformin or an SGLT-2 inhibitor between Visit 1 and Visit 3\")",
+      "blind_expr": "(on_insulin or on_glp1 or on_dpp4 or on_sulfonylurea or on_glitazone or (on_sglt2 and not on_metformin) or ask(\"used any glucose-lowering agent other than metformin or metformin plus an SGLT-2 inhibitor in the 3 months before Visit 1 or between Visit 1 and Visit 3\"))"
+    },
+    {
+      "rule_id": "NCT03882970-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 25",
+      "blind_expr": "bmi >= 25"
+    },
+    {
+      "rule_id": "NCT03882970-27",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 45",
+      "blind_expr": "((egfr < 45) or ask(\"egfr is lower than the country-specific threshold for using the protocol-required dose of metformin per the local label\"))"
+    },
+    {
+      "rule_id": "NCT03882970-37",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 5.53,
+      "our_expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"Have you taken any prescription or over-the-counter weight-loss medicine in the past 3 months?\") or not promise(\"avoid taking weight-loss medicines between Visit 1 and Visit 3\")",
+      "blind_expr": "((on_glp1 or takes(\"orlistat\", \"phentermine\", \"topiramate\", \"naltrexone\", \"bupropion\", \"sibutramine\", \"lorcaserin\", \"mazindol\", \"phenylpropanolamine\") or ask(\"used any prescription or over-the-counter weight-loss medicine within 3 months before Visit 1\")) or ask(\"used any prescription or over-the-counter weight-loss medicine between Visit 1 and randomization\"))"
+    },
+    {
+      "rule_id": "NCT03954834-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
+      "blind_expr": "(on_insulin or on_glp1 or ask(\"has ever used an injectable diabetes therapy, such as insulin or a GLP-1 agonist, in the past\"))"
+    },
+    {
+      "rule_id": "NCT03954834-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.05,
+      "our_expr": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+      "blind_expr": "not (diabetes_pill_kinds > 0 or ask(\"used any oral antidiabetic medication during the 3 months preceding Visit 1\"))"
+    },
+    {
+      "rule_id": "NCT03954834-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 7.0 and a1c <= 9.5 and ask(\"Have you been treating your diabetes with diet and exercise?\")",
+      "blind_expr": "a1c >= 7.0 and a1c <= 9.5 and ask(\"treating diabetes with diet and exercise alone\")"
+    },
+    {
+      "rule_id": "NCT03954834-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 23",
+      "blind_expr": "bmi >= 23"
+    },
+    {
+      "rule_id": "NCT03954834-27",
+      "verdict": "same",
+      "ours_only": 0.38,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_b_now or hepatitis_c_now or ask(\"Do you have acute or chronic hepatitis other than hepatitis B or C?\") or ask(\"Do you have signs or symptoms of any liver disease other than nonalcoholic fatty liver disease?\") or cirrhosis or alt_x_upper_limit > 3.0",
+      "blind_expr": "(hepatitis_b_now or hepatitis_c_now or ask(\"has acute or chronic hepatitis\") or ask(\"has signs or symptoms of a liver disease other than NAFLD\") or alt_x_upper_limit > 3)"
+    },
+    {
+      "rule_id": "NCT03954834-28",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 30",
+      "blind_expr": "egfr < 30"
+    },
+    {
+      "rule_id": "NCT03954834-38",
+      "verdict": "same",
+      "ours_only": 0.05,
+      "blind_only": 0.0,
+      "our_expr": "diabetes_pill_kinds > 0 or ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+      "blind_expr": "(on_metformin or on_sulfonylurea or on_glitazone or on_dpp4 or on_sglt2 or ask(\"used any oral antidiabetes medicine (OAM) in the 3 months before Visit 1\"))"
+    },
+    {
+      "rule_id": "NCT03987919-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 7.0 and a1c <= 10.5",
+      "blind_expr": "(a1c >= 7) and (a1c <= 10.5)"
+    },
+    {
+      "rule_id": "NCT03987919-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 25",
+      "blind_expr": "bmi >= 25"
+    },
+    {
+      "rule_id": "NCT03987919-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_metformin and ask(\"Have you been on stable diabetes treatment with metformin of at least 1500 mg/day for the past 3 months?\") and promise(\"Stay on stable metformin of at least 1500 mg/day between Visits 1 and 3\")",
+      "blind_expr": "on_metformin and ask(\"stable metformin dose of 1500 mg/day or more for the 3 months before Visit 1 and between Visits 1 and 3\")"
+    },
+    {
+      "rule_id": "NCT03987919-29",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 45 or ask(\"Is your eGFR lower than the country-specific threshold for discontinuing metformin therapy per the local label?\")",
+      "blind_expr": "egfr < 45 or ask(\"eGFR lower than the country-specific threshold for discontinuing metformin therapy per local label\")"
+    },
+    {
+      "rule_id": "NCT03987919-38",
+      "verdict": "differ",
+      "ours_only": 44.03,
+      "blind_only": 0.0,
+      "our_expr": "on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin and not on_insulin) or (on_insulin and not ask(\"Was your insulin use only for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery?\")) or ask(\"In the past 3 months, have you taken any other blood-sugar-lowering medicine besides metformin (excluding insulin for gestational diabetes or for less than 14 days for an acute illness, hospitalization, or elective surgery)?\")",
+      "blind_expr": "((on_insulin or on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_any_diabetes_drug and not on_metformin) or ask(\"was treated with an antihyperglycemic medicine other than metformin in the 3 months before Visit 1\")) and not(((pregnant and on_insulin) or ask(\"the insulin was only for gestational diabetes\")) or ask(\"the antihyperglycemic use was short-term insulin, less than 14 days, for an acute condition such as acute illness, hospitalization, or elective surgery\")))"
+    },
+    {
+      "rule_id": "NCT03987919-39",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 3.29,
+      "our_expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or ask(\"In the past 3 months, have you taken any other prescription or over-the-counter weight-loss medicines?\") or not promise(\"Not take weight-loss medicines between Visit 1 and Visit 3\")",
+      "blind_expr": "(on_glp1 or takes(\"orlistat\", \"sibutramine\", \"phentermine\", \"lorcaserin\", \"mazindol\", \"phenylpropanolamine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or ask(\"used any other prescription or over-the-counter weight-loss drug within the 3 months before Visit 1 or between Visit 1 and randomization\"))"
+    },
+    {
+      "rule_id": "NCT04019704-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "age >= 18 and age <= 65 and ask(\"Are you an outpatient?\")",
+      "blind_expr": "age >= 18 and age <= 65 and ask(\"is treated as an outpatient\")"
+    },
+    {
+      "rule_id": "NCT04019704-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 18 and bmi <= 40",
+      "blind_expr": "bmi >= 18 and bmi <= 40"
+    },
+    {
+      "rule_id": "NCT04019704-29",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"fluoxetine\", \"paroxetine\", \"quinidine\") or ask(\"Do you take any other strong CYP2D6 inhibitor drug?\")",
+      "blind_expr": "or(takes(\"fluoxetine\", \"paroxetine\"), takes(\"quinidine\", \"quinidine\"), ask(\"takes any other strong CYP2D6 inhibitor\"))",
+      "why": "column 1: unknown fact 'or'"
+    },
+    {
+      "rule_id": "NCT04019704-30",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"clopidogrel\", \"ticlopidene\", \"prasugrel\", \"ritonavir\", \"lopinavir\", \"efavirenz\") or ask(\"Do you take any other inhibitor or inducer of CYP2B6?\")",
+      "blind_expr": "takes(\"clopidogrel\", \"ticlopidine\") or takes(\"prasugrel\", \"ritonavir\") or takes(\"lopinavir\", \"efavirenz\") or ask(\"takes any other CYP2B6 inhibitor or CYP2B6 inducer\")"
+    },
+    {
+      "rule_id": "NCT04019704-33",
+      "verdict": "same",
+      "ours_only": 0.4,
+      "blind_only": 0.0,
+      "our_expr": "on_antipsychotic or on_antidepressant or takes(\"lithium\") or ask(\"Have you received any prohibited medication, supplement, or herbal product (including an antipsychotic, anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant, or antidepressant augmentation agent) within 1 week or 5 half-lives before Visit 2, MAOIs within 2 weeks before Visit 2, or lithium without taper and a 1-week washout?\") or (ask(\"Have you received T3 within 4 weeks before Visit 2?\") and not ask(\"Was the T3 taken as treatment for a thyroid condition?\"))",
+      "blind_expr": "(on_antipsychotic or on_antidepressant or ask(\"took a prohibited medicine, supplement or herb, such as an anticonvulsant/mood stabilizer, anxiolytic, benzodiazepine, antidepressant or augmentation agent (including T3 or a 2nd antidepressant), within 1 week or 5 half-lives (4 weeks for T3, 2 weeks for MAOIs) before Visit 2, or stopped lithium less than 1 week after tapering\"))"
+    },
+    {
+      "rule_id": "NCT04039503-01",
+      "verdict": "differ",
+      "ours_only": 12.22,
+      "blind_only": 1.73,
+      "our_expr": "diabetes and not likely_type1_diabetes and takes(\"insulin glargine\") and ask(\"Have you been treated with once-daily insulin glargine (U100), with or without metformin, for at least 3 months prior to Visit 1?\")",
+      "blind_expr": "(diabetes and not likely_type1_diabetes) and on_insulin and ask(\"treated once daily with insulin glargine U100, with or without metformin, for 3 months or more prior to Visit 1\")"
+    },
+    {
+      "rule_id": "NCT04039503-02",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 0.61,
+      "our_expr": "on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or ask(\"Have you been treated with any glucose-lowering medicine other than once-daily insulin glargine and metformin within the past 3 months or before randomization?\")",
+      "blind_expr": "((on_glp1 or on_dpp4 or on_sglt2 or on_sulfonylurea or on_glitazone or (on_metformin and diabetes_pill_kinds > 1) or (not on_metformin and diabetes_pill_kinds > 0) or (on_insulin and ask(\"insulin used is not only once-daily insulin glargine U100\"))) or ask(\"used any glucose-lowering agent other than once-daily insulin glargine U100 with or without metformin in the 3 months before Visit 1 or between Visit 1 and Visit 3\"))"
+    },
+    {
+      "rule_id": "NCT04039503-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 7.0 and a1c <= 10.5",
+      "blind_expr": "(a1c >= 7.0 and a1c <= 10.5)"
+    },
+    {
+      "rule_id": "NCT04039503-04",
+      "verdict": "differ",
+      "ours_only": 12.22,
+      "blind_only": 1.73,
+      "our_expr": "takes(\"insulin glargine\") and ask(\"Have you been on a stable once-daily insulin glargine dose (>0.25 U/kg/day or >20 U/day, with all doses within 20% of your most common dose) for the past 3 months?\") and (not on_metformin or ask(\"Have all your prescribed metformin doses during the past 3 months been at least 1500 mg/day and no higher than the locally approved maximum dose?\"))",
+      "blind_expr": "on_insulin and ask(\"once-daily insulin glargine at a dose over 0.25 U/kg/day or over 20 U/day for the 3 months before Visit 1\") and ask(\"all insulin doses in those 3 months were within ±20% of the most commonly used dose\") and (not on_metformin or ask(\"metformin doses during those 3 months were all between 1500 mg/day and the locally approved maximum\"))"
+    },
+    {
+      "rule_id": "NCT04039503-07",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi >= 23",
+      "blind_expr": "bmi >= 23"
+    },
+    {
+      "rule_id": "NCT04039503-22",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hepatitis_b_now or hepatitis_c_now or (liver_disease_now and not ask(\"Is your liver disease nonalcoholic fatty liver disease (NAFLD)?\")) or ask(\"Do you have acute or chronic hepatitis, or signs and symptoms of any other liver disease other than nonalcoholic fatty liver disease (NAFLD)?\") or alt_x_upper_limit > 3.0",
+      "blind_expr": "((hepatitis_b_now or hepatitis_c_now or ask(\"acute or chronic hepatitis of any type\") or ask(\"signs or symptoms of a liver disease other than nonalcoholic fatty liver disease\")) or (alt_x_upper_limit > 3))"
+    },
+    {
+      "rule_id": "NCT04039503-23",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"Is your eGFR below the local label threshold for taking your metformin dose?\")))",
+      "blind_expr": "egfr < 30 or (on_metformin and (egfr < 45 or ask(\"eGFR below the country-specific threshold for using the protocol-required metformin dose\")))"
+    },
+    {
+      "rule_id": "NCT04184622-10",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes or ask(\"Have you ever had ketoacidosis or a hyperosmolar state or coma?\")",
+      "blind_expr": "diabetes or ask(\"has had diabetic ketoacidosis or a hyperosmolar state or coma\")"
+    },
+    {
+      "rule_id": "NCT04184622-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5 or glucose_mg_dl >= 200 or ask(\"Is your fasting blood glucose 126 mg/dL or higher?\") or ask(\"Is your 2-hour oral glucose tolerance test blood glucose 200 mg/dL or higher?\")",
+      "blind_expr": "(a1c >= 6.5) or (glucose_mg_dl >= 200) or ask(\"fasting glucose at screening is 126 mg/dL or more\") or ask(\"2-hour OGTT glucose is 200 mg/dL or more\")"
+    },
+    {
+      "rule_id": "NCT04184622-25",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    },
+    {
+      "rule_id": "NCT04184622-27",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "blind_expr": "systolic_bp >= 160 or diastolic_bp >= 100"
+    },
+    {
+      "rule_id": "NCT04184622-48",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 1.3,
+      "our_expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"In the last 3 months, have you taken imipramine, amitriptyline, mirtazapine, paroxetine, phenelzine, chlorpromazine, thioridazine, clozapine, olanzapine, valproic acid or lithium?\") or ask(\"Do you take any other medicine that may cause significant weight gain?\")",
+      "blind_expr": "(on_antipsychotic or takes(\"imipramine\") or takes(\"amitriptyline\") or takes(\"mirtazapine\") or takes(\"paroxetine\") or takes(\"phenelzine\") or takes(\"chlorpromazine\") or takes(\"thioridazine\") or takes(\"clozapine\") or takes(\"olanzapine\") or takes(\"valproic acid\") or takes(\"lithium\") or ask(\"took any other weight-gain-causing medicine such as a tricyclic antidepressant or mood stabilizer within 3 months before randomization\"))"
+    },
+    {
+      "rule_id": "NCT04184622-49",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or ask(\"In the last 3 months, have you taken any medicine (prescribed or over-the-counter) or alternative remedy intended to promote weight loss, for example Qsymia or Contrave?\") or on_metformin or on_any_diabetes_drug",
+      "blind_expr": "(takes(\"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\") or on_glp1 or on_any_diabetes_drug or ask(\"took any medicine, over-the-counter product or alternative remedy to lose weight (such as the phentermine/topiramate or naltrexone/bupropion combinations) within 3 months before randomization\"))"
+    },
+    {
+      "rule_id": "NCT04435626-01",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "age >= 40",
+      "blind_expr": "age >= 40"
+    },
+    {
+      "rule_id": "NCT04435626-03",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_diuretic and ask(\"Have you been on diuretic treatment for at least 30 days?\")",
+      "blind_expr": "on_diuretic and ask(\"on diuretic treatment for at least 30 days before randomization\")"
+    },
+    {
+      "rule_id": "NCT04435626-09",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "egfr < 25",
+      "blind_expr": "egfr < 25"
+    },
+    {
+      "rule_id": "NCT04435626-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "potassium > 5.0",
+      "blind_expr": "potassium > 5.0 or ask(\"potassium above 5.0 mmol/L at the screening or randomization visit\")"
+    },
+    {
+      "rule_id": "NCT04435626-19",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "hemoglobin < 10",
+      "blind_expr": "hemoglobin < 10"
+    },
+    {
+      "rule_id": "NCT04435626-21",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "bmi > 50",
+      "blind_expr": "bmi > 50"
+    },
+    {
+      "rule_id": "NCT04435626-22",
+      "verdict": "differ",
+      "ours_only": 4.59,
+      "blind_only": 0.0,
+      "our_expr": "(systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180",
+      "blind_expr": "((systolic_bp >= 160 and blood_pressure_drug_kinds < 3) or systolic_bp >= 180) and ask(\"SBP at that level on 2 consecutive measurements at least 2 minutes apart at screening or randomization\")"
+    },
+    {
+      "rule_id": "NCT04435626-41",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_mineralocorticoid_blocker or takes(\"spironolactone\", \"eplerenone\", \"canrenone\", \"esaxerenone\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) continuously for at least 90 days within the past 12 months?\") or ask(\"Have you taken a mineralocorticoid receptor antagonist (MRA) within the past 30 days?\")",
+      "blind_expr": "(on_mineralocorticoid_blocker or ask(\"took an MRA continuously for at least 90 days within the 12 months before screening\") or ask(\"last MRA intake less than 30 days before randomization\") or ask(\"stopped MRA treatment in order to enroll in the study\"))"
+    },
+    {
+      "rule_id": "NCT04535986-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "age >= 40 and age <= 80",
+      "blind_expr": "(age >= 40 and (age < 80 or ask(\"person is 80, not older than 80\")))"
+    },
+    {
+      "rule_id": "NCT04535986-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "(smoker_now or smoked_ever) and ask(\"Have you smoked at least 10 pack years?\") and (smoker_now or ask(\"Have you stopped smoking for at least 6 months prior to Visit 0?\"))",
+      "blind_expr": "(smoker_now or (smoked_ever and ask(\"stopped smoking cigarettes at least 6 months before Visit 0\"))) and ask(\"cigarette smoking history of at least 10 pack-years\")"
+    },
+    {
+      "rule_id": "NCT04535986-21",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "asthma_now",
+      "blind_expr": "asthma_now"
+    },
+    {
+      "rule_id": "NCT04535986-45",
+      "verdict": "differ",
+      "ours_only": 1.44,
+      "blind_only": 0.0,
+      "our_expr": "alt_x_upper_limit >= 2 or alkaline_phosphatase_x_upper_limit > 1.5 or (bilirubin_x_upper_limit > 1.5 and not ask(\"Is the bilirubin isolated and fractionated, with direct bilirubin less than 35%?\"))",
+      "blind_expr": "(alt_x_upper_limit >= 2 and (alkaline_phosphatase_x_upper_limit > 1.5 or (bilirubin_x_upper_limit > 1.5 and not (alkaline_phosphatase_x_upper_limit <= 1.5 and ask(\"bilirubin was fractionated and the direct bilirubin fraction is under 35%\")))))"
+    },
+    {
+      "rule_id": "NCT04542057-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "age >= 40 and age <= 80",
+      "blind_expr": "(age >= 40 and age < 80) or (age == 80 and ask(\"age is exactly 80 years, not older\"))"
+    },
+    {
+      "rule_id": "NCT04542057-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "(smoker_now or smoked_ever) and ask(\"Do you have a cigarette smoking history of at least 10 pack-years, not counting pipes or cigars?\")",
+      "blind_expr": "(smoker_now or smoked_ever) and ask(\"cigarette smoking history is at least 10 pack years, counted as (cigarettes per day / 20) x years smoked for cigarettes only, not pipe or cigar\")"
+    },
+    {
+      "rule_id": "NCT04542057-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "(smoker_now or smoked_ever) and ask(\"Have you smoked at least 10 pack years?\")",
+      "blind_expr": "(smoker_now or smoked_ever) and ask(\"cigarette smoking history of at least 10 pack years\")"
+    },
+    {
+      "rule_id": "NCT04542057-23",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "asthma_now or ask(\"Do you have active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, interstitial lung disease, unstable sleep apnea, alpha-1 antitrypsin deficiency, cor pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or another active pulmonary disease?\")",
+      "blind_expr": "asthma_now or ask(\"active tuberculosis, lung cancer, sarcoidosis, lung fibrosis, or interstitial lung disease\") or ask(\"unstable sleep apnea\") or ask(\"known alpha-1 antitrypsin deficiency, cor pulmonale, clinically significant pulmonary hypertension, clinically significant bronchiectasis, or another active pulmonary disease\")"
+    },
+    {
+      "rule_id": "NCT04542057-44",
+      "verdict": "differ",
+      "ours_only": 1.44,
+      "blind_only": 0.0,
+      "our_expr": "alt_x_upper_limit >= 2 or alkaline_phosphatase_x_upper_limit > 1.5 or (bilirubin_x_upper_limit > 1.5 and not ask(\"Is this an isolated bilirubin elevation that is fractionated with direct bilirubin below 35%?\"))",
+      "blind_expr": "alt_x_upper_limit >= 2 and (alkaline_phosphatase_x_upper_limit > 1.5 or (bilirubin_x_upper_limit > 1.5 and not ask(\"bilirubin is fractionated and direct bilirubin is below 35% of the total\")))"
+    },
+    {
+      "rule_id": "NCT04657003-02",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes and not likely_type1_diabetes and a1c >= 7 and a1c <= 10 and not on_dpp4 and not on_glp1 and not on_insulin and ask(\"Has your type 2 diabetes treatment been stable for the last 3 months and limited to diet and exercise or approved oral medicines?\")",
+      "blind_expr": "(diabetes and not likely_type1_diabetes) and (a1c >= 7 and a1c <= 10) and ask(\"on stable diabetes therapy for the last 3 months before screening\") and not on_dpp4 and not on_glp1 and not on_insulin"
+    },
+    {
+      "rule_id": "NCT04657003-14",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_dpp4 or on_glp1 or on_insulin or ask(\"Have you been treated now or within the last 3 months with a DPP-4 inhibitor, an oral GLP-1 drug, or any injectable therapy for type 2 diabetes?\")",
+      "blind_expr": "on_dpp4 or on_glp1 or on_insulin or ask(\"took a DPP-4 inhibitor within 3 months before Visit 1\") or ask(\"took an oral GLP-1 agonist within 3 months before Visit 1\") or ask(\"used any injectable diabetes therapy (e.g. insulin) within 3 months before Visit 1\")"
+    },
+    {
+      "rule_id": "NCT04657003-26",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15 or ask(\"PHQ-9 score of 15 or more at any visit on or before Visit 3\")"
+    },
+    {
+      "rule_id": "NCT04657003-28",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "blind_expr": "systolic_bp >= 160 or diastolic_bp >= 100"
+    },
+    {
+      "rule_id": "NCT04657003-47",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 1.3,
+      "our_expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"Are you taking, or have you taken within the last 3 months, any other medicine that may cause significant weight gain, such as tricyclic antidepressants, atypical antipsychotics, mood stabilizers, or valproic acid derivatives (not counting SSRIs other than paroxetine or diabetes medicines)?\")",
+      "blind_expr": "((on_antipsychotic or ask(\"took an antipsychotic in the 3 months before randomization\")) or (takes(\"imipramine\", \"amitriptyline\") or takes(\"mirtazapine\", \"paroxetine\") or takes(\"phenelzine\", \"chlorpromazine\") or takes(\"thioridazine\", \"clozapine\") or takes(\"olanzapine\", \"valproic acid\") or takes(\"lithium\") or ask(\"took a tricyclic antidepressant, mirtazapine, paroxetine, phenelzine, a valproate derivative, lithium or another weight-gain antidepressant, antipsychotic or mood stabilizer in the 3 months before randomization\")))"
+    },
+    {
+      "rule_id": "NCT04657016-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes",
+      "blind_expr": "diabetes"
+    },
+    {
+      "rule_id": "NCT04657016-09",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes and not likely_type1_diabetes",
+      "blind_expr": "diabetes and not likely_type1_diabetes"
+    },
+    {
+      "rule_id": "NCT04657016-12",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5 or glucose_mg_dl >= 200 or ask(\"Is your fasting blood glucose 126 mg/dL or higher?\")",
+      "blind_expr": "a1c >= 6.5 or glucose_mg_dl >= 200 or ask(\"fasting glucose >= 126 mg/dL at screening\")"
+    },
+    {
+      "rule_id": "NCT04657016-24",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    },
+    {
+      "rule_id": "NCT04657016-26",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "blind_expr": "(systolic_bp >= 160) or (diastolic_bp >= 100)"
+    },
+    {
+      "rule_id": "NCT04657016-46",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 1.59,
+      "our_expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"Are you currently taking, or have you taken within the last 3 months, a tricyclic antidepressant, atypical antipsychotic, mood stabilizer, valproic acid derivative, or other medication that may cause significant weight gain (excluding SSRIs other than paroxetine)?\")",
+      "blind_expr": "((on_antipsychotic or takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"divalproex\", \"valproate\", \"lithium\")) or ask(\"took one of these weight-gain medicines in the 3 months before Visit 2\"))"
+    },
+    {
+      "rule_id": "NCT04657016-47",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 2.78,
+      "our_expr": "takes(\"liraglutide\", \"orlistat\", \"sibutramine\", \"phenylpropanolamine\", \"mazindol\", \"phentermine\", \"lorcaserin\", \"phendimetrazine\", \"phentermine/topiramate\", \"naltrexone/bupropion\") or (takes(\"naltrexone\") and takes(\"bupropion\")) or on_metformin or on_any_diabetes_drug or ask(\"Have you taken within 3 months prior to Visit 2 any medication or alternative remedy that promotes weight loss, or metformin or any other glucose-lowering medication?\")",
+      "blind_expr": "(on_glp1 or takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phendimetrazine\") or takes(\"topiramate\") or takes(\"naltrexone\") or takes(\"bupropion\") or ask(\"took any prescription, over-the-counter or herbal weight-loss medicine or remedy within the past 3 months\") or on_metformin or on_any_diabetes_drug)"
+    },
+    {
+      "rule_id": "NCT04660643-10",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes",
+      "blind_expr": "diabetes"
+    },
+    {
+      "rule_id": "NCT04660643-12",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5 or glucose_mg_dl >= 200 or ask(\"Is your fasting blood glucose 126 mg/dL or higher?\")",
+      "blind_expr": "a1c >= 6.5 or ask(\"fasting glucose >= 126 mg/dL\") or glucose_mg_dl >= 200"
+    },
+    {
+      "rule_id": "NCT04660643-23",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    },
+    {
+      "rule_id": "NCT04660643-25",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "blind_expr": "(systolic_bp >= 160) or (diastolic_bp >= 100)"
+    },
+    {
+      "rule_id": "NCT04660643-45",
+      "verdict": "differ",
+      "ours_only": 0.0,
+      "blind_only": 1.3,
+      "our_expr": "takes(\"imipramine\", \"amitriptyline\", \"mirtazapine\", \"paroxetine\", \"phenelzine\", \"chlorpromazine\", \"thioridazine\", \"clozapine\", \"olanzapine\", \"valproic acid\", \"lithium\") or ask(\"Are you taking, or have you taken within the last 3 months, any other medication that may cause significant weight gain, such as tricyclic antidepressants, atypical antipsychotics, mood stabilizers, or valproic acid derivatives (excluding SSRIs other than paroxetine)?\")",
+      "blind_expr": "(on_antipsychotic or takes(\"imipramine\") or takes(\"amitriptyline\") or takes(\"mirtazapine\") or takes(\"paroxetine\") or takes(\"phenelzine\") or takes(\"valproic acid\") or takes(\"lithium\") or ask(\"took any listed weight-gain medicine such as a tricyclic antidepressant, atypical antipsychotic, or mood stabilizer within the 3 months before visit 2\"))"
+    },
+    {
+      "rule_id": "NCT04660643-46",
+      "verdict": "unreadable",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "takes(\"liraglutide\") or takes(\"orlistat\") or takes(\"sibutramine\") or takes(\"phenylpropanolamine\") or takes(\"mazindol\") or takes(\"phentermine\") or takes(\"lorcaserin\") or takes(\"phendimetrazine\") or takes(\"phentermine/topiramate\") or takes(\"naltrexone/bupropion\") or ask(\"Within 3 months prior to Visit 2, did you take any prescribed or over-the-counter medication or alternative remedy that promotes weight loss?\") or on_metformin or on_any_diabetes_drug",
+      "blind_expr": "(or (or on_glp1 takes(\"orlistat\") takes(\"sibutramine\") takes(\"phenylpropanolamine\") takes(\"mazindol\") takes(\"phentermine\") takes(\"lorcaserin\") takes(\"phendimetrazine\") takes(\"topiramate\") takes(\"naltrexone\") takes(\"bupropion\")) ask(\"took a weight-loss medicine or alternative remedy in the 3 months before Visit 2\") (or on_any_diabetes_drug ask(\"took metformin or another glucose-lowering medication in the 3 months before Visit 2\")))",
+      "why": "column 2: unknown fact 'or'"
+    },
+    {
+      "rule_id": "NCT04960202-12",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "dialysis or egfr < 45 or ask(\"Have you had an eGFR below 45 mL/min/1.73 m2 within the past 6 months?\")",
+      "blind_expr": "dialysis or egfr < 45 or ask(\"eGFR below 45 on a test within 6 months of the screening visit\")"
+    },
+    {
+      "rule_id": "NCT04960202-27",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not male and (pregnant or breastfeeding)",
+      "blind_expr": "(not male) and (pregnant or breastfeeding)"
+    },
+    {
+      "rule_id": "NCT05869903-08",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes",
+      "blind_expr": "diabetes or ask(\"has type 1, type 2 or any other type of diabetes that no doctor has told them about\")"
+    },
+    {
+      "rule_id": "NCT05869903-11",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "a1c >= 6.5",
+      "blind_expr": "a1c >= 6.5"
+    },
+    {
+      "rule_id": "NCT05869903-42",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "(depression_score >= 15 or ask(\"PHQ-9 score of 15 or more at Visit 3\"))"
+    },
+    {
+      "rule_id": "NCT05869903-50",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "on_metformin or on_any_diabetes_drug or ask(\"Have you taken metformin or any other glucose-lowering medicine within the past 90 days?\")",
+      "blind_expr": "(on_any_diabetes_drug or ask(\"took metformin or any other glucose-lowering medication within 90 days before Visit 1 or between Visit 1 and Visit 3\"))"
+    },
+    {
+      "rule_id": "NCT05872620-04",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "diabetes and not likely_type1_diabetes and a1c >= 7 and a1c <= 10",
+      "blind_expr": "diabetes and not likely_type1_diabetes and a1c >= 7 and a1c <= 10"
+    },
+    {
+      "rule_id": "NCT05872620-05",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not on_insulin and not on_dpp4 and not on_glp1 and diabetes_pill_kinds <= 3 and ask(\"Have you been on stable type 2 diabetes treatment for at least 90 days consisting only of diet and exercise alone or up to 3 oral diabetes medicines?\")",
+      "blind_expr": "((not on_any_diabetes_drug) or (diabetes_pill_kinds <= 3 and not on_dpp4 and not on_glp1 and not on_insulin)) and ask(\"treatment unchanged for at least 90 days before Visit 1\")"
+    },
+    {
+      "rule_id": "NCT05872620-06",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "not male and (pregnant or breastfeeding or ask(\"Are you intending to become pregnant or intending to breastfeed?\"))",
+      "blind_expr": "(not male) and (pregnant or ask(\"intends to become pregnant\") or breastfeeding or ask(\"intends to breastfeed\"))"
+    },
+    {
+      "rule_id": "NCT05872620-42",
+      "verdict": "same",
+      "ours_only": 0.0,
+      "blind_only": 0.0,
+      "our_expr": "depression_score >= 15",
+      "blind_expr": "depression_score >= 15"
+    }
+  ]
+}

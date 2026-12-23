@@ -241,8 +241,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 0 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "(systolic_bp > 180 or diastolic_bp > 110) and blood_pressure_drug_kinds > 0",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('at least one blood pressure drug') that the page gives in words ('despite anti-hypertensive therapy')."
+    }
   },
   {
     "id": "NCT03399370-16",

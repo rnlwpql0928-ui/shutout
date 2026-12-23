@@ -261,3 +261,12 @@ dialog .safety { padding-top:.9rem; border-top:1px solid #1a222940; font-size:.9
 @media(prefers-reduced-motion:reduce) {
   .hinge-page,.tested button,.off-switch i,.off-switch i:after { transition:none }
 }
+
+/* A corrected rule shows its own history. */
+.correction { margin:1.1rem 0; padding:.85rem 0 .2rem; border-top:1px solid currentColor }
+.correction summary { cursor:pointer; margin:.5rem 0; text-decoration:underline; text-underline-offset:.2em }
+.correction code { display:block; margin:.35rem 0 .7rem; font:400 .82rem/1.5 ui-monospace,Consolas,monospace; overflow-wrap:anywhere }
+.fine { max-width:46em; font-size:.92rem; line-height:1.5; color:#a9b4bb }
+.fine b { font-weight:600; color:#d9dfe2 }
+.fine p+p { margin-top:.35rem }
+.fine a { text-decoration:underline; text-underline-offset:.2em }

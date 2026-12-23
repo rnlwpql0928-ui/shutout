@@ -97,8 +97,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "takes(\"methotrexate\", \"sulfasalazine\", \"hydroxychloroquine\", \"chloroquine\", \"leflunomide\") and count(takes(\"methotrexate\"), takes(\"sulfasalazine\"), takes(\"hydroxychloroquine\"), takes(\"chloroquine\"), takes(\"leflunomide\")) <= 2 and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Have you been receiving your allowed csDMARD therapy for at least 3 months and at a stable allowed dose for at least 4 weeks?\") and not ask(\"Are you taking another csDMARD, or did you stop an extra csDMARD without completing its required washout period?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT02706847-05",
@@ -373,7 +378,7 @@
     "id": "NCT02706847-20",
     "item": "7",
     "side": "refuse",
-    "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with HBV DNA detected on a qualitative PCR test?\") or (hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")) or ask(\"Have you ever had recurrent herpes zoster, or disseminated herpes zoster even once?\") or ask(\"Have you ever had disseminated herpes simplex, even once?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or (ask(\"Do you have any active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\"))",
+    "expr": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with HBV DNA detected on a qualitative PCR test?\") or hepatitis_c_now or ask(\"Have you ever had recurrent herpes zoster, or disseminated herpes zoster even once?\") or ask(\"Have you ever had disseminated herpes simplex, even once?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or (ask(\"Do you have any active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\"))",
     "label": "Active or recurrent viral infection",
     "topic": "infection",
     "quotes": [
@@ -395,7 +400,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "hepatitis_b_now or ask(\"Are you hepatitis B core antibody positive with HBV DNA detected on a qualitative PCR test?\") or (hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")) or ask(\"Have you ever had recurrent herpes zoster, or disseminated herpes zoster even once?\") or ask(\"Have you ever had disseminated herpes simplex, even once?\") or ask(\"Do you have a known history of human immunodeficiency virus (HIV)?\") or (ask(\"Do you have any active or recurrent viral infection?\") and judge(\"Based on the Investigator's clinical assessment, does the infection make the subject an unsuitable candidate for the study?\"))",
+      "found_by": "question scan",
+      "why": "The survey looks for hepatitis C RNA only in people whose antibody test was positive, so a positive RNA result already answers the antibody question."
+    }
   },
   {
     "id": "NCT02706847-21",
@@ -617,7 +628,7 @@
     "id": "NCT02706847-34",
     "item": "19c",
     "side": "refuse",
-    "expr": "ask(\"During the Screening period before the first dose of study drug, was your estimated GFR by the simplified 4-variable MDRD formula less than 40 mL/min/1.73 m2?\")",
+    "expr": "egfr < 40",
     "label": "Kidneys too weak",
     "topic": "kidney",
     "quotes": [
@@ -631,13 +642,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"During the Screening period before the first dose of study drug, was your estimated GFR by the simplified 4-variable MDRD formula less than 40 mL/min/1.73 m2?\")",
+      "found_by": "question scan",
+      "why": "The survey measured kidney filtration. The page names another formula (MDRD) for the same measurement."
+    }
   },
   {
     "id": "NCT02706847-35",
     "item": "19",
     "side": "refuse",
-    "expr": "ask(\"Is your total white blood cell (WBC) count below 2,500/µL?\")",
+    "expr": "white_cells < 2.5",
     "label": "White blood cells too low",
     "topic": "blood",
     "quotes": [
@@ -651,13 +668,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your total white blood cell (WBC) count below 2,500/µL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706847-36",
     "item": "19",
     "side": "refuse",
-    "expr": "ask(\"Is your absolute neutrophil count (ANC) below 1,500/µL?\")",
+    "expr": "neutrophils < 1.5",
     "label": "Neutrophils too low",
     "topic": "blood",
     "quotes": [
@@ -671,13 +694,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your absolute neutrophil count (ANC) below 1,500/µL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706847-37",
     "item": "19",
     "side": "refuse",
-    "expr": "ask(\"Is your platelet count below 100,000/µL?\")",
+    "expr": "platelets < 100",
     "label": "Platelets too low",
     "topic": "blood",
     "quotes": [
@@ -691,13 +720,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your platelet count below 100,000/µL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706847-38",
     "item": "19",
     "side": "refuse",
-    "expr": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+    "expr": "lymphocytes < 0.8",
     "label": "Lymphocytes too low",
     "topic": "blood",
     "quotes": [
@@ -711,7 +746,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706847-39",

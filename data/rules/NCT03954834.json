@@ -13,8 +13,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "diabetes and not likely_type1_diabetes",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03954834-02",
@@ -30,8 +35,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "on_insulin or on_glp1 or ask(\"Have you ever used any injectable medicine for diabetes?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03954834-03",
@@ -47,8 +57,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the answer holds no JSON object"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "on_metformin or on_sulfonylurea or on_dpp4 or on_sglt2 or on_glitazone or ask(\"Have you used any oral diabetes medicine during the last 3 months?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03954834-04",
@@ -194,8 +209,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer holds no list of rules"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "pregnant",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03954834-11",
@@ -215,8 +235,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the answer holds no list of rules"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "breastfeeding",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03954834-12",
@@ -694,7 +719,7 @@
     "id": "NCT03954834-38",
     "item": "26",
     "side": "refuse",
-    "expr": "ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+    "expr": "diabetes_pill_kinds > 0 or ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
     "label": "Recent oral diabetes medicine",
     "topic": "diabetes",
     "quotes": [
@@ -703,8 +728,14 @@
         "page": 34
       }
     ],
-    "kind": "who",
-    "settled_by": "third"
+    "kind": "stage",
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Have you used any oral diabetes medicine in the 3 months before Visit 1?\")",
+      "found_by": "question scan",
+      "why": "A person who takes a diabetes pill now has used one in the last 3 months."
+    }
   },
   {
     "id": "NCT03954834-39",

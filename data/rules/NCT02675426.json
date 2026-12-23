@@ -65,8 +65,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: takes name 'methotrexate' is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "(takes(\"methotrexate\") or takes(\"sulfasalazine\") or takes(\"hydroxychloroquine\") or takes(\"chloroquine\") or takes(\"leflunomide\")) and ask(\"Have you been receiving csDMARD therapy for at least 3 months and on a stable dose for at least 4 weeks prior to the first dose of study drug?\") and ask(\"Have you failed at least one of MTX, sulfasalazine, or leflunomide?\") and not (takes(\"methotrexate\") and takes(\"leflunomide\")) and ask(\"Is your background csDMARD regimen limited to no more than two drugs, using only these allowed drugs and doses: oral or parenteral MTX at 15 to 25 mg/week, or at least 10 mg/week if you are intolerant of MTX at doses of at least 15 mg/week; sulfasalazine at no more than 3000 mg/day; hydroxychloroquine at no more than 400 mg/day; chloroquine at no more than 250 mg/day; and leflunomide at no more than 20 mg/day?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the page writes MTX for methotrexate, and the name check looks for the whole word."
+    }
   },
   {
     "id": "NCT02675426-04",
@@ -612,7 +617,7 @@
     "id": "NCT02675426-35",
     "item": "20",
     "side": "refuse",
-    "expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or ask(\"Is your estimated glomerular filtration rate by the simplified 4-variable MDRD formula < 40 mL/min/1.73 m2?\") or ask(\"Is your total white blood cell count < 2,500/µL?\") or ask(\"Is your absolute neutrophil count < 1,500/µL?\") or ask(\"Is your platelet count < 100,000/µL?\") or ask(\"Is your absolute lymphocyte count < 850/µL?\") or hemoglobin < 10",
+    "expr": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or egfr < 40 or white_cells < 2.5 or neutrophils < 1.5 or platelets < 100 or lymphocytes < 0.85 or hemoglobin < 10",
     "label": "Abnormal screening laboratory values",
     "topic": "laboratory",
     "quotes": [
@@ -654,7 +659,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ast_x_upper_limit > 2 or alt_x_upper_limit > 2 or ask(\"Is your estimated glomerular filtration rate by the simplified 4-variable MDRD formula < 40 mL/min/1.73 m2?\") or ask(\"Is your total white blood cell count < 2,500/µL?\") or ask(\"Is your absolute neutrophil count < 1,500/µL?\") or ask(\"Is your platelet count < 100,000/µL?\") or ask(\"Is your absolute lymphocyte count < 850/µL?\") or hemoglobin < 10",
+      "found_by": "blind audit",
+      "why": "The survey measured every value on this list. The page gives cells per µL and the survey thousands per µL; it names another formula (MDRD) for the same kidney measurement."
+    }
   },
   {
     "id": "NCT02675426-36",

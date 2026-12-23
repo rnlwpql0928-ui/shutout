@@ -1,0 +1,69 @@
+// Writes web/public/proof.json, the page "What we checked", from the result files alone.
+// usage: node tools/proof.mjs
+//   eval/score.json               shutout score eval/sealed/key.json
+//   eval/audit/adjudication.json  both blind readings, counted, and the second look at every difference
+//   eval/quotes.json              node tools/quotes.mjs
+import {readFileSync, writeFileSync} from 'node:fs'
+import {createHash} from 'node:crypto'
+const file=path=>readFileSync(new URL('../'+path,import.meta.url))
+const json=path=>JSON.parse(file(path))
+const sha=path=>createHash('sha256').update(file(path)).digest('hex')
+const word=v=>['None','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve'][v]??String(v)
+const n=value=>value.toLocaleString('en-US'), in100=(part,whole)=>`${Math.round(100*part/whole)} in 100`
+
+const score=json('eval/score.json'), audit=json('eval/audit/adjudication.json'), quotes=json('eval/quotes.json')
+const key=json('eval/sealed/key.json'), [floor,near,better]=score.conditions
+const url=Object.fromEntries(key.map(k=>[k.trial+k.paper,k.url]))
+const papers=score.rows.map(r=>({trial:r.trial,paper:r.paper,url:url[r.trial+r.paper],published:r.published,ours:r.ours}))
+const [oss,glm]=[audit.first['gpt-oss-120b'],audit.first['glm-5.3-flash']]
+const small=papers.filter(p=>p.published<5), wide=papers.filter(p=>p.published>=5)
+const away=wide.map(p=>Math.round(p.ours-p.published)).sort((a,b)=>a-b)
+
+const tests=[
+  {id:'1',title:'Against numbers other researchers counted',verdict:score.passed?'passed':'not passed',
+    said:`${word(papers.length)} published counts of who could have joined one of these trials, made from the same national survey. We locked our answers before we opened them. The locked answers are scored here, not the rules as we corrected them later.`,
+    bar:'We never claim more than 3 points too many people were shut out. Half the papers are within 10 points. We are closer than three simple answers.',
+    conditions:[
+      {text:'Never more than 3 points too high',held:floor.held,got:`${floor.got.toFixed(1)} at most`},
+      {text:'Half the papers within 10 points',held:near.held,got:`${near.got.toFixed(1)} points`},
+      {text:'Closer than “everybody gets in”, “only age counts” and “nobody gets in”',held:better.held,
+        got:`“nobody” is closer: ${better.got['nobody gets in'].toFixed(1)}`}
+    ],
+    notes:[
+      `Why the last one failed: ${small.length} of the ${papers.length} papers count the people who could join among all US adults. The answer there is under 5 in 100, so “nobody” is nearly right by itself. On the ${word(wide.length).toLowerCase()} papers about obesity, where 38 in 100 could join, we were ${away.join(' and ')} points away and “nobody” was 38. We set this bar ourselves, so the result stands.`,
+      'Where our ceiling is far above the paper, the survey never asked what the trial demanded, such as the highest statin dose a person can take. We leave those people in.'
+    ]},
+  {id:'2',title:'Every big door, read again by someone who had not seen ours',verdict:'not passed',
+    said:'A big door is a rule that shuts out more than 1 in 100 people by itself. Two more AI models, from other makers, read only the page and wrote down whom each big door sends home. Code compared their answer with ours for every person in the survey.',
+    bar:'At least 95 in 100 big doors match.',
+    figures:[
+      {n:in100(glm.same,glm.doors),label:'matched the first reader, GLM 5.3 Flash'},
+      {n:in100(oss.same,oss.doors),label:'matched the second, gpt-oss-120b'},
+      {n:in100(audit.first.either.same,audit.first.either.doors),label:'matched at least one of the two'}
+    ],
+    notes:[
+      `Then we opened the page for each of the ${audit.rows.length} doors with a difference. ${word(audit.fixed)} of our readings were wrong or too wide, and are fixed. For the other ${audit.kept} the page backs ours: the blind reader had turned the rule round, dropped half of it, or asked which laboratory took the blood. Claude Opus did this second look and knew our answers, so it does not count towards the bar.`,
+      `The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all ${n(quotes.rules)} rules for it. ${quotes.corrected} rules now carry a correction, and each one shows what it said before and why it changed.`
+    ]},
+  {id:'3',title:'Every quote is on its page',verdict:quotes.missing.length?'not passed':'passed',
+    said:'Each rule carries the sentence it came from. Code looks for that sentence on the page it names.',
+    bar:'All of them, letter for letter.',
+    figures:[
+      {n:n(quotes.quotes),label:'quotes checked'},
+      {n:n(quotes.letter_for_letter),label:'the same, letter for letter'},
+      {n:n(quotes.drug_name_hidden),label:'the same, but for the drug’s name, which we hid from the readers'},
+      {n:n(quotes.sign_unreadable),label:'the same letters and digits, but the PDF stores a sign such as ≥ as a broken code'}
+    ]},
+  {id:'4',title:'Did the first two readers agree?',verdict:'reported',
+    said:'Before any third reader, we ran both readings on every person in the survey and counted how often they gave the same answer about a rule.',
+    bar:'None. Two models can share a mistake, so agreeing proves little.',
+    figures:[
+      {n:`${quotes.agreement.median} in 100`,label:'the middle trial'},
+      {n:`${quotes.agreement.lowest} in 100`,label:'the worst'},
+      {n:`${quotes.agreement.highest} in 100`,label:'the best'}
+    ]}
+]
+const hashes=[{name:'Our locked answers, SHA-256',sha256:sha('eval/frozen_predictions.json')},
+  {name:'The published numbers, SHA-256',sha256:sha('eval/sealed/key.json')}]
+writeFileSync(new URL('../web/public/proof.json',import.meta.url),JSON.stringify({tests,papers,hashes},null,1)+'\n')
+console.log(tests.map(t=>`${t.id} ${t.verdict}`).join('\n'))

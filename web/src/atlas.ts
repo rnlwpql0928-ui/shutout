@@ -91,11 +91,13 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
       </button>
       ${split?bands(asked.bands??[]):''}
       <div class="medicine-more"${shown?'':' hidden'}>
-        <p>The label covers about <b>${millions(asked.people)}</b> American adults. ${number(asked.n)} people in the survey stand in for them.
+        <p>About <b>${millions(asked.people)}</b> American adults fit the label, as near as the survey can tell. ${number(asked.n)} people in the survey stand in for them.
         ${share==null?'':`At least <b>${floor(share)}</b> would have been turned away from ${many?'every one of its '+use.trials.length+' main trials':'its main trial'} by a rule about who they are.`}
         ${asked.shut_everywhere_strict==null||share==null||share-asked.shut_everywhere_strict<.0005?'':
           `Leave out every rule about medicines, one day’s blood pressure and our stand-in for type 1 diabetes, and it is still at least <b>${floor(asked.shut_everywhere_strict)}</b>.`}</p>
         ${trials(use)}
+        <div class="fine">${use.group?`<p><b>Who we counted:</b> ${escape(use.group)}</p>`:''}
+        ${use.left_out?.length?`<p><b>Trials we left out:</b> ${use.left_out.map(t=>`<a target="_blank" rel="noopener noreferrer" href="https://clinicaltrials.gov/study/${escape(t.nct)}">${escape(t.nct)}</a> ${escape(t.why)}`).join('; ')}.</p>`:''}</div>
         <button type="button" class="reopen" data-reopen="${escape(use.id)}">Move the wall →</button>
       </div>
     </li>`

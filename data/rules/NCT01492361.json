@@ -145,8 +145,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 0 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "(age >= 45 and ((coronary_disease and ask(\"Do you have documented multivessel coronary artery disease with more than 50% blockage in two major coronary arteries?\")) or heart_attack_ever or ask(\"Have you been hospitalized for high-risk non-ST-elevation acute coronary syndrome with ST-segment changes or positive heart biomarkers?\") or (stroke_ever and ask(\"Was your prior stroke an ischemic stroke?\")) or ask(\"Do you have symptomatic carotid artery disease with 50% or greater carotid artery stenosis?\") or ask(\"Do you have asymptomatic carotid artery disease with 70% or greater carotid artery stenosis on angiography or duplex ultrasound?\") or ask(\"Have you had a catheter-based or surgical carotid revascularization procedure?\") or ask(\"Do you have an ankle-brachial index under 0.9 with symptoms of intermittent claudication?\") or ask(\"Have you had a catheter-based or surgical aorto-iliac or peripheral arterial intervention?\"))) or (diabetes and on_any_diabetes_drug and age >= 50 and ((male and age >= 55) or (not male and age >= 65) or smoker_now or ask(\"Did you stop smoking cigarettes within the past 3 months?\") or hypertension or systolic_bp >= 140 or diastolic_bp >= 90 or blood_pressure_drug_kinds > 0 or (male and hdl <= 40) or (not male and hdl <= 50) or ask(\"Is your hs-CRP above 3.0 mg/L?\") or ask(\"Is your creatinine clearance (CrCL) greater than 30 and less than 60 mL/min?\") or diabetic_eye_disease or ask(\"Do you have retinopathy, maculopathy, or a history of eye photocoagulation?\") or ask(\"Have you had microalbuminuria or macroalbuminuria on at least two successive occasions (positive urine strip or dipstick test, albumin-to-creatinine ratio >= 2.5 mg/mmol, or timed albumin excretion >= 20 mg/min)?\") or ask(\"Do you have an ankle-brachial index under 0.9 without symptoms of intermittent claudication?\")))",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('on antihypertensive medication') that the page gives in words."
+    }
   },
   {
     "id": "NCT01492361-04",

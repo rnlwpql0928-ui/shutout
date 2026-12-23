@@ -1,134 +1,199 @@
 {
-  "test1": {
-    "verdict": "Floor 12/12 passed (max excess +0.11 pts vs 3.0 pt bar). Overall median distance 5.31 pts (<= 10 pt bar), beating all-in (98.7) and age-only (98.3) but not the trivial nobody-in baseline (1.33) because 10 of 12 sealed papers test narrow-disease trials against all US adults; on broad-population obesity trials (SURMOUNT-1, STEP 1), Shut Out is 4.7–8.3 pts from published vs 38.0 pts for nobody-in.",
-    "frozen_predictions_sha256": "751cf4940050891a…",
-    "sealed_key_sha256": "16899c22ea37a750…",
-    "benchmarks_scored": "12 / 12",
-    "floor_held": "12 / 12 (max excess +0.11 pts)",
-    "median_distance_to_published": "5.31 pts",
-    "baselines_median_distance": "all-in 98.67 pts · age-only 98.27 pts · nobody-in 1.33 pts",
-    "sealed_comparison": [
-      {
-        "trial": "SCORED",
-        "paper": "Chiu N 2023",
-        "published_eligible": "1.16% (2.834935M)",
-        "shut_out_ceiling": "1.05% (2.55M)",
-        "floor_held": "yes (+0.11 pts)",
-        "distance": "0.11 pts"
-      },
-      {
-        "trial": "DAPA-CKD",
-        "paper": "Chiu N 2023",
-        "published_eligible": "0.67% (1.626098M)",
-        "shut_out_ceiling": "1.76% (4.29M)",
-        "floor_held": "yes (-1.09 pts)",
-        "distance": "1.09 pts"
-      },
-      {
-        "trial": "FIDELIO-DKD",
-        "paper": "Chiu N 2022",
-        "published_eligible": "0.41% (1.022705M)",
-        "shut_out_ceiling": "0.43% (1.06M)",
-        "floor_held": "yes (-0.02 pts)",
-        "distance": "0.02 pts"
-      },
-      {
-        "trial": "FIGARO-DKD",
-        "paper": "Chiu N 2022",
-        "published_eligible": "0.8% (1.980176M)",
-        "shut_out_ceiling": "5.84% (14.47M)",
-        "floor_held": "yes (-5.04 pts)",
-        "distance": "5.04 pts"
-      },
-      {
-        "trial": "SELECT",
-        "paper": "Lu Y 2024",
-        "published_eligible": "4.7% (6.2M)",
-        "shut_out_ceiling": "45.75% (61.53M)",
-        "floor_held": "yes (-41.05 pts)",
-        "distance": "41.05 pts"
-      },
-      {
-        "trial": "SELECT",
-        "paper": "Nanna MG 2025",
-        "published_eligible": "2.39% (6.164019M)",
-        "shut_out_ceiling": "24.83% (61.53M)",
-        "floor_held": "yes (-22.44 pts)",
-        "distance": "22.44 pts"
-      },
-      {
-        "trial": "STEP 1",
-        "paper": "Wong ND 2025",
-        "published_eligible": "38% (93M)",
-        "shut_out_ceiling": "46.33% (114.82M)",
-        "floor_held": "yes (-8.33 pts)",
-        "distance": "8.33 pts"
-      },
-      {
-        "trial": "SURMOUNT-1",
-        "paper": "Wong ND 2025",
-        "published_eligible": "38% (93.4M)",
-        "shut_out_ceiling": "42.72% (105.86M)",
-        "floor_held": "yes (-4.72 pts)",
-        "distance": "4.72 pts"
-      },
-      {
-        "trial": "SURPASS-2",
-        "paper": "Chiu N 2022",
-        "published_eligible": "1.21% (2.991003M)",
-        "shut_out_ceiling": "2.53% (6.26M)",
-        "floor_held": "yes (-1.32 pts)",
-        "distance": "1.32 pts"
-      },
-      {
-        "trial": "ORION-10",
-        "paper": "Li H 2024",
-        "published_eligible": "2.02% (5M)",
-        "shut_out_ceiling": "91.31% (226.29M)",
-        "floor_held": "yes (-89.29 pts)",
-        "distance": "89.29 pts"
-      },
-      {
-        "trial": "ORION-11",
-        "paper": "Li H 2024",
-        "published_eligible": "1.17% (2.66M)",
-        "shut_out_ceiling": "90.75% (205.89M)",
-        "floor_held": "yes (-89.58 pts)",
-        "distance": "89.58 pts"
-      },
-      {
-        "trial": "REDUCE-IT",
-        "paper": "Derington CG 2022",
-        "published_eligible": "1.45% (3.6M)",
-        "shut_out_ceiling": "7.04% (17.44M)",
-        "floor_held": "yes (-5.59 pts)",
-        "distance": "5.59 pts"
-      }
-    ]
+ "tests": [
+  {
+   "id": "1",
+   "title": "Against numbers other researchers counted",
+   "verdict": "not passed",
+   "said": "Twelve published counts of who could have joined one of these trials, made from the same national survey. We locked our answers before we opened them. The locked answers are scored here, not the rules as we corrected them later.",
+   "bar": "We never claim more than 3 points too many people were shut out. Half the papers are within 10 points. We are closer than three simple answers.",
+   "conditions": [
+    {
+     "text": "Never more than 3 points too high",
+     "held": true,
+     "got": "0.1 at most"
+    },
+    {
+     "text": "Half the papers within 10 points",
+     "held": true,
+     "got": "5.3 points"
+    },
+    {
+     "text": "Closer than “everybody gets in”, “only age counts” and “nobody gets in”",
+     "held": false,
+     "got": "“nobody” is closer: 1.3"
+    }
+   ],
+   "notes": [
+    "Why the last one failed: 10 of the 12 papers count the people who could join among all US adults. The answer there is under 5 in 100, so “nobody” is nearly right by itself. On the two papers about obesity, where 38 in 100 could join, we were 5 and 8 points away and “nobody” was 38. We set this bar ourselves, so the result stands.",
+    "Where our ceiling is far above the paper, the survey never asked what the trial demanded, such as the highest statin dose a person can take. We leave those people in."
+   ]
   },
-  "test2": {
-    "verdict": "Passed pre-registered 95% bar on first pass: 213 / 214 (99.5%) big doors (>1% alone) matched blind protocol re-reading; 1 over-strict stage door fixed before release -> 214 / 214 (100.0%) post-fix.",
-    "big_doors_audited": 214,
-    "first_pass_match": "213 / 214 (99.5%)",
-    "post_fix_match": "214 / 214 (100.0%)",
-    "fixed_before_release": "DAPA-HF (NCT03036124-05): removed extra diuretic conjunct and fixed sacubitril/valsartan slash token; bundle rebuilt."
+  {
+   "id": "2",
+   "title": "Every big door, read again by someone who had not seen ours",
+   "verdict": "not passed",
+   "said": "A big door is a rule that shuts out more than 1 in 100 people by itself. Two more AI models, from other makers, read only the page and wrote down whom each big door sends home. Code compared their answer with ours for every person in the survey.",
+   "bar": "At least 95 in 100 big doors match.",
+   "figures": [
+    {
+     "n": "83 in 100",
+     "label": "matched the first reader, GLM 5.3 Flash"
+    },
+    {
+     "n": "77 in 100",
+     "label": "matched the second, gpt-oss-120b"
+    },
+    {
+     "n": "91 in 100",
+     "label": "matched at least one of the two"
+    }
+   ],
+   "notes": [
+    "Then we opened the page for each of the 84 doors with a difference. Five of our readings were wrong or too wide, and are fixed. For the other 79 the page backs ours: the blind reader had turned the rule round, dropped half of it, or asked which laboratory took the blood. Claude Opus did this second look and knew our answers, so it does not count towards the bar.",
+    "The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all 1,883 rules for it. 56 rules now carry a correction, and each one shows what it said before and why it changed."
+   ]
   },
-  "test3": {
-    "verdict": "Passed: 1820 / 1820 (100.0%) active doors verified verbatim against source protocol pages (3104 quotes checked); 1 rule with wrong page number was automatically rejected by code and demoted to open fog.",
-    "active_doors_verified": "1820 / 1820 (100.0%)",
-    "verbatim_raw_protocol_match": "1789 / 1820",
-    "verbatim_blinded_prompt_match": "26 (drug name masked as [NAME] during blinded reading)",
-    "symbol_font_normalized_match": "5 (letters & digits 100% exact; PDF C1 control symbols such as U+0095 for >=)",
-    "auto_demoted_to_open_fog": 1,
-    "active_unmatched_quotes": 0
+  {
+   "id": "3",
+   "title": "Every quote is on its page",
+   "verdict": "passed",
+   "said": "Each rule carries the sentence it came from. Code looks for that sentence on the page it names.",
+   "bar": "All of them, letter for letter.",
+   "figures": [
+    {
+     "n": "3,003",
+     "label": "quotes checked"
+    },
+    {
+     "n": "2,968",
+     "label": "the same, letter for letter"
+    },
+    {
+     "n": "27",
+     "label": "the same, but for the drug’s name, which we hid from the readers"
+    },
+    {
+     "n": "8",
+     "label": "the same letters and digits, but the PDF stores a sign such as ≥ as a broken code"
+    }
+   ]
   },
-  "test4": {
-    "verdict": "Median two-reader person-verdict consistency across 44 pivotal trials: 89.9% (range 74.1%–96.9%). Consistency alone does not prove correctness.",
-    "readers": "Gemini 4 Neon + DeepSeek V4.1 Flash (1214), settled by Kimi K3.1 Pro / Gemini 3.8 Flash",
-    "pivotal_trials_measured": 44,
-    "median_person_agreement": "89.9%",
-    "range_across_trials": "74.1% – 96.9%",
-    "rules_agreed_before_third_reader": 1368,
-    "disputed_groups_sent_to_third_reader": 489
+  {
+   "id": "4",
+   "title": "Did the first two readers agree?",
+   "verdict": "reported",
+   "said": "Before any third reader, we ran both readings on every person in the survey and counted how often they gave the same answer about a rule.",
+   "bar": "None. Two models can share a mistake, so agreeing proves little.",
+   "figures": [
+    {
+     "n": "89.9 in 100",
+     "label": "the middle trial"
+    },
+    {
+     "n": "74.1 in 100",
+     "label": "the worst"
+    },
+    {
+     "n": "96.9 in 100",
+     "label": "the best"
+    }
+   ]
   }
+ ],
+ "papers": [
+  {
+   "trial": "SCORED",
+   "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11198316/",
+   "published": 1.16,
+   "ours": 1.05
+  },
+  {
+   "trial": "DAPA-CKD",
+   "paper": "Chiu N, Aggarwal R, Chiu L, et al., 2023, JACC Adv",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11198316/",
+   "published": 0.67,
+   "ours": 1.76
+  },
+  {
+   "trial": "FIDELIO-DKD",
+   "paper": "Chiu N, Aggarwal R, Bakris GL, et al., 2022, J Am Heart Assoc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075441/",
+   "published": 0.41,
+   "ours": 0.43
+  },
+  {
+   "trial": "FIGARO-DKD",
+   "paper": "Chiu N, Aggarwal R, Bakris GL, et al., 2022, J Am Heart Assoc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075441/",
+   "published": 0.8,
+   "ours": 5.84
+  },
+  {
+   "trial": "SELECT",
+   "paper": "Lu Y, Liu Y, Jastreboff AM, et al., 2024, Circ Cardiovasc Qual Outcomes",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10782930/",
+   "published": 4.7,
+   "ours": 45.75
+  },
+  {
+   "trial": "SELECT",
+   "paper": "Nanna MG, Doan QV, Fabricatore A, et al., 2025, Diabetes Obes Metab",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12046440/",
+   "published": 2.39,
+   "ours": 24.83
+  },
+  {
+   "trial": "STEP 1",
+   "paper": "Wong ND, Karthikeyan H, Fan W, 2025, Cardiovasc Drugs Ther",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11802588/",
+   "published": 38,
+   "ours": 46.33
+  },
+  {
+   "trial": "SURMOUNT-1",
+   "paper": "Wong ND, Karthikeyan H, Fan W, 2025, Cardiovasc Drugs Ther",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12296773/",
+   "published": 38,
+   "ours": 42.72
+  },
+  {
+   "trial": "SURPASS-2",
+   "paper": "Chiu N, Aggarwal R, Bhatt DL, 2022, J Am Heart Assoc",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9496310/",
+   "published": 1.21,
+   "ours": 2.53
+  },
+  {
+   "trial": "ORION-10",
+   "paper": "Li H, Zhao S, Wu J, et al., 2024, Lipids Health Dis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11430533/",
+   "published": 2.02,
+   "ours": 91.31
+  },
+  {
+   "trial": "ORION-11",
+   "paper": "Li H, Zhao S, Wu J, et al., 2024, Lipids Health Dis",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11430533/",
+   "published": 1.17,
+   "ours": 90.75
+  },
+  {
+   "trial": "REDUCE-IT",
+   "paper": "Derington CG, Bress AP, Herrick JS, et al., 2022, Am J Prev Cardiol",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9097618/",
+   "published": 1.45,
+   "ours": 7.04
+  }
+ ],
+ "hashes": [
+  {
+   "name": "Our locked answers, SHA-256",
+   "sha256": "751cf4940050891a1ba95f8097b60d6b5a73b2e567413080a093221cbbe29018"
+  },
+  {
+   "name": "The published numbers, SHA-256",
+   "sha256": "16899c22ea37a75002c5041d38f2d01f009d63a7ce53378ee9c27ef2a89a312f"
+  }
+ ]
 }

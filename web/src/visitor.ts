@@ -2,7 +2,7 @@ import {compile,type Answers,type Facts} from './expression.ts'
 import type {Bundle,Crowd,Personal,Trial,Rule,TrialEngine} from './engine.ts'
 import {escape} from './paper.ts'
 import {safety} from './story.ts'
-import {quotes,verdict,stopText,tally} from './words.ts'
+import {quotes,verdict,stopText,tally,correction} from './words.ts'
 
 export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,trial:Trial,crowd:Crowd},
   changed:(jump?:number)=>void) {
@@ -85,9 +85,10 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
         <p id="decision" role="status" class="${me.verdict}">For you: ${verdict(me).toLowerCase()}</p>
         <small>${rule.side==='admit'?'You have to meet this rule.':'This rule keeps people out.'}</small>
         ${prompt}${fields}
-        ${rule.settled_by==='open'?'':'<p>Some questions are about the medicines you take. They are answered from the list in “Add yourself”.</p>'}
+        ${rule.settled_by!=='open'&&/\bon_|takes\(|_kinds\b/.test(rule.expr)?'<p>This rule is about medicines. It is answered from the list in “Add yourself”.</p>':''}
         ${me.promises.map(text=>'<p>You would have to agree to the following.</p><blockquote>'+escape(text)+'</blockquote>').join('')}
         ${rule.settled_by==='open'?'<p>The reading of this rule is unsettled.</p>':''}
+        ${correction(rule)}
         <p id="unknown"></p>
         <button class="primary" type="submit">Done</button>
         <p>${tally(crowd,index)}</p><p class="safety">${safety}</p>`

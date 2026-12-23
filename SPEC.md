@@ -47,7 +47,7 @@ Values: yes/no, numbers, unknown. Three-valued (Kleene) logic. `count` gives a r
 - `side`: `admit` (must be true to enter) or `refuse` (true means sent home).
 - Door verdict: admit: true=open, false=shut. refuse: true=shut, false=open. Unknown=fog.
 - `topic`: age, pregnancy, kidney, liver, heart, stroke, blood_pressure, diabetes, weight, mind, cancer, blood, infection, gut, lungs, other_illness, other_drugs, habits, agreement, opinion, undefined, paperwork.
-- `settled_by`: `both` (two readers give every survey person the same verdict), `third` (a third reading decided), `open` (not settled; the door is forced to fog).
+- `settled_by`: `both` (two readers give every survey person the same verdict), `third` (a third reading decided), `page` (put right against the page after the readings were settled; `data/corrections.json` holds the old and the new expression and the reason, and the rule carries them as `corrected`), `open` (not settled; the door is forced to fog).
 
 ### Two kinds of door, set by code, never by a model
 - `stage`: the rule is about how far along the illness itself is. True when the expression uses any fact in the drug use's `target_facts` list, or when it is an `admit` rule that demands an illness, a lab problem or a drug (it uses a fact whose `role` in facts.json is `illness` or `drug` outside a `not`).

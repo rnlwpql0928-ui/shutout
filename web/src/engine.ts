@@ -3,7 +3,8 @@ import {compile, isUnnamed, namesOf, type Answers, type Facts, type Limit, type 
 export type Fact = {name:string,type:'number'|'bool',ask:string,role:string,unit?:string,means?:string,from?:string}
 export type Rule = {
   id:string, item?:string, label:string, topic:string, kind:'who'|'stage', side:'admit'|'refuse',
-  quotes:{page:number,text:string,shown?:string}[], expr:string, settled_by:'both'|'open'|'third'
+  quotes:{page:number,text:string,shown?:string}[], expr:string, settled_by:'both'|'open'|'third'|'page',
+  corrected?:{was:'both'|'open'|'third',from:string,found_by:string,why:string}
 }
 export type Trial = {
   name:string, title?:string, people_in_trial?:number, source?:string, source_url?:string,
@@ -19,7 +20,7 @@ export type Counts = {
 export type Use = {
   id:string, brand:string, generic:string, use:string, label_set_id?:string, label_date?:string,
   for_expr:string, for_quotes:string[], target_facts:string[], trials:string[],
-  left_out?:{nct:string,why:string}[], counts?:Counts
+  group?:string, left_out?:{nct:string,why:string}[], counts?:Counts
 }
 export type Bundle = {made?:string, draft?:string, facts:Fact[], uses:Use[], trials:Record<string,Trial>}
 export type People = {

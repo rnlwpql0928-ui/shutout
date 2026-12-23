@@ -439,7 +439,7 @@
     "id": "NCT03492281-25",
     "item": "15b",
     "side": "refuse",
-    "expr": "diastolic_bp >= 100 or vague(\"Systolic blood pressure limit is incomplete in the text ('Has 0 mmHg')\")",
+    "expr": "systolic_bp >= 180 or diastolic_bp >= 100",
     "label": "Very high blood pressure",
     "topic": "blood_pressure",
     "quotes": [
@@ -453,14 +453,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "The fragments omit the blood-pressure comparisons and most of the systolic threshold, so the intended exclusion cannot be settled."
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "diastolic_bp >= 100 or vague(\"Systolic blood pressure limit is incomplete in the text ('Has 0 mmHg')\")",
+      "found_by": "review of open doors",
+      "why": "The page's text layer lost the '≥' signs and one number. The printed page reads: 'systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg'."
+    }
   },
   {
     "id": "NCT03492281-26",
     "item": "15",
     "side": "refuse",
-    "expr": "systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100",
+    "expr": "systolic_bp >= 180 or diastolic_bp >= 100 or resting_pulse > 100",
     "label": "Blood pressure or pulse too high",
     "topic": "blood_pressure",
     "quotes": [
@@ -474,7 +479,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "systolic_bp >= 180 or diastolic_bp > 100 or resting_pulse > 100",
+      "found_by": "review of open doors",
+      "why": "The page's text layer lost the '≥' signs and one number. The printed page reads: 'systolic blood pressure of ≥ 180 mmHg and/or diastolic blood pressure of ≥ 100 mmHg'."
+    }
   },
   {
     "id": "NCT03492281-27",
@@ -557,7 +568,7 @@
     "id": "NCT03492281-31",
     "item": "20",
     "side": "refuse",
-    "expr": "liver_disease_now or ask(\"Have you ever been told you have liver disease?\")",
+    "expr": "liver_disease_now or cirrhosis or ask(\"Have you ever been told you have liver disease?\")",
     "label": "History of liver disease",
     "topic": "liver",
     "quotes": [
@@ -567,7 +578,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "liver_disease_now or ask(\"Have you ever been told you have liver disease?\")",
+      "found_by": "blind audit",
+      "why": "A person told of cirrhosis has a known history of liver disease."
+    }
   },
   {
     "id": "NCT03492281-32",

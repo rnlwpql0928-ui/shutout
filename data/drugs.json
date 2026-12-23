@@ -9,6 +9,7 @@
    "label_set_id": "487cd7e7-434c-4925-99fa-aa80b1cc776b",
    "label_date": "Dec 14, 2026",
    "for_expr": "age >= 18 and (bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or diabetes or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure)))",
+   "group": "a measured body mass index of 30 or more, or of 27 or more with high blood pressure, high cholesterol, diabetes or a heart condition.",
    "for_quotes": [
     "adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition"
    ],
@@ -42,6 +43,7 @@
    "label_set_id": "ee06186f-2aa3-4990-a760-757579d8f77b",
    "label_date": "Jun 30, 2026",
    "for_expr": "age >= 18 and (bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or diabetes or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure)))",
+   "group": "a measured body mass index of 30 or more, or of 27 or more with high blood pressure, high cholesterol, diabetes or a heart condition.",
    "for_quotes": [
     "adults with overweight in the presence of at least one weight-related comorbid condition"
    ],
@@ -87,6 +89,7 @@
    "label_set_id": "ee06186f-2aa3-4990-a760-757579d8f77b",
    "label_date": "Jun 30, 2026",
    "for_expr": "age >= 18 and bmi >= 27 and (heart_attack_ever or stroke_ever or coronary_disease or angina)",
+   "group": "a measured body mass index of 27 or more, and told by a doctor of a heart attack, a stroke, coronary disease or angina.",
    "for_quotes": [
     "adults with established CV disease and either obesity or overweight"
    ],
@@ -111,6 +114,7 @@
    "label_set_id": "8ac446c5-feba-474f-a103-23facb9b5c62",
    "label_date": "Aug 13, 2026",
    "for_expr": "age >= 18 and (bmi >= 30 or (bmi >= 27 and (hypertension or high_cholesterol or diabetes or heart_attack_ever or stroke_ever or coronary_disease or angina or heart_failure)))",
+   "group": "a measured body mass index of 30 or more, or of 27 or more with high blood pressure, high cholesterol, diabetes or a heart condition.",
    "for_quotes": [
     "adults with obesity or adults with overweight in the presence of at least one weight-related comorbid condition"
    ],
@@ -137,6 +141,7 @@
    "label_set_id": "d2d7da5d-ad07-4228-955f-cf7e355c8cc0",
    "label_date": "Dec 14, 2026",
    "for_expr": "age >= 18 and diabetes and not likely_type1_diabetes",
+   "group": "told by a doctor that they have diabetes, without our stand-in for type 1.",
    "for_quotes": [
     "to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus"
    ],
@@ -183,6 +188,7 @@
    "label_set_id": "faf3dd6a-9cd0-39c2-0d2e-232cb3f67565",
    "label_date": "Nov 13, 2026",
    "for_expr": "age >= 18 and heart_failure",
+   "group": "told by a doctor that they have heart failure.",
    "for_quotes": [
     "in adults with heart failure"
    ],
@@ -203,6 +209,7 @@
    "label_set_id": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
    "label_date": "Sep 11, 2026",
    "for_expr": "age >= 18 and (egfr < 60 or urine_albumin_ratio >= 30)",
+   "group": "one blood or urine test in the range of chronic kidney disease. A doctor would want two such tests, months apart.",
    "for_quotes": [
     "in adults with chronic kidney disease at risk of progression"
    ],
@@ -228,6 +235,7 @@
    "label_set_id": "72ad22ae-efe6-4cd6-a302-98aaee423d69",
    "label_date": "Sep 11, 2026",
    "for_expr": "age >= 18 and heart_failure",
+   "group": "told by a doctor that they have heart failure.",
    "for_quotes": [
     "in adults with heart failure"
    ],
@@ -248,6 +256,7 @@
    "label_set_id": "fc726765-5d5a-4d6e-b037-b847bda9fb7c",
    "label_date": "Sep 29, 2026",
    "for_expr": "age >= 18 and diabetes and not likely_type1_diabetes and (egfr < 60 or urine_albumin_ratio >= 30)",
+   "group": "told of diabetes, without our stand-in for type 1, and one blood or urine test in the range of chronic kidney disease. A doctor would want two such tests, months apart.",
    "for_quotes": [
     "in adults with chronic kidney disease (CKD) associated with Type 2 diabetes mellitus (T2DM)"
    ],
@@ -275,6 +284,7 @@
    "label_set_id": "fc726765-5d5a-4d6e-b037-b847bda9fb7c",
    "label_date": "Sep 29, 2026",
    "for_expr": "age >= 18 and heart_failure",
+   "group": "told by a doctor that they have heart failure. The label covers only those whose heart still pumps at least 40% with each beat, which the survey does not measure.",
    "for_quotes": [
     "in adults with heart failure with left ventricular ejection fraction (LVEF) ≥ 40%"
    ],
@@ -295,6 +305,7 @@
    "label_set_id": "6fc0afca-4513-4c35-b594-6544aee29a44",
    "label_date": "Aug 21, 2026",
    "for_expr": "age >= 18 and (high_cholesterol or on_statin)",
+   "group": "told by a doctor that they have high cholesterol, or taking a statin.",
    "for_quotes": [
     "adults with hypercholesterolemia"
    ],
@@ -334,6 +345,7 @@
    "label_set_id": "88d06d89-a3da-40b4-b273-8f4f7d56c4c9",
    "label_date": "Jul 20, 2026",
    "for_expr": "age >= 18 and high_cholesterol and not on_statin",
+   "group": "told by a doctor that they have high cholesterol, and not taking a statin. The label covers those of them who cannot take one and whose heart is at risk, which the survey does not ask.",
    "for_quotes": [
     "in adults at increased risk for these events who are unable to take recommended statin therapy (including those not taking a statin)"
    ],
@@ -362,6 +374,7 @@
    "label_set_id": "88d06d89-a3da-40b4-b273-8f4f7d56c4c9",
    "label_date": "Jul 20, 2026",
    "for_expr": "age >= 18 and (high_cholesterol or on_statin)",
+   "group": "told by a doctor that they have high cholesterol, or taking a statin.",
    "for_quotes": [
     "to reduce LDL-C in adults with hypercholesterolemia"
    ],
@@ -391,6 +404,7 @@
    "label_set_id": "9c1a2828-1583-4414-ab22-a60480e8e508",
    "label_date": "Mar 30, 2026",
    "for_expr": "age >= 18 and on_statin and triglycerides >= 150 and ((heart_attack_ever or stroke_ever or coronary_disease or angina) or diabetes)",
+   "group": "taking a statin, triglycerides of 150 or more, and told of heart disease, a stroke or diabetes. With diabetes the label also asks for two more risks, which we do not check.",
    "for_quotes": [
     "adult patients with elevated triglyceride (TG) levels (≥ 150 mg/dL) and established cardiovascular disease or diabetes mellitus and 2 or more additional risk factors for cardiovascular disease"
    ],
@@ -421,6 +435,7 @@
    "label_set_id": "dfe7a2ee-612c-4aba-834a-d68e6b59a0a6",
    "label_date": "Dec 14, 2026",
    "for_expr": "age >= 18 and hypertension and blood_pressure_drug_kinds >= 1 and (systolic_bp >= 130 or diastolic_bp >= 80)",
+   "group": "told of high blood pressure, taking a medicine for it, and still at 130 over 80 or above on the day.",
    "for_quotes": [
     "to lower blood pressure (BP) in adult patients who are not adequately controlled on other drugs"
    ],
@@ -445,6 +460,7 @@
    "label_set_id": "8a99d6d6-fd9e-45bb-b1bf-48c7f761232a",
    "label_date": "Feb 23, 2026",
    "for_expr": "age >= 18 and (age >= 60 or diabetes or bmi > 25 or asthma_now or copd or egfr < 60 or smoker_now or on_immune_suppressant or heart_failure or hypertension or (heart_attack_ever or stroke_ever or coronary_disease or angina))",
+   "group": "aged 60 or over, or with a risk such as diabetes, lung or heart disease, smoking or a body mass index over 25.",
    "for_quotes": [
     "in adults who are at high risk for progression to severe COVID-19, including hospitalization or death"
    ],
@@ -467,6 +483,7 @@
    "label_set_id": "dcefda7c-9a68-278e-e053-2995a90aec79",
    "label_date": "Aug 19, 2026",
    "for_expr": "age >= 18 and depression_score >= 10",
+   "group": "a score of 10 or more on a depression questionnaire about the last two weeks. That is a sign, not a diagnosis.",
    "for_quotes": [
     "for the treatment of major depressive disorder (MDD) in adults"
    ],
@@ -488,6 +505,7 @@
    "label_set_id": "e6433c98-41a0-4f99-8f7f-d0e9db6e3f40",
    "label_date": "Oct 19, 2026",
    "for_expr": "age >= 18 and copd",
+   "group": "told by a doctor that they have COPD.",
    "for_quotes": [
     "for the maintenance treatment of chronic obstructive pulmonary disease (COPD) in adult patients"
    ],
@@ -510,6 +528,7 @@
    "label_set_id": "2966aec7-2ef0-923c-d8ff-fe1a957bf095",
    "label_date": "Dec 04, 2026",
    "for_expr": "age >= 18 and rheumatoid_arthritis",
+   "group": "told by a doctor that they have rheumatoid arthritis. The label covers only those for whom another kind of medicine, a TNF blocker, did not work. The survey does not ask that.",
    "for_quotes": [
     "for the treatment of adults with moderately to severely active rheumatoid arthritis who have had an inadequate response or intolerance to one or more TNF blockers"
    ],
@@ -533,6 +552,7 @@
    "label_set_id": "25f21d25-14f8-4fda-91f6-7aa8b68aa1c8",
    "label_date": "Apr 09, 2025",
    "for_expr": "age >= 18 and urge_leaks_weekly",
+   "group": "a sudden need to go that leaks at least a few times a week.",
    "for_quotes": [
     "overactive bladder (OAB) with symptoms of urge urinary incontinence, urgency, and urinary frequency in adults"
    ],
@@ -558,6 +578,7 @@
    "label_set_id": "1a46614e-05f6-421a-b6f4-d6f8760d643a",
    "label_date": "Nov 26, 2026",
    "for_expr": "age >= 18 and diabetes and not likely_type1_diabetes and (egfr < 60 or urine_albumin_ratio >= 30)",
+   "group": "told of diabetes, without our stand-in for type 1, and one blood or urine test in the range of chronic kidney disease. The label also asks for other heart risks, which we do not check.",
    "for_quotes": [
     "type 2 diabetes mellitus, chronic kidney disease, and other cardiovascular risk factors"
    ],

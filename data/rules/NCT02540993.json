@@ -247,7 +247,7 @@
     "id": "NCT02540993-12",
     "item": "4",
     "side": "refuse",
-    "expr": "systolic_bp >= 160 or diastolic_bp >= 100",
+    "expr": "systolic_bp >= 170 or diastolic_bp >= 110 or ask(\"After the run-in, was your blood pressure still 160 over 100 or higher at the screening visit?\")",
     "label": "Blood pressure too high",
     "topic": "blood_pressure",
     "quotes": [
@@ -257,7 +257,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "both"
+    "settled_by": "page",
+    "corrected": {
+      "was": "both",
+      "from": "systolic_bp >= 160 or diastolic_bp >= 100",
+      "found_by": "blind audit",
+      "why": "The page sets two limits: 170 over 110 at the first visit, and 160 over 100 at the screening visit that follows a run-in of some weeks, in which blood pressure medicines may be adjusted. The survey is one visit, so only the first limit can shut anyone. This is the reading that shuts fewer people."
+    }
   },
   {
     "id": "NCT02540993-13",

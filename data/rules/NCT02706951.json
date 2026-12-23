@@ -45,8 +45,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: takes name 'methotrexate' is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "takes(\"methotrexate\") and ask(\"Have you been on oral or parenteral methotrexate therapy for at least 3 months?\") and ask(\"Have you been on a stable methotrexate dose of 15 to 25 mg/week (or at least 10 mg/week if intolerant of doses of 12.5 mg/week or more) for at least 4 weeks prior to the first dose of study drug?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the page writes MTX for methotrexate, and the name check looks for the whole word."
+    }
   },
   {
     "id": "NCT02706951-04",
@@ -686,8 +691,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 2.5 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "white_cells < 2.5",
+      "found_by": "review of open doors",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706951-41",
@@ -707,8 +717,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 1.5 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "neutrophils < 1.5",
+      "found_by": "review of open doors",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706951-42",
@@ -728,8 +743,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 0.8 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "lymphocytes < 0.8",
+      "found_by": "review of open doors",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706951-43",
@@ -765,8 +785,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 100 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "platelets < 100",
+      "found_by": "review of open doors",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706951-45",

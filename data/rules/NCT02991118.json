@@ -79,7 +79,7 @@
     "id": "NCT02991118-05",
     "item": "5",
     "side": "admit",
-    "expr": "ask(\"Was your LDL-C at Week -5 (Visit S1), after at least 10 hours of fasting, at least 100 mg/dL?\") and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
+    "expr": "ldl >= 100 and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
     "label": "Fasting LDL meets both thresholds",
     "topic": "blood",
     "quotes": [
@@ -88,8 +88,14 @@
         "page": 36
       }
     ],
-    "kind": "who",
-    "settled_by": "third"
+    "kind": "stage",
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Was your LDL-C at Week -5 (Visit S1), after at least 10 hours of fasting, at least 100 mg/dL?\") and ask(\"Was your fasting LDL-C at Week -1 (Visit S3) at least 70 mg/dL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured LDL cholesterol. The second value, after the run-in, stays a question."
+    }
   },
   {
     "id": "NCT02991118-06",
@@ -199,7 +205,7 @@
     "id": "NCT02991118-10",
     "item": "1",
     "side": "refuse",
-    "expr": "ask(\"At Week -5 (Visit S1), was your total triglyceride at least 500 mg/dL after fasting for at least 10 hours?\")",
+    "expr": "triglycerides >= 500",
     "label": "High fasting triglycerides at screening",
     "topic": "blood",
     "quotes": [
@@ -208,8 +214,14 @@
         "page": 38
       }
     ],
-    "kind": "who",
-    "settled_by": "third"
+    "kind": "stage",
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"At Week -5 (Visit S1), was your total triglyceride at least 500 mg/dL after fasting for at least 10 hours?\")",
+      "found_by": "question scan",
+      "why": "The survey measured triglycerides, and the sister trial CLEAR Harmony reads the same words this way."
+    }
   },
   {
     "id": "NCT02991118-11",

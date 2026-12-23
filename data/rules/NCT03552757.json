@@ -101,8 +101,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 1 is absent from the quotes; 1 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "(not on_any_diabetes_drug and ask(\"Are you treating your diabetes with diet and exercise alone?\")) or (count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) == 1 and diabetes_pill_kinds == 1 and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"stable treatment\")) or ((on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone) and count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) <= 3 and diabetes_pill_kinds == count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) and not on_insulin and not on_glp1 and not on_dpp4 and vague(\"according to local label\"))",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the number check refused a count ('single agent therapy') that the page gives in words."
+    }
   },
   {
     "id": "NCT03552757-07",
@@ -134,8 +139,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "why in one short sentence"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "on_insulin or on_glp1 or on_dpp4 or diabetes_pill_kinds > count(on_metformin, on_sulfonylurea, on_sglt2, on_glitazone) or (on_any_diabetes_drug and not (on_metformin or on_sulfonylurea or on_sglt2 or on_glitazone)) or ask(\"Have you taken any diabetes medication other than metformin, a sulfonylurea, an SGLT2 inhibitor, or a glitazone, or any obesity medication, in the past 90 days?\")",
+      "found_by": "review of open doors",
+      "why": "Both the words and the reading are clear. The door was left open because the third reader gave no usable answer."
+    }
   },
   {
     "id": "NCT03552757-09",

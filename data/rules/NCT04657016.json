@@ -217,8 +217,13 @@
       }
     ],
     "kind": "stage",
-    "settled_by": "open",
-    "open_reason": "The isolated fragment 'or T2DM' lacks the surrounding context needed to determine whether it is part of an inclusion or exclusion criterion."
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "diabetes and not likely_type1_diabetes",
+      "found_by": "review of open doors",
+      "why": "The whole sentence reads 'Have Type 1 diabetes mellitus (T1DM) or T2DM'. The third reader was shown only its end."
+    }
   },
   {
     "id": "NCT04657016-10",

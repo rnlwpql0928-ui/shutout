@@ -399,7 +399,7 @@
     "id": "NCT02706873-25",
     "item": "9",
     "side": "refuse",
-    "expr": "hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")",
+    "expr": "hepatitis_c_now",
     "label": "Active hepatitis C infection",
     "topic": "infection",
     "quotes": [
@@ -413,7 +413,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "hepatitis_c_now and ask(\"Are you positive for anti-HCV antibody (HCV Ab)?\")",
+      "found_by": "question scan",
+      "why": "The survey looks for hepatitis C RNA only in people whose antibody test was positive, so a positive RNA result already answers the antibody question."
+    }
   },
   {
     "id": "NCT02706873-26",
@@ -685,14 +691,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 2.5 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "white_cells < 2.5",
+      "found_by": "review of open doors",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706873-42",
     "item": "21",
     "side": "refuse",
-    "expr": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+    "expr": "neutrophils < 1.5",
     "label": "Low neutrophil count",
     "topic": "blood",
     "quotes": [
@@ -706,7 +717,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Is your absolute neutrophil count below 1,500/µL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706873-43",
@@ -726,14 +743,19 @@
       }
     ],
     "kind": "who",
-    "settled_by": "open",
-    "open_reason": "the third reader's rule failed check: 100 is absent from the quotes"
+    "settled_by": "page",
+    "corrected": {
+      "was": "open",
+      "from": "platelets < 100",
+      "found_by": "review of open doors",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706873-44",
     "item": "21",
     "side": "refuse",
-    "expr": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+    "expr": "lymphocytes < 0.8",
     "label": "Low lymphocyte count",
     "topic": "blood",
     "quotes": [
@@ -747,7 +769,13 @@
       }
     ],
     "kind": "who",
-    "settled_by": "third"
+    "settled_by": "page",
+    "corrected": {
+      "was": "third",
+      "from": "ask(\"Is your absolute lymphocyte count below 800/µL?\")",
+      "found_by": "question scan",
+      "why": "The survey measured this blood count, so it need not be asked. The page gives cells per µL and the survey thousands per µL, a change of unit the number check had refused."
+    }
   },
   {
     "id": "NCT02706873-45",

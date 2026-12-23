@@ -19,7 +19,7 @@ const UNREAD: &str = "no readable protocol text";
 const SIDES: [&str; 2] = ["admit", "refuse"];
 
 /// The three ways a rule may be settled, as `SPEC.md` gives them.
-const SETTLED_BY: [&str; 3] = ["both", "third", "open"];
+const SETTLED_BY: [&str; 4] = ["both", "third", "page", "open"];
 
 #[derive(Deserialize)]
 struct Drugs {
@@ -142,7 +142,7 @@ fn read_trial(
         let settled = rule["settled_by"].as_str().unwrap_or_default();
         if !SETTLED_BY.contains(&settled) {
             return Err(format!(
-                "{id}: settled_by '{settled}' is not both, third or open"
+                "{id}: settled_by '{settled}' is not both, third, page or open"
             ));
         }
         let expr = rule["expr"]
@@ -1103,7 +1103,7 @@ mod tests {
         assert_eq!(bundle["trials"][NCT_READ]["status"], "unread");
         assert_eq!(
             bundle["trials"][NCT_READ]["reason"],
-            "NCT00000001-01: settled_by 'guess' is not both, third or open"
+            "NCT00000001-01: settled_by 'guess' is not both, third, page or open"
         );
         assert_eq!(bundle["trials"][NCT_UNREAD]["status"], "read");
     }
