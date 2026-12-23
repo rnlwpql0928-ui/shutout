@@ -15,7 +15,7 @@ shutout/
   data/drugs.json       drug uses, label quotes, trials (hand-written)
   data/rules/<NCT>.json settled rules of one trial
   data/readings/<NCT>.<reader>.json   raw readings, kept as they came
-  data/people.json      survey people, facts only, no survey ID
+  data/people.json      survey people: the facts a rule can use, and apart from them race and the sampling design; no survey ID
   web/                  the site. Static. Loads web/public/bundle.json and people.json
   eval/                 tests and their fixed rules
   .cache/               downloads. Never committed. Protocol PDFs stay here
@@ -75,7 +75,9 @@ Every survey person has a weight. For one trial and one group of people:
 {"made": "ISO time", "facts": [...facts.json...], "uses": [...drugs.json uses plus "counts"...],
  "trials": {"NCT04184622": {"name": "SURMOUNT-1", "title": "...", "people_in_trial": 2539, "source": "protocol", "source_url": "https://...", "rules": [...], "readers": ["gemini-4-neon", "gpt-oss-120b"]}}}
 ```
-`people.json` is column-wise to stay small: `{"n": 8965, "weight": [...], "facts": {"age": [...], "bmi": [...], "pregnant": [0,1,null,...]}}`. Weights are whole people. Numbers carry at most 3 significant decimals.
+`gaps.json` holds the comparison of groups (`shutout gaps`): for each use, the share of each group shut out of every main trial, the gap with its 95% range, and the rule that parts the two groups the most. It is read only when a visitor asks for it.
+
+`people.json` also carries `about`: race and ethnicity (`RIDRETH3`), stratum and sampling unit. No rule can name them. It is column-wise to stay small: `{"n": 8965, "weight": [...], "facts": {"age": [...], "bmi": [...], "pregnant": [0,1,null,...]}}`. Weights are whole people. Numbers carry at most 3 significant decimals.
 
 ## Engine in the page (wasm-bindgen, JSON in and out)
 - `new Engine(bundle_json, people_json)`
