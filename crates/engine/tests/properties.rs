@@ -219,7 +219,7 @@ fn doors_limits_and_everywhere() {
         .what_if(
             "use",
             "trial",
-            &[Change {
+            &[Change::Limit {
                 rule_id: limit.rule_id.clone(),
                 slot: limit.slot,
                 value: 30.,

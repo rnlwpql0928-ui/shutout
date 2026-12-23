@@ -1,62 +1,42 @@
-import {readable,type Bundle,type Everywhere,type Split,type TrialEngine,type Use} from './engine.ts'
+import {readable,type Band,type Bundle,type Everywhere,type Share,type Split,type TrialEngine,type Use} from './engine.ts'
+import {crowdWall,type CrowdWall} from './crowd.ts'
 import {escape} from './paper.ts'
 import {number,safety} from './story.ts'
 
-export const splits:{key:Split|null,label:string}[]=[
-  {key:null,label:'Overall'},
+const splits:{key:Split|null,label:string}[]=[
+  {key:null,label:'Everyone'},
   {key:'age',label:'By age'},
-  {key:'kidney',label:'By kidney (eGFR)'},
-  {key:'conditions',label:'By conditions'}
+  {key:'kidney',label:'By kidney function'},
+  {key:'conditions',label:'By number of conditions'}
 ]
 // The survey behind every figure, so each view can name the same cohort.
 export const cohort={people:8965,adults:247835717}
 
-export const percent=(share:number|null)=>share==null?'—':Math.round(share*100)+'%'
-// Small slices of the country read better with one decimal place.
-export const slice=(share:number|null)=>{
+export const percent=(share:Share)=>share==null?'—':Math.round(share*100)+'%'
+// A headline says "at least", so its figure is never rounded up.
+export const floor=(share:Share)=>{
   if (share==null) return '—'
   const value=share*100
-  return (value<1&&value>0?value.toFixed(1):Math.round(value))+'%'
+  return (value<10?(Math.floor(value*10+1e-9)/10).toFixed(1):Math.floor(value+1e-9))+'%'
 }
-export function bar(share:number|null) {
-  const width=share==null?0:Math.max(0,Math.min(1,share))*100
-  return `<span class="bar" role="img" aria-label="${share==null?'no share is shown':percent(share)+' shut out'}">
-    <i style="width:${width.toFixed(1)}%"></i></span>`
-}
-export const americans=(people:number)=>number(people)+' Americans ('+slice(people/cohort.adults)+' of adults)'
+export const millions=(people:number)=>
+  people>=1e6?(people/1e6).toFixed(people<1e8?1:0)+' million':number(Math.round(people/1000)*1000)
 
 // Uses with an answer come first, the biggest share of shut-out people at the top.
 export function rank(bundle:Bundle) {
-  return bundle.uses
-    .map(use=>({use,share:use.counts?.everywhere?.shut_everywhere_who??null}))
-    .sort((a,b)=>{
-      if (a.share==null&&b.share==null) return a.use.brand.localeCompare(b.use.brand)
-      if (a.share==null) return 1
-      if (b.share==null) return -1
-      return b.share-a.share||a.use.brand.localeCompare(b.use.brand)
-    })
-    .map(row=>row.use)
+  const share=(use:Use)=>use.counts?.everywhere?.shut_everywhere_who??-1
+  return [...bundle.uses].sort((a,b)=>share(b)-share(a)||a.brand.localeCompare(b.brand))
 }
-const bands=(e:Everywhere)=>{
-  const shown=(e.bands??[]).filter(b=>b.n>0)
-  if (!shown.length) return ''
-  return `<dl class="bands">${shown.map(b=>`<div class="band">
-    <dt>${escape(b.band)}</dt>
-    <dd>${bar(b.shut_everywhere_who)}<b>${slice(b.shut_everywhere_who)}</b>
-    <span>${number(b.n)} participants · ${escape(americans(b.people))}</span></dd></div>`).join('')}</dl>`
+// The one rule about who you are that turns away the most people in a trial.
+function busiest(bundle:Bundle,use:Use,nct:string) {
+  const rules=bundle.trials[nct]?.rules??[], doors=use.counts?.trials?.[nct]?.doors??[]
+  let best=-1
+  doors.forEach((door,i)=>{
+    if (rules[i]?.kind!=='who'||!door.shut_alone) return
+    if (best<0||door.shut_alone>(doors[best].shut_alone??0)) best=i
+  })
+  return best<0?null:{index:best,rule:rules[best],share:doors[best].shut_alone}
 }
-const chips=(bundle:Bundle,use:Use)=>{
-  const counts=use.counts?.trials??{}
-  return `<div class="chips">${use.trials.map(nct=>{
-    const trial=bundle.trials[nct]
-    if (!trial) return ''
-    const share=counts[nct]?.shut_who??null
-    const label=escape(trial.name)+(readable(trial)?' · '+percent(share):' · not read yet')
-    return `<button type="button" class="chip" data-walk="${escape(encodeURIComponent(use.id)+'|'+encodeURIComponent(nct))}">${label}</button>`
-  }).join('')}</div>`
-}
-const count=(g:{n:number,people:number})=>
-  `${number(g.n)} survey participants · ${escape(americans(g.people))}`
 
 export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
                            go:{walk:(use:string,nct:string)=>void, reopen:(use:string)=>void}) {
@@ -64,14 +44,12 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
   const listed=[...new Set(bundle.uses.flatMap(u=>u.trials))].filter(nct=>readable(bundle.trials[nct]))
   const rules=listed.reduce((n,nct)=>n+(bundle.trials[nct].rules?.length??0),0)
   let split:Split|null=null
+  const open=new Set<string>(rows.slice(0,1).map(use=>use.id))
   // Each answer is kept, so pressing the same split twice is instant.
   const cache=new Map<string,Everywhere>()
-  function live(use:Use) {
-    if (!split) {
-      // The overall figure is already in the bundle; a split is asked of the engine.
-      const stored=use.counts?.everywhere
-      if (stored) return stored
-    }
+  const walls:CrowdWall[]=[]
+  function live(use:Use):Everywhere {
+    if (!split&&use.counts?.everywhere) return use.counts.everywhere
     const key=use.id+'|'+(split??'overall')
     const kept=cache.get(key)
     if (kept) return kept
@@ -84,55 +62,75 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
       return use.counts?.everywhere??{n:0,people:0,shut_everywhere_who:null,shut_everywhere_any:null}
     }
   }
+  const line=(share:Share,strict:Share|undefined,small:boolean,name:string)=>
+    `<canvas class="line${small?' small':''}" role="img" data-share="${share??''}" data-strict="${strict??''}"
+      aria-label="${escape(name)}: ${share==null?'too few people to show a share':'at least '+floor(share)+' shut out'}"></canvas>`
+  const bands=(list:Band[])=>`<dl class="bands">${list.filter(b=>b.n>0).map(b=>`<div>
+    <dt>${escape(b.band)}<span>${number(b.n)} surveyed</span></dt>
+    <dd>${line(b.shut_everywhere_who,b.shut_everywhere_strict,true,b.band)}
+      <b>${floor(b.shut_everywhere_who)}</b></dd></div>`).join('')}</dl>`
+  const trials=(use:Use)=>`<ul class="tested">${use.trials.map(nct=>{
+    const trial=bundle.trials[nct]
+    if (!trial) return ''
+    const door=busiest(bundle,use,nct), share=use.counts?.trials?.[nct]?.shut_who??null
+    return `<li><button type="button" data-walk="${escape(encodeURIComponent(use.id)+'|'+encodeURIComponent(nct))}">
+      <b>${escape(trial.name)}</b>
+      <span>${readable(trial)?'at least '+floor(share)+' shut out':'not read yet'}</span>
+      ${door?`<em>Busiest door: ${escape(door.rule.label)}, ${percent(door.share)}</em>`:'<em>No door here sent anyone home</em>'}
+      <i>Walk it →</i></button></li>`
+  }).join('')}</ul>`
+
+  function row(use:Use) {
+    const asked=live(use), share=asked.shut_everywhere_who, many=use.trials.length>1
+    const shown=open.has(use.id)
+    return `<li class="medicine${shown?' open':''}" data-use="${escape(use.id)}">
+      <button type="button" class="medicine-head" data-open="${escape(use.id)}" aria-expanded="${shown}">
+        <span class="name"><b>${escape(use.brand)}</b><span>${escape(use.use)}</span></span>
+        ${split?'<span></span>':line(share,asked.shut_everywhere_strict,false,use.brand+', '+use.use)}
+        <span class="share"><small>at least</small>${floor(share)}</span>
+      </button>
+      ${split?bands(asked.bands??[]):''}
+      <div class="medicine-more"${shown?'':' hidden'}>
+        <p>The label covers about <b>${millions(asked.people)}</b> American adults. ${number(asked.n)} people in the survey stand in for them.
+        ${share==null?'':`At least <b>${floor(share)}</b> would have been turned away from ${many?'every one of its '+use.trials.length+' main trials':'its main trial'} by a rule about who they are.`}
+        ${asked.shut_everywhere_strict==null||share==null||share-asked.shut_everywhere_strict<.0005?'':
+          `Leave out every rule about medicines, one day’s blood pressure and our stand-in for type 1 diabetes, and it is still at least <b>${floor(asked.shut_everywhere_strict)}</b>.`}</p>
+        ${trials(use)}
+        <button type="button" class="reopen" data-reopen="${escape(use.id)}">Move the wall →</button>
+      </div>
+    </li>`
+  }
+  function hang() {
+    walls.splice(0).forEach(wall=>wall.dispose())
+    host.querySelectorAll<HTMLCanvasElement>('canvas.line').forEach(canvas=>{
+      const small=canvas.classList.contains('small')
+      const wall=crowdWall(canvas,small?{count:100,rows:2,tall:19,gap:10}:{count:100,rows:3,tall:39,gap:26})
+      const value=(text?:string)=>text?Number(text):null
+      wall.set({share:value(canvas.dataset.share),strict:value(canvas.dataset.strict)},false)
+      walls.push(wall)
+    })
+  }
   function draw() {
     host.innerHTML=`
       <header class="view-head">
-        <p class="kicker">Atlas</p>
-        <h1>Every drug use, every door</h1>
-        <p class="standfirst">Each row is one medicine and one use. A person is
-        <em>shut out of every pivotal trial</em> when at least one rule about who they are
-        would keep them out of all of that use’s trials.</p>
-        <dl class="facts">
-          <div><dt>Drug uses</dt><dd>${number(bundle.uses.length)}</dd></div>
-          <div><dt>Pivotal trials read</dt><dd>${number(listed.length)}</dd></div>
-          <div><dt>Settled rules</dt><dd>${number(rules)}</dd></div>
-          <div><dt>NHANES cohort</dt><dd>${number(cohort.people)} adults</dd></div>
-        </dl>
-        <p class="note">${number(cohort.people)} people from NHANES 2017–March 2020 stand in for
-        ${number(cohort.adults)} US adults. Each person carries the survey weight that says how many
-        Americans they speak for.</p>
+        <h1>Where the wall stands</h1>
+        <p class="standfirst">Each line is 100 people a drug label covers. Everyone left of the wall was
+        shut out of <em>every</em> main trial of that drug, by a rule about who they are.</p>
+        <ul class="key">
+          <li><i class="shut"></i>Shut out by age, body size, kidneys, blood tests or a diagnosis</li>
+          <li><i class="loose"></i>Shut out only if medicines and one day’s blood pressure count too</li>
+          <li><i class="free"></i>Not stopped by any rule we could check</li>
+        </ul>
         <div class="split" role="group" aria-label="Split people into groups">${splits.map(s=>
           `<button type="button" data-split="${s.key??'overall'}"
             aria-pressed="${s.key===split}">${escape(s.label)}</button>`).join('')}</div>
       </header>
-      <ol class="atlas-list">
-      ${rows.map((use,place)=>{
-        const asked=live(use), none=asked.shut_everywhere_who==null
-        return `<li class="atlas-row">
-          <div class="atlas-title">
-            <h2>${escape(use.brand)}<span> ${escape(use.generic)}</span></h2>
-            <p class="atlas-use">${escape(use.use)}</p>
-            <p class="atlas-place">${place+1}</p>
-          </div>
-          <div class="atlas-figure">
-            <p class="measure">${none?'No trial has been read for this use yet.':
-              'At least <strong>'+percent(asked.shut_everywhere_who)+'</strong> shut out of every pivotal trial'}</p>
-            ${bar(asked.shut_everywhere_who)}
-            <p class="note">Label group: ${number(asked.n)} survey participants ·
-              ${escape(americans(asked.people))}</p>
-            ${asked.shut_everywhere_any==null?'':'<p class="note">Counting stage rules as well: '+
-              percent(asked.shut_everywhere_any)+'.</p>'}
-            ${split?bands(asked):''}
-          </div>
-          <div class="atlas-doors">
-            <p class="note">Pivotal trials</p>
-            ${chips(bundle,use)}
-            <button type="button" class="reopen" data-reopen="${escape(use.id)}">Reopen a door →</button>
-          </div>
-        </li>`
-      }).join('')}
-      </ol>
+      <ol class="medicines">${rows.map(row).join('')}</ol>
+      <p class="note">${number(bundle.uses.length)} uses of approved drugs, ${number(listed.length)} main trials,
+      ${number(rules)} rules. ${number(cohort.people)} adults examined by the US government’s health survey (NHANES, 2017 to March 2020)
+      stand in for ${number(cohort.adults)} Americans. These are floors: a rule the survey cannot check never shuts anyone out here.</p>
       <p class="safety">${safety}</p>`
+    hang()
   }
   host.onclick=event=>{
     const target=event.target as HTMLElement
@@ -140,18 +138,25 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     if (choice) {
       split=splits.find(s=>(s.key??'overall')===choice.dataset.split)?.key??null
       draw()
+      host.querySelector<HTMLElement>(`[data-split="${split??'overall'}"]`)?.focus()
       return
     }
-    const chip=target.closest<HTMLElement>('[data-walk]')
-    if (chip) {
-      const [u,n]=chip.dataset.walk!.split('|')
+    const walk=target.closest<HTMLElement>('[data-walk]')
+    if (walk) {
+      const [u,n]=walk.dataset.walk!.split('|')
       go.walk(decodeURIComponent(u??''),decodeURIComponent(n??''))
       return
     }
     const reopen=target.closest<HTMLElement>('[data-reopen]')
-    if (reopen) go.reopen(reopen.dataset.reopen!)
+    if (reopen) {go.reopen(reopen.dataset.reopen!); return}
+    const head=target.closest<HTMLElement>('[data-open]')
+    if (!head) return
+    const id=head.dataset.open!, item=head.closest<HTMLElement>('.medicine')!, shown=!open.has(id)
+    if (shown) open.add(id)
+    else open.delete(id)
+    item.classList.toggle('open',shown)
+    head.setAttribute('aria-expanded',String(shown))
+    item.querySelector<HTMLElement>('.medicine-more')!.hidden=!shown
   }
   draw()
 }
-
-export {count as groupLine}

@@ -215,6 +215,7 @@ struct UseRow {
     shut_who: Option<f64>,
     shut_any: Option<f64>,
     everywhere_who: Option<f64>,
+    everywhere_strict: Option<f64>,
     trials: Vec<TrialRow>,
 }
 
@@ -308,6 +309,7 @@ pub fn bundle_with_warnings(root: &Path) -> Result<(String, Vec<String>)> {
         target_lists.push(given);
     }
     let rules_dir = root.join("data/rules");
+    let spacing = spacing_at(root)?;
     let mut trials = BTreeMap::<String, Value>::new();
     let mut readable = BTreeSet::<String>::new();
     for (definition, targets) in uses.iter().zip(&target_lists) {
@@ -318,8 +320,11 @@ pub fn bundle_with_warnings(root: &Path) -> Result<(String, Vec<String>)> {
             }
             let record = match read_trial(&rules_dir, &nct, metadata.get(&nct), &fact_list, targets)
             {
-                Ok(record) => {
+                Ok(mut record) => {
                     readable.insert(nct.clone());
+                    if let Some(lines) = spacing.get(&nct) {
+                        respace(&nct, &mut record, lines, &mut warnings)?;
+                    }
                     record
                 }
                 Err(reason) => unread_record(&nct, metadata.get(&nct), &reason),
@@ -389,6 +394,7 @@ pub fn bundle_with_warnings(root: &Path) -> Result<(String, Vec<String>)> {
             shut_who: anywhere.shut_who,
             shut_any: anywhere.shut_any,
             everywhere_who: everywhere.shut_everywhere_who,
+            everywhere_strict: everywhere.shut_everywhere_strict,
             trials: trial_rows,
         });
         definition["counts"] = json!({
@@ -415,6 +421,54 @@ pub fn bundle_with_warnings(root: &Path) -> Result<(String, Vec<String>)> {
         .context("copying survey columns into web/public")?;
     write_json(&root.join("web/public/bundle.json"), &bundle)?;
     Ok((table(&table_rows), warnings))
+}
+
+/// Quotes that came out of a PDF with no spaces between words, each with the
+/// same text spaced: trial, then stored quote, then readable quote.
+type Spacing = BTreeMap<String, BTreeMap<String, String>>;
+
+fn spacing_at(root: &Path) -> Result<Spacing> {
+    let path = root.join("data/spacing.json");
+    if path.try_exists()? {
+        read_json(&path)
+    } else {
+        Ok(Spacing::new())
+    }
+}
+
+/// Put the readable form of a quote beside the stored one, as `shown`. The two
+/// may differ in white space and in nothing else, or the run stops.
+fn respace(
+    nct: &str,
+    record: &mut Value,
+    lines: &BTreeMap<String, String>,
+    warnings: &mut Vec<String>,
+) -> Result<()> {
+    let letters = |text: &str| text.split_whitespace().collect::<String>();
+    if let Some((stored, shown)) = lines
+        .iter()
+        .find(|(stored, shown)| letters(stored) != letters(shown))
+    {
+        bail!("{nct}: data/spacing.json changes more than spaces in '{stored}': '{shown}'");
+    }
+    let mut used = BTreeSet::new();
+    let rules = record["rules"].as_array_mut().into_iter().flatten();
+    for quote in rules.flat_map(|rule| rule["quotes"].as_array_mut().into_iter().flatten()) {
+        let Some((stored, shown)) = quote["text"]
+            .as_str()
+            .and_then(|text| lines.get_key_value(text))
+        else {
+            continue;
+        };
+        used.insert(stored);
+        quote["shown"] = Value::String(shown.clone());
+    }
+    for stored in lines.keys().filter(|stored| !used.contains(stored)) {
+        warnings.push(format!(
+            "{nct}: data/spacing.json has a quote no rule uses: '{stored}'"
+        ));
+    }
+    Ok(())
 }
 
 /// The target fact names a drug use gives, as they stand, known or not.
@@ -459,7 +513,7 @@ fn keep_one_of_each_trial(
 /// first column is text and stays left-aligned; every number lines up on the
 /// right.
 fn table(rows: &[UseRow]) -> String {
-    const HEAD: [&str; 8] = [
+    const HEAD: [&str; 9] = [
         "use",
         "people",
         "weighted people",
@@ -468,10 +522,11 @@ fn table(rows: &[UseRow]) -> String {
         "shut_who",
         "shut_any",
         "shut_everywhere_who",
+        "strict",
     ];
     /// True where the column holds a number: people, weighted people, shares,
     /// read/listed. Only the use id is text.
-    const RIGHT: [bool; 8] = [false, true, true, true, true, true, true, true];
+    const RIGHT: [bool; 9] = [false, true, true, true, true, true, true, true, true];
     let cells = rows
         .iter()
         .map(|row| {
@@ -485,6 +540,7 @@ fn table(rows: &[UseRow]) -> String {
                 pct(row.shut_who),
                 pct(row.shut_any),
                 pct(row.everywhere_who),
+                pct(row.everywhere_strict),
             ]
         })
         .collect::<Vec<_>>();
@@ -548,6 +604,9 @@ fn table(rows: &[UseRow]) -> String {
         "shut_everywhere_who: every read trial of the drug use has a who door shut for the person. Unread trials have no doors and no counts.\n",
     );
     out.push_str(
+        "strict: the same, leaving out every rule that mentions a medicine, a blood pressure or type 1 diabetes.\n",
+    );
+    out.push_str(
         "fog: doors with settled_by open, forced to fog and never shut. n/a: no share from fewer than 30 unweighted people.\n",
     );
     out
@@ -559,7 +618,7 @@ mod tests {
 
     use serde_json::{json, Value};
 
-    use super::{bundle_at, bundle_with_warnings, pct, people};
+    use super::{bundle_at, bundle_with_warnings, pct, people, respace, BTreeMap};
 
     /// A small workspace: 40 survey people, one drug use, whatever trials the
     /// test names. There is no protocol text and no reading: the rules files
@@ -632,6 +691,29 @@ mod tests {
         }
         write(&root, "data/trials.json", &Value::Object(metadata));
         Fixture { root }
+    }
+
+    #[test]
+    fn a_readable_quote_stands_beside_the_stored_one() {
+        let mut record = json!({"rules": [{"quotes": [{"text": "Ageat least18", "page": 1}]}]});
+        let lines = BTreeMap::from([
+            ("Ageat least18".to_owned(), "Age at least 18".to_owned()),
+            ("Notused".to_owned(), "Not used".to_owned()),
+        ]);
+        let mut warnings = Vec::new();
+        respace(NCT_READ, &mut record, &lines, &mut warnings).expect("spaces only");
+        let quote = &record["rules"][0]["quotes"][0];
+        assert_eq!(quote["text"], "Ageat least18");
+        assert_eq!(quote["shown"], "Age at least 18");
+        assert_eq!(warnings.len(), 1);
+    }
+
+    #[test]
+    fn a_readable_quote_may_not_change_a_letter() {
+        let mut record = json!({"rules": []});
+        let lines = BTreeMap::from([("Age18".to_owned(), "Age 19".to_owned())]);
+        let error = respace(NCT_READ, &mut record, &lines, &mut Vec::new()).expect_err("changed");
+        assert!(error.to_string().contains(NCT_READ));
     }
 
     /// One door that shuts the ten people under 40.
@@ -712,16 +794,16 @@ mod tests {
         assert!(everywhere["shut_everywhere_who"].is_null());
         assert!(everywhere["shut_everywhere_any"].is_null());
         assert_eq!(counts["trials"].as_object().unwrap().len(), 0);
-        // The table line has n/a for all three shares, and 0/1 for the trials.
+        // The table line has n/a for all four shares, and 0/1 for the trials.
         let line = table
             .lines()
             .find(|line| line.starts_with("test-use"))
             .expect("use line");
         let cells = line.split_whitespace().collect::<Vec<_>>();
-        assert_eq!(cells.len(), 8, "{line}");
+        assert_eq!(cells.len(), 9, "{line}");
         assert_eq!(cells[0], "test-use", "{line}");
         assert_eq!(cells[4], "0/1", "{line}");
-        assert_eq!(&cells[5..], ["n/a", "n/a", "n/a"], "{line}");
+        assert_eq!(&cells[5..], ["n/a"; 4], "{line}");
         assert!(table.contains(&format!(
             "TEST-1  {NCT_UNREAD}  unread: no readable protocol text"
         )));
@@ -850,9 +932,13 @@ mod tests {
         // No share at all for 20 people: not the trial's, not the use's, and
         // not the label group's share of the survey.
         let cells = line.split_whitespace().collect::<Vec<_>>();
-        assert_eq!(cells.len(), 8, "{line}");
+        assert_eq!(cells.len(), 9, "{line}");
         assert_eq!(&cells[1..2], ["20"], "{line}");
-        assert_eq!(&cells[3..], ["n/a", "1/1", "n/a", "n/a", "n/a"], "{line}");
+        assert_eq!(
+            &cells[3..],
+            ["n/a", "1/1", "n/a", "n/a", "n/a", "n/a"],
+            "{line}"
+        );
         assert!(table.contains("shut_who n/a  shut_any n/a"));
     }
 
@@ -886,10 +972,10 @@ mod tests {
         assert_eq!(
             table,
             concat!(
-                "use       people  weighted people  of survey  read/listed  shut_who  shut_any  shut_everywhere_who
+                "use       people  weighted people  of survey  read/listed  shut_who  shut_any  shut_everywhere_who  strict
 ",
                 // The use id stays on the left; every number is on the right.
-                "test-use      40               40     100.0%          1/2     25.0%     25.0%                25.0%
+                "test-use      40               40     100.0%          1/2     25.0%     25.0%                25.0%   25.0%
 ",
                 "  TEST-1  NCT00000001  doors 1 who / 0 stage / 0 fog  shut_who 25.0%  shut_any 25.0%
 ",
@@ -902,6 +988,8 @@ mod tests {
                 "shut_who, shut_any: at least one read trial of the drug use has such a door shut for the person.
 ",
                 "shut_everywhere_who: every read trial of the drug use has a who door shut for the person. Unread trials have no doors and no counts.
+",
+                "strict: the same, leaving out every rule that mentions a medicine, a blood pressure or type 1 diabetes.
 ",
                 "fog: doors with settled_by open, forced to fog and never shut. n/a: no share from fewer than 30 unweighted people.
 ",
@@ -949,7 +1037,7 @@ mod tests {
         let head = words(lines.next().expect("head"));
         // "weighted people" and "of survey" are two words each, so the end of
         // the last word of each heading is the end of its column.
-        let head_ends = [0, 1, 3, 5, 6, 7, 8, 9].map(|word| head[word].1);
+        let head_ends = [0, 1, 3, 5, 6, 7, 8, 9, 10].map(|word| head[word].1);
         let rows = lines
             .filter(|line| !line.starts_with(' ') && !line.starts_with("shut_"))
             .take(2)
@@ -957,10 +1045,10 @@ mod tests {
         assert_eq!(rows.len(), 2, "{table}");
         for row in &rows {
             let words = words(row);
-            assert_eq!(words.len(), 8, "{row}");
+            assert_eq!(words.len(), 9, "{row}");
             // The use id is the only text column, and it starts on the left.
             assert_eq!(words[0].0, 0, "{row}");
-            for column in 1..8 {
+            for column in 1..9 {
                 assert_eq!(
                     words[column].1, head_ends[column],
                     "column {column} of '{row}' does not end with its heading"

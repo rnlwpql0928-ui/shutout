@@ -87,6 +87,25 @@ pub fn kind_of(side: Side, expr: &Expression, facts: &[Fact], target_facts: &[St
     }
 }
 
+/// A rule is firm when it leans on nothing that could change by the next visit
+/// or that the survey only stands in for: no medicine, no blood pressure of a
+/// single day, no guess at the type of diabetes. One such mention anywhere
+/// leaves the whole rule out of the strict floor.
+fn is_firm(expr: &Expression, facts: &[Fact]) -> bool {
+    !expr.uses(|used, _| match used {
+        Used::Fact(index) => {
+            let name = facts[index].name.as_str();
+            name.starts_with("on_")
+                || name.ends_with("_kinds")
+                || matches!(
+                    name,
+                    "systolic_bp" | "diastolic_bp" | "likely_type1_diabetes"
+                )
+        }
+        Used::Takes => true,
+    })
+}
+
 #[derive(Deserialize)]
 struct RuleInput {
     id: String,
@@ -270,6 +289,8 @@ pub(crate) struct Rule {
     pub(crate) side: Side,
     pub(crate) expr: Expression,
     pub(crate) unsettled: bool,
+    /// Whether the rule still counts in the strict floor.
+    pub(crate) firm: bool,
     pub(crate) verdicts: Vec<Verdict>,
 }
 
@@ -341,11 +362,18 @@ impl Limit {
     }
 }
 
+/// One thing a visitor changed about a trial's rules.
 #[derive(Deserialize)]
-pub struct Change {
-    pub rule_id: String,
-    pub slot: usize,
-    pub value: f64,
+#[serde(untagged)]
+pub enum Change {
+    /// A number in the rule was moved.
+    Limit {
+        rule_id: String,
+        slot: usize,
+        value: f64,
+    },
+    /// The whole rule was dropped (`off` is true) or kept.
+    Door { rule_id: String, off: bool },
 }
 
 impl Engine {
@@ -378,6 +406,7 @@ impl Engine {
                 let mut rule = Rule {
                     id: input.id,
                     side: input.side,
+                    firm: is_firm(&expr, &facts),
                     expr,
                     unsettled: matches!(input.settled_by, Settlement::Open),
                     verdicts: Vec::new(),

@@ -5,7 +5,7 @@ import {filmControl,filmMarks} from './film.ts'
 import {aerial,escape,page,type Light} from './paper.ts'
 import {clock,dolly,ease,layout,number,walkers} from './story.ts'
 import {visitor} from './visitor.ts'
-import {headline,readerDoors,story,verdict} from './words.ts'
+import {headline,readerDoors,story,topicName,verdict} from './words.ts'
 import {mountAtlas} from './atlas.ts'
 import {mountWhatif} from './whatif.ts'
 import {mountProof} from './proof.ts'
@@ -13,7 +13,7 @@ import {mountProof} from './proof.ts'
 type View='walk'|'list'|'atlas'|'whatif'|'proof'
 const views:View[]=['walk','list','atlas','whatif','proof']
 // What the page opens on when the link says nothing else.
-const HOME={use:'zepbound-weight',trial:'NCT04184622'}
+const HOME={use:'wegovy-heart',trial:'NCT03574597'}
 
 function el<T extends HTMLElement=HTMLElement>(id:string) {return document.getElementById(id) as T}
 const params=new URLSearchParams(location.search)
@@ -57,8 +57,9 @@ async function main() {
   if (!wanted) throw Error('This copy of the bundle has no drug uses in it.')
   const askedNct=params.get('trial')
   let use:Use=wanted
-  let nct=askedNct&&bundle.trials[askedNct]?askedNct:HOME.trial
-  if (!readable(bundle.trials[nct])) nct=firstReadable(use)??use.trials[0]??anyReadable()??nct
+  // A link may name a medicine and no trial, or a trial of another medicine.
+  let nct=askedNct&&use.trials.includes(askedNct)&&readable(bundle.trials[askedNct])?askedNct:
+    firstReadable(use)??use.trials[0]??anyReadable()??HOME.trial
   let trial:Trial=bundle.trials[nct]
   let rules:Rule[]=readable(trial)?trial.rules??[]:[]
   let crowd:Crowd=crowdFor(use,nct)
@@ -128,14 +129,15 @@ async function main() {
   }
   function invalidate(){ previous=-1; body=who.body }
   function makeReader() {
-    reading.innerHTML=`${reason?'<p class="fallback" role="status">'+escape(reason)+'</p>':''}<h1>Shut Out</h1>
-      <p>${escape(credit())}</p>
-      <h2>Who is ${escape(use.brand)} for?</h2><blockquote>${escape(label())}</blockquote>
-      <p>${number(crowd.n)} ${sample?'sample people':'survey participants'} met the label conditions for ${escape(use.use)}. We walked them through ${rules.length} rules from ${escape(trial.name)}.</p>
-      <p>Each person stops at their first shut door. An unknown rule lets them pass for now. We count stage rules separately. Your figure stops at the first shut door about who you are.</p>
-      <p id="my-stop" class="your-stop"></p>
-      <p><a href="#result">Skip to the result</a></p>
-      <h2>The trial doors by topic</h2>
+    const topics=[...new Set(rules.map(rule=>rule.topic))]
+    reading.innerHTML=`${reason?'<p class="fallback" role="status">'+escape(reason)+'</p>':''}
+      <header class="sheet-head">
+        <p class="folio"><span>${escape(trial.name)}</span><span>${escape(nct)}</span></p>
+        <h1>${rules.length} doors, in the trial’s own words</h1>
+        <p class="sheet-lead">The label says ${escape(use.brand)} is for “${escape(label())}”. ${number(crowd.n)} ${sample?'sample people':'people in the survey'} fit that. To join ${escape(trial.name)}, each of them had to get past every rule on this sheet.</p>
+        <p id="my-stop" class="your-stop"></p>
+        <nav class="sheet-topics" aria-label="Topics">${topics.map((topic,i)=>`<button type="button" data-topic-jump="${i}">${escape(topicName(topic))}</button>`).join('')}</nav>
+      </header>
       ${readerDoors(trial,rules,crowd)}
       <section id="result" tabindex="-1">${headline(crowd,sample).replace('<h1>','<h2>').replace('</h1>','</h2>')}</section>`
     updateReader()
@@ -146,8 +148,8 @@ async function main() {
     reading.querySelectorAll<HTMLElement>('.status').forEach(node=>{
       const i=Number(node.dataset.index), v=who.results[i]
       if (!v) return
-      node.textContent='For you · '+verdict(v)+'   '
-      node.nextElementSibling!.textContent=v.asks.length&&v.verdict==='fog'?'Full rule and questions':'Read the full rule'
+      node.textContent=who.active()?'For you: '+verdict(v).toLowerCase():''
+      node.nextElementSibling!.textContent=v.asks.length&&v.verdict==='fog'?'Read it all and answer':'Read it all'
     })
   }
   function resize() {
@@ -385,7 +387,14 @@ async function main() {
     if (next) switchTrial(use,next===trial?nct:trialSelect.value)
   }
   document.addEventListener('click',e=>{
-    const button=(e.target as Element).closest<HTMLElement>('[data-rule]')
+    const jump=(e.target as Element).closest<HTMLElement>('[data-topic-jump]')
+    if (jump) {
+      const topic=reading.querySelectorAll<HTMLDetailsElement>('.topic')[Number(jump.dataset.topicJump)]
+      topic.open=true
+      topic.scrollIntoView({behavior:reduced.matches?'auto':'smooth'})
+      return
+    }
+    const button=(e.target as Element).closest<HTMLElement>('button[data-rule]')
     if (button) {pause();who.open(Number(button.dataset.rule));return}
     const tab=(e.target as Element).closest<HTMLElement>('[data-view]')
     if (tab) {

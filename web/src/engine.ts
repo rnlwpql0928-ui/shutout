@@ -3,7 +3,7 @@ import {compile, isUnnamed, namesOf, type Answers, type Facts, type Limit, type 
 export type Fact = {name:string,type:'number'|'bool',ask:string,role:string,unit?:string,means?:string,from?:string}
 export type Rule = {
   id:string, item?:string, label:string, topic:string, kind:'who'|'stage', side:'admit'|'refuse',
-  quotes:{page:number,text:string}[], expr:string, settled_by:'both'|'open'|'third'
+  quotes:{page:number,text:string,shown?:string}[], expr:string, settled_by:'both'|'open'|'third'
 }
 export type Trial = {
   name:string, title?:string, people_in_trial?:number, source?:string, source_url?:string,
@@ -13,8 +13,8 @@ export type Share = number|null
 export type Group = {n:number,people:number}
 export type Counts = {
   trials_listed?:number, trials_read?:number,
-  trials?:Record<string,Group&{shut_who:Share,shut_any:Share}>,
-  everywhere?:Group&{shut_everywhere_who:Share,shut_everywhere_any:Share}
+  trials?:Record<string,Group&{shut_who:Share,shut_any:Share,doors?:Door[]}>,
+  everywhere?:Group&{shut_everywhere_who:Share,shut_everywhere_any:Share,shut_everywhere_strict?:Share}
 }
 export type Use = {
   id:string, brand:string, generic:string, use:string, label_set_id?:string, label_date?:string,
@@ -27,8 +27,8 @@ export type People = {
   drugs?:string[], takes?:(number[]|null)[], sample?:boolean
 }
 export type Split = 'age'|'kidney'|'conditions'
-export type Band = Group & {band:string,shut_everywhere_who:Share,shut_everywhere_any:Share}
-export type Everywhere = Group & {shut_everywhere_who:Share,shut_everywhere_any:Share,bands?:Band[]}
+export type Band = Group & {band:string,shut_everywhere_who:Share,shut_everywhere_any:Share,shut_everywhere_strict?:Share}
+export type Everywhere = Group & {shut_everywhere_who:Share,shut_everywhere_any:Share,shut_everywhere_strict?:Share,bands?:Band[]}
 export type Door = {rule_id:string,shut_alone:Share,shut_in_order:Share,fog_alone:Share,n_shut:number,n_first:number,n_fog:number}
 export type Crowd = Group & {
   shut_who:Share,shut_any:Share,doors:Door[],first_shut:number[],members:number[]
@@ -43,7 +43,11 @@ export interface TrialEngine {
   what_if(use_id:string,nct:string,changes_json:string):Crowd
 }
 export type Backend='wasm'|'ts'
-type Change = Pick<Limit,'rule_id'|'slot'|'value'>
+type Change = Pick<Limit,'rule_id'|'slot'|'value'>|{rule_id:string,off:boolean}
+// Rules that could read differently at the next visit, or that the survey only stands in for,
+// are left out of the strict floor. The Rust engine draws the same line.
+const firm=(names:string[],prescribed:boolean)=>!prescribed&&!names.some(name=>
+  name.startsWith('on_')||name.endsWith('_kinds')||['systolic_bp','diastolic_bp','likely_type1_diabetes'].includes(name))
 type Prepared=ReturnType<typeof prepare>
 const numeric=(v:number|boolean|null|undefined) => v==null?null:+v
 const share=(g:Group,w:number) => g.n>=30 && g.people>0?w/g.people:null
@@ -174,15 +178,22 @@ export class Engine implements TrialEngine {
   }
   limits(nct:string) {return this.trial(nct).flatMap(r=>r.limits.map(l=>({...l})))}
   what_if(id:string,nct:string,changes_json:string) {
-    const limits=this.limits(nct), all=new Map<string,Map<number,number>>()
-    for (const {rule_id,slot,value} of JSON.parse(changes_json) as Change[]) {
+    const limits=this.limits(nct), all=new Map<string,Map<number,number>>(), opened=new Set<string>()
+    for (const change of JSON.parse(changes_json) as Change[]) {
+      if ('off' in change) {
+        if (!this.trial(nct).some(r=>r.rule.id===change.rule_id)) throw Error('Unknown rule '+change.rule_id)
+        if (change.off) opened.add(change.rule_id)
+        continue
+      }
+      const {rule_id,slot,value}=change
       const map=all.get(rule_id)??new Map<number,number>()
       if (!limits.some(l=>l.rule_id===rule_id&&l.slot===slot)||!Number.isFinite(value)||map.has(slot))
         throw Error('Invalid or duplicate limit')
       map.set(slot,value)
       all.set(rule_id,map)
     }
-    return this.count(id,this.trial(nct).map(r=>all.has(r.rule.id)?prepare(r.rule,all.get(r.rule.id)):r))
+    return this.count(id,this.trial(nct).map(r=>opened.has(r.rule.id)?{...r,names:[],prescribed:false,decide:()=>'open' as const}:
+      all.has(r.rule.id)?prepare(r.rule,all.get(r.rule.id)):r))
   }
   everywhere(id:string,split:Split|null):Everywhere {
     if (split!==null && !['age','kidney','conditions'].includes(split)) throw Error('Unknown split '+split)
@@ -191,16 +202,17 @@ export class Engine implements TrialEngine {
     const rows=this.rows(id)
     // Only trials that were actually read can shut anybody out.
     const trials=use.trials.map(t=>this.trials.get(t)).filter((r):r is Prepared[]=>!!r)
+      .map(rules=>rules.map(r=>({...r,flags:r.rule.kind!=='who'?1:firm(r.names,r.prescribed)?7:3})))
     const tags=new Uint8Array(this.data.n)
     const get=(i:number,k:string)=>numeric(this.data.facts[k]?.[i])
     const indices:number[][]=[[],[],[],[]]
     for (const i of rows) {
-      let all=trials.length?3:0
+      let all=trials.length?7:0
       for (const rules of trials) {
         let flags=0
         for (const r of rules) if (r.decide(k=>get(i,k),empty,this.medicines[i]??null)==='shut') {
-          flags|=r.rule.kind==='who'?3:1
-          if (flags===3) break
+          flags|=r.flags
+          if (flags===7) break
         }
         all&=flags
       }
@@ -222,7 +234,8 @@ export class Engine implements TrialEngine {
       const sum=(bit:number)=>ids.reduce((n,i)=>n+((tags[i]&bit)?this.data.weight[i]:0),0)
       return {...group,
         shut_everywhere_who:trials.length?share(group,sum(2)):null,
-        shut_everywhere_any:trials.length?share(group,sum(1)):null}
+        shut_everywhere_any:trials.length?share(group,sum(1)):null,
+        shut_everywhere_strict:trials.length?share(group,sum(4)):null}
     }
     const result:Everywhere=measure(rows)
     if (split) {

@@ -3,7 +3,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde::Serialize;
 
 use crate::model::{DrugUse, Rule};
-use crate::{Change, Engine, Kind, Verdict};
+use crate::{Change, Engine, Expression, Kind, Side, Verdict};
 
 #[derive(Debug, PartialEq, Serialize)]
 pub struct Group {
@@ -39,6 +39,8 @@ pub struct Everywhere {
     pub group: Group,
     pub shut_everywhere_who: Option<f64>,
     pub shut_everywhere_any: Option<f64>,
+    /// `shut_everywhere_who` again, counting firm rules only.
+    pub shut_everywhere_strict: Option<f64>,
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub bands: Vec<Band>,
 }
@@ -97,16 +99,28 @@ struct EverywhereTally {
     total: Tally,
     who: f64,
     any: f64,
+    strict: f64,
+}
+
+/// Whether one person met a shut door of each sort.
+#[derive(Clone, Copy)]
+struct Met {
+    who: bool,
+    any: bool,
+    strict: bool,
 }
 
 impl EverywhereTally {
-    fn add(&mut self, weight: f64, who: bool, any: bool) {
+    fn add(&mut self, weight: f64, met: Met) {
         self.total.add(weight);
-        if who {
-            self.who += weight;
-        }
-        if any {
-            self.any += weight;
+        for (sum, met) in [
+            (&mut self.who, met.who),
+            (&mut self.any, met.any),
+            (&mut self.strict, met.strict),
+        ] {
+            if met {
+                *sum += weight;
+            }
         }
     }
 
@@ -122,6 +136,7 @@ impl EverywhereTally {
             group: self.total.group(),
             shut_everywhere_who: share(self.who),
             shut_everywhere_any: share(self.any),
+            shut_everywhere_strict: share(self.strict),
             bands,
         }
     }
@@ -268,34 +283,49 @@ impl Engine {
         }
         let rules = self.trial(nct)?;
         let mut expressions = BTreeMap::new();
+        let mut opened = BTreeSet::new();
         let mut seen = BTreeSet::new();
         for change in changes {
+            let (Change::Limit { rule_id, .. } | Change::Door { rule_id, .. }) = change;
             let (index, rule) = rules
                 .iter()
                 .enumerate()
-                .find(|(_, rule)| rule.id == change.rule_id)
-                .ok_or_else(|| format!("unknown rule '{}'", change.rule_id))?;
-            if !change.value.is_finite()
-                || !seen.insert((&change.rule_id, change.slot))
-                || !rule
-                    .expr
-                    .limits(&rule.id)
-                    .iter()
-                    .any(|limit| limit.slot == change.slot)
-            {
-                return Err(format!(
-                    "{}: invalid or duplicate limit slot {}",
-                    change.rule_id, change.slot
-                ));
+                .find(|(_, rule)| rule.id == *rule_id)
+                .ok_or_else(|| format!("unknown rule '{rule_id}'"))?;
+            match change {
+                Change::Door { off, .. } => {
+                    if *off {
+                        opened.insert(index);
+                    }
+                }
+                Change::Limit { slot, value, .. } => {
+                    if !value.is_finite()
+                        || !seen.insert((rule_id, slot))
+                        || !rule
+                            .expr
+                            .limits(&rule.id)
+                            .iter()
+                            .any(|limit| limit.slot == *slot)
+                    {
+                        return Err(format!("{rule_id}: invalid or duplicate limit slot {slot}"));
+                    }
+                    expressions
+                        .entry(index)
+                        .or_insert_with(|| rule.expr.clone())
+                        .replace(*slot, *value);
+                }
             }
-            expressions
-                .entry(index)
-                .or_insert_with(|| rule.expr.clone())
-                .replace(change.slot, change.value);
         }
+        // A door taken off its hinges is open to everyone, whatever its limits say.
         let verdicts = expressions
             .into_iter()
+            .filter(|(index, _)| !opened.contains(index))
             .map(|(index, expr)| (index, rules[index].evaluate_crowd(&self.people, &expr)))
+            .chain(
+                opened
+                    .iter()
+                    .map(|&index| (index, vec![Verdict::Open; self.people.len()])),
+            )
             .collect();
         Ok(self.count(
             self.drug_use(use_id)?,
@@ -303,6 +333,40 @@ impl Engine {
             self.kinds(use_id, nct)?,
             &verdicts,
         ))
+    }
+
+    /// How far another reading of one rule stands from ours: the shares of the
+    /// label group sent home by our rule only, and by the other reading only.
+    pub fn disagreement(
+        &self,
+        use_id: &str,
+        nct: &str,
+        rule_id: &str,
+        side: Side,
+        expr: &str,
+    ) -> Result<(f64, f64), String> {
+        let group = self.drug_use(use_id)?;
+        let ours = self
+            .trial(nct)?
+            .iter()
+            .find(|rule| rule.id == rule_id)
+            .ok_or_else(|| format!("unknown rule '{rule_id}'"))?;
+        let expr = Expression::parse(expr, &self.facts)?;
+        let theirs = expr.population(&self.people.survey());
+        let (mut only_ours, mut only_theirs) = (0., 0.);
+        for &row in &group.members {
+            let weight = self.people.weight[row];
+            match (
+                ours.verdicts[row] == Verdict::Shut,
+                side.verdict(theirs[row]) == Verdict::Shut,
+            ) {
+                (true, false) => only_ours += weight,
+                (false, true) => only_theirs += weight,
+                _ => {}
+            }
+        }
+        let total = self.total(group).weight;
+        Ok((only_ours / total, only_theirs / total))
     }
 
     pub fn everywhere(&self, use_id: &str, split: Option<&str>) -> Result<Everywhere, String> {
@@ -328,30 +392,39 @@ impl Engine {
         let mut total = EverywhereTally::default();
         let mut by_band: [EverywhereTally; 4] = Default::default();
         for &row in &group.members {
-            let mut who = !trials.is_empty();
-            let mut any = who;
+            let mut everywhere = Met {
+                who: counted,
+                any: counted,
+                strict: counted,
+            };
             for (rules, kinds) in &trials {
-                let mut trial_who = false;
-                let mut trial_any = false;
+                let mut here = Met {
+                    who: false,
+                    any: false,
+                    strict: false,
+                };
                 for (rule, kind) in rules.iter().zip(*kinds) {
                     if rule.verdicts[row] == Verdict::Shut {
-                        trial_any = true;
-                        if *kind == Kind::Who || !who {
-                            trial_who = *kind == Kind::Who;
+                        let who = *kind == Kind::Who;
+                        here.any = true;
+                        here.who |= who;
+                        here.strict |= who && rule.firm;
+                        if here.strict {
                             break;
                         }
                     }
                 }
-                who &= trial_who;
-                any &= trial_any;
-                if !any {
+                everywhere.who &= here.who;
+                everywhere.any &= here.any;
+                everywhere.strict &= here.strict;
+                if !everywhere.any {
                     break;
                 }
             }
             let weight = self.people.weight[row];
-            total.add(weight, who, any);
+            total.add(weight, everywhere);
             if let Some(split) = &split {
-                by_band[split.band(|fact| self.people.get(fact, row))].add(weight, who, any);
+                by_band[split.band(|fact| self.people.get(fact, row))].add(weight, everywhere);
             }
         }
         let bands = split.map_or_else(Vec::new, |split| {

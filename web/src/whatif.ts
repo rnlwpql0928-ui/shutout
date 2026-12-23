@@ -1,238 +1,210 @@
-import type {Bundle, Crowd, Rule, Share, Trial, TrialEngine, Use} from './engine.ts'
+import {readable,type Bundle,type Crowd,type Rule,type Share,type Trial,type TrialEngine,type Use} from './engine.ts'
 import type {Limit} from './expression.ts'
-import {bar, cohort, percent} from './atlas.ts'
-import {escape, lineOf, pageOf} from './paper.ts'
+import {floor,millions,percent} from './atlas.ts'
+import {crowdWall,type CrowdWall} from './crowd.ts'
+import {escape,lineOf,pageOf} from './paper.ts'
 import {number,safety} from './story.ts'
-import {kind,source} from './words.ts'
+import {source,topicName} from './words.ts'
 
 // A sensible range for each measurement, so a slider never runs off the page.
 const ranges:Record<string,[number,number,number]> = {
-  age:[18,90,1], egfr:[10,90,5], bmi:[18,55,1], a1c:[5,14,.5],
+  age:[18,90,1], egfr:[10,90,5], bmi:[18,60,1], a1c:[5,14,.5],
   systolic_bp:[90,220,5], diastolic_bp:[50,130,5], potassium:[3,6.5,.1], ldl:[40,220,5],
   triglycerides:[50,600,10], hemoglobin:[7,18,.5], platelets:[50,400,10], depression_score:[0,27,1]
 }
 export function rangeFor(fact:string,value:number) {
-  const known=ranges[fact]??[0,Math.max(Number.isFinite(value)?value*2:100,100),1]
-  const [lo,hi,step]=known
+  const [lo,hi,step]=ranges[fact]??[0,Math.max(Number.isFinite(value)?value*2:100,1),value<10?.1:1]
   if (!Number.isFinite(value)) return {min:lo,max:hi,step}
   return {min:Math.min(lo,value),max:Math.max(hi,value),step}
 }
-const pretty=(fact:string)=>fact.replaceAll('_x_upper_limit',' × upper limit').replaceAll('_',' ')
-const points=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:1})
-// What a share of a weighted group comes to in people.
-const peopleIn=(share:Share,crowd:Crowd)=>share==null?0:share*crowd.people
-const headsIn=(share:Share,crowd:Crowd)=>share==null?0:share*crowd.n
-const signed=(n:number)=>{
-  const rounded=Math.round(n)
-  return rounded>0?'+'+number(rounded):rounded<0?'−'+number(-rounded):number(0)
+const names:Record<string,string>={
+  age:'Age',egfr:'Kidney function (eGFR)',bmi:'Body mass index',a1c:'HbA1c, %',
+  systolic_bp:'Upper blood pressure',diastolic_bp:'Lower blood pressure',potassium:'Potassium',ldl:'LDL cholesterol',
+  triglycerides:'Triglycerides',hemoglobin:'Hemoglobin',platelets:'Platelets',depression_score:'Depression score (PHQ-9)',
+  blood_pressure_drug_kinds:'Kinds of blood pressure medicine',diabetes_pill_kinds:'Kinds of diabetes pill'
 }
-const pp=(a:Share,b:Share)=>{
-  if (a==null||b==null) return ''
-  const d=+(D(b)-D(a)).toFixed(1)
-  return d===0?'no change':(d>0?'+':'−')+points(Math.abs(d))+' points'
-}
-const D=(share:Share)=>share==null?0:share*100
+const pretty=(fact:string)=>names[fact]??
+  fact.replace(/_x_upper_limit$/,', times the normal limit').replaceAll('_',' ').replace(/^./,c=>c.toUpperCase())
+const words:Record<string,string>={'<':'below','<=':'up to','>':'above','>=':'from','==':'exactly'}
+const plain=(n:number)=>n.toLocaleString('en-US',{maximumFractionDigits:1})
 
-type Change={rule_id:string,slot:number,value:number}
-type Placed={rule:Rule, door:number, limits:Limit[], crowd:Crowd['doors'][number]}
+type Change={rule_id:string,slot:number,value:number}|{rule_id:string,off:true}
+type Placed={rule:Rule, door:number, limits:Limit[], shut:number, alone:Share}
 
 export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine) {
   let use:Use|undefined, nct='', trial:Trial|undefined
-  let crowd:Crowd|undefined, names:string[]=[]
-  const changes=new Map<string,number>()
-  let reopened:Crowd|undefined
+  let crowd:Crowd|undefined, after:Crowd|undefined
+  let wall:CrowdWall|undefined, placed:Placed[]=[], quiet=false
+  const moved=new Map<string,number>(), off=new Set<string>()
   let pending=0
 
-  function place() {
-    if (!crowd||!trial?.rules) return [] as Placed[]
-    const limits=engine.limits(nct)
+  function place():Placed[] {
+    if (!crowd||!trial?.rules) return []
     const byRule=new Map<string,Limit[]>()
-    for (const limit of limits) {
-      const list=byRule.get(limit.rule_id)??[]
-      list.push(limit)
-      byRule.set(limit.rule_id,list)
-    }
+    for (const limit of engine.limits(nct)) byRule.set(limit.rule_id,[...byRule.get(limit.rule_id)??[],limit])
     return trial.rules
-      .map((rule,index)=>({rule,door:index,limits:byRule.get(rule.id)??[],crowd:crowd!.doors[index]}))
-      .filter(row=>row.limits.length>0&&row.crowd)
-      .sort((a,b)=>b.crowd.n_shut-a.crowd.n_shut||a.door-b.door)
-  }
-
-  function request() {
-    if (pending) return
-    pending=requestAnimationFrame(()=>{pending=0;apply()})
+      .map((rule,door)=>({rule,door,limits:byRule.get(rule.id)??[],shut:crowd!.doors[door]?.n_shut??0,alone:crowd!.doors[door]?.shut_alone??0}))
+      .filter(row=>row.rule.settled_by!=='open'&&row.rule.kind==='who'&&(row.shut>0||row.limits.length>0))
+      .sort((a,b)=>b.shut-a.shut||a.door-b.door)
   }
   function apply() {
     if (!use||!crowd) return
-    const list:Change[]=[]
-    for (const [key,value] of changes) {
+    const list:Change[]=[...off].map(rule_id=>({rule_id,off:true as const}))
+    for (const [key,value] of moved) {
       const [rule_id,slot]=key.split('|')
-      list.push({rule_id,slot:Number(slot),value})
+      if (!off.has(rule_id)) list.push({rule_id,slot:Number(slot),value})
     }
     try {
-      reopened=list.length?engine.what_if(use.id,nct,JSON.stringify(list)):crowd
+      after=list.length?engine.what_if(use.id,nct,JSON.stringify(list)):crowd
     } catch(error) {
       console.warn('The what-if reading failed.',error)
-      reopened=crowd
+      after=crowd
     }
-    summary()
-    diff()
+    read()
+  }
+  function request() {
+    if (!pending) pending=requestAnimationFrame(()=>{pending=0;apply()})
+  }
+  // The numbers beside the crowd, and the wall in it.
+  function read(moving=true) {
+    if (!crowd||!after) return
+    const was=crowd.shut_who, now=after.shut_who
+    const back=was==null||now==null?0:(was-now)*crowd.people
+    const touched=off.size>0||moved.size>0
+    wall?.set({share:now,was:touched?was:null},moving)
+    const put=(id:string,html:string)=>{const node=host.querySelector('#'+id); if (node) node.innerHTML=html}
+    put('wall-share',`<b>${floor(now)}</b> shut out by who they are`)
+    put('wall-back',!touched?`Nothing moved yet. As written, ${escape(trial!.name)} shuts out at least ${floor(was)}.`:
+      Math.abs(back)<500?'The wall has not moved. The people behind this door are stopped by other doors too.':
+      `<b>${millions(Math.abs(back))}</b> Americans ${back>0?'let back in':'more shut out'}`)
+    put('wall-any',`Counting rules about the stage of illness too: ${percent(crowd.shut_any)}${touched?' as written, '+percent(after.shut_any)+' now':''}.`)
+    const reset=host.querySelector<HTMLButtonElement>('#whatif-reset')
+    if (reset) reset.disabled=!touched
+    host.querySelectorAll<HTMLElement>('.hinge').forEach(item=>{
+      const id=item.dataset.rule_id!, gone=off.has(id)
+      item.classList.toggle('off',gone)
+      item.querySelector('[data-off]')?.setAttribute('aria-pressed',String(gone))
+      item.querySelectorAll<HTMLInputElement>('input').forEach(input=>{input.disabled=gone})
+    })
+    host.querySelectorAll<HTMLElement>('[data-topic]').forEach(button=>{
+      const ids=placed.filter(p=>p.rule.topic===button.dataset.topic&&p.shut>0).map(p=>p.rule.id)
+      button.setAttribute('aria-pressed',String(ids.length>0&&ids.every(id=>off.has(id))))
+    })
   }
 
-  function summary() {
-    const box=host.querySelector<HTMLElement>('#whatif-summary')
-    if (!box||!crowd||!reopened) return
-    const before=crowd, after=reopened
-    const backWho=peopleIn(before.shut_who,before)-peopleIn(after.shut_who,before)
-    const backAny=peopleIn(before.shut_any,before)-peopleIn(after.shut_any,before)
-    const heads=Math.round(headsIn(before.shut_who,before)-headsIn(after.shut_who,before))
-    const anyHeads=Math.round(headsIn(before.shut_any,before)-headsIn(after.shut_any,before))
-    box.innerHTML=`
-      <dl class="whatif-pair">
-        <div><dt>Shut out by who they are</dt>
-          <dd><b>${percent(before.shut_who)}</b><span aria-hidden="true">→</span><b class="after">${percent(after.shut_who)}</b>
-            <em>${pp(before.shut_who,after.shut_who)}</em></dd></div>
-        <div><dt>Shut out by any door</dt>
-          <dd><b>${percent(before.shut_any)}</b><span aria-hidden="true">→</span><b class="after">${percent(after.shut_any)}</b>
-            <em>${pp(before.shut_any,after.shut_any)}</em></dd></div>
-      </dl>
-      <p class="let-in">People let back in:
-        <strong>${signed(backWho)} Americans</strong> and
-        <strong>${signed(heads)} survey participants</strong> on the rule about who they are.</p>
-      <p class="note">Counting stage rules too: ${signed(backAny)} Americans and ${signed(anyHeads)} survey participants.</p>`
+  function slider(limit:Limit) {
+    const key=limit.rule_id+'|'+limit.slot, value=moved.get(key)??limit.value
+    const {min,max,step}=rangeFor(limit.fact,limit.value)
+    const share=(v:number)=>((v-min)/(max-min)*100).toFixed(2)+'%'
+    const label=pretty(limit.fact)+' '+(words[limit.op]??limit.op)
+    return `<div class="limit" style="--was:${share(limit.value)};--now:${share(value)}">
+      <span class="limit-name">${escape(label)}</span>
+      <output data-out="${escape(key)}">${plain(value)}</output>
+      <span class="ruler"><input type="range" data-limit="${escape(key)}" data-value="${limit.value}"
+        min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${escape(label)}"><i></i></span>
+      <small>The protocol says ${plain(limit.value)}</small>
+    </div>`
   }
-
-  function diff() {
-    const box=host.querySelector<HTMLElement>('#whatif-diff')
-    if (!box||!crowd||!reopened) return
-    const rows=crowd.doors.map((d,i)=>{
-      const afterDoor=reopened?.doors[i]
-      if (!afterDoor) return null
-      const then=d.n_shut, now=afterDoor.n_shut
-      return then===now?null:{door:i,name:names[i]??'' ,then,now}
-    }).filter((row):row is {door:number,name:string,then:number,now:number}=>row!==null)
-    if (!rows.length) {
-      box.innerHTML=`<p class="note">No door has moved yet. Drag a threshold to reopen one.</p>`
-      return
-    }
-    box.innerHTML=`<h3>Which doors moved</h3>
-      <ul class="moved">${rows.map(r=>`<li>
-        <span>Door ${r.door+1} · ${escape(r.name)}</span>
-        <b>${number(r.then)} → ${number(r.now)}</b>
-        <em>${signed(r.now-r.then)}</em></li>`).join('')}</ul>`
-  }
-
-  function row(placed:Placed) {
-    const {rule,door,crowd:counts}=placed
-    const page=pageOf(rule)
-    const quote=lineOf(rule)
-    const sliders=placed.limits.map(limit=>{
-      const key=limit.rule_id+'|'+limit.slot
-      const value=changes.get(key)??limit.value
-      const {min,max,step}=rangeFor(limit.fact,limit.value)
-      const id='limit-'+limit.slot+'-'+rule.id.replaceAll(/[^\w-]/g,'')
-      const name=pretty(limit.fact)
-      return `<div class="limit">
-        <label for="${id}">${escape(name)} <em>${escape(limit.op)}</em></label>
-        <input type="range" id="${id}" data-limit="${escape(key)}" data-value="${limit.value}"
-          min="${min}" max="${max}" step="${step}" value="${value}"
-          aria-label="${escape(name)} ${escape(limit.op)} threshold">
-        <input type="number" data-limit="${escape(key)}" data-value="${limit.value}"
-          min="${min}" max="${max}" step="${step}" value="${value}"
-          aria-label="${escape(name)} ${escape(limit.op)} threshold as a number">
-        <span class="was">was ${points(limit.value)}</span>
-      </div>`
-    }).join('')
-    return `<li class="limit-row">
-      <div class="limit-head">
-        <p class="limit-door">Door ${door+1} · ${kind(rule)}</p>
-        <h3>${escape(rule.label)}</h3>
-        <p class="note">${number(counts.n_shut)} shut out by this rule alone before you change anything.</p>
-      </div>
-      <div class="limit-body">
-        <blockquote>${escape(quote)}</blockquote>
+  function hinge(row:Placed) {
+    const {rule,door,limits,shut,alone}=row, page=pageOf(rule)
+    return `<li class="hinge" data-rule_id="${escape(rule.id)}">
+      <div class="hinge-page">
+        <p class="hinge-top"><span>Door ${door+1}</span><span>${escape(trial!.name)}${page===null?'':', page '+page}</span></p>
+        <blockquote>${escape(lineOf(rule,320))}</blockquote>
         ${page===null?'':source(trial!,page)}
-        ${sliders}
+      </div>
+      <div class="hinge-side">
+        <h3>${escape(rule.label)}</h3>
+        <p class="hinge-count">${shut?`Shuts out <b>${percent(alone)}</b> on its own, ${number(shut)} of ${number(crowd!.n)} surveyed`:'Stops nobody in this group as written'}</p>
+        ${shut?`<button type="button" class="off-switch" data-off="${escape(rule.id)}" aria-pressed="false"><i></i><span>Open this door</span></button>`:''}
+        ${limits.map(slider).join('')}
       </div>
     </li>`
   }
-
   function draw() {
-    const matrix=place()
+    wall?.dispose(); wall=undefined
     if (!use||!trial) {host.innerHTML=''; return}
-    if (!crowd||!matrix.length) {
-      host.innerHTML=`<header class="view-head"><p class="kicker">Reopen a door</p>
-        <h1>No door to reopen yet</h1>
-        <p class="standfirst">${escape(trial.name)} has no settled rule with a number in it,
-        so there is no threshold to move.</p></header>
+    placed=place()
+    if (!crowd||!placed.length||crowd.shut_who==null) {
+      host.innerHTML=`<header class="view-head"><h1>No door to reopen here</h1>
+        <p class="standfirst">${escape(trial.name)} has no rule about who people are that this survey can check.</p></header>
         <p class="safety">${safety}</p>`
       return
     }
+    const busy=placed.filter(row=>row.shut>0), idle=placed.filter(row=>row.shut===0)
+    const topics=[...new Set(busy.map(row=>row.rule.topic))]
+      .map(topic=>({topic,n:busy.filter(row=>row.rule.topic===topic).length}))
+      .filter(t=>t.n>1)
     host.innerHTML=`
       <header class="view-head">
-        <p class="kicker">Reopen a door</p>
-        <h1>${escape(use.brand)} · ${escape(trial.name)}</h1>
-        <p class="standfirst">These are the doors with a threshold that can be moved.
-        Slide one and the whole crowd is walked again. The doors are ordered by how many
-        ${escape(use.brand)} patients for ${escape(use.use)} each one shut out.</p>
-        <p class="note">${number(crowd.n)} survey participants met the label conditions.
-        They stand for ${number(crowd.people)} Americans. Doors that shut nobody out come last.</p>
-        ${bar(crowd.shut_any)}
-        <button type="button" id="whatif-reset">Reset all thresholds</button>
+        <h1>Open a door. Watch the wall move.</h1>
+        <p class="standfirst">${escape(trial.name)} is ${use.trials.length>1?'one of the main trials':'the main trial'} behind ${escape(use.brand)} for ${escape(use.use)}.
+        Change one of its rules, and everyone the label covers walks up to it again.</p>
       </header>
-      <div id="whatif-summary" class="whatif-summary" role="status" aria-live="polite"></div>
-      <div id="whatif-diff" class="whatif-diff"></div>
-      <ol class="limit-list">${matrix.map(row).join('')}</ol>
-      <p class="note">Every figure here comes from ${number(cohort.people)} NHANES adults weighted to
-      ${number(cohort.adults)} US adults. Moving a threshold is what-if arithmetic, not a promise
-      about a real trial.</p>
+      <section class="wall-stage" aria-label="The crowd and the wall">
+        <div class="wall-top"><p id="wall-share" role="status"></p><p id="wall-back" aria-live="polite"></p>
+          <button type="button" id="whatif-reset">Put every door back</button></div>
+        <canvas class="field" aria-hidden="true"></canvas>
+      </section>
+      ${topics.length?`<div class="topics" role="group" aria-label="Open all doors of one kind">${topics.map(t=>
+        `<button type="button" data-topic="${escape(t.topic)}" aria-pressed="false">Open all ${t.n} ${escape(topicName(t.topic).toLowerCase())} doors</button>`).join('')}</div>`:''}
+      <ol class="hinges">${busy.map(hinge).join('')}</ol>
+      ${idle.length?`<details class="idle"${quiet?' open':''}><summary>${idle.length} more ${idle.length===1?'door':'doors'} with a limit you can move. ${idle.length===1?'It stops':'They stop'} nobody as written.</summary>
+        <ol class="hinges">${idle.map(hinge).join('')}</ol></details>`:''}
+      <p class="note" id="wall-any"></p>
+      <p class="note">${number(crowd.n)} people in the survey fit the label. They stand in for ${number(crowd.people)} Americans.
+      This is arithmetic on the written rules. It does not say a wider trial would have been safe.</p>
       <p class="safety">${safety}</p>`
-    summary();diff()
+    const canvas=host.querySelector<HTMLCanvasElement>('canvas.field')!
+    wall=crowdWall(canvas,{count:innerWidth<700?260:620,rows:7,tall:innerWidth<700?46:64,gap:innerWidth<700?34:62,floor:true})
+    read(false)
   }
 
-  // The range and the number box for one threshold always show the same value.
-  function sync(key:string,value:number) {
-    host.querySelectorAll<HTMLInputElement>('[data-limit]').forEach(input=>{
-      if (input.dataset.limit===key && Number(input.value)!==value) input.value=String(value)
-    })
-  }
   host.oninput=event=>{
-    const input=event.target as HTMLInputElement
-    const key=input.dataset.limit
+    const input=event.target as HTMLInputElement, key=input.dataset.limit
     if (!key) return
-    const was=Number(input.dataset.value)
-    const rawVal=Number(input.value)
-    if (!Number.isFinite(rawVal)) return
-    const lo=Number(input.min), hi=Number(input.max)
-    const value=Number.isFinite(lo)&&Number.isFinite(hi)?Math.min(hi,Math.max(lo,rawVal)):rawVal
-    if (value===was) changes.delete(key)
-    else changes.set(key,value)
-    sync(key,value)
+    const value=Number(input.value)
+    if (!Number.isFinite(value)) return
+    if (value===Number(input.dataset.value)) moved.delete(key)
+    else moved.set(key,value)
+    const {min,max}=input
+    input.closest<HTMLElement>('.limit')!.style.setProperty('--now',((value-+min)/(+max-+min)*100).toFixed(2)+'%')
+    input.closest('.limit')!.querySelector('output')!.textContent=plain(value)
     request()
   }
   host.onclick=event=>{
-    if (!(event.target as HTMLElement).closest('#whatif-reset')) return
-    changes.clear()
-    host.querySelectorAll<HTMLInputElement>('[data-limit]').forEach(input=>{
-      input.value=input.dataset.value ?? input.value
-    })
+    const target=event.target as HTMLElement
+    if (target.closest('#whatif-reset')) {
+      moved.clear(); off.clear(); quiet=host.querySelector<HTMLDetailsElement>('.idle')?.open??false
+      host.querySelectorAll<HTMLInputElement>('[data-limit]').forEach(input=>{
+        if (input.value===input.dataset.value) return
+        input.value=input.dataset.value!
+        input.dispatchEvent(new Event('input',{bubbles:true}))
+      })
+      request()
+      return
+    }
+    const one=target.closest<HTMLElement>('[data-off]')?.dataset.off
+    const topic=target.closest<HTMLElement>('[data-topic]')?.dataset.topic
+    const ids=one?[one]:topic?placed.filter(p=>p.rule.topic===topic&&p.shut>0).map(p=>p.rule.id):[]
+    if (!ids.length) return
+    const opening=ids.some(id=>!off.has(id))
+    ids.forEach(id=>opening?off.add(id):off.delete(id))
     request()
   }
 
-  // Another drug or trial starts from its own thresholds.
+  // Another drug or trial starts from its own rules.
   function show(nextUse:Use, nextNct:string) {
-    const nextTrial=bundle.trials[nextNct]
-    const switching=use?.id!==nextUse.id||nct!==nextNct
-    use=nextUse; nct=nextNct; trial=nextTrial
-    if (switching) changes.clear()
+    if (use?.id===nextUse.id&&nct===nextNct&&host.childElementCount) {wall?.redraw(); return}
+    use=nextUse; nct=nextNct; trial=bundle.trials[nextNct]
+    moved.clear(); off.clear()
     try {
-      crowd=nextTrial?.rules?.length?engine.crowd(nextUse.id,nextNct):undefined
+      crowd=readable(trial)?engine.crowd(use.id,nct):undefined
     } catch(error) {
       console.warn('The crowd could not be counted for this trial.',error)
       crowd=undefined
     }
-    names=(nextTrial?.rules??[]).map(rule=>rule.label)
-    reopened=crowd
+    after=crowd
     draw()
   }
   return {show}

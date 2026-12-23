@@ -1,158 +1,104 @@
 import {readable,type Backend,type Bundle} from './engine.ts'
-import {cohort,percent} from './atlas.ts'
+import {cohort} from './atlas.ts'
 import {escape} from './paper.ts'
 import {number,safety} from './story.ts'
 
-type Counts={both:number,third:number,open:number}
-// Counted from the bundle itself, so the page stands on its own when the sealed
-// proof files are not published beside it.
+type Condition={text:string,held:boolean,got:string}
+type Test={id:string,title:string,verdict:'passed'|'not passed'|'reported',bar:string,said:string,
+  conditions?:Condition[],figures?:{n:string,label:string}[],notes?:string[]}
+type Paper={trial:string,paper:string,url?:string,published:number,ours:number}
+type ProofFile={tests:Test[],papers:Paper[],hashes?:{name:string,sha256:string}[]}
+
+// Counted from the bundle itself, so these figures always belong to the data on screen.
 export function tally(bundle:Bundle) {
   const listed=[...new Set(bundle.uses.flatMap(u=>u.trials))]
   const read=listed.filter(nct=>readable(bundle.trials[nct]))
-  const settled:Counts={both:0,third:0,open:0}
-  for (const nct of read)
-    for (const rule of bundle.trials[nct].rules??[])
-      if (rule.settled_by in settled) settled[rule.settled_by]++
-  const rules=settled.both+settled.third+settled.open
-  return {uses:bundle.uses.length,listed:listed.length,read:read.length,rules,settled}
+  const settled={both:0,third:0,open:0}
+  for (const nct of read) for (const rule of bundle.trials[nct].rules??[]) settled[rule.settled_by]++
+  return {uses:bundle.uses.length,listed:listed.length,read:read.length,
+    rules:settled.both+settled.third+settled.open,settled}
 }
 
-const method=`<ol class="method">
-  <li><h3>Two readers, one protocol</h3><p>Two independent AI readers each read the trial
-  protocol and wrote down every rule as a test a person could pass or fail. They worked
-  separately, so neither could copy the other.</p></li>
-  <li><h3>A difference engine on real people</h3><p>Both readings were run on
-  ${number(cohort.people)} NHANES adults from 2017 to March 2020, weighted to stand for
-  ${number(cohort.adults)} US adults. Where the two readings disagreed about a real person,
-  that disagreement was written down.</p></li>
-  <li><h3>A third reader settles the argument</h3><p>A third reader looked at each
-  disagreement, went back to the protocol page, and chose the reading the text supports.</p></li>
-  <li><h3>Unsettled rules stay fog</h3><p>If the protocol really does not say, the rule is
-  marked unsettled. It stays fog for everyone: it never shuts a door and never opens one.</p></li>
-  <li><h3>Code only, three-valued logic</h3><p>A rule is stored as one short expression and
-  nothing else. A small engine written in Rust and compiled to WebAssembly evaluates it with
-  three answers: yes, no, and unknown. No AI runs while the page is open.</p></li>
-  </ol>`
-
-const cannot=`<section class="proof-limits">
-  <h2>What Shut Out cannot know</h2>
-  <ul class="proof-list">
-    <li>It cannot know whether a trial would really have taken you. It only compares the written
-    rules with the answers people gave to a survey.</li>
-    <li>It cannot read a rule the protocol never states. Those rules stay fog and let everyone
-    through for now.</li>
-    <li>It cannot invent a fact a survey never asked for, such as a blood test from last week.</li>
-    <li>It cannot decide a judgement call, such as whether an investigator would call a condition
-    “clinically significant”. Those stay fog too.</li>
-    <li>It cannot say whether a medicine is right for you. That is a question for your doctor.</li>
-  </ul>
-  </section>`
-
-type ProofFile=Record<string,unknown>
-const tests:[string,string,string][]=[
-  ['test1','Test 1 · Sealed published NHANES table',
-   'A table of published NHANES numbers was sealed before the trial work began. The engine was asked to match it.'],
-  ['test2','Test 2 · Blind hand audit',
-   'A person read a sample of doors by hand without seeing the machine’s answer, and the two were compared.'],
-  ['test3','Test 3 · Quote check',
-   'Every rule must quote the page it came from. That quote is printed on the door itself.'],
-  ['test4','Test 4 · Two-reader agreement',
-   'How often the first two readers agreed, and how often a third reader had to be called in.']
+const steps=(n:ReturnType<typeof tally>)=>[
+  ['Two models read each protocol','Gemini 4 Neon and DeepSeek 1214 worked apart, with the drug’s name hidden. Each turned every entry rule into a test a person can pass or fail, and copied the sentence it came from.'],
+  ['Code checks the copying','Every quote must be on the page it names, letter for letter. Every number in a rule must be in its quote.'],
+  ['Both readings meet real people',`We ran both on ${number(cohort.people)} survey adults. ${number(n.settled.both)} rules gave every single person the same answer twice, and were kept.`],
+  ['A third model settles the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} stayed open, and an open rule never shuts anyone out.`],
+  ['Code does the counting','A small Rust engine answers yes, no or unknown for each person and each door. No AI runs on this page, and nothing you type leaves it.']
+]
+const limits=[
+  'It compares written rules with survey answers. A real trial site might have decided differently.',
+  'The survey is one visit, between 2017 and March 2020. A trial often measures twice, and may let you stop a medicine first and come back.',
+  'The survey asks people what a doctor told them. Some of them, for example with arthritis, will have the name of their illness wrong.',
+  'It has no question about type 1 diabetes. We stand in “told before 30 and on insulin now”.',
+  'Two models can misread a sentence in the same way. The checks above catch many of those, and cannot catch all.',
+  'It cannot tell you whether a medicine is right for you.'
 ]
 
-function plain(value:unknown) {
-  if (typeof value==='boolean') return value?'yes':'no'
-  if (typeof value==='object'&&value!==null) return JSON.stringify(value)
-  return String(value)
+const plain=(v:number)=>v.toFixed(v<10?1:0)+'%'
+// Published share against ours, one line per paper. A longer line is a looser floor.
+function chart(papers:Paper[]) {
+  const rows=[...papers].sort((a,b)=>Math.abs(a.ours-a.published)-Math.abs(b.ours-b.published))
+  const h=34, left=190, right=1000, x=(v:number)=>left+(right-left)*v/100
+  const height=rows.length*h+44
+  return `<figure class="papers">
+    <figcaption><span><i class="pub"></i>Share of adults who could join, counted by the paper’s authors</span>
+      <span><i class="ours"></i>The most who could join, by our rules</span></figcaption>
+    <svg viewBox="0 0 1060 ${height}" role="img" aria-label="Published share and our share for ${rows.length} papers">
+      ${[0,25,50,75,100].map(v=>`<line x1="${x(v)}" x2="${x(v)}" y1="6" y2="${height-34}" class="grid"/>
+        <text x="${x(v)}" y="${height-12}" text-anchor="middle" class="tick">${v}%</text>`).join('')}
+      ${rows.map((r,i)=>{
+        const y=22+i*h, far=Math.max(x(r.published),x(r.ours)), over=far>840
+        return `<g><title>${escape(r.trial+', '+r.paper)}</title>
+          <text x="0" y="${y+5}" class="trial">${escape(r.trial)}</text>
+          <line x1="${x(r.published)}" x2="${x(r.ours)}" y1="${y}" y2="${y}" class="reach"/>
+          <circle cx="${x(r.published)}" cy="${y}" r="6" class="pub"/><circle cx="${x(r.ours)}" cy="${y}" r="6" class="ours"/>
+          <text x="${over?x(r.ours)-14:far+14}" y="${over?y-7:y+5}" text-anchor="${over?'end':'start'}" class="value">${plain(r.published)} and ${plain(r.ours)}</text></g>`
+      }).join('')}
+    </svg></figure>`
 }
-function tableOf(rows:Record<string,unknown>[]) {
-  if (!rows.length) return ''
-  const cols=Object.keys(rows[0])
-  return `<div class="proof-table-wrap"><table class="proof-table"><thead><tr>${
-    cols.map(c=>`<th>${escape(c.replaceAll('_',' '))}</th>`).join('')
-  }</tr></thead><tbody>${rows.map(row=>`<tr>${
-    cols.map(c=>`<td>${escape(plain(row[c]??'—'))}</td>`).join('')
-  }</tr>`).join('')}</tbody></table></div>`
-}
-function show(value:unknown):string {
-  if (value==null) return ''
-  if (typeof value!=='object') return `<p>${escape(plain(value))}</p>`
-  if (Array.isArray(value)) {
-    if (value.length>0 && typeof value[0]==='object' && value[0]!==null && !Array.isArray(value[0]))
-      return tableOf(value as Record<string,unknown>[])
-    return `<ul class="proof-list">${value.filter(row=>row!=null).map(row=>`<li>${escape(plain(row))}</li>`).join('')}</ul>`
-  }
-  const obj=value as ProofFile
-  const entries=Object.entries(obj).filter(([,v])=>v!=null)
-  const verdict=entries.find(([k,v])=>k==='verdict'&&typeof v==='string')
-  const prose=entries.filter(([k,v])=>k!=='verdict'&&typeof v==='string'&&v.length>56)
-  const scalar=entries.filter(([k,v])=>k!=='verdict'&&typeof v!=='object'&&!(typeof v==='string'&&v.length>56))
-  const nested=entries.filter(([,v])=>typeof v==='object')
-  return (verdict?`<p class="proof-verdict">${escape(String(verdict[1]))}</p>`:'')
-    +(scalar.length?`<dl class="facts">${scalar.map(([key,item])=>
-      `<div><dt>${escape(key.replaceAll('_',' '))}</dt><dd>${escape(plain(item))}</dd></div>`).join('')}</dl>`:'')
-    +(prose.length?prose.map(([key,item])=>`<p class="proof-detail"><b>${escape(key.replaceAll('_',' '))}:</b> ${escape(String(item))}</p>`).join(''):'')
-    +nested.map(([key,item])=>`<h3 class="proof-sub">${escape(key.replaceAll('_',' '))}</h3>${show(item)}`).join('')
-}
-// Whatever the sealed file contains, it is shown under the test it belongs to.
-function sealed(data:ProofFile) {
-  const sections=tests.map(([key,title,text])=>{
-    const body=show(data[key])
-    return body?`<section class="proof-test"><h2>${escape(title)}</h2>
-      <p class="note">${text}</p>${body}</section>`:''
-  }).join('')
-  const rest=Object.keys(data).filter(key=>!tests.some(([k])=>k===key))
-  return sections+(rest.length?`<section class="proof-test"><h2>Also in the proof file</h2>
-    ${show(Object.fromEntries(rest.map(key=>[key,data[key]])))}</section>`:'')
+
+function block(test:Test,papers:Paper[]) {
+  return `<section class="test ${test.verdict.replace(' ','-')}">
+    <header><p class="stamp">${test.verdict==='passed'?'Passed':test.verdict==='not passed'?'Did not pass':'Reported only'}</p>
+      <h2>${escape(test.title)}</h2></header>
+    <div>
+      <p class="said">${escape(test.said)}</p>
+      <p class="bar-set"><b>The bar, set first:</b> ${escape(test.bar)}</p>
+      ${test.conditions?`<ul class="conditions">${test.conditions.map(c=>
+        `<li class="${c.held?'held':'broke'}"><i aria-hidden="true"></i><span><b>${c.held?'Held':'Not held'}.</b> ${escape(c.text)}</span><em>${escape(c.got)}</em></li>`).join('')}</ul>`:''}
+      ${test.figures?`<dl class="figures">${test.figures.map(f=>`<div><dt>${escape(f.label)}</dt><dd>${escape(f.n)}</dd></div>`).join('')}</dl>`:''}
+      ${test.id==='1'&&papers.length?chart(papers):''}
+      ${(test.notes??[]).map(n=>`<p class="note">${escape(n)}</p>`).join('')}
+    </div>
+  </section>`
 }
 
 export function mountProof(host:HTMLElement, bundle:Bundle, backend:Backend) {
-  const counts=tally(bundle)
-  const engineName=backend==='wasm'?'Rust WebAssembly':'TypeScript fallback'
-  const share=(n:number)=>percent(counts.rules?n/counts.rules:null)
-  let extra=''
+  const n=tally(bundle)
+  let file:ProofFile|null=null
   function draw() {
+    const failed=file?.tests.filter(t=>t.verdict==='not passed').length??0
+    const counted=['None','One','Two','Three','Four'][failed]??String(failed)
     host.innerHTML=`
       <header class="view-head">
-        <p class="kicker">Proof</p>
-        <h1>How we know what the doors say</h1>
-        <p class="standfirst">Nothing here rests on a machine’s opinion. Every rule was read twice,
-        tested against real people, and settled by the words of the protocol.</p>
+        <h1>What we checked, and what failed</h1>
+        <p class="standfirst">AI read the protocols, so we wrote down how to catch it out before it read a word.
+        ${file?`${counted} of our ${file.tests.length} tests did not pass. ${failed===1?'It comes':'They come'} first.`:''}</p>
       </header>
-      ${method}
-      <section class="proof-live">
-        <h2>Counted from this copy of the data</h2>
-        <dl class="facts">
-          <div><dt>Drug uses</dt><dd>${number(counts.uses)}</dd></div>
-          <div><dt>Pivotal trials listed</dt><dd>${number(counts.listed)}</dd></div>
-          <div><dt>Trials read</dt><dd>${number(counts.read)}</dd></div>
-          <div><dt>Rules</dt><dd>${number(counts.rules)}</dd></div>
-        </dl>
-        <dl class="facts">
-          <div><dt>Both readers agreed</dt><dd>${number(counts.settled.both)} · ${share(counts.settled.both)}</dd></div>
-          <div><dt>Third reader settled</dt><dd>${number(counts.settled.third)} · ${share(counts.settled.third)}</dd></div>
-          <div><dt>Still open fog</dt><dd>${number(counts.settled.open)} · ${share(counts.settled.open)}</dd></div>
-          <div><dt>Running engine</dt><dd>${escape(engineName)}</dd></div>
-        </dl>
-        <p class="note">A trial that has not been read yet is listed, but it shuts nobody out.
-        Its doors simply do not count.</p>
-      </section>
-      ${extra}
-      ${cannot}
+      ${[...file?.tests??[]].sort((a,b)=>+(b.verdict==='not passed')-+(a.verdict==='not passed')).map(test=>block(test,file!.papers)).join('')}
+      <section class="how"><h2>How a sentence becomes a door</h2>
+        <ol>${steps(n).map(([title,text])=>`<li><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol></section>
+      <section class="limits"><h2>What this cannot tell you</h2>
+        <ul>${limits.map(text=>`<li>${text}</li>`).join('')}</ul></section>
+      <p class="note">${number(n.uses)} uses, ${number(n.read)} of ${number(n.listed)} main trials read, ${number(n.rules)} rules.
+        Counting engine on this page: ${backend==='wasm'?'Rust, compiled to WebAssembly':'the TypeScript fallback'}.</p>
+      ${file?.hashes?.length?`<dl class="hashes">${file.hashes.map(h=>`<div><dt>${escape(h.name)}</dt><dd>${escape(h.sha256)}</dd></div>`).join('')}</dl>`:''}
       <p class="safety">${safety}</p>`
   }
   draw()
-  // The sealed proof file is optional. Without it the live numbers above still stand.
   fetch('./proof.json',{credentials:'omit'})
     .then(response=>response.ok?response.json() as Promise<ProofFile>:null)
-    .then(data=>{
-      if (!data||typeof data!=='object'||Array.isArray(data)) return
-      const body=sealed(data)
-      if (!body) return
-      extra=`<div class="proof-sealed"><p class="note">Read from the sealed proof file that
-        ships beside this page.</p>${body}</div>`
-      draw()
-    })
-    .catch(()=>{/* No sealed file, or it could not be read. The live numbers stay. */})
-  return host
+    .then(data=>{if (data&&Array.isArray(data.tests)) {file={...data,papers:data.papers??[]}; draw()}})
+    .catch(error=>console.warn('The test results could not be read.',error))
 }

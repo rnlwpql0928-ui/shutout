@@ -5,7 +5,18 @@ export const escape=(s:string)=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
 export type Light='open'|'fog'|'shut'
 
 // The line that is printed large on a door's page and on its plaque from above.
-export function lineOf(rule:Rule) {return rule.quotes[0]?.text ?? rule.label}
+// A sentence broken up by a list or a page turn is stored as several quotes, so they are
+// read out together, up to a length that still fits.
+export function lineOf(rule:Rule,most=190) {
+  const parts=rule.quotes.map(q=>(q.shown??q.text).trim()).filter(Boolean)
+  if (!parts.length) return rule.label
+  let line=parts[0]
+  for (const part of parts.slice(1)) {
+    if (line.length+part.length>most) return line+' …'
+    line+=/[.:;,]$/.test(line)?' '+part:' … '+part
+  }
+  return line
+}
 export function pageOf(rule:Rule) {return rule.quotes[0]?.page ?? null}
 
 function lines(text:string, width:number, size:number, measured:(s:string,size:number)=>number) {
@@ -90,20 +101,20 @@ function printing(text:string[],x:number,y:number,width:number,measure:(s:string
   }
   return result
 }
-// The heading over each page names its own side of the rule, so an entry
-// requirement is never filed under the exclusion criteria.
+// The heading gives the protocol's own item number and nothing more: a rule we test as
+// "keeps you out" may be printed under the entry requirements, and the other way round.
 export function page(use:Use,trial:Trial,rules:Rule[],label:string,index:number,light:Light,
   measure:(s:string,n:number)=>number) {
   const rule=rules[index], intro=index<0, stage=rule?.kind==='stage'
   const half=intro?243:134, top=intro?-302:-313
   const {rows,size}=typeset(intro?label:rule?lineOf(rule):label,measure)
   const head=intro?`${use.brand}   /   Prescribing information`:
-    (rule.side==='admit'?'Entry requirement':'Exclusion rule')+(rule.item?'     '+rule.item:'')
+    rule.item?`Protocol item ${rule.item}`:"From the protocol"
   const folio=intro?use.use:`${trial.name}      /      ${rule?pageOf(rule)??'—':'—'}`
   const at=rule?pageOf(rule):null
   const source=rules.filter(r=>intro||at===null||r.quotes.some(q=>q.page===at))
   const n=Math.max(0,rule?source.indexOf(rule):0)
-  const body=source.slice(n).concat(source.slice(0,n)).flatMap(r=>r.quotes.length?r.quotes.map(q=>q.text):[r.label])
+  const body=source.slice(n).concat(source.slice(0,n)).flatMap(r=>r.quotes.length?r.quotes.map(q=>q.shown??q.text):[r.label])
   const column=421-half, ink=light==='shut'?'#080e17':light==='fog'?'url(#vellum)':'url(#light)'
   const printLeft=printing(body,-455,top+40,column,measure)
   const printRight=printing(body.slice(2).concat(body.slice(0,2)),half+34,top+40,column,measure)

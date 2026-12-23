@@ -1,13 +1,14 @@
 import type {Crowd,Personal,Rule,Trial,Use} from './engine.ts'
 import {escape, lineOf, pageOf} from './paper.ts'
 import {number,result,safety,type Frame} from './story.ts'
+import {millions} from './atlas.ts'
 
 export function source(trial:Trial,page:number) {
   if (!trial.source_url) return `<span>Protocol p. ${page}</span>`
   return `<a target="_blank" rel="noopener noreferrer" href="${escape(trial.source_url)}#page=${page}">Protocol p. ${page}<span aria-hidden="true"> ↗</span></a>`
 }
 export const quotes=(trial:Trial,rule:Rule)=>rule.quotes.map(q=>
-  `<blockquote>${escape(q.text)}</blockquote>${source(trial,q.page)}`).join('')
+  `<blockquote>${escape(q.shown??q.text)}</blockquote>${source(trial,q.page)}`).join('')
 export function verdict(p:Personal) {
   return p.verdict==='fog'?'Unknown':p.verdict==='shut'?'Shut':'Open'
 }
@@ -20,24 +21,28 @@ const topics:Record<string,string>={
   habits:'Habits',blood:'Blood',paperwork:'Study participation'
 }
 export const topicName=(topic:string)=>topics[topic]??topic.replaceAll('_',' ')
+const settledBy={both:'Both readers agreed',third:'A third reader settled it',open:'Unsettled, so it shuts nobody out'}
+export const demand=(r:Rule)=>r.side==='admit'?'You must meet this':'This keeps you out'
+// The protocol as a marked-up sheet: its own words in the middle, our count in the margin.
 export function readerDoors(trial:Trial,rules:Rule[],c:Crowd) {
   const groups=new Map<string,number[]>()
-  rules.forEach((rule,i)=>{
-    const ids=groups.get(rule.topic)??[]
-    ids.push(i)
-    groups.set(rule.topic,ids)
-  })
-  return [...groups].map(([topic,ids])=>`<details class="topic">
-    <summary>${escape(topicName(topic))}<span>${ids.length} ${ids.length===1?'door':'doors'}</span></summary>
+  rules.forEach((rule,i)=>groups.set(rule.topic,[...groups.get(rule.topic)??[],i]))
+  return [...groups].map(([topic,ids])=>`<details class="topic" open>
+    <summary><h2>${escape(topicName(topic))}</h2><span>${ids.length} ${ids.length===1?'door':'doors'}</span></summary>
     ${ids.map(i=>{
-      const rule=rules[i], page=pageOf(rule)
-      return `<section id="door-${i}" tabindex="0" aria-labelledby="title-${i}">
-        <h3 id="title-${i}">${i+1}. ${escape(rule.label)}</h3>
-        <p>${kind(rule)} · ${rule.side==='admit'?'Required for entry':'Reason for exclusion'}</p>
-        <p><b>${number(c.doors[i].n_first)}</b> stopped here first.</p>
-        <blockquote>${escape(lineOf(rule))}</blockquote>${page===null?'':source(trial,page)}
-        <div class="door-tools"><span class="status" data-index="${i}"></span>
-        <button type="button" data-rule="${i}">Read the full rule</button></div>
+      const rule=rules[i], page=pageOf(rule), door=c.doors[i], alone=door?.shut_alone??0, fog=door?.fog_alone??0
+      const share=alone*100, shown=share<1&&share>0?share.toFixed(1):Math.round(share)
+      return `<section id="door-${i}" class="rule ${rule.kind}${alone>0?' shuts':''}" tabindex="0" aria-labelledby="title-${i}">
+        <p class="rule-n">${i+1}</p>
+        <div class="rule-text">
+          <h3 id="title-${i}">${escape(rule.label)}</h3>
+          <blockquote>${escape(lineOf(rule,420))}</blockquote>
+          <p class="rule-meta"><span>${demand(rule)}</span>${page===null?'':source(trial,page)}<span>${settledBy[rule.settled_by]}</span></p>
+          <p class="door-tools"><span class="status" data-index="${i}"></span>
+          <button type="button" data-rule="${i}">Read the full rule</button></p>
+        </div>
+        <p class="rule-mark" style="--share:${share.toFixed(1)}%">${alone>0?`<b>${shown}%</b><span>shut out by this rule alone${rule.kind==='stage'?'. Counted apart, as a stage of illness':''}</span><i></i>`:
+          fog>.995?'<span>The survey cannot tell</span>':'<span>Stops nobody we can see</span>'}</p>
       </section>`
     }).join('')}
   </details>`).join('')
@@ -60,12 +65,10 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
   const unit=sample?'sample people':'survey participants'
   const book=(left:string,right:string)=>`<div class="book">${escape(left)} <span> / </span> ${escape(right)}</div>`
   if (f.step===0) return `
-    ${book(use.brand,trial.name)}
-    <h1>Shut Out</h1>
-    <p class="lead">Who is ${escape(use.brand)} for?</p>
-    <p class="note"><strong class="figure">${number(c.n)}</strong> ${unit} meet the label conditions for ${escape(use.use)}. ${escape(trial.name)} had ${rules.length} narrower doors.</p>
-    ${!sample&&c.people>0?`<p class="unit">Each figure represents about ${number(Math.max(1,Math.round(c.people/3500000)*1000))} people.</p>`:''}
-    ${film?'':'<p class="cue">Scroll or use the arrow keys to walk.</p>'}`
+    <h1>Approved for you.<br>Never tested on you.</h1>
+    <p class="lead">${sample?number(c.n)+' sample people':'About '+millions(c.people)+' Americans'} fit the label of ${escape(use.brand)} for ${escape(use.use)}. The trial behind it, ${escape(trial.name)}, had ${rules.length} doors.</p>
+    <p class="note">Walk through them with ${number(c.n)} ${sample?'sample people':'people from the US health survey'}, and see who is sent home.${!sample&&c.people>0?` Each figure stands for about ${number(Math.max(100,Math.round(c.people/350000)*100))} people.`:''}</p>
+    ${film?'':'<p class="cue">Press Play, scroll, or use the arrow keys.</p>'}`
   if (f.ending) return `${book(use.brand,trial.name)}${headline(c,sample)}
     ${active?`<p class="your-stop">${stopText(rules,stop)}</p>`:''}`
   if (f.above) return `${book(trial.name,rules.length+' doors')}
@@ -78,7 +81,7 @@ export function story(f:Frame,use:Use,trial:Trial,rules:Rule[],c:Crowd,me:Person
     (stop>=0&&i>stop?' · You stayed at door '+(stop+1)+'.':'')+'</p>':''
   const personalStop=active && i===stop
   const outcome=personalStop?'This is your first shut door about who you are.':
-    d.n_first>0?'<strong class="figure">'+number(d.n_first)+'</strong> of '+number(c.n)+' '+unit+' stopped here first.':
+    d.n_first>0?'<strong class="figure">'+number(d.n_first)+'</strong> of '+number(c.n)+' '+unit+' stop here.':
       d.n_fog===c.n&&c.n?'We can’t tell from these records. Everyone walks through the mist.':
       d.n_shut===0&&d.n_fog===0?'This door opens for everyone in the group.':
       number(d.n_fog)+' unknown. No one stopped here first.'

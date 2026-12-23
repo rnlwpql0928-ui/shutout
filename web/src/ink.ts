@@ -58,7 +58,7 @@ void main(){
 }`
 
 // Eight poses in each row. The narrower profile and planted feet face back down the aisle.
-function atlas() {
+export function figures() {
   const image=document.createElement('canvas')
   image.width=8*96; image.height=8*192
   const pen=image.getContext('2d')!
@@ -138,7 +138,7 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
   gl.useProgram(program)
   const texture=gl.createTexture()
   gl.bindTexture(gl.TEXTURE_2D,texture)
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,atlas())
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,figures())
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR)
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE)

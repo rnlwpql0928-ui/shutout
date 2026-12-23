@@ -1,6 +1,8 @@
+mod audit;
 mod bundle;
 mod pdf;
 mod reading;
+mod score;
 mod settle;
 mod survey;
 
@@ -10,7 +12,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use anyhow::{bail, Context, Result};
+use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use shutout_engine::Fact;
@@ -41,14 +43,29 @@ enum Command {
         a: PathBuf,
         b: PathBuf,
     },
+    /// Write web/public/bundle.json and print the table of shares
     Bundle,
-    Score,
-    Read,
-    Serve,
+    /// Test 1: score the frozen predictions against the published shares
+    Score {
+        key: PathBuf,
+    },
+    /// Test 2: check the big doors against a second reading
+    Audit {
+        #[command(subcommand)]
+        step: AuditStep,
+    },
     Settle {
         #[command(subcommand)]
         step: SettleStep,
     },
+}
+
+#[derive(Subcommand)]
+enum AuditStep {
+    /// Every door that alone sends home more than 1 in 100 of its group
+    List,
+    /// Compare a second reading of those doors with ours, person by person
+    Score { blind: PathBuf },
 }
 
 #[derive(Subcommand)]
@@ -72,9 +89,11 @@ fn main() -> Result<()> {
         Command::Check { reading, text } => reading::check(&reading, &text),
         Command::Compare { a, b } => reading::compare(&a, &b),
         Command::Bundle => bundle::run(),
-        Command::Score => bail!("score is not built yet"),
-        Command::Read => bail!("read is not built yet"),
-        Command::Serve => bail!("serve is not built yet"),
+        Command::Score { key } => score::run(Path::new("."), &key),
+        Command::Audit { step } => match step {
+            AuditStep::List => audit::list(Path::new(".")),
+            AuditStep::Score { blind } => audit::score(Path::new("."), &blind),
+        },
         Command::Settle { step } => match step {
             SettleStep::Prepare { nct, a, b } => settle::prepare(&nct, &a, &b),
             SettleStep::Apply { nct } => settle::apply(&nct),
