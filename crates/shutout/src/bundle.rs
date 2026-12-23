@@ -423,8 +423,9 @@ pub fn bundle_with_warnings(root: &Path) -> Result<(String, Vec<String>)> {
     Ok((table(&table_rows), warnings))
 }
 
-/// Quotes that came out of a PDF with no spaces between words, each with the
-/// same text spaced: trial, then stored quote, then readable quote.
+/// Quotes that came out of a PDF with no spaces between words, or with a sign
+/// stored as a broken code, each with the same text as the page shows it:
+/// trial, then stored quote, then readable quote.
 type Spacing = BTreeMap<String, BTreeMap<String, String>>;
 
 fn spacing_at(root: &Path) -> Result<Spacing> {
@@ -436,8 +437,28 @@ fn spacing_at(root: &Path) -> Result<Spacing> {
     }
 }
 
+/// A stored quote with its broken codes read as the signs they stand for, and
+/// without white space. These PDFs print "≥" and "≤" from the Symbol font, which comes out
+/// as a private code, or in one protocol as a lone "F" before a number.
+fn signs(text: &str) -> String {
+    let mut words = text.split_whitespace().peekable();
+    let mut out = String::new();
+    while let Some(word) = words.next() {
+        let number_next = words
+            .peek()
+            .is_some_and(|next| next.starts_with(|c: char| c.is_ascii_digit()));
+        out.push_str(if word == "F" && number_next {
+            "≥"
+        } else {
+            word
+        });
+    }
+    out.replace('\u{f0b3}', "≥").replace('\u{f0a3}', "≤")
+}
+
 /// Put the readable form of a quote beside the stored one, as `shown`. The two
-/// may differ in white space and in nothing else, or the run stops.
+/// may differ in white space and in broken signs and in nothing else, or the
+/// run stops.
 fn respace(
     nct: &str,
     record: &mut Value,
@@ -445,11 +466,11 @@ fn respace(
     warnings: &mut Vec<String>,
 ) -> Result<()> {
     let letters = |text: &str| text.split_whitespace().collect::<String>();
-    if let Some((stored, shown)) = lines
-        .iter()
-        .find(|(stored, shown)| letters(stored) != letters(shown))
-    {
-        bail!("{nct}: data/spacing.json changes more than spaces in '{stored}': '{shown}'");
+    let changed = |stored: &str, shown: &str| {
+        letters(stored) != letters(shown) && signs(stored) != letters(shown)
+    };
+    if let Some((stored, shown)) = lines.iter().find(|(stored, shown)| changed(stored, shown)) {
+        bail!("{nct}: data/spacing.json changes more than spaces and broken signs in '{stored}': '{shown}'");
     }
     let mut used = BTreeSet::new();
     let rules = record["rules"].as_array_mut().into_iter().flatten();
@@ -714,6 +735,30 @@ mod tests {
         let lines = BTreeMap::from([("Age18".to_owned(), "Age 19".to_owned())]);
         let error = respace(NCT_READ, &mut record, &lines, &mut Vec::new()).expect_err("changed");
         assert!(error.to_string().contains(NCT_READ));
+    }
+
+    #[test]
+    fn a_broken_sign_may_be_shown_as_the_sign_it_stands_for() {
+        let mut record = json!({"rules": []});
+        for (stored, shown) in [
+            ("BMI F 27 kg/m2", "BMI ≥ 27 kg/m2"),
+            ("SBP \u{f0b3}170 mmHg", "SBP ≥170 mmHg"),
+            ("use [\u{f0a3}14 days]", "use [≤14 days]"),
+            ("AppendixF 2", "Appendix F 2"),
+        ] {
+            let lines = BTreeMap::from([(stored.to_owned(), shown.to_owned())]);
+            respace(NCT_READ, &mut record, &lines, &mut Vec::new()).expect(stored);
+        }
+        for (stored, shown) in [
+            ("BMI F 27 kg/m2", "BMI ≤ 27 kg/m2"),
+            ("BMI 27 kg/m2", "BMI ≥ 27 kg/m2"),
+            ("vitamin F deficiency", "vitamin ≥ deficiency"),
+            ("BMI ≥ 27 kg/m2", "BMI F 27 kg/m2"),
+            ("SBP ≥170 mmHg", "SBP \u{f0b3}170 mmHg"),
+        ] {
+            let lines = BTreeMap::from([(stored.to_owned(), shown.to_owned())]);
+            respace(NCT_READ, &mut record, &lines, &mut Vec::new()).expect_err(stored);
+        }
     }
 
     /// One door that shuts the ten people under 40.

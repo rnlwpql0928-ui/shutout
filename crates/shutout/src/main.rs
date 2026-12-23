@@ -1,5 +1,6 @@
 mod audit;
 mod bundle;
+mod gaps;
 mod pdf;
 mod reading;
 mod score;
@@ -45,6 +46,8 @@ enum Command {
     },
     /// Write web/public/bundle.json and print the table of shares
     Bundle,
+    /// Write web/public/gaps.json and print who is shut out more, by race and by sex
+    Gaps,
     /// Test 1: score the frozen predictions against the published shares
     Score {
         key: PathBuf,
@@ -89,6 +92,7 @@ fn main() -> Result<()> {
         Command::Check { reading, text } => reading::check(&reading, &text),
         Command::Compare { a, b } => reading::compare(&a, &b),
         Command::Bundle => bundle::run(),
+        Command::Gaps => gaps::run(Path::new(".")),
         Command::Score { key } => score::run(Path::new("."), &key),
         Command::Audit { step } => match step {
             AuditStep::List => audit::list(Path::new(".")),

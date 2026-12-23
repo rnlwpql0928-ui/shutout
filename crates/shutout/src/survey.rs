@@ -61,12 +61,24 @@ impl Serialize for Columns {
     }
 }
 
+/// What the survey says about each person that no rule can ask. It is kept
+/// apart from the facts, and read only when groups are compared.
+#[derive(Default, Serialize)]
+struct About {
+    /// The survey's own code for race and ethnicity, `RIDRETH3`.
+    race: Vec<Option<u32>>,
+    /// The sampling design, which says how far a share can be off.
+    stratum: Vec<Option<u32>>,
+    psu: Vec<Option<u32>>,
+}
+
 #[derive(Serialize)]
 struct Survey {
     n: usize,
     weight: Vec<u64>,
     drugs: Vec<String>,
     takes: Vec<Option<Vec<u32>>>,
+    about: About,
     facts: Columns,
     #[serde(skip)]
     medicines: Vec<Option<BTreeSet<String>>>,
@@ -79,6 +91,7 @@ impl Survey {
             weight: Vec::new(),
             drugs: Vec::new(),
             takes: Vec::new(),
+            about: About::default(),
             facts: Columns::new(facts),
             medicines: Vec::new(),
         }
@@ -274,6 +287,10 @@ fn append_tables(
         }
         output.n += 1;
         output.weight.push(weight.round() as u64);
+        let code = |name| demo.number(row, name).map(|value| value as u32);
+        output.about.race.push(code("RIDRETH3"));
+        output.about.stratum.push(code("SDMVSTRA"));
+        output.about.psu.push(code("SDMVPSU"));
         output.medicines.push(
             person
                 .medicines

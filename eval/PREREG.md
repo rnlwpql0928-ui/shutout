@@ -54,3 +54,13 @@ The results of 22 December were written by the model that had made the rules. Th
 - **A choice, always the same way.** Where the words leave two readings, we take the one that shuts fewer people. Two trials set a blood pressure limit of 170 over 110 at a first visit and 160 over 100 after some weeks of treatment. The survey is one visit, so only the first limit counts.
 - **Test 3: passed**, counted again by a second program: 3,003 quotes, 2,968 letter for letter, 27 the same but for the hidden drug name, 8 with a sign the PDF stores as a broken code. `eval/quotes.json`
 - **Test 4** stays 89.9 (74.1 to 96.9).
+
+## Added 2026-12-24 KST: a comparison of groups, which was not planned
+
+After every number above was known, we counted the same shares by race and ethnicity and by sex. This was not in the plan and is not a fifth test: there was no bar, and we looked at the result before we decided to show it. So that nobody has to trust our choice, all comparisons are shown, not only the ones with a gap: `eval/gaps.txt`.
+
+- **What is compared:** the share of the label group shut out of every main trial by a rule about who they are, one group next to another. The rules, the people and the weights are the ones used above.
+- **How sure:** a 95% range from the survey's own strata and sampling units (Taylor linearization, 25 degrees of freedom). With 21 comparisons, about one would look clear by chance alone.
+- **Three ways:** as counted; with both groups given the ages of everyone the label covers; and by firm rules only (no medicine, no blood pressure of one day, no stand-in for type 1 diabetes).
+- **Black next to white adults:** higher in 17 of 21 uses, clearly in 11, clearly lower in none. At the same ages 17, 11 and none. By firm rules 18, 10 and none.
+- **Checked by a second program:** `python tools/second_gaps.py`. At first both programs worked out the error of the comparison at the same ages in the same wrong way: the mix of ages inside each sampling unit was counted as error. A code review by Gemini 4 Neon found it. Both are corrected, and the counts for Black and white adults stayed 17, 11 and none.

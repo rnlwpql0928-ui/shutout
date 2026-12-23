@@ -45,6 +45,18 @@ pub struct Everywhere {
     pub bands: Vec<Band>,
 }
 
+/// One member of a label group: their place in the survey, the Americans they
+/// stand for, and whether they were shut out of every read trial, by the three
+/// counts of [`Everywhere`].
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Member {
+    pub row: usize,
+    pub weight: f64,
+    pub who: bool,
+    pub any: bool,
+    pub strict: bool,
+}
+
 #[derive(Serialize)]
 pub struct Band {
     pub band: &'static str,
@@ -140,6 +152,41 @@ impl EverywhereTally {
             bands,
         }
     }
+}
+
+/// Which sorts of shut door one person met in every one of these trials.
+fn met_everywhere(trials: &[(&[Rule], &Vec<Kind>)], row: usize) -> Met {
+    let counted = !trials.is_empty();
+    let mut everywhere = Met {
+        who: counted,
+        any: counted,
+        strict: counted,
+    };
+    for (rules, kinds) in trials {
+        let mut here = Met {
+            who: false,
+            any: false,
+            strict: false,
+        };
+        for (rule, kind) in rules.iter().zip(*kinds) {
+            if rule.verdicts[row] == Verdict::Shut {
+                let who = *kind == Kind::Who;
+                here.any = true;
+                here.who |= who;
+                here.strict |= who && rule.firm;
+                if here.strict {
+                    break;
+                }
+            }
+        }
+        everywhere.who &= here.who;
+        everywhere.any &= here.any;
+        everywhere.strict &= here.strict;
+        if !everywhere.any {
+            break;
+        }
+    }
+    everywhere
 }
 
 enum Split {
@@ -392,35 +439,7 @@ impl Engine {
         let mut total = EverywhereTally::default();
         let mut by_band: [EverywhereTally; 4] = Default::default();
         for &row in &group.members {
-            let mut everywhere = Met {
-                who: counted,
-                any: counted,
-                strict: counted,
-            };
-            for (rules, kinds) in &trials {
-                let mut here = Met {
-                    who: false,
-                    any: false,
-                    strict: false,
-                };
-                for (rule, kind) in rules.iter().zip(*kinds) {
-                    if rule.verdicts[row] == Verdict::Shut {
-                        let who = *kind == Kind::Who;
-                        here.any = true;
-                        here.who |= who;
-                        here.strict |= who && rule.firm;
-                        if here.strict {
-                            break;
-                        }
-                    }
-                }
-                everywhere.who &= here.who;
-                everywhere.any &= here.any;
-                everywhere.strict &= here.strict;
-                if !everywhere.any {
-                    break;
-                }
-            }
+            let everywhere = met_everywhere(&trials, row);
             let weight = self.people.weight[row];
             total.add(weight, everywhere);
             if let Some(split) = &split {
@@ -439,6 +458,41 @@ impl Engine {
                 .collect()
         });
         Ok(total.finish(counted, bands))
+    }
+
+    /// Every member of the label group, with whether they met a shut door in
+    /// each read trial of the use.
+    pub fn members(&self, use_id: &str) -> Result<Vec<Member>, String> {
+        let group = self.drug_use(use_id)?;
+        let trials = group
+            .trials
+            .iter()
+            .map(|(nct, kinds)| self.trial(nct).map(|rules| (rules, kinds)))
+            .collect::<Result<Vec<_>, _>>()?;
+        Ok(group
+            .members
+            .iter()
+            .map(|&row| {
+                let met = met_everywhere(&trials, row);
+                Member {
+                    row,
+                    weight: self.people.weight[row],
+                    who: met.who,
+                    any: met.any,
+                    strict: met.strict,
+                }
+            })
+            .collect())
+    }
+
+    /// Whether one rule turns each person of the survey away, by its place in
+    /// the trial.
+    pub fn turned_away(&self, nct: &str, place: usize) -> Result<Vec<bool>, String> {
+        let rules = self.trial(nct)?;
+        let rule = rules
+            .get(place)
+            .ok_or_else(|| format!("{nct}: no rule at place {place}"))?;
+        Ok(rule.verdicts.iter().map(|v| *v == Verdict::Shut).collect())
     }
 
     fn total(&self, group: &DrugUse) -> Tally {
