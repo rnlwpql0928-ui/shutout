@@ -232,7 +232,7 @@ dialog blockquote+a { font-size:.9rem }
 #decision { margin-top:1.3rem; font:400 1.7rem/1.1 var(--serif) }
 #decision.shut { color:var(--blood) }
 #decision.open { color:#28694a }
-dialog .safety { padding-top:.9rem; border-top:1px solid #1a222940; font-size:.92rem }
+dialog .safety { color:var(--ink-soft); padding-top:.9rem; border-top:1px solid #1a222940; font-size:.92rem }
 
 @media(max-width:820px) {
   .medicine-head { grid-template-columns:minmax(0,1fr) auto; gap:.8rem 1rem; padding-top:1.3rem }
