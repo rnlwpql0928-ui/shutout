@@ -198,4 +198,4 @@ One student ran this with several models. What one model made was checked by a p
 - Labels: FDA prescribing information on [DailyMed](https://dailymed.nlm.nih.gov/dailymed/).
 - Published counts for test 1: listed with links in `eval/key.json`.
 
-Code: MIT. Made for ForgeHacks, December 2026.
+Code: MIT. Made by Ahn Seok Hwan for ForgeHacks, December 2026.
