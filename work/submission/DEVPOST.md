@@ -5,7 +5,7 @@ Paste each part into the field with the same name. Things only the entrant can f
 - **Project name:** Shut Out
 - **Elevator pitch (200 characters at most):** A drug label says who a medicine is for. Its trial had its own list of who could join. Walk people from the US health survey up to the trial's doors, and see who is sent home.
 - **Track:** AI for Social Good. Also entered for the Vixentio prize (several coding AIs working together).
-- **Links:** repository **[you]**, live site **[you]**, video **[you]**
+- **Links:** live site https://rnlwpql0928-ui.github.io/shutout/, repository https://github.com/rnlwpql0928-ui/shutout, video **[you]**
 - **Built with:** rust, webassembly, typescript, webgl2, vite, nhanes, clinicaltrials.gov, gemini, deepseek, claude, kimi, gpt-oss, glm
 
 ---

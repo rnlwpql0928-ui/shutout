@@ -10,6 +10,9 @@
 >
 > Being shut out of a trial does not mean a medicine is wrong for you. Do not stop a medicine because of this film. Ask your doctor or pharmacist.
 >
+> Try it: https://rnlwpql0928-ui.github.io/shutout/
+> Code and data: https://github.com/rnlwpql0928-ui/shutout
+>
 > Made for ForgeHacks, December 2026.
 >
 > Sound: "Playing with a map" by pfranzen (CC BY 4.0, freesound.org/s/405452) and "Door With Reverb 6" by theplax (CC BY 4.0, freesound.org/s/593257), both cut and filtered. In the public domain (CC0): "Metal Door Slam Heavy Reverb 4" by Sheyvan, "door_knock" by wjtaylor, "Knocking on wooden door interior perspective" by dnlburnett, "Unfolding and crumbling paper" by Runey, "Different steps on wood, stone, leaves, gravel and mud" by TinyWorlds, "100 CC0 SFX" by rubberduck. Mouse and key clicks from Pixabay.

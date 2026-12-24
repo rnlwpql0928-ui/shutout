@@ -4,6 +4,8 @@
 
 A drug label says who a medicine is for. The trial behind it had its own list of who could join. The two lists are not the same, and nobody shows you the difference.
 
+**[Open the site.](https://rnlwpql0928-ui.github.io/shutout/)** No account, nothing to install.
+
 Shut Out puts them side by side for 21 uses of approved drugs. It takes real people from the US government's health survey, walks them up to every rule of the trial, and counts who is sent home.
 
 ![A crowd in front of a wall printed with the label's words, with a door in it](docs/home.jpg)
