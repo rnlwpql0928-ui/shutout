@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs'
 import { samplePeople } from './sample.mjs'
+import { summary } from './summary.mjs'
 
 const missing = () => !existsSync(new URL('./public/people.json', import.meta.url))
 // A link to the site carries a picture. Readers of such links want a full address, so the build is told where it will live.
@@ -21,10 +22,11 @@ export default {
         response.end(JSON.stringify(samplePeople()))
       })
     },
-    transformIndexHtml: () => [
+    transformIndexHtml: (html) => ({ html: html.replace('<!--summary-->', () => summary()), tags: [
+      ...(home === '.' ? [] : [{ tag: 'link', attrs: { rel: 'canonical', href: home + '/' }, injectTo: 'head' }]),
       ...Object.entries(card).map(([property, content]) => ({ tag: 'meta', attrs: { property, content }, injectTo: 'head' })),
       { tag: 'meta', attrs: { name: 'twitter:card', content: 'summary_large_image' }, injectTo: 'head' }
-    ],
+    ] }),
     generateBundle() {
       if (missing()) this.emitFile({type:'asset',fileName:'people.json',source:JSON.stringify(samplePeople())})
     }

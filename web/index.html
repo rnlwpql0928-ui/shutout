@@ -8,6 +8,8 @@
   <meta name="description" content="A drug label says who a medicine is for. The trials behind it say who was let in. Shut Out puts the two side by side for 21 uses of approved drugs, with real people from the US health survey.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%230b121b'/%3E%3Cpath d='M6 5h20v22h-7V12h-6v15H6z' fill='%23f3efe2'/%3E%3Ccircle cx='16' cy='19' r='2' fill='%23ff846e'/%3E%3Cpath d='M14 22h4l1 6h-6z' fill='%23ff846e'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./src/style.css">
+  <script>document.documentElement.classList.add('runs')</script>
+  <style>.runs .words,html:not(.runs) #start{display:none}html:not(.runs) body{overflow:auto}.words{max-width:980px;margin:0 auto;padding:48px 24px}.words h1{font-size:40px;line-height:1.1}.words p{margin:18px 0}.words table{border-collapse:collapse;margin:28px 0;font-size:15px}.words caption{text-align:left;margin-bottom:12px}.words th,.words td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-top:1px solid #ffffff30;font-weight:400}</style>
 </head>
 <body>
   <a href="#reading" id="skip" class="skip">Skip to the list of rules</a>
@@ -27,6 +29,8 @@
       <button type="button" class="person" id="profile">Add yourself</button>
     </nav>
   </header>
+  <!-- The site in words, for readers that run no program. It is made from the same files. See summary.mjs. -->
+  <article class="words"><!--summary--></article>
   <main>
     <div id="start"><h1>Shut Out</h1><p role="status">Opening the trial protocol…</p></div>
     <section id="walk" aria-label="The walk" hidden>
@@ -62,7 +66,6 @@
       <div id="contents"></div>
     </form>
   </dialog>
-  <noscript>JavaScript is needed to read the trial data on this device.</noscript>
   <script type="module" src="./src/main.ts"></script>
 </body>
 </html>
