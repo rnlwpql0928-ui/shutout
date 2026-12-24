@@ -10,7 +10,9 @@
   background: #0b121b;
   --edge: clamp(22px,5.4vw,140px);
   --muted: #bac4cd;
-  --you: #ff846e;
+  /* Red is for people turned away, blue is for the visitor. Nothing else on the site uses either. */
+  --shut: #ff846e;
+  --you: #8fd0ff;
   --serif: "Newsreader Variable",Georgia,"Times New Roman",serif;
 }
 * { box-sizing:border-box }
@@ -37,7 +39,7 @@ p { text-wrap:pretty }
 #home { font:500 1.6em var(--serif); letter-spacing:-.03em; white-space:nowrap }
 .pickers { gap:clamp(6px,.7vw,16px); flex:0 1 auto; min-width:0 }
 .pickers select {
-  appearance:none; max-width:min(26ch,26vw); min-height:38px; padding:.28em 1.6em .28em .6em;
+  appearance:none; max-width:min(38ch,21vw); min-height:38px; padding:.28em 1.6em .28em .6em;
   font:inherit; font-size:.78em; color:inherit; border:1px solid #5b6874; border-radius:2px;
   background:#111c28
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0h9L4.5 6z' fill='%23bac4cd'/%3E%3C/svg%3E")
@@ -46,13 +48,20 @@ p { text-wrap:pretty }
 nav { gap:clamp(14px,2vw,46px); flex-wrap:wrap; justify-content:flex-end }
 /* A narrow window: seven names still stand on one line. */
 @media(max-width:1270px) and (min-aspect-ratio:11/10) { nav { gap:13px } }
+@media(max-width:1180px) and (min-aspect-ratio:11/10) {
+  #mast { gap:12px; font-size:13.5px }
+  nav { flex-wrap:nowrap; gap:11px }
+  nav .person { padding:.1em .8em }
+  .pickers select { max-width:15vw }
+  .pickers select+select { max-width:9vw }
+}
 nav [data-view], nav .person { white-space:nowrap; position:relative }
 nav [aria-current=page] { color:#fff }
 nav [aria-current=page]:after {
   content:""; position:absolute; left:0; right:0; bottom:2px; height:1px; background:currentColor
 }
-.person { color:var(--you) }
-.person:before { content:""; display:inline-block; width:8px; height:8px; border-radius:100%; background:currentColor; margin-right:.55em; vertical-align:.11em }
+nav .person { padding:.1em 1em; min-height:38px; border:1.5px solid var(--you); border-radius:99px; color:var(--you); font-weight:600 }
+nav .person:hover { background:var(--you); color:#0b121b; text-decoration:none }
 #walk,#set,#set svg,#ink,#grain { position:fixed; inset:0; width:100%; height:100%; pointer-events:none }
 #walk { pointer-events:auto; overflow:hidden; touch-action:pan-x; background:#09111c }
 #set { isolation:isolate; background:radial-gradient(ellipse 62% 69% at 69% 62%,#505965 0%,#1b2734 43%,#0a111c 89%) }
@@ -61,11 +70,30 @@ nav [aria-current=page]:after {
 #set:after { content:""; position:absolute; inset:0; background:linear-gradient(to top,#060e19 0%,#060e19b5 8%,transparent 24%),linear-gradient(90deg,#08111b91 0,#08111b56 28%,transparent 46%); z-index:1 }
 #you { position:absolute; z-index:2; transform:translate(-50%,-100%); font-size:clamp(14px,1.08vw,26px); font-weight:600; color:var(--you); text-shadow:0 1px 4px #08111b,0 0 7px #08111b }
 #you:after { content:""; display:block; border-left:1px solid; width:1px; height:1.6em; margin:.2em auto .35em }
+#walk:has(.stopped) #you { color:var(--shut) }
+.half { position:absolute; z-index:2; transform:translate(-50%,-50%); padding:.3em .85em .36em; border-radius:99px; background:#0a121ce0; color:#e9ece8; font-size:clamp(13px,1.02vw,24px); white-space:nowrap; opacity:0 }
+.half b { font-weight:700; font-variant-numeric:lining-nums }
+#half-out { color:var(--shut) }
 #story { position:absolute; left:var(--edge); top:44%; transform:translateY(-50%); width:32.5vw; font-size:clamp(16px,1.24vw,40px); line-height:1.45; pointer-events:none }
 #story a,#story button { pointer-events:auto }
 #story h1 { margin:.3em 0 .38em; font-size:clamp(38px,min(4.7vw,8.6vh),170px); font-weight:380; line-height:.98; letter-spacing:-.034em }
 #story.opening { width:36.5vw }
-#story.opening h1 { font-size:clamp(44px,min(4.3vw,8.8vh),170px); line-height:.98; letter-spacing:-.04em }
+#story.opening h1 { margin:0; font-size:clamp(34px,min(3.75vw,7.4vh),150px); line-height:1; letter-spacing:-.036em }
+/* The count, before anything else is read. */
+.toll { display:flex; align-items:flex-end; gap:.9em; margin:min(2.6vh,1.4em) 0 min(3vh,1.5em) }
+.toll strong { flex:none; font:380 min(9.6vw,19vh)/.74 var(--serif); font-variant-numeric:lining-nums; letter-spacing:-.06em; color:var(--shut) }
+.toll small { display:block; margin:0 0 1.5em .25em; font:500 max(13px,.105em)/1 var(--sans); letter-spacing:0; color:var(--shut) }
+.toll span { font:400 1.52em/1.2 var(--serif); letter-spacing:-.014em; text-wrap:balance }
+#story.opening .lead { font:400 1em/1.5 var(--sans); letter-spacing:0; color:#d3dadf }
+.go { display:flex; flex-wrap:wrap; gap:.7em; margin-top:min(3.2vh,1.7em) }
+.go button { padding:.5em 1.35em; border-radius:99px; font-weight:600 }
+.go [data-go] { background:#f2f2ec; color:#111820 }
+.go [data-go]:hover { background:#fff; text-decoration:none }
+.go [data-me] { border:1.5px solid var(--you); color:var(--you) }
+.go [data-me]:hover { background:var(--you); color:#0b121b; text-decoration:none }
+/* How many are left at each rule. */
+.still { display:grid; gap:.45em; max-width:21em; margin-top:1.1em; font-size:.9em; color:var(--muted) }
+.still i { display:block; height:6px; border-radius:3px; background:linear-gradient(90deg,#dfe3df var(--still),var(--shut) 0) }
 #story.opening .lead,#story.opening .note { max-width:27em }
 .book { font-size:.81em; letter-spacing:.035em; color:#ccd3d9 }
 .book span { margin:0 .64em; opacity:.54 }
@@ -77,9 +105,12 @@ nav [aria-current=page]:after {
 .tools a,.tools button { display:flex; align-items:center; min-height:44px; text-align:left }
 .cue { margin-top:2.25em; font-size:.78em }
 .personal,.your-stop,#story.ending .your-stop { color:var(--you) }
+#story.stopped .personal { color:var(--shut) }
 .safety,#story.ending .safety { border-top:1px solid #ffffff47; padding-top:1em; font-size:max(.78em,14px); margin-top:1.2em }
 #story.ending { width:40vw }
 #story.ending h1 { font-size:clamp(31px,min(3.12vw,5.5vh),120px) }
+#story.ending em { font-style:normal; color:var(--shut) }
+#story.above .figure,#story.door .figure,#story.stopped .figure { color:var(--shut) }
 #story.stage h1 { font-size:2.66em; color:#d5dce2 }
 #story.stage .lead { font-size:1.2em }
 #transport { bottom:4.7vh; gap:1.4vw; font-size:clamp(15px,1.05vw,26px); font-variant-numeric:tabular-nums }
@@ -92,9 +123,11 @@ nav [aria-current=page]:after {
 #rail { position:relative; flex:1; height:44px; display:flex; align-items:center }
 #ticks,#position { width:100%; height:100%; margin:0; position:absolute; inset:0 }
 #ticks { display:flex; align-items:center; justify-content:space-between; padding:0 6px }
-#ticks i { display:block; width:2px; height:14px; background:#7c8792 }
-#ticks i.stage { height:7px }
+#ticks i { display:block; width:2px; height:5px; border-radius:1px; background:#7c8792 }
 #ticks i.done { background:#fff }
+#ticks i.hit { width:6px; background:#a9b4bb }
+#ticks i.who.hit { background:var(--shut) }
+#ticks i.hit:not(.done) { opacity:.5 }
 #position { appearance:none; background:transparent; border:0; touch-action:none }
 #position::-webkit-slider-thumb { appearance:none; width:12px; height:26px; border-radius:2px; background:#f6f6ec }
 #position::-moz-range-thumb { background:#f6f6ec; width:12px; height:26px; border:none; border-radius:2px }
@@ -105,8 +138,10 @@ nav [aria-current=page]:after {
 body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; left:0; right:0; padding:.65em var(--edge); border-bottom:1px solid #ffffff30 }
 /* Squarer screens: the wall starts further left, so the opening words keep to a narrower column. */
 @media(min-aspect-ratio:11/10) and (max-aspect-ratio:8/5) {
-  #story.opening { width:33.4vw }
-  #story.opening h1 { font-size:clamp(34px,min(3.9vw,8.8vh),170px) }
+  #story.opening { width:33.4vw; top:46% }
+  #story.opening h1 { font-size:clamp(28px,min(3.4vw,7.4vh),150px) }
+  .toll strong { font-size:min(8vw,15vh) }
+  .toll span { font-size:1.32em }
 }
 @media(max-aspect-ratio:11/10) {
   :root { --edge:6vw }
@@ -153,7 +188,9 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   #mast { top:1vh }
   #story { font-size:clamp(13px,2.4vh,16px); top:44% }
   #story h1, #story.stage h1 { font-size:6.3vh }
-  #story.opening h1 { font-size:10.4vh }
+  #story.opening h1 { font-size:min(3.4vw,7vh) }
+  .toll strong { font-size:16vh }
+  #story.opening .cue { display:none }
   #story.ending h1 { font-size:4.5vh }
   #story.ending p,#story .safety { font-size:12px; margin-top:.4em; padding-top:.32em }
   .cue { display:none }
@@ -162,7 +199,6 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
 @media (max-height:760px) and (max-aspect-ratio:11/10) {
   #story { top:10% }
   .opening .note { font-size:13px }
-  #story.opening h1 { font-size:5.2vh }
   #story h1,#story.stage h1 { font-size:3.9vh }
   #story .lead { font-size:1em }
 }
@@ -178,9 +214,8 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   font-variant-numeric:lining-nums tabular-nums;
   letter-spacing:-.052em;
 }
-.opening .figure { font-size:min(4.5vw,8vh) }
-.opening .unit { margin-top:.6em; color:var(--muted); font-size:.82em }
-#story.opening .cue { margin-top:1.25em }
+#story.opening .cue { margin-top:1.1em; font-size:.86em; color:var(--muted) }
+#story.opening .cue button { min-height:0; padding:0; color:#eef0ec; text-decoration:underline; text-decoration-color:#ffffff66 }
 #story.stage .figure { color:#d6dce1; font-size:min(4.1vw,7vh) }
 #story.above,#story.ending { width:26.5vw; top:45%; font-size:clamp(15px,1.1vw,38px) }
 #story.above h1 { font-size:min(3.54vw,6.8vh) }
@@ -192,14 +227,12 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   #story.above,#story.ending { top:10%; width:88vw; font-size:clamp(14px,1.8vh,20px) }
   #story.above h1,#story.ending h1 { font-size:min(3.35vh,7.1vw) }
   #story.above .note { max-width:100% }
-  .figure,.opening .figure,#story.stage .figure { display:inline; font:inherit; font-weight:600; letter-spacing:0 }
+  .figure,#story.stage .figure { display:inline; font:inherit; font-weight:600; letter-spacing:0 }
   #story .lead .figure { font-size:1.36em }
-  #story.opening .unit { margin-top:.36em }
   #story.ending p { line-height:1.18; margin-top:.46em; font-size:clamp(12px,1.65vh,17px) }
   #walk:has(.ending) #set { mask-image:none }
 }
 @media(max-height:650px) {
-  .opening .unit { display:none }
   #story.ending .safety { font-size:12px }
 }
 /* Phones: three thin rows at the top, then the words, then the wall. */
@@ -211,15 +244,24 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   .pickers select+select { max-width:26vw }
   nav { grid-column:1/-1; flex-wrap:nowrap; justify-content:space-between; gap:.9rem; overflow-x:auto; scrollbar-width:none; font-size:14px }
   nav button { flex:none; min-height:40px }
-  nav .person { order:-1 }
+  /* The row runs on past the edge, and fades there to say so. */
+  nav { padding-right:1.6rem; -webkit-mask:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent); mask:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent) }
+  nav .person { order:-1; min-height:32px; padding:0 .8em }
   body.list #mast,body.page #mast { position:static; padding:.5rem var(--edge) 0 }
   #story,#story.opening,#story.above,#story.ending { top:calc(1.6vh + 92px) }
-  #story.opening h1 { font-size:min(4.6vh,8.7vw); line-height:1.02; margin:0 0 .4em }
-  #story.opening .lead { font-size:1.12em; line-height:1.28 }
-  #story.opening .note { display:none }
+  #story.opening h1 { font-size:min(4.4vh,8.6vw); line-height:1.02; margin:0 }
+  .toll { gap:.8em; margin:min(1.6vh,.9em) 0 .9em }
+  .toll strong { font-size:min(12.4vh,25vw) }
+  .toll span { font-size:1.2em; line-height:1.2 }
+  #story.opening .lead,#story.opening .cue { display:none }
+  .go { margin-top:.6em }
+  .go button { min-height:40px; padding:.3em 1.05em }
+  .go [data-me] { display:none }
+  .still { max-width:none; margin-top:.6em }
 }
 /* Where to go once the walk is over. The tabs do this on a phone. */
-#story.ending .next { display:flex; flex-wrap:wrap; gap:.2em 1.5em; margin-top:.7em; color:#f4f3ec; font-size:1em; font-weight:600 }
+#story.ending .next { display:flex; flex-wrap:wrap; align-items:center; gap:.1em 1.5em; margin-top:.9em; color:#f4f3ec; font-size:1em; font-weight:600 }
+#story.ending .next button:first-child { flex:0 0 auto; margin-right:50%; padding:.2em 1.2em; border-radius:99px; background:#f4f3ec; color:#0d141d }
 @media(max-aspect-ratio:11/10) { #story.ending .next { display:none } }
 /* Seen from above, the road runs out behind the tabs. */
 body:has(#walk:not([hidden]) #story:is(.above,.ending)) #mast::before {
@@ -235,7 +277,10 @@ body:has(#walk:not([hidden]) #story:is(.above,.ending)) #mast::before {
 }
 @media(prefers-reduced-motion:reduce) { #set { transition:none } }
 @media(max-aspect-ratio:11/10) { #walk:has(.above),#walk:has(.ending) { background:#16212d } }
-/* Who read the rules, and who counted. */
-#story .made { margin-top:.35em }
-#story .made button { min-height:0; padding:0; color:#eef0ec; text-decoration:underline; text-decoration-color:#ffffff66 }
-@media(max-height:650px),(max-aspect-ratio:11/10) { #story .made { display:none } }
+/* The smallest phones: the play button at the bottom starts the walk, so the one up here makes room. */
+@media(max-height:760px) and (max-aspect-ratio:11/10) {
+  #story.opening h1 { font-size:min(4vh,7.6vw) }
+  .toll strong { font-size:min(10.6vh,22vw) }
+  .toll span { font-size:1.08em }
+  #story.opening .go { display:none }
+}

@@ -76,11 +76,11 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
     const touched=off.size>0||moved.size>0
     wall?.set({share:now,was:touched?was:null},moving)
     const put=(id:string,html:string)=>{const node=host.querySelector('#'+id); if (node) node.innerHTML=html}
-    put('wall-share',`<b>${floor(now)}</b> shut out by who they are${touched&&floor(now)!==floor(was)?', '+((now??0)<(was??0)?'down':'up')+' from '+floor(was):''}`)
-    put('wall-back',!touched?`Nothing moved yet. As written, ${escape(trial!.name)} shuts out at least ${floor(was)}.`:
-      Math.abs(back)<500?'The wall has not moved. The people behind this door are stopped by other doors too.':
+    put('wall-share',`<b>${floor(now)}</b> turned away because of who they are${touched&&floor(now)!==floor(was)?', '+((now??0)<(was??0)?'down':'up')+' from '+floor(was):''}`)
+    put('wall-back',!touched?`These are ${escape(trial!.name)}’s rules as written. Take one away to see who gets in.`:
+      Math.abs(back)<500?'No change. Other rules stop the same people.':
       `<b>${millions(Math.abs(back))}</b> Americans ${back>0?'let back in':'more shut out'}`)
-    put('wall-any',`Counting rules about the stage of illness too: ${percent(crowd.shut_any)}${touched?' as written, '+percent(after.shut_any)+' now':''}.`)
+    put('wall-any',`If you also count the rules about how ill people are, it is ${percent(crowd.shut_any)}${touched?' as written and '+percent(after.shut_any)+' now':''}.`)
     const reset=host.querySelector<HTMLButtonElement>('#whatif-reset')
     if (reset) reset.disabled=!touched
     host.querySelectorAll<HTMLElement>('.hinge').forEach(item=>{
@@ -112,14 +112,14 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
     const {rule,door,limits,shut,alone}=row, page=pageOf(rule)
     return `<li class="hinge" data-rule_id="${escape(rule.id)}">
       <div class="hinge-page">
-        <p class="hinge-top"><span>Door ${door+1}</span><span>${escape(trial!.name)}${page===null?'':', page '+page}</span></p>
+        <p class="hinge-top"><span>Rule ${door+1}</span><span>${escape(trial!.name)}${page===null?'':', page '+page}</span></p>
         <blockquote>${escape(lineOf(rule,320))}</blockquote>
         ${page===null?'':source(trial!,page)}
       </div>
       <div class="hinge-side">
         <h3>${escape(rule.label)}</h3>
-        <p class="hinge-count">${shut?`Shuts out <b>${percent(alone)}</b> on its own, ${number(shut)} of ${number(crowd!.n)} surveyed`:'Stops nobody in this group as written'}</p>
-        ${shut?`<button type="button" class="off-switch" data-off="${escape(rule.id)}" aria-pressed="false"><i></i><span>Open this door</span></button>`:''}
+        <p class="hinge-count">${shut?`Turns away <b>${percent(alone)}</b> by itself, ${number(shut)} of ${number(crowd!.n)} people in the survey`:'Stops nobody in this group as written'}</p>
+        ${shut?`<button type="button" class="off-switch" data-off="${escape(rule.id)}" aria-pressed="false"><i></i><span>Take this rule away</span></button>`:''}
         ${limits.map(slider).join('')}
       </div>
     </li>`
@@ -129,8 +129,8 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
     if (!use||!trial) {host.innerHTML=''; return}
     placed=place()
     if (!crowd||!placed.length||crowd.shut_who==null) {
-      host.innerHTML=`<header class="view-head"><h1>No door to reopen here</h1>
-        <p class="standfirst">${escape(trial.name)} has no rule about who people are that this survey can check.</p></header>
+      host.innerHTML=`<header class="view-head"><h1>Nothing to change here</h1>
+        <p class="standfirst">${escape(trial.name)} has no rule about who people are that this survey can check. Pick another trial at the top.</p></header>
         <p class="safety">${safety}</p>`
       return
     }
@@ -140,23 +140,22 @@ export function mountWhatif(host:HTMLElement, bundle:Bundle, engine:TrialEngine)
       .filter(t=>t.n>1)
     host.innerHTML=`
       <header class="view-head">
-        <h1>Open a door. Watch the wall move.</h1>
-        <p class="standfirst">${escape(trial.name)} is ${use.trials.length>1?'one of the main trials':'the main trial'} behind ${escape(use.brand)} for ${escape(use.use)}.
-        Change one of its rules, and everyone the label covers walks up to it again.</p>
+        <h1>What if a rule were different?</h1>
+        <p class="standfirst">Take away one of ${escape(trial.name)}’s rules, or move its limit, and see how many people get back in.</p>
       </header>
-      <section class="wall-stage" aria-label="The crowd and the wall">
+      <section class="wall-stage" aria-label="People turned away and people let in">
         <div class="wall-top"><p id="wall-share" role="status"></p><p id="wall-back" aria-live="polite"></p>
-          <button type="button" id="whatif-reset">Put every door back</button></div>
+          <button type="button" id="whatif-reset">Put the rules back</button></div>
         <canvas class="field" aria-hidden="true"></canvas>
+        ${topics.length?`<div class="topics" role="group" aria-label="Take away all rules of one kind">${topics.map((t,i)=>
+        `<button type="button" data-topic="${escape(t.topic)}" aria-pressed="false"${i?'':' class="first"'}>Take away the ${t.n} ${escape(topicName(t.topic).toLowerCase())} rules</button>`).join('')}</div>`:''}
       </section>
-      ${topics.length?`<div class="topics" role="group" aria-label="Open all doors of one kind">${topics.map(t=>
-        `<button type="button" data-topic="${escape(t.topic)}" aria-pressed="false">Open all ${t.n} ${escape(topicName(t.topic).toLowerCase())} doors</button>`).join('')}</div>`:''}
       <ol class="hinges">${busy.map(hinge).join('')}</ol>
-      ${idle.length?`<details class="idle"${quiet?' open':''}><summary>${idle.length} more ${idle.length===1?'door':'doors'} with a limit you can move. ${idle.length===1?'It stops':'They stop'} nobody as written.</summary>
+      ${idle.length?`<details class="idle"${quiet?' open':''}><summary>${idle.length} more ${idle.length===1?'rule':'rules'} with a limit you can move. As written, ${idle.length===1?'it stops':'they stop'} nobody.</summary>
         <ol class="hinges">${idle.map(hinge).join('')}</ol></details>`:''}
       <p class="note" id="wall-any"></p>
       <p class="note">${number(crowd.n)} people in the survey fit the label. They stand in for ${number(crowd.people)} Americans.
-      This is arithmetic on the written rules. It does not say a wider trial would have been safe.</p>
+      We only redo the count here. It doesn’t tell you whether a trial with wider rules would have been safe.</p>
       <p class="safety">${safety}</p>`
     const canvas=host.querySelector<HTMLCanvasElement>('canvas.field')!
     wall=crowdWall(canvas,{count:innerWidth<700?260:620,rows:7,tall:innerWidth<700?46:64,gap:innerWidth<700?34:62,floor:true})

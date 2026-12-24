@@ -21,24 +21,26 @@
     </div>
     <nav aria-label="View">
       <button type="button" data-view="walk">Walk</button>
-      <button type="button" data-view="list">All doors</button>
-      <button type="button" data-view="atlas">Atlas</button>
-      <button type="button" data-view="whatif">Reopen a door</button>
-      <button type="button" data-view="ask">Ask</button>
-      <button type="button" data-view="proof">Proof</button>
-      <button type="button" class="person" id="profile">Add yourself</button>
+      <button type="button" data-view="list">Rules</button>
+      <button type="button" data-view="atlas">All drugs</button>
+      <button type="button" data-view="whatif">What if</button>
+      <button type="button" data-view="ask">For your doctor</button>
+      <button type="button" data-view="proof">Our checks</button>
+      <button type="button" class="person" id="profile">Would I get in?</button>
     </nav>
   </header>
   <!-- The site in words, for readers that run no program. It is made from the same files. See summary.mjs. -->
   <article class="words"><!--summary--></article>
   <main>
-    <div id="start"><h1>Shut Out</h1><p role="status">Opening the trial protocol…</p></div>
+    <div id="start"><h1>Shut Out</h1><p role="status">Loading the survey and the trial rules…</p></div>
     <section id="walk" aria-label="The walk" hidden>
       <div id="set" aria-hidden="true">
         <svg id="scenery" xmlns="http://www.w3.org/2000/svg"><g id="wall"></g></svg>
         <svg id="sky" xmlns="http://www.w3.org/2000/svg"></svg>
         <canvas id="ink"></canvas>
         <div id="grain"></div>
+        <span id="half-out" class="half"></span>
+        <span id="half-rest" class="half"></span>
         <span id="you">You</span>
       </div>
       <div id="story"></div>

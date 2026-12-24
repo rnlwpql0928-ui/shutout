@@ -21,6 +21,9 @@ out highp vec3 edgeLight;
 void main(){
   vec2 v=vec2(float(gl_VertexID & 1), float(gl_VertexID >> 1));
   vec2 p=vec2((v.x-.5)*rect.z,(v.y-1.)*rect.w);
+  float mark=floor(info.x+.5);
+  float sprite=mod(mark,64.);
+  float red=floor(mark/64.)/31.;
   float you=step(1.5,info.z);
   float ink=info.z-you*2.;
   vec2 floorPoint=(rect.xy-lamp.xy)/lamp.z;
@@ -38,9 +41,12 @@ void main(){
     vec3 body=mix(vec3(.024,.045,.069),vec3(.49,.54,.57),ink);
     body*=1.-.52*dark*(1.-elevation);
     body+=vec3(.32,.21,.095)*warm*(1.-v.y);
-    color=vec4(mix(body,vec3(1.,.335,.232),you),info.y);
+    // Red is for whoever is turned away, blue is for the visitor.
+    vec3 shut=vec3(1.,.40,.30)*(1.-.44*v.y);
+    body=mix(body,shut,red*(1.-you));
+    color=vec4(mix(body,mix(vec3(.30,.70,1.),vec3(1.,.335,.232),red),you),info.y);
   }
-  vec2 tile=vec2(mod(info.x,8.),floor(info.x/8.));
+  vec2 tile=vec2(mod(sprite,8.),floor(sprite/8.));
   uv=(tile+v)/vec2(8.,8.);
   gl_Position=vec4((rect.xy+p)/viewport*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
 }`
@@ -115,6 +121,8 @@ export function figures() {
 }
 
 export class SceneFailure extends Error {}
+// The sprite number and how red the figure is travel in one value: 64 sprites, 32 shades.
+const marked=(sprite:number,red:number)=>sprite+64*Math.round(clamp(red)*31)
 export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,group:Walker[],crowd?:Crowd) {
   const stops=crowd?stations(crowd):[]
   const program=gl.createProgram()!
@@ -157,7 +165,8 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
   }
   gl.enable(gl.BLEND)
   gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
-  const slots=group.map((person,i)=>({person,i,x:0,y:0,size:0,alpha:0,tile:0,ink:0,stretch:0}))
+  const slots=group.map((person,i)=>({person,i,x:0,y:0,size:0,alpha:0,tile:0,ink:0,stretch:0,red:0}))
+  const share=crowd?.shut_who??0
   const order=[...slots]
   let first=true
   function resize(l:Layout) {
@@ -166,7 +175,7 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
     gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(view,l.w,l.h)
   }
   function draw(l:Layout,f:Frame,light:Light,scale:number,rise:number,stop:number,steps:number,
-    you:{age?:number,male?:number,weight_kg?:number,pregnant?:number}) {
+    you:{age?:number,male?:number,weight_kg?:number,pregnant?:number},reveal=1) {
     const w=l.width*scale, base=l.base, t=f.time
     gl.uniform4f(lamp,l.x,base,w,light==='open'?2:light==='fog'?1:0)
     gl.uniform1f(elevation,rise)
@@ -177,6 +186,9 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
     const youX=l.x+w*(-.052-.173*turn)
     const youY=base+w*((l.narrow?.236:.145)-.106*turn)
     const youH=w*((l.narrow?.063:.038)-.012*turn)
+    // The opening: first the colour runs through the crowd, then the crowd parts. It closes up again as the walk begins.
+    const early=f.step===0?1-ease((f.phase-.42)/.4):0
+    const part=share>0?early*ease((reveal-.34)/.66):0, seam=(share-.5)*part
     const from=overview(l,0),to=overview(l,1)
     const farX=to[0]-from[0],farY=to[1]-from[1]
     for (const s of slots) {
@@ -184,12 +196,14 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
       const terminated=a.stop>=0 && f.index>=a.stop
       const still=terminated ? f.index>a.stop ? 1:ease((f.phase-.04)*1.8) : 0
       const spread=(f.step===0?.385:.189)+Math.max(0,persp-1.38)*.68
-      const gapWidth=.008+.027*clamp(persp-1.26)
-      let dx=a.lane*spread+Math.sign(a.lane)*gapWidth*ease(Math.abs(a.lane)*55)
+      const gapWidth=(.008+.027*clamp(persp-1.26))*(1+1.3*part)
+      const lane=a.lane+(a.side-a.lane)*part
+      let dx=lane*spread+Math.sign(lane-seam)*gapWidth*ease(Math.abs(lane-seam)*55)
       let dy=-.078+.16*(persp-1)+dx*l.skew+.019*a.seed
       // At the threshold an adult is about 1/30 of the height of a sheet.
       let size=.015+.013*(persp-1)
       const side=a.rank%2?1:-1
+      let red=a.out?early*ease(reveal*3.2-d*1.1):0
       let alpha=ease((d-.27)*4.6)*ease((1-d)*30)
       if (dy<0) {
         dx=Math.sign(dx)*Math.min(Math.abs(dx),f.step===0?.224:.118)
@@ -211,6 +225,7 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
         dy+=(destY-dy)*still
         size+=(.022+row*.00038-size)*still
         const past=f.index-a.stop
+        if (a.who) red=still
         alpha+=(1-alpha)*still
         if (past>0) alpha*=1-ease((past-1+f.phase)*1.3)
       }
@@ -248,6 +263,7 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
       s.stretch=.50*(a.weight?1+Math.max(-.1,Math.min(.22,(a.weight-88)*.0034)):1)*(a.pregnant?1.09:1)
       s.ink=(dy<0 && light==='fog'?.33:.016+.19*a.seed+.13*(1-clamp(d*1.35)))*(1-rise)+rise*(.02+.08*a.seed)
       s.alpha=alpha
+      s.red=red
       s.tile=(a.male===1?8:0)+(a.age!=null && a.age>=65?16:0)+(still>.65?32:0)+
         (still>.65||rise>.8?0:Math.floor((a.seed*8+t*9)%8))
     }
@@ -256,7 +272,7 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
     for (const s of order) {
       if (s.alpha<.01||s.y<0||s.y-s.size>l.h||s.x < -s.size || s.x>l.w+s.size) continue
       memory[n++]=s.x; memory[n++]=s.y; memory[n++]=s.size*s.stretch;memory[n++]=s.size
-      memory[n++]=s.tile;memory[n++]=s.alpha;memory[n++]=s.ink;memory[n++]=(s.x-l.x)/w*1.44
+      memory[n++]=marked(s.tile,s.red);memory[n++]=s.alpha;memory[n++]=s.ink;memory[n++]=(s.x-l.x)/w*1.44
     }
     const pos=stop<0?1:stops[stop]?.t??(stop+.5)/steps
     const x=youX*(1-rise)+(from[0]+farX*pos+unit*(stop<0?0:(stops[stop]?.side??-1)*.027))*rise
@@ -265,7 +281,7 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
     const weight=you.weight_kg??88
     const stretch=.51*(1+Math.max(-.10,Math.min(.22,(weight-88)*.0034)))*(you.pregnant?1.09:1)
     const tile=(you.male===1?8:0)+((you.age??0)>=65?16:0)+(turn>.6?32:Math.floor(t*9)%8)
-    memory.set([x,y,h*stretch,h,tile,leftBehind?rise:1,2,-.34],n)
+    memory.set([x,y,h*stretch,h,marked(tile,turn),leftBehind?rise:1,2,-.34],n)
     gl.bufferSubData(gl.ARRAY_BUFFER,0,memory,0,n+8)
     gl.clear(gl.COLOR_BUFFER_BIT)
     for (const pass of [1,0]) {
@@ -277,7 +293,10 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
       if (gl.isContextLost()||gl.getError()!==gl.NO_ERROR)
         throw new SceneFailure('The graphics system could not draw the first frame.')
     }
-    return {x,y,h}
+    // Where the names of the two halves go: over the middle of each, a little way up the road.
+    const near=.80, wide=(.385+.68*Math.max(0,1/(1-.817*near*near)-1.38))
+    const over=(lane:number,side:number):[number,number]=>[l.x+w*(lane*wide+side*.05),base+w*((l.narrow?.135:.15)+lane*wide*l.skew)]
+    return {x,y,h,halves:{out:over(-.5+share/2,-1),rest:over(share/2,1)}}
   }
   // Free the shaders, texture and vertex buffer when the crowd is rebuilt for another trial.
   function dispose() {

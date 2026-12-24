@@ -3,9 +3,9 @@ import {createEngine,readable,type Bundle,type Crowd,type People,type Rule,type 
 import {createInk,SceneFailure} from './ink.ts'
 import {filmControl,filmMarks} from './film.ts'
 import {aerial,escape,page,type Light} from './paper.ts'
-import {clock,dolly,ease,layout,number,walkers} from './story.ts'
+import {clamp,clock,dolly,ease,layout,number,walkers} from './story.ts'
 import {visitor} from './visitor.ts'
-import {headline,readerDoors,story,topicOf,verdict} from './words.ts'
+import {busiest,headline,readerDoors,story,topicOf,verdict} from './words.ts'
 import {mountAtlas} from './atlas.ts'
 import {mountWhatif} from './whatif.ts'
 import {mountProof} from './proof.ts'
@@ -87,12 +87,14 @@ async function main() {
   const pinned=params.has('t') && Number.isFinite(Number(params.get('t')))
   let time=pinned?Math.min(timeline.duration,Math.max(0,Number(params.get('t')))):0
   let previous=-1, lastPage='', scheduled=0, start=0, warmed=0
+  // How far the opening picture has got: 0 is a crowd, 1 is a crowd parted into those turned away and the rest.
+  let reveal=1, parting=0
   const pages=new Map<string,string>()
   let body:Record<string,number>={}
   let whatifLab:ReturnType<typeof mountWhatif>|undefined, askPage:ReturnType<typeof mountAsk>|undefined
 
   const who=visitor(bundle,engine,{nct,trial,crowd,use,drugs:people.drugs??[]},jump=>{
-    el('profile').textContent=who.active()?'Your answers':'Add yourself'
+    el('profile').textContent=who.active()?'Your answers':'Would I get in?'
     invalidate()
     if (mode==='ask') askPage?.show(use)
     else if (mode==='list') {
@@ -147,9 +149,10 @@ async function main() {
     reading.innerHTML=`${reason?'<p class="fallback" role="status">'+escape(reason)+'</p>':''}
       <header class="sheet-head">
         <p class="folio"><span>${escape(trial.name)}</span><span>${escape(nct)}</span></p>
-        <h1>${rules.length} doors, in the trial’s own words</h1>
-        <p class="sheet-lead">The label says ${escape(use.brand)} is for “${escape(label())}”. ${number(crowd.n)} ${sample?'sample people':'people in the survey'} fit that. To join ${escape(trial.name)}, each of them had to get past every rule on this sheet.</p>
+        <h1>The ${rules.length} rules for joining ${escape(trial.name)}</h1>
+        <p class="sheet-lead">The label says ${escape(use.brand)} is for “${escape(label())}”. ${number(crowd.n)} ${sample?'sample people':'people in the survey'} fit that. To join the trial they had to get past all of these, quoted here from its protocol.</p>
         <p id="my-stop" class="your-stop"></p>
+        ${busiest(rules,crowd)}
         <nav class="sheet-topics" aria-label="Topics">${topics.map((topic,i)=>`<button type="button" data-topic-jump="${i}">${escape(topic)}</button>`).join('')}</nav>
       </header>
       ${readerDoors(trial,rules,crowd)}
@@ -163,7 +166,7 @@ async function main() {
       const i=Number(node.dataset.index), v=who.results[i]
       if (!v) return
       node.textContent=who.active()?'For you: '+verdict(v).toLowerCase():''
-      node.nextElementSibling!.textContent=v.asks.length&&v.verdict==='fog'?'Read it all and answer':'Read it all'
+      node.nextElementSibling!.textContent=v.asks.length&&v.verdict==='fog'?'Answer this one':'More about this rule'
     })
   }
   function resize() {
@@ -181,7 +184,7 @@ async function main() {
       crowd.doors[i].n_first>0?'shut':crowd.doors[i].n_fog>0?'fog':'open'
     const {scale,rise}=dolly(f,isStage)
     if (previous!==f.step) {
-      const title=f.step===0?'The label':f.ending?'The result':f.above?'From above':'Door '+(i+1)+' of '+rules.length
+      const title=f.step===0?'The label':f.ending?'The result':f.above?'From above':'Rule '+(i+1)+' of '+rules.length
       rail.value=String(f.step)
       rail.setAttribute('aria-valuetext',title+(rule?', '+rule.label:''))
       el('location').textContent=title
@@ -208,13 +211,42 @@ async function main() {
     paper.setAttribute('transform',`translate(${l.x} ${l.base}) matrix(${zoom} ${yaw*zoom} 0 ${zoom} 0 0)`)
     paper.style.opacity=String((1-rise)*(1-enter*.63)*(1-leave*.89))
     sky.style.opacity=String(rise)
-    const marker=renderer.draw(l,f,light,scale,rise,who.stop,rules.length,body)
+    const marker=renderer.draw(l,f,light,scale,rise,who.stop,rules.length,body,reveal)
+    sides(f,marker.halves)
     const tag=el('you')
     tag.style.left=marker.x+'px'
     tag.style.top=(marker.y-marker.h)+'px'
     tag.hidden=rise>.54 || (who.stop>=0 && i>who.stop)
     walk.dataset.scene=String(f.step)
     drawn=true
+  }
+  // Names for the two halves of the crowd, over the opening picture only.
+  const half=(id:string)=>el('half-'+id)
+  function sides(f:ReturnType<typeof timeline.at>,at:{out:[number,number],rest:[number,number]}) {
+    const seen=crowd.shut_who==null||f.step!==0?0:clamp((reveal-.72)/.28)*(1-clamp((f.phase-.2)/.2))
+    for (const id of ['out','rest'] as const) {
+      half(id).style.opacity=String(seen)
+      half(id).style.left=at[id][0]+'px'; half(id).style.top=at[id][1]+'px'
+    }
+  }
+  function nameSides() {
+    const share=Math.floor((crowd.shut_who??0)*100)
+    half('out').innerHTML=`<b>${share}</b> turned away`
+    half('rest').innerHTML=`<b>${100-share}</b> not stopped`
+  }
+  // The crowd parts once, soon after it comes on. Any other move jumps to the finished picture.
+  function part() {
+    cancelAnimationFrame(parting)
+    if (film||pinned||reduced.matches||crowd.shut_who==null) {reveal=1; return}
+    reveal=0
+    const from=performance.now()+700
+    const frame=(now:number)=>{
+      if (mode!=='walk'||timeline.at(time).step!==0) {reveal=1; return}
+      reveal=clamp((now-from)/3000)
+      draw()
+      if (reveal<1) parting=requestAnimationFrame(frame)
+    }
+    parting=requestAnimationFrame(frame)
   }
   function controls() {
     const playing=playState==='playing'
@@ -237,6 +269,7 @@ async function main() {
   function play() {
     if (mode!=='walk'||playState==='playing') return
     if (time>=timeline.duration) time=0
+    cancelAnimationFrame(parting); reveal=1
     playState='playing'
     start=performance.now()-time*1000
     controls()
@@ -245,6 +278,7 @@ async function main() {
   function go(step:number) {
     const target=Math.min(timeline.last,Math.max(0,step))
     time=target===0?0:target===timeline.last?timeline.duration:timeline.cue(target)
+    cancelAnimationFrame(parting); reveal=1
     pause()
     draw()
   }
@@ -266,7 +300,12 @@ async function main() {
     el('credit').hidden=next!=='walk'
     el('start').hidden=true
     document.querySelectorAll<HTMLElement>('[data-view]').forEach(button=>{
-      if (button.dataset.view===next) button.setAttribute('aria-current','page')
+      if (button.dataset.view===next) {
+        button.setAttribute('aria-current','page')
+        // On a phone the names run past the edge, so the one just chosen is brought into sight.
+        const row=button.parentElement!
+        if (row.scrollWidth>row.clientWidth) row.scrollLeft=button.offsetLeft-row.offsetLeft-(row.clientWidth-button.offsetWidth)/2
+      }
       else button.removeAttribute('aria-current')
     })
   }
@@ -293,7 +332,9 @@ async function main() {
       try {
         const gl=canvas.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false})
         if (!gl) throw new SceneFailure('WebGL 2 is unavailable, so the walk is shown as text.')
-        renderer=createInk(canvas,gl,walkers(crowd,people),crowd)
+        nameSides()
+        part()
+        renderer=createInk(canvas,gl,walkers(crowd,people,rules),crowd)
         grain()
         reason=''
       } catch(error) {
@@ -342,6 +383,14 @@ async function main() {
     show('whatif')
   }
 
+  // The player is a small chart: the taller a mark, the more people its rule stopped first.
+  function ticks() {
+    const most=Math.max(1,...crowd.doors.map(d=>d.n_first))
+    el('ticks').innerHTML=timeline.beats.map((_,s)=>{
+      const n=crowd.doors[s-1]?.n_first??0, kind=rules[s-1]?.kind??''
+      return `<i class="${kind}${n?' hit':''}"${n?` style="height:${(9+27*Math.sqrt(n/most)).toFixed(1)}px"`:''}></i>`
+    }).join('')
+  }
   function fillPickers() {
     drugSelect.innerHTML=bundle.uses.map(entry=>
       `<option value="${escape(entry.id)}">${escape(entry.brand)} · ${escape(entry.use)}</option>`).join('')
@@ -377,7 +426,7 @@ async function main() {
     controls()
     time=pinned?Math.min(timeline.duration,Math.max(0,Number(params.get('t')))):0
     who.setTrial(nct,trial,crowd,use)
-    el('ticks').innerHTML=timeline.beats.map((_,s)=>'<i class="'+(rules[s-1]?.kind??'')+'"></i>').join('')
+    ticks()
     rail.max=String(timeline.last)
     rail.value='0'
     el('credit').textContent=credit()
@@ -392,7 +441,7 @@ async function main() {
     syncUrl()
   }
 
-  el('ticks').innerHTML=timeline.beats.map((_,s)=>'<i class="'+(rules[s-1]?.kind??'')+'"></i>').join('')
+  ticks()
   rail.max=String(timeline.last)
   rail.addEventListener('input',()=>go(+rail.value))
   el('play').onclick=()=>playState==='playing'?pause():play()
@@ -417,6 +466,10 @@ async function main() {
       topic.scrollIntoView({behavior:reduced.matches?'auto':'smooth'})
       return
     }
+    const door=(e.target as Element).closest<HTMLElement>('[data-door]')
+    if (door) {openDoor(Number(door.dataset.door)); return}
+    if ((e.target as Element).closest('[data-go]')) {play(); return}
+    if ((e.target as Element).closest('[data-me]')) {pause(); who.open(); return}
     const button=(e.target as Element).closest<HTMLElement>('button[data-rule]')
     if (button) {pause();who.open(Number(button.dataset.rule));return}
     const tab=(e.target as Element).closest<HTMLElement>('[data-view]')

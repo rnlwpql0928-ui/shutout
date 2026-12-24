@@ -8,7 +8,7 @@ A drug label says who a medicine is for. The trial behind it had its own rules a
 
 Shut Out compares the two for 21 uses of approved drugs. It takes the records of 8,965 adults from the US government's health survey, checks each of them against every entry rule of the trials, and counts who would have been turned away.
 
-![A crowd in front of a wall printed with the label's words, with a door in it](docs/home.jpg)
+![The first screen. "At least 54 in 100 people on the Wegovy label couldn't have joined SELECT." A crowd stands in front of a wall printed with the label's words, parted so that 54 in 100 of them are red](docs/home.jpg)
 
 About 14.6 million American adults fit the label of Wegovy for preventing heart attack and stroke. **At least 54 in 100 of them, about 7.9 million people, couldn't have joined SELECT, the trial behind it.** If you take away its four diabetes rules, the share falls to 8 in 100 and 6.7 million people are let back in.
 
@@ -22,16 +22,16 @@ In 17 of the 21 uses, Black adults were shut out more often than white adults. I
 
 | | |
 | --- | --- |
-| **Walk** | Go through one trial door by door. Each door is a rule in the trial's own words, and the crowd gets smaller as doors shut. |
-| **All doors** | Read every rule of a trial on one page, each with the place it came from and a link to the official protocol. |
-| **Read this rule** | See what each AI wrote for this rule, whether they disagreed, what a third model said about it, and what we corrected. |
-| **Atlas** | See all 21 uses on one page, split by age, sex, race and ethnicity, kidney function or number of conditions. |
-| **Reopen a door** | Move a limit or open a door, and watch how many Americans come back in. |
-| **Add yourself** | Answer a few questions and find the first door that shuts you out. Nothing you type leaves the page. |
-| **Ask** | Get one page to take to your doctor or pharmacist. It lists the trials that would not have let you in, the sentence that ruled you out with its page number, and some questions to ask. You can print it or copy it as a message. |
-| **Proof** | See how we tried to catch our own mistakes, and which tests we failed. |
+| **Walk** | Go through one trial rule by rule. Each door is a rule in the trial's own words, and the people it turns away go red and stay behind. |
+| **Rules** | Read all the rules of a trial on one page, under a chart of the ones that turned the most people away. Each has its page number and a link to the official protocol. |
+| **Read this rule** | See what each AI wrote for a rule, whether they disagreed, what a third model said about it, and what we corrected. |
+| **All drugs** | See all 21 uses on one page, split by age, sex, race and ethnicity, kidney function or number of conditions. |
+| **What if** | Take a rule away or move its limit, and see how many Americans get back in. |
+| **Would I get in?** | Answer a few questions and find the first rule that would have stopped you. Nothing you type leaves the page. |
+| **For your doctor** | Get one page to take to your doctor or pharmacist. It lists the trials that would not have let you in, the sentence that ruled you out with its page number, and some questions to ask. You can print it or copy it as a message. |
+| **Our checks** | See how we tested the AI readings, and which tests we failed. |
 
-![A crowd and a wall. Most of the people who were shut out now stand on the open side](docs/reopen.jpg)
+![The What if page with SELECT's four diabetes rules taken away. The share turned away drops from 54% to 8.0%, and 6.7 million Americans are let back in](docs/reopen.jpg)
 
 ## The numbers
 
@@ -69,9 +69,9 @@ We cut these shares and never round them up. The numbers for each trial are in [
 
 None of these trials has a rule about race. They have rules about blood pressure, blood sugar, blood tests, kidneys and age, and those stop some groups more often than others. The table shows the 11 uses where the gap between Black and white adults is bigger than the survey's margin of error.
 
-![The atlas by race and ethnicity: in 17 of 21 uses, Black adults were shut out more often than white adults](docs/gaps.jpg)
+![All drugs, by race and ethnicity: in 17 of 21 uses, Black adults were shut out more often than white adults](docs/gaps.jpg)
 
-| Drug and use | Black adults shut out | White adults shut out | The rule with the biggest difference |
+| Drug and use | Black adults shut out | White adults shut out | The rule with the widest gap |
 | --- | ---: | ---: | --- |
 | **Kerendia**, heart failure | 42% | 20% | Hemoglobin too low (9.5% and 1.5%) |
 | **Ohtuvayre**, COPD | 50% | 35% | Age 40 to 80 years (21% and 12%) |
@@ -85,7 +85,7 @@ None of these trials has a rule about race. They have rules about blood pressure
 | **Paxlovid**, COVID-19 in people at high risk | 7.1% | 4.0% | Dialysis or weak kidneys (3.8% and 1.7%) |
 | **Foundayo**, weight loss | 7.0% | 4.2% | Pregnant, breastfeeding, or planning to (2.6% and 0.8%) |
 
-We tried this in other ways to see if it holds. When both groups are given the same ages, Black adults are still shut out more often in 17 of 21 uses, clearly in 11. When we leave out every rule about medicines, one day's blood pressure and our stand-in for type 1 diabetes, it is 18 of 21, clearly in 10. Women were shut out more often than men in 13 of 21 uses, clearly in 4. Every group and every range is in [`eval/gaps.txt`](eval/gaps.txt), and in the atlas under "By race and ethnicity" and "By sex".
+We tried this in other ways to see if it holds. When both groups are given the same ages, Black adults are still shut out more often in 17 of 21 uses, clearly in 11. When we leave out every rule about medicines, one day's blood pressure and our stand-in for type 1 diabetes, it is 18 of 21, clearly in 10. Women were shut out more often than men in 13 of 21 uses, clearly in 4. Every group and every range is in [`eval/gaps.txt`](eval/gaps.txt), and on the site under All drugs, "By race and ethnicity" and "By sex".
 
 "Clearly" means that the whole 95% range of the gap is on one side of zero. The range comes from the survey's own sampling design, the way the CDC advises. We made this count after the others, so it is not one of the four tests below. With 21 comparisons, you'd expect about one to look clear by chance. Some uses also share the same people or the same trials, so they aren't 21 independent results. And the count can't tell us what causes the gap.
 
@@ -95,16 +95,16 @@ The protocols were read by AI, which makes mistakes, so we wrote down four tests
 
 | Test | The bar we set | Result |
 | --- | --- | --- |
-| **1. Twelve counts published by other researchers.** Our answers were locked and hashed before we opened them. | Never more than 3 points too high. Half within 10 points. Closer to the papers than three simple answers. | **Not passed.** At most 0.11 points too high, half the papers within 5.3 points. But "nobody could join" comes closer, at 1.3, because the papers count people among all US adults, and in 10 of the 12 the share is under 5 in 100. We also left our own plan twice: every paper was compared with the 2017 to March 2020 survey instead of its own years, and all 12 papers were used. |
-| **2. Every big door read again** by two AI models that had not seen our logic. A big door is a rule that shuts out more than 1 in 100 people by itself. | 95 in 100 match. | **Not passed.** On the first 211 big doors, 83 and 77 in 100 matched our reading, and 91 matched at least one of the two. We opened the page for every difference and fixed five of our readings. There were then 244 big doors, and the same three shares were 81, 72 and 89. |
+| **1. Twelve counts published by other researchers.** Our answers were locked and hashed before we opened them. | Never more than 3 points too high. Half within 10 points. Closer to the papers than three simple answers. | **Not passed.** At most 0.11 points too high, half the counts within 5.3 points. But "nobody could join" comes closer, at 1.3 points, because the papers count people among all US adults, and in 10 of the 12 the share is under 5 in 100. We also left our own plan twice: every count was compared with the 2017 to March 2020 survey instead of its own years, and all 12 were used. |
+| **2. The rules that matter most, read again** by two AI models that had not seen our version. These are the rules that shut out more than 1 in 100 people by themselves. | 95 in 100 match. | **Not passed.** On the first 211 of them, 83 and 77 in 100 matched our reading, and 91 matched at least one of the two. We opened the page for every difference and fixed five of our readings. There were then 244 such rules, and the same three shares were 81, 72 and 89. |
 | **3. Every quote is on its page.** | All, letter for letter. (On 21 December, before the last settling, we let a broken sign pass if every letter and digit is the same.) | **Passed.** 3,003 quotes: 2,968 letter for letter, 27 the same except for the hidden drug name, 8 where the PDF stores a sign such as "≥" as a broken code. |
-| **4. Did the first two readers agree?** | No bar. Agreeing proves little, so this is only reported. | 89.9 in 100 in the middle trial. |
+| **4. Did the first two readers agree?** | No bar. Agreeing proves little, so this is only reported. | 89.9 in 100 in the median trial. |
 
-Failing test 2 led us to a mistake. Some rules still asked a person for a blood count that the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 66 rules now carry a correction. For 38 the formula changed. Two of the 38 are about blood pressure, in two sister trials: a third model had turned an "and" into an "or", and the page says "and". Counted over all 8,965 adults in the survey, 96 people are shut out with "and", and 538 with "or". The other 28 had been left open though the formula was right: for 15 a check of ours was too narrow, for 12 the third model gave no usable answer, and for one it had been shown only the end of the sentence. Twelve of the 38 were rules both readers had agreed on, so two AIs can make the same mistake. The reasons are in [`data/corrections.json`](data/corrections.json) (64 entries, because two pairs of rules share one), and the site shows them next to each rule.
+Failing test 2 led us to a mistake of our own. Some rules still asked a person for a blood count that the survey had measured. We searched every rule for that mistake and compared trials that use the same sentence. 66 rules now carry a correction. For 38 the formula changed. Two of the 38 are about blood pressure, in two sister trials: a third model had turned an "and" into an "or", and the page says "and". Counted over all 8,965 adults in the survey, 96 people are shut out with "and", and 538 with "or". The other 28 had been left open though the formula was right: for 15 a check of ours was too narrow, for 12 the third model gave no usable answer, and for one it had been shown only the end of the sentence. Twelve of the 38 were rules both readers had agreed on, so two AIs can make the same mistake. The reasons are in [`data/corrections.json`](data/corrections.json) (64 entries, because two pairs of rules share one), and the site shows them next to each rule.
 
 ![The page What we checked, and what failed](docs/proof.jpg)
 
-## How a sentence becomes a door
+## From a PDF to a count
 
 1. Gemini 4 Neon and DeepSeek V4.1 Flash each read the whole protocol. The drug's name is hidden, and neither model sees the other's answers. They turn every entry rule into a small formula and copy the sentence it came from.
 2. A program checks that the quote is on the page it names, and that every number in the formula is in the quote.
@@ -112,7 +112,7 @@ Failing test 2 led us to a mistake. Some rules still asked a person for a blood 
 4. Where they differ, a third model gets both readings and the page. That settled 429 more. For 66 rules Claude Opus 5.6 went back to the page and read it again, and each of those has its reason written next to it. The last 32 are still open, and an open rule shuts nobody out.
    ![A rule opened on the site. Gemini 4 Neon wrote "or", DeepSeek V4.1 Flash wrote "and", with the third model's reason and our correction](docs/readings.jpg)
 
-5. A Rust engine then answers yes, no or unknown for each person at each door and does the counting. The same engine runs in your browser as WebAssembly. No AI runs on the page.
+5. A Rust engine then answers yes, no or unknown for each person and each rule and does the counting. The same engine runs in your browser as WebAssembly. No AI runs on the page.
 
 A rule looks like this. `ask` marks what the survey does not know.
 
@@ -121,12 +121,12 @@ refuse   on_any_diabetes_drug or ask("Have you been treated with any glucose-low
 quote    "Treatment with glucose-lowering agent(s) within 90 days before screening"   SELECT protocol, page 26
 ```
 
-## What it cannot tell you
+## What it can't tell you
 
 - Whether a medicine is right for you.
 - What a trial site would really have decided. We compare written rules with survey answers.
-- Anything a survey of one day cannot see. A trial often measures twice, and may let you stop a medicine first and come back.
-- Who exactly the label covers. For some uses the survey only comes close. It knows who was told they have rheumatoid arthritis, for example, but not who has already tried another drug without success. The atlas says whom we counted for each use, and which trials we left out.
+- Anything a survey of one day can't see. A trial often measures twice, and may let you stop a medicine first and come back.
+- Who exactly the label covers. For some uses the survey only comes close. It knows who was told they have rheumatoid arthritis, for example, but not who has already tried another drug without success. Under All drugs we say whom we counted for each use, and which trials we left out.
 
 ## Run it
 
@@ -186,7 +186,7 @@ One student ran this with several models. What one model made was checked by a p
 | Claude Opus 5.5 and 5.6 | Plan, tests, rule language, final checks, corrections, this design |
 | GPT-6.2 Sol | First version of the Rust engine and command line |
 | GPT-6.3 Astra | The 3D paper wall |
-| Gemini 4 Neon | First reader of every protocol, the first full version of the site, and the last three code reviews |
+| Gemini 4 Neon | First reader of every protocol, the first full version of the site, and three of the code reviews |
 | DeepSeek V4.1 Flash | Second reader, most of the feature code, early code reviews, a fact check of this page |
 | Kimi K3.1 Pro and Gemini 3.8 Flash | Third reader where the first two disagreed |
 | gpt-oss-120b and GLM 5.3 Flash | Blind readers in test 2 |

@@ -41,24 +41,26 @@ function ways(gaps:Gaps,axis:Axis) {
   const name=(t:Tally)=>`${t.band}, next to ${axis==='race'?t.against.toLowerCase():group(t.against)}`
   const line=(label:string,of:number,higher:number,clear:number,other:number)=>
     `<tr><th scope="row">${label}</th><td>${higher} of ${of}</td><td>${clear}</td><td>${other}</td></tr>`
-  return `<table><thead><tr><td></td><th scope="col">Shut out more often</th><th scope="col">Clearly</th><th scope="col">Clearly less often</th></tr></thead><tbody>
+  return `<table><thead><tr><td></td><th scope="col">Shut out more often</th><th scope="col">Clearly more</th><th scope="col">Clearly less</th></tr></thead><tbody>
     ${line(name(first),first.of,first.higher,first.clearly_higher,first.clearly_lower)}
     ${line('<span>at the same ages</span>',first.of,first.same_ages_higher,first.same_ages_clearly_higher,first.same_ages_clearly_lower)}
-    ${line('<span>by firm rules only*</span>',first.of,first.strict_higher,first.strict_clearly_higher,first.strict_clearly_lower)}
+    ${line('<span>without the least certain rules*</span>',first.of,first.strict_higher,first.strict_clearly_higher,first.strict_clearly_lower)}
     ${others.map(t=>line(name(t),t.of,t.higher,t.clearly_higher,t.clearly_lower)).join('')}
   </tbody></table>
-  <p class="fine">Number of uses. Clearly: the gap is bigger than the survey’s own error. *No rule about medicines, one day’s blood pressure or our stand-in for type 1 diabetes.</p>`
+  <p class="fine">Number of uses. “Clearly” means the gap is bigger than the survey’s margin of error. *Leaves out the rules on medicines, one day’s blood pressure and our stand-in for type 1 diabetes.</p>`
 }
 
-export function finding(gaps:Gaps,axis:Axis) {
+// `widest` is the picture of the use with the biggest gap, drawn by the page that shows it.
+export function finding(gaps:Gaps,axis:Axis,widest='') {
   const [first]=gaps.summary[axis]
   return `<div class="finding">
     <h2>In <b>${first.higher} of ${first.of}</b> uses, ${group(first.band)} were shut out more often than ${group(first.against)}.</h2>
+    ${widest}
     <div>
-      <p>In ${first.clearly_higher} of them the gap is bigger than the survey’s own error.
-      ${first.clearly_lower?`In ${first.clearly_lower} it is that clear the other way.`:'Nowhere is it that clear the other way.'}</p>
-      ${axis==='race'?`<p>No rule asks about race. The gap comes from rules such as those on blood pressure, blood sugar, blood tests, kidneys and age,
-      which stop some people more often than others.</p>`:''}
+      <p>In ${first.clearly_higher} of them the gap is bigger than the survey’s margin of error.
+      ${first.clearly_lower?`In ${first.clearly_lower} it is that clear in the other direction.`:'It is never that clear in the other direction.'}</p>
+      ${axis==='race'?`<p>None of the rules ask about race. The gap comes from rules such as those on blood pressure, blood sugar, blood tests, kidneys and age,
+      which stop some groups more often than others.</p>`:''}
       <p class="fine">We made this count after the others, so it is not one of our four tests. It can’t tell us what causes the gap.
       ${axis==='race'?'People told the survey their own race. Black, white and Asian here mean not Hispanic. People of other or several races are in Everyone only. ':''}A group of fewer than 30 people gets no share.</p>
     </div>
@@ -71,6 +73,6 @@ export function parting(gaps:Gaps,axis:Axis,use:string,bundle:Bundle,floor:(shar
   const gap=gapOf(gaps,axis,use)
   if (!gap) return ''
   const trial=gap.door&&bundle.trials[gap.door.nct], rule=trial?.rules?.find(r=>r.id===gap.door!.rule_id)
-  return `<div class="parting${gap.clear?' clear':''}"><p><b>${gap.clear?'Bigger than the survey’s own error.':'The survey is too small to be sure of this gap.'}</b>
-    ${rule&&gap.door?`The rule that parts them most: ${escape(rule.label)} (${escape(trial!.name)}). It stops ${floor(gap.door.share)} of ${group(gap.band)} and ${floor(gap.door.against)} of ${group(gap.against)}.`:''}</p></div>`
+  return `<div class="parting${gap.clear?' clear':''}"><p><b>${gap.clear?'This gap is bigger than the margin of error.':'The survey is too small to be sure of this gap.'}</b>
+    ${rule&&gap.door?`The rule with the widest gap: ${escape(rule.label)} (${escape(trial!.name)}). It stops ${floor(gap.door.share)} of ${group(gap.band)} and ${floor(gap.door.against)} of ${group(gap.against)}.`:''}</p></div>`
 }

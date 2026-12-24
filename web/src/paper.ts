@@ -215,7 +215,7 @@ export function aerial(l:Layout,rules:Rule[],crowd:Crowd,measure:Measure) {
       <path d="M0 0H${width}V${height}H0Z" transform="translate(3 5)" fill="#050c12" opacity=".62"/>
       <path d="M0 0H${width}V${height}H0Z" fill="${stage?'#bdc7cc':'url(#overleaf)'}"/>
       <g font-size="${labelSize}" fill="#14202b" font-family="Arial, sans-serif">
-        <text x="${pad}" y="${labelSize*1.27}">${narrow?'#'+(i+1):'Door '+(i+1)+'    /    p. '+escape(String(page??'—'))+(stage?'    /    stage':'')}</text>
+        <text x="${pad}" y="${labelSize*1.27}">${narrow?'#'+(i+1):'Rule '+(i+1)+'    /    p. '+escape(String(page??'—'))+(stage?'    /    how ill':'')}</text>
         <text x="${width-pad}" y="${labelSize*1.27}" text-anchor="end" font-weight="600">${number(count)}${narrow?'':' stopped'}</text>
       </g>
       ${narrow?'':`<path d="M${pad} ${size*1.56}H${width-pad}" stroke="#738087" stroke-width=".8"/>

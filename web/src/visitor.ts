@@ -106,14 +106,14 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
   }
   function strange() {
     const list=readMedicines(taken(),named).strangers
-    return list.length?`<small>We do not know ${escape(list.join(', '))}, so rules about medicines may stay unknown. Try the generic name.</small>`:''
+    return list.length?`<small>We don’t recognise ${escape(list.join(', '))}, so we may not be able to check the rules about medicines. Try the generic name.</small>`:''
   }
-  function open(index=-1,send='Walk to my first shut door') {
+  function open(index=-1,send='Show me') {
     current=index
     if (index<0) {
       title.textContent='Would '+trial.name+' have let you in?'
       const asked=telling(), numbers=asked.filter(name=>map.get(name)!.type!=='bool')
-      contents.innerHTML=`<p class="card-lead">Fill in what you like and skip the rest. Nothing you write here leaves this tab.</p>
+      contents.innerHTML=`<p class="card-lead">Answer what you like and skip the rest. What you type stays in this tab.</p>
         <div class="pair">${['age','height','weight_kg'].map(field).join('')}</div>
         ${field('male')}
         ${asked.filter(name=>map.get(name)!.type==='bool').map(field).join('')}
@@ -127,7 +127,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
     } else {
       const rule=rules[index], me=results[index], expr=questions[index]
       if (!rule||!expr) return
-      title.textContent='Door '+(index+1)+' · '+rule.label
+      title.textContent='Rule '+(index+1)+': '+rule.label
       const names=new Set(expr.names)
       if (names.delete('bmi')) {names.add('height');names.add('weight_kg')}
       const asks=rule.settled_by==='open'?[]:expr.asks
@@ -136,11 +136,11 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
       contents.innerHTML=`
         ${quotes(trial,rule)}
         <p id="decision" role="status" class="${me.verdict}">For you: ${verdict(me).toLowerCase()}</p>
-        <small>${rule.side==='admit'?'You have to meet this rule.':'This rule keeps people out.'}</small>
+        <small>${rule.side==='admit'?'You had to meet this rule to join.':'If this was true for you, you couldn’t join.'}</small>
         ${prompt}${fields}
-        ${rule.settled_by!=='open'&&/\bon_|takes\(|_kinds\b/.test(rule.expr)?'<p>This rule is about medicines. It is answered from the medicines you typed in with your answers.</p>':''}
-        ${me.promises.map(text=>'<p>You would have to agree to the following.</p><blockquote>'+escape(text)+'</blockquote>').join('')}
-        ${rule.settled_by==='open'?'<p>The reading of this rule is unsettled.</p>':''}
+        ${rule.settled_by!=='open'&&/\bon_|takes\(|_kinds\b/.test(rule.expr)?'<p>This rule is about medicines. We check it against the ones you typed in.</p>':''}
+        ${me.promises.map(text=>'<p>You would have to agree to this:</p><blockquote>'+escape(text)+'</blockquote>').join('')}
+        ${rule.settled_by==='open'?'<p>The AIs never agreed on this rule, so we don’t use it.</p>':''}
         ${correction(rule)}
         <p id="unknown"></p>
         <button class="primary" type="submit">Done</button>
@@ -160,7 +160,7 @@ export function visitor(bundle:Bundle,engine:TrialEngine,initial:{nct:string,tri
     decision.textContent='For you: '+verdict(me).toLowerCase()
     decision.className=me.verdict
     const message=me.verdict==='fog' ?
-      me.asks.length?'An unanswered question may change this result.':'Some facts or a judgment are still missing.':''
+      me.asks.length?'It depends on a question you haven’t answered.':'We’d need more than this page asks.':''
     contents.querySelector('#unknown')!.textContent=message
   }
   function save() {

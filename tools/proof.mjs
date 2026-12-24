@@ -21,38 +21,38 @@ const small=papers.filter(p=>p.published<5), wide=papers.filter(p=>p.published>=
 const away=wide.map(p=>Math.round(p.ours-p.published)).sort((a,b)=>a-b)
 
 const tests=[
-  {id:'1',title:'Against numbers other researchers counted',verdict:score.passed?'passed':'not passed',
-    short:`Our count against ${word(papers.length).toLowerCase()} published ones`,mark:`${score.conditions.filter(c=>c.held).length} of ${score.conditions.length} bars held`,
-    said:`${word(papers.length)} published counts of who could have joined one of these trials, made from the same national survey. We locked our answers before we opened them. The locked answers are scored here, not the rules as we corrected them later.`,
-    bar:'We never claim more than 3 points too many people were shut out. Half the papers are within 10 points. We are closer than three simple answers.',
+  {id:'1',title:'Our counts against published ones',verdict:score.passed?'passed':'not passed',
+    short:`Our counts against ${word(papers.length).toLowerCase()} published ones`,mark:`${score.conditions.filter(c=>c.held).length} of ${score.conditions.length} conditions met`,
+    said:`${word(papers.length)} times, other researchers have published a count of who could have joined one of these trials, from the same national survey. We locked our answers before we opened theirs. What we score here is the locked version, not the rules as we corrected them later.`,
+    bar:'We never claim more than 3 points too many people were shut out. Half of the counts are within 10 points. We are closer than three simple answers.',
     conditions:[
       {text:'Never more than 3 points too high',held:floor.held,got:`${floor.got.toFixed(2)} at most`},
-      {text:'Half the papers within 10 points',held:near.held,got:`${near.got.toFixed(1)} points`},
+      {text:'Half of the counts within 10 points',held:near.held,got:`${near.got.toFixed(1)} points`},
       {text:'Closer than “everybody gets in”, “only age counts” and “nobody gets in”',held:better.held,
         got:`“nobody” is closer: ${better.got['nobody gets in'].toFixed(1)}`}
     ],
     notes:[
-      `Why the last one failed: the papers count the people who could join among all US adults, and in ${small.length} of the ${papers.length} the answer is under 5 in 100, so “nobody” is nearly right by itself. On the ${word(wide.length).toLowerCase()} papers about obesity, where 38 in 100 could join, we were ${away.join(' and ')} points away and “nobody” was 38. We set this bar ourselves, so the result stands.`,
+      `Why the last one failed: the papers count the people who could join among all US adults, and for ${small.length} of the ${papers.length} the answer is under 5 in 100, so “nobody” is nearly right by itself. On the ${word(wide.length).toLowerCase()} counts about obesity, where 38 in 100 could join, we were ${away.join(' and ')} points away and “nobody” was 38. We set this bar ourselves, so the result stands.`,
       'Where our ceiling is far above the paper, the survey never asked what the trial demanded, such as the highest statin dose a person can take. We leave those people in.',
       'Two things we did not do as planned: most papers used earlier years of the survey, and we compared all of them with 2017 to March 2020. And we scored all twelve, not only those whose every rule the survey can see.'
     ]},
-  {id:'2',title:'Every big door, read again by someone who had not seen ours',verdict:'not passed',
-    short:'Every big door, read again by two other AIs',mark:`${Math.round(100*glm.same/glm.doors)} and ${Math.round(100*oss.same/oss.doors)} in 100 matched. The bar was 95`,
-    said:'A big door is a rule that shuts out more than 1 in 100 people by itself. Two more AI models, from other makers, read only the page and wrote down whom each big door sends home. Code compared their answer with ours for every person in the survey.',
-    bar:'At least 95 in 100 big doors match.',
+  {id:'2',title:'The rules that matter most, read again by two other AIs',verdict:'not passed',
+    short:'The rules that matter most, read again by two other AIs',mark:`${Math.round(100*glm.same/glm.doors)} and ${Math.round(100*oss.same/oss.doors)} in 100 matched. The bar was 95`,
+    said:'We took every rule that turns away more than 1 in 100 people by itself. Two more AI models, from other makers, read only the page and wrote down whom the rule turns away. They never saw our version. A program compared their answer with ours for every person in the survey.',
+    bar:'At least 95 in 100 of these rules match.',
     figures:[
       {n:in100(glm.same,glm.doors),label:'matched the first reader, GLM 5.3 Flash'},
       {n:in100(oss.same,oss.doors),label:'matched the second, gpt-oss-120b'},
       {n:in100(audit.first.either.same,audit.first.either.doors),label:'matched at least one of the two'}
     ],
     notes:[
-      `These are the first ${audit.first.either.doors} big doors, before any fix. After the fixes there are ${audit.now.either.doors}, and the shares are ${Math.round(100*audit.now['glm-5.3-flash'].same/audit.now['glm-5.3-flash'].doors)}, ${Math.round(100*audit.now['gpt-oss-120b'].same/audit.now['gpt-oss-120b'].doors)} and ${Math.round(100*audit.now.either.same/audit.now.either.doors)} in 100.`,
-      `We opened the page for each of the ${audit.rows.length} doors where a reader differed or wrote something code could not run. ${word(audit.fixed)} of our readings were wrong or too wide, and are fixed. For the other ${audit.kept} the page backs ours: a blind reader had turned the rule round, dropped half of it, asked which laboratory took the blood, or said the same in words our rule language does not have. Claude Opus did this second look and knew our answers, so it does not count towards the bar.`,
+      `These are the first ${audit.first.either.doors} of these rules, before we fixed anything. After the fixes there are ${audit.now.either.doors}, and the shares are ${Math.round(100*audit.now['glm-5.3-flash'].same/audit.now['glm-5.3-flash'].doors)}, ${Math.round(100*audit.now['gpt-oss-120b'].same/audit.now['gpt-oss-120b'].doors)} and ${Math.round(100*audit.now.either.same/audit.now.either.doors)} in 100.`,
+      `We opened the page for each of the ${audit.rows.length} rules where one of them differed or wrote something our program could not run. ${word(audit.fixed)} of our readings were wrong or too wide, and are fixed. For the other ${audit.kept} the page backs ours: the other AI had turned the rule round, dropped half of it, asked which laboratory took the blood, or said the same in words our rule language does not have. Claude Opus did this second look and knew our answers, so it does not count towards the bar.`,
       `The differences also led to a mistake we had made many times. Some rules still asked a person for a blood count that the survey had measured. We went through all ${n(quotes.rules)} rules for it, and compared trials that use the same sentence. ${quotes.corrected} rules now carry a correction with its reason. For ${changed} of them the formula changed, and the page shows what it said before.`
     ]},
   {id:'3',title:'Every quote is on its page',verdict:quotes.missing.length?'not passed':'passed',
     short:'Every quote is on its page',mark:`${n(quotes.quotes-quotes.missing.length)} of ${n(quotes.quotes)}`,
-    said:'Each rule carries the sentence it came from. Code looks for that sentence on the page it names.',
+    said:'Each rule comes with the sentence it was read from. A program looks for that sentence on the page it names.',
     bar:'All of them, letter for letter.',
     figures:[
       {n:n(quotes.quotes),label:'quotes checked'},
@@ -60,9 +60,9 @@ const tests=[
       {n:n(quotes.drug_name_hidden),label:'the same, but for the drug’s name, which we hid from the readers'},
       {n:n(quotes.sign_unreadable),label:'the same letters and digits, but the PDF stores a sign such as ≥ as a broken code'}
     ]},
-  {id:'4',title:'Did the first two readers agree?',verdict:'reported',
-    short:'How often the first two readers agreed',mark:`${quotes.agreement.median} in 100, in the middle trial`,
-    said:'Before any third reader, we ran both readings on every person in the survey and counted how often they gave the same answer about a rule.',
+  {id:'4',title:'Did the first two AIs agree?',verdict:'reported',
+    short:'How often the first two AIs agreed',mark:`${quotes.agreement.median} in 100, in the middle trial`,
+    said:'Before a third AI looked at anything, we ran both versions on every person in the survey and counted how often they gave the same answer about a rule.',
     bar:'None. Two models can share a mistake, so agreeing proves little.',
     figures:[
       {n:`${quotes.agreement.median} in 100`,label:'the middle trial'},

@@ -20,20 +20,20 @@ export function tally(bundle:Bundle) {
 }
 
 const steps=(n:ReturnType<typeof tally>)=>[
-  ['Two models read each protocol','Gemini 4 Neon and DeepSeek V4.1 Flash did not see each other’s answers, and the drug’s name was hidden from both. Each turned every entry rule into a test a person can pass or fail, and copied the sentence it came from.'],
-  ['A program checks the quotes','Every quote must be on the page it names, with every letter and digit the same. Every number in a rule must be in its quote.'],
-  ['We try both readings on the survey',`We ran both on ${number(cohort.people)} survey adults. ${number(n.settled.both)} rules gave everyone the same answer both times, so we kept them.`],
-  ['A third model looks at the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} are still open, and an open rule never shuts anyone out.`],
-  ['We go back to the page',`Checking against the pages settled ${number(n.settled.page)} more. Each one gives its reason, and what it said before if the formula changed.`],
-  ['A program does the counting','A small Rust engine answers yes, no or unknown for each person and each door. There is no AI on this page, and what you type stays here.']
+  ['Two AIs read each protocol','Gemini 4 Neon and DeepSeek V4.1 Flash worked separately, with the drug’s name hidden. For every entry rule each wrote a small formula and copied the sentence it came from.'],
+  ['A program checks the quotes','The sentence has to be on the page the AI named, with the same letters and digits. Every number in the formula has to be in the sentence.'],
+  ['We run both versions',`We ran both on ${number(cohort.people)} adults in the survey. For ${number(n.settled.both)} rules nobody got a different answer, so we kept those.`],
+  ['A third AI looks at the rest',`Where the answers differed, a third AI saw both versions and the page. That settled ${number(n.settled.third)} more. ${number(n.settled.open)} are still open, and those stop nobody in our count.`],
+  ['We go back to the page',`For ${number(n.settled.page)} rules we went back to the protocol ourselves. Each of them shows why, and what it said before if the formula changed.`],
+  ['A program does the counting','A small Rust program answers yes, no or unknown for each person and each rule. No AI runs on this site, and what you type stays in your browser.']
 ]
 const limits=[
   'It compares written rules with survey answers. A real trial site might have decided differently.',
   'The survey is one visit, between 2017 and March 2020. A trial often measures twice, and may let you stop a medicine first and come back.',
   'It lists the prescriptions a person took in the past month. We count those as taken now, also where a trial asks about the last 14 days.',
-  'The survey asks people what a doctor told them. Some of them, for example with arthritis, will have the name of their illness wrong.',
-  'It has no question about type 1 diabetes. We stand in “told before 30 and on insulin now”.',
-  'Two models can misread a sentence in the same way. The checks above catch many of those mistakes, but not all of them.',
+  'The survey asks people what a doctor told them, and some will give the wrong name. That is likely with kinds of arthritis, for example.',
+  'It has no question about type 1 diabetes. We count someone who was told before 30 and takes insulin now.',
+  'Two AIs can misread a sentence in the same way. Our checks catch many of those mistakes, but not all.',
   'It cannot tell you whether a medicine is right for you.'
 ]
 
@@ -91,21 +91,21 @@ export function mountProof(host:HTMLElement, bundle:Bundle, backend:Backend) {
   function draw() {
     const failed=file?.tests.filter(t=>t.verdict==='not passed').length??0
     const ordered=[...file?.tests??[]].sort((a,b)=>+(b.verdict==='not passed')-+(a.verdict==='not passed'))
-    const counted=['None','One','Two','Three','Four'][failed]??String(failed)
+    const word=(n:number)=>['none','one','two','three','four'][n]??String(n)
     host.innerHTML=`
       <header class="view-head">
         <h1>What we checked, and what failed</h1>
-        <p class="standfirst">AI read the protocols, so we wrote down how to catch it out before any reading on this site was made.
-        ${file?`${counted} of our ${file.tests.length} tests did not pass.${failed?failed===1?' It comes first.':' They come first.':''}`:''}</p>
+        <p class="standfirst">AIs read the trial protocols for us, and AIs make mistakes. Before the readings on this site were made, we wrote down ${file?word(file.tests.length):'our'} tests to catch them.
+        ${file?failed?`We failed ${word(failed)}, and ${failed===1?'that one comes':'those come'} first.`:'We failed none.':''}</p>
       </header>
       ${ordered.length?board(ordered):''}
       ${ordered.map(test=>block(test,file!.papers)).join('')}
-      <section class="how"><h2>How a sentence becomes a door</h2>
+      <section class="how"><h2>From a PDF to a count</h2>
         <ol>${steps(n).map(([title,text])=>`<li><h3>${title}</h3><p>${text}</p></li>`).join('')}</ol></section>
-      <section class="limits"><h2>What this cannot tell you</h2>
+      <section class="limits"><h2>What this can’t tell you</h2>
         <ul>${limits.map(text=>`<li>${text}</li>`).join('')}</ul></section>
       <p class="note">${number(n.uses)} uses, ${number(n.read)} of ${number(n.listed)} main trials read, ${number(n.rules)} rules.
-        Counting engine on this page: ${backend==='wasm'?'Rust, compiled to WebAssembly':'the TypeScript fallback'}.</p>
+        Counting engine on this page: ${backend==='wasm'?'Rust, compiled to WebAssembly':'a TypeScript copy, because the Rust one did not load'}.</p>
       ${file?.hashes?.length?`<dl class="hashes">${file.hashes.map(h=>`<div><dt>${escape(h.name)}</dt><dd>${escape(h.sha256)}</dd></div>`).join('')}</dl>`:''}
       <p class="safety">${safety}</p>`
   }

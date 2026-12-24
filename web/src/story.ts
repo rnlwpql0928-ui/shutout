@@ -1,6 +1,6 @@
 import type {Crowd, People, Rule} from './engine.ts'
 
-export const safety='Being shut out of a trial does not mean the drug is wrong for you. Later studies may cover people like you. Do not stop a medicine. Ask your doctor or pharmacist.'
+export const safety='Being shut out of a trial does not mean the drug is wrong for you. Later studies may cover people like you. Please don’t stop taking anything because of this site. Ask your doctor or pharmacist.'
 export const number=(n:number)=>n.toLocaleString('en-US')
 export const clamp=(v:number)=>Math.max(0,Math.min(1,v))
 export function ease(n:number) {const x=clamp(n); return x*x*(3-2*x)}
@@ -9,12 +9,12 @@ export function result(c:Crowd,sample:boolean) {
   const basis=sample?'sample people':'survey participants'
   return {
     headline:share==null?'Too few people for a share.':
-      'At least '+Math.floor(share*100)+' in 100 of the '+(sample?'sample ':'')+'people this drug is for could not have joined this trial.',
+      'At least <em>'+Math.floor(share*100)+' in 100</em> of the '+(sample?'sample ':'')+'people this drug is for couldn’t have joined this trial.',
     detail:share==null?number(c.n)+' '+basis+' fit the label.':
-      'Of '+number(c.n)+' '+basis+' who fit the label, '+number(c.first_shut.filter(i=>i<0).length)+' reached the end. '+
+      number(c.n)+' '+basis+' fit the label. '+number(c.first_shut.filter(i=>i<0).length)+' of them got past every rule we could check. '+
       (any!=null&&Math.floor(any*100)>Math.floor(share*100)?
-        'Count the stage of their illness too, and at least '+Math.floor(any*100)+' in 100 were shut out. ':'')+
-      'Some rules the survey cannot check, so the true share may be higher.'
+        'If you also count the rules about how ill they are, it is at least '+Math.floor(any*100)+' in 100. ':'')+
+      'The survey can’t check every rule, so the true share may be higher.'
   }
 }
 
@@ -90,8 +90,11 @@ export function stations(c:Crowd) {
 }
 
 export type Walker={stop:number,rank:number,total:number,weight:number,age:number|null,male:number|null,
-  pregnant:boolean, seed:number, lane:number, depth:number}
-export function walkers(c:Crowd,p:People):Walker[] {
+  pregnant:boolean, seed:number, lane:number, depth:number,
+  who:boolean,  // first stopped by a rule about who the person is, not about the stage of an illness
+  out:boolean,  // drawn as turned away in the opening picture
+  side:number}  // the place across the road once the crowd has parted: turned away on the left, the rest on the right
+export function walkers(c:Crowd,p:People,rules:Rule[]):Walker[] {
   const total=new Map<number,number>(), ranks=new Map<number,number>()
   const random=(i:number)=>{const v=Math.sin(581.42+i*108.51)*43758.5453;return v-Math.floor(v)}
   // Equal portions of survey weight, in survey order. Keep the original row for each drawing.
@@ -105,13 +108,23 @@ export function walkers(c:Crowd,p:People):Walker[] {
     const stop=c.first_shut[cursor]
     total.set(stop,(total.get(stop)??0)+1)
   }
+  // The opening picture has as many red figures as the count says. Where a rule about the stage of an illness
+  // stopped people first, the count alone knows how many of them a rule about who they are would stop as well.
+  // With too few people for a share, nobody is red: a picture would give away the share we don't state.
+  const share=c.shut_who??0, who=rows.map(idx=>rules[c.first_shut[idx]]?.kind==='who')
+  const out=who.map(stopped=>stopped&&c.shut_who!=null)
+  let missing=Math.round(share*n)-who.filter(Boolean).length
+  rows.forEach((idx,i)=>{ if (missing>0&&!who[i]&&c.first_shut[idx]>=0) {out[i]=true; missing--} })
+  const placed=[0,0]
   return rows.map((idx,i)=>{
+    const across=(placed[+out[i]]++*.618033989+random(i+723)*.02)%1
     const stop=c.first_shut[idx],rank=ranks.get(stop)??0
     ranks.set(stop,rank+1)
     const fact=(name:string)=>{const v=p.facts[name]?.[c.members[idx]]; return v==null?null:+v}
     const age=fact('age'),male=fact('male')
     return {stop,rank,total:total.get(stop)!,age,male,weight:fact('weight_kg')??0,
       pregnant:fact('pregnant')===1, seed:random(i+182),lane:(i%49+random(i)*.8)/49-.5,
-      depth:(Math.floor(i/49)+random(i+361)*.75)/72}
+      depth:(Math.floor(i/49)+random(i+361)*.75)/72, who:who[i], out:out[i],
+      side:out[i]?-.5+share*across:-.5+share+(1-share)*across}
   })
 }

@@ -8,8 +8,8 @@ const home = (process.env.SITE_URL ?? '.').replace(/\/+$/, '')
 const card = {
   'og:type': 'website', 'og:url': home + '/', 'og:image': home + '/share.jpg', 'og:image:width': '1200', 'og:image:height': '630',
   'og:title': 'Shut Out. Approved for you, tested without you',
-  'og:description': 'A drug label says who a medicine is for. Its trial had its own rules about who could join. Walk people from the US health survey up to those rules and see who would have been turned away.',
-  'og:image:alt': 'A small figure stands before a tall shut door. Above it, words from a trial: History of type 1 or type 2 diabetes'
+  'og:description': 'At least 54 in 100 people on the Wegovy heart label couldn’t have joined the trial behind it. See who gets turned away, for 21 uses of approved drugs, and whether you would have got in.',
+  'og:image:alt': 'At least 54 in 100 people on the Wegovy label couldn’t have joined SELECT, the trial behind it. A crowd stands before a tall page of the label, 54 in 100 of them in red.'
 }
 export default {
   base: './',

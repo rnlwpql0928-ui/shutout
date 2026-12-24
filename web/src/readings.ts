@@ -16,8 +16,8 @@ function all() {
 }
 
 // One line for the door itself: how the AIs did on this sentence.
-export const readBy={both:'Two AIs read this on their own, and agreed',third:'Two AIs split here. A third settled it',
-  page:'The AIs had this wrong or open. Settled on the page',open:'The AIs could not settle this. It shuts nobody out'} satisfies Record<Rule['settled_by'],string>
+export const readBy={both:'Two AIs read this separately and agreed',third:'Two AIs disagreed here. A third one decided',
+  page:'The AIs got this wrong or left it open. We went back to the page',open:'The AIs never settled this one, so it stops nobody'} satisfies Record<Rule['settled_by'],string>
 
 // The formula in words a visitor can read: the same signs, names and questions, without the programmer's punctuation.
 export const plain=(expr:string)=>expr.split(/("(?:[^"\\]|\\.)*")/).map((part,i)=>i%2?'“'+part.slice(1,-1)+'”':
@@ -33,12 +33,12 @@ function outcome(rule:Rule,reading:Reading) {
   const third=reading.why?` It said: “${escape(reading.why.replace(/[.\s]+$/,''))}.”`:''
   if (rule.settled_by==='third') return 'They did not agree, so a third model saw both and the page.'+third
   if (rule.settled_by==='page') {
-    if (!reading.split) return 'They agreed, and we still had to change it. The correction above is what stands.'
+    if (!reading.split) return 'They agreed, and we still had to change it. The correction above is what we use.'
     const settled='They did not agree, so a third model saw both and the page.'+third
-    return rule.corrected?.from===rule.expr?settled+' Even so, the rule was left open at first. Then we went back to the page; the note above says why it stands.':
-      settled+' Then we went back to the page. The correction above is what stands.'
+    return rule.corrected?.from===rule.expr?settled+' Even so, the rule was left open at first. Then we went back to the page. The note above says why we kept it.':
+      settled+' Then we went back to the page. The correction above is what we use.'
   }
-  return (reading.stuck?'They did not agree, and a third model could not settle it.':'They did not agree, and no answer from a third model passed our checks.')+third+' So the rule stays open, and an open rule shuts nobody out.'
+  return (reading.stuck?'They did not agree, and a third model could not settle it.':'They did not agree, and no answer from a third model passed our checks.')+third+' So the rule is still open, and an open rule stops nobody in our count.'
 }
 
 // Fills the place kept for it in an open rule. Without the file the rule still works; the place stays empty.

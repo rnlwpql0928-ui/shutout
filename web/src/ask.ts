@@ -54,7 +54,7 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
           `${trial.name} shut out at least ${Math.floor(share*100)} in 100 of the people the label is for.`,
         doors:rules.map((rule,i)=>({rule,i})).filter(d=>d.rule.kind==='who'&&alone(d.i)>0)
           .sort((a,b)=>alone(b.i)-alone(a.i)).slice(0,most)
-          .map(d=>({...d,note:'Shuts out '+floor(alone(d.i))+' on its own'}))}
+          .map(d=>({...d,note:'Turns away '+floor(alone(d.i))+' by itself'}))}
     }
     const {facts,answers}=who.input
     const mine=engine.me(nct,facts,answers)
@@ -63,7 +63,7 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
     const fog=mine.filter(p=>p.verdict==='fog').length
     return {trial,nct,
       title:shut.length?`${trial.name} would not have let me in.`:`I found no rule of ${trial.name} that shuts me out.`,
-      doors:shut.slice(0,most).map(d=>({...d,note:d.rule.kind==='stage'?'About the stage of the illness':''})),
+      doors:shut.slice(0,most).map(d=>({...d,note:d.rule.kind==='stage'?'About how ill I am':''})),
       unsure:(shut.length>most?`${things(shut.length-most,'more rule')} also ${shut.length-most===1?'shuts':'shut'} me out. `:'')+
         (fog?`${number(fog)} of its ${number(rules.length)} rules could not be checked from my answers${asked(mine,rules)}.`:'')}
   }
@@ -140,15 +140,15 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
 
     host.innerHTML=`
       <div class="ask-bar">
-        <p>${active?'Filled in from your answers. Nothing here has left this tab.':'Add yourself, and this page fills in with the doors that shut on you.'}</p>
-        <div><button type="button" class="${active?'':'loud'}" data-ask="me">${active?'Change my answers':'Add yourself'}</button>
+        <p>${active?'Filled in from your answers. Nothing here has left this tab.':'Answer a few questions and this page lists the rules that would have kept you out.'}</p>
+        <div><button type="button" class="${active?'':'loud'}" data-ask="me">${active?'Change my answers':'Answer the questions'}</button>
         <button type="button" data-ask="copy">Copy as a message</button>
         <button type="button" class="${active?'loud':''}" data-ask="print">Print or save as PDF</button></div>
       </div>
       <div class="letter${shown.length+shown.flatMap(f=>f.doors).length>3?' many':''}${shown.length>4?' most':''}">
         <p class="folio"><span>For my doctor or pharmacist</span><span>${escape(use.brand)} · ${escape(use.use)}</span></p>
         <h1>${escape(title)}</h1>
-        <p class="sheet-lead">${covers===true?`The label covers me: it is for “${escape(label)}”.`:`The label says it is for “${escape(label)}”.${covers===false?' From my answers, that does not look like me.':''}`} ${known.length>1?`The ${known.length} main trials behind it had lists of their own.`:'The main trial behind it had a list of its own.'}</p>
+        <p class="sheet-lead">${covers===true?`The label covers me: it is for “${escape(label)}”.`:`The label says it is for “${escape(label)}”.${covers===false?' From my answers, that does not look like me.':''}`} ${known.length>1?`The ${known.length} main trials behind it had their own rules about who could join.`:'The main trial behind it had its own rules about who could join.'}</p>
         <section class="ask-me"><h2>About me</h2>
           ${rows.length?`<dl>${rows.map(([k,v])=>`<div><dt>${escape(k)}</dt><dd>${escape(v)}</dd></div>`).join('')}</dl>`:
             '<dl class="blank"><div><dt>Age</dt><dd></dd></div><div><dt>My conditions</dt><dd></dd></div><div><dt>My medicines</dt><dd></dd></div></dl>'}
@@ -165,7 +165,7 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
         ${kin?`<section class="ask-found ask-other"><h2>Where to look first</h2><div class="ask-trial">
           <h3>${escape(kinTitle)}</h3>
           <p class="ask-fine">${escape(kinFine.replace(/From the .*$/,''))}<a target="_blank" rel="noopener noreferrer" href="${escape(kin.url)}">From the ${escape(kin.brand)} label, ${escape(kin.part)}<span aria-hidden="true"> ↗</span></a></p></div></section>`:''}
-        ${place?`<section class="ask-found ask-other"><h2>${best&&!kin?'Where to look first':'The same medicine, elsewhere'}</h2><div class="ask-trial">
+        ${place?`<section class="ask-found ask-other"><h2>${best&&!kin?'Where to look first':'Other trials of the same medicine'}</h2><div class="ask-trial">
           <h3>${escape(place.title)}</h3>
           ${place.rule?`<div class="ask-door fits"><span>${best!.trial.rules!.indexOf(place.rule)+1}</span><div><blockquote>${escape(lineOf(place.rule,room))}</blockquote>
             <p>${pageOf(place.rule)===null?'':source(best!.trial,pageOf(place.rule)!)}<span>It asked for this</span></p></div></div>`:''}
@@ -173,7 +173,7 @@ export function mountAsk(host:HTMLElement,bundle:Bundle,engine:TrialEngine,who:W
         <section class="ask-list"><h2>I would also like to ask</h2>
           <ol>${questions.map(q=>`<li>${escape(q)}</li>`).join('')}</ol>
         </section>
-        <p class="ask-foot">This page is not medical advice. Being left out of a trial does not mean a medicine will not work for me, or is not safe. Later studies may cover people like me. I will not stop or change a medicine because of this page. The quotes are from the trials’ own protocols, on ClinicalTrials.gov. Made with Shut Out.</p>
+        <p class="ask-foot">This page is not medical advice. A trial that left me out doesn’t tell me whether the medicine would work for me or be safe for me. Later studies may cover people like me. I will not stop or change a medicine because of this page. The quotes are from the trials’ own protocols, on ClinicalTrials.gov. Made with Shut Out.</p>
       </div>`
   }
 

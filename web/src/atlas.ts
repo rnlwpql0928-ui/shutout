@@ -1,6 +1,6 @@
 import {readable,type Band,type Bundle,type Everywhere,type Share,type Split,type TrialEngine,type Use} from './engine.ts'
 import {crowdWall,type CrowdWall} from './crowd.ts'
-import {bandsOf,finding,gapOf,loadGaps,parting,type Axis,type Gaps} from './gaps.ts'
+import {bandsOf,finding,gapOf,group,loadGaps,pair,parting,type Axis,type Gaps} from './gaps.ts'
 import {escape} from './paper.ts'
 import {number,safety} from './story.ts'
 
@@ -50,7 +50,8 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
   const listed=[...new Set(bundle.uses.flatMap(u=>u.trials))].filter(nct=>readable(bundle.trials[nct]))
   const rules=listed.reduce((n,nct)=>n+(bundle.trials[nct].rules?.length??0),0)
   let split:Cut|null=null, gaps:Gaps|null=null
-  const open=new Set<string>(rows.slice(0,1).map(use=>use.id))
+  // All closed at first, so that the whole ranking is what a visitor sees.
+  const open=new Set<string>()
   // Each answer is kept, so pressing the same split twice is instant.
   const cache=new Map<string,Everywhere>()
   const walls:CrowdWall[]=[]
@@ -70,7 +71,7 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
   }
   const line=(share:Share,strict:Share|undefined,small:boolean,name:string)=>
     `<canvas class="line${small?' small':''}" role="img" data-share="${share??''}" data-strict="${strict??''}"
-      aria-label="${escape(name)}: ${share==null?'too few people to show a share':'at least '+floor(share)+' shut out'}"></canvas>`
+      aria-label="${escape(name)}: ${share==null?'too few people to show a share':'at least '+floor(share)+' turned away'}"></canvas>`
   const bands=(list:Band[])=>`<dl class="bands">${list.filter(b=>b.n>0).map(b=>`<div>
     <dt>${escape(b.band)}<span>${number(b.n)} surveyed</span></dt>
     <dd>${line(b.shut_everywhere_who,b.shut_everywhere_strict,true,b.band)}
@@ -81,9 +82,9 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     const door=busiest(bundle,use,nct), share=use.counts?.trials?.[nct]?.shut_who??null
     return `<li><button type="button" data-walk="${escape(encodeURIComponent(use.id)+'|'+encodeURIComponent(nct))}">
       <b>${escape(trial.name)}</b>
-      <span>${!readable(trial)?'not read yet':share==null?'too few people to show a share':'at least '+floor(share)+' shut out'}</span>
-      ${door?`<em>Busiest door: ${escape(door.rule.label)}, ${percent(door.share)}</em>`:share===0?'<em>No door here sent anyone home</em>':''}
-      <i>Walk it →</i></button></li>`
+      <span>${!readable(trial)?'not read yet':share==null?'too few people to show a share':'turned away at least '+floor(share)}</span>
+      ${door?`<em>The rule that stopped the most: ${escape(door.rule.label)} (${percent(door.share)})</em>`:share===0?'<em>None of its rules stopped anyone</em>':''}
+      <i>Walk through it →</i></button></li>`
   }).join('')}</ul>`
 
   function row(use:Use) {
@@ -98,14 +99,14 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
       ${split?bands(asked.bands??[]):''}
       ${axis(split)?parting(gaps!,split,use.id,bundle,floor):''}
       <div class="medicine-more"${shown?'':' hidden'}>
-        <p>About <b>${millions(asked.people)}</b> American adults fit the label, as near as the survey can tell. ${number(asked.n)} people in the survey stand in for them.
-        ${share==null?'':`At least <b>${floor(share)}</b> would have been turned away from ${many?'every one of its '+use.trials.length+' main trials':'its main trial'} by a rule about who they are.`}
+        <p>About <b>${millions(asked.people)}</b> American adults fit this label. In the survey it is ${number(asked.n)} people.
+        ${share==null?'':`At least <b>${floor(share)}</b> of them couldn’t have joined ${many?'any of its '+use.trials.length+' main trials':'its main trial'}, because of who they are.`}
         ${asked.shut_everywhere_strict==null||share==null||share-asked.shut_everywhere_strict<.0005?'':
-          `Leave out every rule about medicines, one day’s blood pressure and our stand-in for type 1 diabetes, and it is still at least <b>${floor(asked.shut_everywhere_strict)}</b>.`}</p>
+          `If we drop the rules we are least sure of (medicines, one day’s blood pressure, our stand-in for type 1 diabetes), it is still at least <b>${floor(asked.shut_everywhere_strict)}</b>.`}</p>
         ${trials(use)}
         <div class="fine">${use.group?`<p><b>Who we counted:</b> ${escape(use.group)}</p>`:''}
         ${use.left_out?.length?`<p><b>Trials we left out:</b> ${use.left_out.map(t=>`<a target="_blank" rel="noopener noreferrer" href="https://clinicaltrials.gov/study/${escape(t.nct)}">${escape(t.nct)}</a> ${escape(t.why)}`).join('; ')}.</p>`:''}</div>
-        <button type="button" class="reopen" data-reopen="${escape(use.id)}">Move the wall →</button>
+        <button type="button" class="reopen" data-reopen="${escape(use.id)}">What if its rules were different? →</button>
       </div>
     </li>`
   }
@@ -125,6 +126,15 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     const by=new Map(rows.map(use=>[use,gapOf(gaps!,split as Axis,use.id)?.by??-Infinity]))
     return [...rows].sort((a,b)=>by.get(b)!-by.get(a)!)
   }
+  // The use with the widest gap, as two rows of 100 people: the comparison before any table.
+  function versus(axis:Axis) {
+    const use=order()[0], {band,against}=pair(gaps!,axis), bands=bandsOf(gaps!,axis,use.id)
+    const two=[band,against].map(name=>bands.find(b=>b.band===name)).filter(b=>b?.shut_everywhere_who!=null) as Band[]
+    if (two.length<2) return ''
+    const title=(name:string)=>name[0].toUpperCase()+name.slice(1)
+    return `<figure class="versus"><figcaption>The widest gap: ${escape(use.brand)}, for ${escape(use.use)}. Each row is 100 people the label covers.</figcaption>
+      ${two.map(b=>`<div><span>${escape(title(group(b.band)))}</span>${line(b.shut_everywhere_who,b.shut_everywhere_strict,false,title(group(b.band)))}<b><small>at least</small>${floor(b.shut_everywhere_who)}</b></div>`).join('')}</figure>`
+  }
   // The newest wish wins: a comparison that arrives late does not take the page back. True if the page changed.
   let wish=0
   async function cut(next:Cut|null) {
@@ -142,7 +152,6 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
     }
     split=next
     open.clear()
-    if (!split) rows.slice(0,1).forEach(use=>open.add(use.id))
     go.split(split)
     draw()
     return true
@@ -150,24 +159,23 @@ export function mountAtlas(host:HTMLElement, bundle:Bundle, engine:TrialEngine,
   function draw() {
     host.innerHTML=`
       <header class="view-head">
-        <h1>Where the wall stands</h1>
-        <p class="standfirst">Each line is 100 people a drug label covers. Everyone left of the wall was
-        shut out of <em>every</em> main trial of that drug, by a rule about who they are.</p>
+        <h1>Who gets left out, drug by drug</h1>
+        <p class="standfirst">Each row is 100 people the label covers. The ones in red couldn’t have joined <em>any</em> of that drug’s main trials.</p>
         <ul class="key">
-          <li><i class="shut"></i>Shut out by age, body size, kidneys, blood tests or a diagnosis</li>
-          <li><i class="loose"></i>Shut out only if medicines and one day’s blood pressure count too</li>
+          <li><i class="shut"></i>Turned away for age, weight, kidneys, blood tests or an illness</li>
+          <li><i class="loose"></i>Turned away only if we also count medicines and one day’s blood pressure</li>
           <li><i class="free"></i>Not stopped by any rule we could check</li>
         </ul>
         <div class="split" role="group" aria-label="Split people into groups">${splits.map(s=>
           `<button type="button" data-split="${s.key??'overall'}"
             aria-pressed="${s.key===split}">${escape(s.label)}</button>`).join('')}</div>
         <p id="split-note" class="note" role="status"></p>
-        ${axis(split)?finding(gaps!,split):''}
+        ${axis(split)?finding(gaps!,split,versus(split)):''}
       </header>
       <ol class="medicines">${order().map(row).join('')}</ol>
       <p class="note">${number(bundle.uses.length)} uses of approved drugs, ${number(listed.length)} main trials,
       ${number(rules)} rules. ${number(cohort.people)} adults examined by the US government’s health survey (NHANES, 2017 to March 2020)
-      stand in for ${number(cohort.adults)} Americans. These are floors: a rule the survey cannot check never shuts anyone out here.</p>
+      stand in for ${number(cohort.adults)} Americans. Every share is a minimum. If the survey can’t check a rule, that rule stops nobody in our count.</p>
       <p class="safety">${safety}</p>`
     hang()
   }
