@@ -4,11 +4,11 @@
 
 **Description** (paste under the video)
 
-> A drug label says who a medicine is for. The trial behind it had its own list of who could join. Shut Out holds the two next to each other for 21 uses of approved drugs, and walks real people from the US health survey up to every rule. In 17 of the 21 uses, Black adults were shut out more often than white adults; in 11 of them the gap is bigger than the survey's own error.
+> A drug label says who a medicine is for. The trial behind it had its own rules about who could join. Shut Out compares the two for 21 uses of approved drugs. It checks people from the US health survey against every rule of 44 trials and counts who would have been turned away. In 17 of the 21 uses, Black adults were shut out more often than white adults, and in 11 of them the gap is bigger than the survey's margin of error.
 >
-> Every figure in the film is a survey record: its sex, height and build are the record's own, wherever the survey measured them. The sentences on the walls are from the Wegovy label and the trial protocols. The website in the film is the real one, filmed as it runs.
+> Each figure in the film stands for a survey record and has that person's sex, height and build, wherever the survey measured them. The sentences on the walls come from the Wegovy label and the trial protocols. The website you see is the working site, recorded in a browser.
 >
-> Being shut out of a trial does not mean a medicine is wrong for you. Do not stop a medicine because of this film. Ask your doctor or pharmacist.
+> Being shut out of a trial doesn't mean a medicine is wrong for you. Please don't stop taking anything because of this film. Ask your doctor or pharmacist.
 >
 > Try it: https://rnlwpql0928-ui.github.io/shutout/
 > Code and data: https://github.com/rnlwpql0928-ui/shutout
