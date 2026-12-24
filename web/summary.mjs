@@ -8,10 +8,12 @@ const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;',
 export const floor = (share) => (share < .1 ? (Math.floor(share * 1000 + 1e-9) / 10).toFixed(1) : Math.floor(share * 100 + 1e-9)) + '%'
 const millions = (people) => (people / 1e6).toFixed(people < 1e8 ? 1 : 0) + ' million'
 
-export function summary(bundle = read('bundle.json'), gaps = read('gaps.json')) {
+export function summary(bundle = read('bundle.json'), gaps = read('gaps.json'), proof = read('proof.json')) {
   const uses = bundle.uses.map((use) => ({ ...use, all: use.counts.everywhere })).sort((a, b) => b.all.shut_everywhere_who - a.all.shut_everywhere_who)
   const first = uses[0], race = gaps.summary.race.find((tally) => tally.band === 'Black')
   const trials = [...new Set(bundle.uses.flatMap((use) => use.trials))], rules = trials.reduce((n, nct) => n + bundle.trials[nct].rules.length, 0)
+  const nct = first.trials[0], trial = bundle.trials[nct], walk = first.counts.trials[nct]
+  const doors = walk.doors.map((door, i) => ({ ...door, rule: trial.rules[i], number: i + 1 })).filter((door) => door.n_first)
   const links = (use) => use.trials.map((nct) => `<a href="https://clinicaltrials.gov/study/${nct}">${escape(bundle.trials[nct].name)}</a>`).join(', ')
   return `<h1>Shut Out. Approved for you, tested without you</h1>
 <p>A drug label says who a medicine is for. The trials behind it had their own list of who could join. Shut Out puts the two side by side for ${uses.length} uses of approved drugs. It walks people from the US health survey (NHANES, 2017 to March 2020) up to the ${rules.toLocaleString('en-US')} rules of ${trials.length} main trials, and counts who is sent home.</p>
@@ -24,6 +26,32 @@ export function summary(bundle = read('bundle.json'), gaps = read('gaps.json')) 
 ${uses.map((use) => `<tr><th scope="row">${escape(use.brand)}, ${escape(use.use)}</th><td>${millions(use.all.people)}</td><td>${floor(use.all.shut_everywhere_who)}</td><td>${links(use)}</td></tr>`).join('\n')}
 </tbody>
 </table>
+<h2>The walk, in words</h2>
+<p>${walk.n} people in the survey fit the label of ${escape(first.brand)} for ${escape(first.use)}. They meet the ${trial.rules.length} rules of ${escape(trial.name)} one by one, in the order of its protocol. These are the doors that stopped someone, and how many people stopped there first.</p>
+<ul>
+${doors.map(({ rule, number, n_first }) => `<li><b>Door ${number}. ${escape(rule.label)}.</b> ${n_first} ${n_first === 1 ? 'person' : 'people'}. <q>${escape(rule.quotes[0].shown ?? rule.quotes[0].text)}</q>, protocol page ${rule.quotes[0].page}</li>`).join('\n')}
+</ul>
+<h2>What we checked, and what we failed</h2>
+<p>AI models read the protocols, so we wrote down how we would catch their mistakes. These are the four tests.</p>
+<ul>
+${proof.tests.map((test) => `<li><b>${escape(test.title)}${/[.?]$/.test(test.title) ? '' : '.'}</b> ${test.verdict[0].toUpperCase() + test.verdict.slice(1)}. ${escape(test.mark)}. ${escape(test.said)}</li>`).join('\n')}
+</ul>
 <p>Being shut out of a trial does not mean the drug is wrong for you. Do not stop a medicine. Ask your doctor or pharmacist.</p>
-<p>The walk, the page for your doctor and the proof need JavaScript. Everything runs in your browser, and nothing you type leaves it.</p>`
+<h2>What it cannot tell you</h2>
+<ul>
+<li>Whether a medicine is right for you.</li>
+<li>What a trial site would really have decided. We compare written rules with survey answers.</li>
+<li>Anything a survey of one day cannot see. A trial often measures twice, and may let you stop a medicine first and come back.</li>
+</ul>
+<h2>What the site does when JavaScript is on</h2>
+<ul>
+<li><b>Walk.</b> Go through one trial, door by door, in the trial’s own words, and see who stops at each.</li>
+<li><b>All doors.</b> Read every rule of a trial, with the place it came from and a link to the protocol.</li>
+<li><b>Atlas.</b> See all ${uses.length} uses, split by age, sex, race and ethnicity, kidney function or number of conditions.</li>
+<li><b>Reopen a door.</b> Move a limit or open a door, and watch how many Americans come back in.</li>
+<li><b>Add yourself.</b> Choose a medicine, answer a few questions and find the first door that shuts you out.</li>
+<li><b>Ask.</b> Take one page to your doctor or pharmacist.</li>
+<li><b>Proof.</b> See how we tried to catch our own mistakes.</li>
+</ul>
+<p>Everything runs in your browser, and nothing you type leaves it. The code and the data are open: <a href="https://github.com/rnlwpql0928-ui/shutout">github.com/rnlwpql0928-ui/shutout</a>.</p>`
 }

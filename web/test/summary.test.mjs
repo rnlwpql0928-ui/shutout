@@ -11,6 +11,17 @@ test('without a program the page still gives every use, with the numbers of the 
   assert.equal(rows.length,21)
   assert.deepEqual([...rows].sort(),[...table].sort())
 })
+test('without a program the page still walks one trial and owns up to the tests it failed',()=>{
+  const read=name=>JSON.parse(readFileSync(new URL('../public/'+name,import.meta.url),'utf8'))
+  const text=summary().replace(/<[^>]+>/g,''), use=read('bundle.json').uses.find(u=>u.id==='wegovy-heart')
+  const first=use.counts.trials[use.trials[0]].doors.map(d=>d.n_first).filter(Boolean)
+  assert.deepEqual([...text.matchAll(/^Door \d+\. .+?\. (\d+) (?:person|people)\. /gm)].map(m=>Number(m[1])),first)
+  for (const t of read('proof.json').tests) {
+    const line=text.split('\n').find(l=>l.startsWith(t.title))
+    assert.ok(line,t.title)
+    assert.ok(line.includes((t.verdict==='not passed'?' Not passed. ':t.verdict==='passed'?' Passed. ':' Reported. ')+t.mark),line)
+  }
+})
 test('a share is cut, never rounded up',()=>{
   assert.equal(floor(.5479),'54%')
   assert.equal(floor(.0589),'5.8%')
