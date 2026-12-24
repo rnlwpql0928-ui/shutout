@@ -2,6 +2,8 @@
 
 **Title:** Shut Out: approved for you, tested without you
 
+**Watch:** https://youtu.be/Vzoo_76OK40
+
 **Description** (paste under the video)
 
 > A drug label says who a medicine is for. The trial behind it had its own rules about who could join. Shut Out compares the two for 21 uses of approved drugs. It checks people from the US health survey against every rule of 44 trials and counts who would have been turned away. In 17 of the 21 uses, Black adults were shut out more often than white adults, and in 11 of them the gap is bigger than the survey's margin of error.
