@@ -29,7 +29,7 @@ const wrote=(name:string,rules:Reading['a'])=>`<div><dt>${escape(name)} wrote</d
   rules.map(([side,expr])=>`<code><b>${side==='admit'?'let in only if':'keep out if'}</b> ${escape(plain(expr))}</code>`).join(''):'<i>No rule. It passed over this sentence</i>'}</dd></div>`
 
 function outcome(rule:Rule,reading:Reading) {
-  if (rule.settled_by==='both') return 'Code ran both on all 8,965 adults in the survey. Nobody got a different answer, so the rule stands.'
+  if (rule.settled_by==='both') return 'We ran both on all 8,965 adults in the survey and nobody got a different answer, so we kept the rule.'
   const third=reading.why?` It said: “${escape(reading.why.replace(/[.\s]+$/,''))}.”`:''
   if (rule.settled_by==='third') return 'They did not agree, so a third model saw both and the page.'+third
   if (rule.settled_by==='page') {

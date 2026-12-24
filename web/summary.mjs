@@ -16,9 +16,9 @@ export function summary(bundle = read('bundle.json'), gaps = read('gaps.json'), 
   const doors = walk.doors.map((door, i) => ({ ...door, rule: trial.rules[i], number: i + 1 })).filter((door) => door.n_first)
   const links = (use) => use.trials.map((nct) => `<a href="https://clinicaltrials.gov/study/${nct}">${escape(bundle.trials[nct].name)}</a>`).join(', ')
   return `<h1>Shut Out. Approved for you, tested without you</h1>
-<p>A drug label says who a medicine is for. The trials behind it had their own list of who could join. Shut Out puts the two side by side for ${uses.length} uses of approved drugs. It walks people from the US health survey (NHANES, 2017 to March 2020) up to the ${rules.toLocaleString('en-US')} rules of ${trials.length} main trials, and counts who is sent home.</p>
+<p>A drug label says who a medicine is for. The trials behind it had their own lists of who could join. Shut Out compares the two for ${uses.length} uses of approved drugs. It checks people from the US health survey (NHANES, 2017 to March 2020) against the ${rules.toLocaleString('en-US')} rules of ${trials.length} main trials and counts who would have been turned away.</p>
 <p>About ${millions(first.all.people)} American adults fit the label of ${escape(first.brand)} for ${escape(first.use)}. At least ${floor(first.all.shut_everywhere_who)} of them could not have joined its main trial.</p>
-<p>In ${race.higher} of ${race.of} uses, Black adults were shut out more often than white adults. In ${race.clearly_higher} of them the gap is bigger than the survey’s own error. No rule asks about race.</p>
+<p>In ${race.higher} of ${race.of} uses, Black adults were shut out more often than white adults. In ${race.clearly_higher} of them the gap is bigger than the survey’s margin of error. None of the rules ask about race.</p>
 <table>
 <caption>Adults each label covers, and the share shut out of every main trial by a rule about who they are. Each share is a floor: a rule the survey cannot check shuts nobody out.</caption>
 <thead><tr><th scope="col">Medicine and use</th><th scope="col">American adults</th><th scope="col">Shut out, at least</th><th scope="col">Main trials</th></tr></thead>
@@ -32,7 +32,7 @@ ${uses.map((use) => `<tr><th scope="row">${escape(use.brand)}, ${escape(use.use)
 ${doors.map(({ rule, number, n_first }) => `<li><b>Door ${number}. ${escape(rule.label)}.</b> ${n_first} ${n_first === 1 ? 'person' : 'people'}. <q>${escape(rule.quotes[0].shown ?? rule.quotes[0].text)}</q>, protocol page ${rule.quotes[0].page}</li>`).join('\n')}
 </ul>
 <h2>What we checked, and what we failed</h2>
-<p>AI models read the protocols, so we wrote down how we would catch their mistakes. These are the four tests.</p>
+<p>The protocols were read by AI models, which make mistakes. Before the readings on this site were made, we wrote down four tests for them.</p>
 <ul>
 ${proof.tests.map((test) => `<li><b>${escape(test.title)}${/[.?]$/.test(test.title) ? '' : '.'}</b> ${test.verdict[0].toUpperCase() + test.verdict.slice(1)}. ${escape(test.mark)}. ${escape(test.said)}</li>`).join('\n')}
 </ul>

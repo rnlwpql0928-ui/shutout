@@ -21,11 +21,11 @@ export function tally(bundle:Bundle) {
 
 const steps=(n:ReturnType<typeof tally>)=>[
   ['Two models read each protocol','Gemini 4 Neon and DeepSeek V4.1 Flash did not see each other’s answers, and the drug’s name was hidden from both. Each turned every entry rule into a test a person can pass or fail, and copied the sentence it came from.'],
-  ['Code checks the copying','Every quote must be on the page it names, with every letter and digit the same. Every number in a rule must be in its quote.'],
-  ['Both readings meet real people',`We ran both on ${number(cohort.people)} survey adults. ${number(n.settled.both)} rules gave every single person the same answer twice, and were kept.`],
-  ['A third model settles the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} are still open, and an open rule never shuts anyone out.`],
-  ['Our own checks correct the rest',`Checking against the pages settled ${number(n.settled.page)} more. Each one gives its reason, and what it said before if the formula changed.`],
-  ['Code does the counting','A small Rust engine answers yes, no or unknown for each person and each door. No AI runs on this page, and nothing you type leaves it.']
+  ['A program checks the quotes','Every quote must be on the page it names, with every letter and digit the same. Every number in a rule must be in its quote.'],
+  ['We try both readings on the survey',`We ran both on ${number(cohort.people)} survey adults. ${number(n.settled.both)} rules gave everyone the same answer both times, so we kept them.`],
+  ['A third model looks at the rest',`Where the two disagreed about anyone, a third model saw both readings and the page. That settled ${number(n.settled.third)} more rules. ${number(n.settled.open)} are still open, and an open rule never shuts anyone out.`],
+  ['We go back to the page',`Checking against the pages settled ${number(n.settled.page)} more. Each one gives its reason, and what it said before if the formula changed.`],
+  ['A program does the counting','A small Rust engine answers yes, no or unknown for each person and each door. There is no AI on this page, and what you type stays here.']
 ]
 const limits=[
   'It compares written rules with survey answers. A real trial site might have decided differently.',
@@ -33,7 +33,7 @@ const limits=[
   'It lists the prescriptions a person took in the past month. We count those as taken now, also where a trial asks about the last 14 days.',
   'The survey asks people what a doctor told them. Some of them, for example with arthritis, will have the name of their illness wrong.',
   'It has no question about type 1 diabetes. We stand in “told before 30 and on insulin now”.',
-  'Two models can misread a sentence in the same way. The checks above catch many of those, and cannot catch all.',
+  'Two models can misread a sentence in the same way. The checks above catch many of those mistakes, but not all of them.',
   'It cannot tell you whether a medicine is right for you.'
 ]
 

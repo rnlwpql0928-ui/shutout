@@ -8,7 +8,7 @@ const home = (process.env.SITE_URL ?? '.').replace(/\/+$/, '')
 const card = {
   'og:type': 'website', 'og:url': home + '/', 'og:image': home + '/share.jpg', 'og:image:width': '1200', 'og:image:height': '630',
   'og:title': 'Shut Out. Approved for you, tested without you',
-  'og:description': 'A drug label says who a medicine is for. Its trial had another list. Walk real people from the US health survey up to the trial’s doors, and see who is sent home.',
+  'og:description': 'A drug label says who a medicine is for. Its trial had its own rules about who could join. Walk people from the US health survey up to those rules and see who would have been turned away.',
   'og:image:alt': 'A small figure stands before a tall shut door. Above it, words from a trial: History of type 1 or type 2 diabetes'
 }
 export default {

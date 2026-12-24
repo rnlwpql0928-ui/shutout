@@ -59,7 +59,7 @@ export function finding(gaps:Gaps,axis:Axis) {
       ${first.clearly_lower?`In ${first.clearly_lower} it is that clear the other way.`:'Nowhere is it that clear the other way.'}</p>
       ${axis==='race'?`<p>No rule asks about race. The gap comes from rules such as those on blood pressure, blood sugar, blood tests, kidneys and age,
       which stop some people more often than others.</p>`:''}
-      <p class="fine">We made this count after the others, so it is not one of our four tests. It shows a gap, not its cause.
+      <p class="fine">We made this count after the others, so it is not one of our four tests. It can’t tell us what causes the gap.
       ${axis==='race'?'People told the survey their own race. Black, white and Asian here mean not Hispanic. People of other or several races are in Everyone only. ':''}A group of fewer than 30 people gets no share.</p>
     </div>
     <div>${ways(gaps,axis)}</div>
