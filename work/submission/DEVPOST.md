@@ -14,7 +14,7 @@ Paste each part into the field with the same name. Things only the entrant can f
 
 A label can say "for adults with heart disease and overweight". The trial behind it may have refused everybody with diabetes. Both documents are public. One is a leaflet and the other is a PDF of a hundred pages, so almost nobody puts them side by side.
 
-We wanted to do that for ordinary people, with a number at the end.
+We wanted to do that for ordinary people, with a number at the end. It is for someone who has been offered a medicine and wants to know what to ask about it. It is also for the people who write a trial's rules, who can see how many patients each rule sends home.
 
 ## What it does
 
