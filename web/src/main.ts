@@ -310,7 +310,7 @@ async function main() {
     syncUrl()
     if (next==='list') {
       makeReader()
-      if (focus) reading.focus()
+      if (focus) top(reading)
     } else if (next==='walk') {
       if (focus) el('play').focus()
       try { resize() } catch(error) {
@@ -321,8 +321,13 @@ async function main() {
       }
     } else if (focus) {
       const host=next==='atlas'?board:next==='whatif'?lab:next==='ask'?letter:proof
-      host.focus()
+      top(host)
     }
+  }
+  // A new view opens at its top. Left alone, the focus scrolls its heading under the bar.
+  function top(host:HTMLElement) {
+    host.focus({preventScroll:true})
+    scrollTo(0,0)
   }
   function walkTo(useId:string, trialId:string) {
     const next=bundle.uses.find(u=>u.id===useId)

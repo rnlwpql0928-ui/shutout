@@ -44,6 +44,8 @@ p { text-wrap:pretty }
     no-repeat right .55em center; text-overflow:ellipsis
 }
 nav { gap:clamp(14px,2vw,46px); flex-wrap:wrap; justify-content:flex-end }
+/* A narrow window: seven names still stand on one line. */
+@media(max-width:1270px) and (min-aspect-ratio:11/10) { nav { gap:13px } }
 nav [data-view], nav .person { white-space:nowrap; position:relative }
 nav [aria-current=page] { color:#fff }
 nav [aria-current=page]:after {
