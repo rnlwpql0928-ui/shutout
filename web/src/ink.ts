@@ -188,7 +188,7 @@ export function createInk(canvas:HTMLCanvasElement,gl:WebGL2RenderingContext,gro
     const youH=w*((l.narrow?.063:.038)-.012*turn)
     // The opening: first the colour runs through the crowd, then the crowd parts. It closes up again as the walk begins.
     const early=f.step===0?1-ease((f.phase-.42)/.4):0
-    const part=share>0?early*ease((reveal-.34)/.66):0, seam=(share-.5)*part
+    const part=share>0&&share<1?early*ease((reveal-.34)/.66):0, seam=(share-.5)*part
     const from=overview(l,0),to=overview(l,1)
     const farX=to[0]-from[0],farY=to[1]-from[1]
     for (const s of slots) {

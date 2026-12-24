@@ -39,21 +39,29 @@ p { text-wrap:pretty }
 #home { font:500 1.6em var(--serif); letter-spacing:-.03em; white-space:nowrap }
 .pickers { gap:clamp(6px,.7vw,16px); flex:0 1 auto; min-width:0 }
 .pickers select {
-  appearance:none; max-width:min(38ch,21vw); min-height:38px; padding:.28em 1.6em .28em .6em;
+  appearance:none; flex:0 1 auto; min-width:0; max-width:min(38ch,21vw); min-height:38px; padding:.28em 1.6em .28em .6em;
   font:inherit; font-size:.78em; color:inherit; border:1px solid #5b6874; border-radius:2px;
   background:#111c28
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M0 0h9L4.5 6z' fill='%23bac4cd'/%3E%3C/svg%3E")
     no-repeat right .55em center; text-overflow:ellipsis
 }
-nav { gap:clamp(14px,2vw,46px); flex-wrap:wrap; justify-content:flex-end }
+/* The names keep one line. A long trial name makes the two pickers give way, not the menu. */
+nav { flex:none; gap:clamp(14px,2vw,46px); justify-content:flex-end }
 /* A narrow window: seven names still stand on one line. */
 @media(max-width:1270px) and (min-aspect-ratio:11/10) { nav { gap:13px } }
 @media(max-width:1180px) and (min-aspect-ratio:11/10) {
   #mast { gap:12px; font-size:13.5px }
-  nav { flex-wrap:nowrap; gap:11px }
+  nav { gap:11px }
   nav .person { padding:.1em .8em }
   .pickers select { max-width:15vw }
   .pickers select+select { max-width:9vw }
+}
+/* A small window, or a phone on its side: the names run on past the edge, as they do on an upright phone. */
+@media(max-width:920px) and (min-aspect-ratio:11/10) {
+  nav { flex:1 1 0; min-width:0; justify-content:flex-start; overflow-x:auto; scrollbar-width:none; padding-right:1.6rem;
+    -webkit-mask:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent); mask:linear-gradient(90deg,#000 calc(100% - 2.2rem),transparent) }
+  nav button { flex:none }
+  nav .person { order:-1 }
 }
 nav [data-view], nav .person { white-space:nowrap; position:relative }
 nav [aria-current=page] { color:#fff }
@@ -253,7 +261,7 @@ body.list #mast, body.page #mast { position:sticky; background:#0b121b; top:0; l
   .toll { gap:.8em; margin:min(1.6vh,.9em) 0 .9em }
   .toll strong { font-size:min(12.4vh,25vw) }
   .toll span { font-size:1.2em; line-height:1.2 }
-  #story.opening .lead,#story.opening .cue { display:none }
+  #story.opening:has(.toll) .lead,#story.opening .cue { display:none }
   .go { margin-top:.6em }
   .go button { min-height:40px; padding:.3em 1.05em }
   .go [data-me] { display:none }
@@ -283,4 +291,13 @@ body:has(#walk:not([hidden]) #story:is(.above,.ending)) #mast::before {
   .toll strong { font-size:min(10.6vh,22vw) }
   .toll span { font-size:1.08em }
   #story.opening .go { display:none }
+}
+/* A phone on its side has room for the count and one button. The menu holds the rest. */
+@media(max-height:440px) and (min-aspect-ratio:11/10) {
+  #story.opening { top:49% }
+  #story.opening .lead,.go [data-me],#story.above .note,#story.ending .book,#story.ending .next button:not(:first-child),#story.ending .safety,#story .tools { display:none }
+  #story.above,#story.ending { font-size:12px }
+  #story.ending .next button:first-child { margin-right:0; padding:.2em .9em; white-space:nowrap }
+  .half { transform:translate(-50%,-180%) }
+  #transport { bottom:7vh }
 }

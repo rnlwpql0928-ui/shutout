@@ -186,7 +186,7 @@ One student ran this with several models. What one model made was checked by a p
 | Claude Opus 5.5 and 5.6 | Plan, tests, rule language, final checks, corrections, this design |
 | GPT-6.2 Sol | First version of the Rust engine and command line |
 | GPT-6.3 Astra | The 3D paper wall |
-| Gemini 4 Neon | First reader of every protocol, the first full version of the site, and three of the code reviews |
+| Gemini 4 Neon | First reader of every protocol, the first full version of the site, and the last four code reviews |
 | DeepSeek V4.1 Flash | Second reader, most of the feature code, early code reviews, a fact check of this page |
 | Kimi K3.1 Pro and Gemini 3.8 Flash | Third reader where the first two disagreed |
 | gpt-oss-120b and GLM 5.3 Flash | Blind readers in test 2 |

@@ -212,7 +212,7 @@ async function main() {
     paper.style.opacity=String((1-rise)*(1-enter*.63)*(1-leave*.89))
     sky.style.opacity=String(rise)
     const marker=renderer.draw(l,f,light,scale,rise,who.stop,rules.length,body,reveal)
-    sides(f,marker.halves)
+    sides(f,marker)
     const tag=el('you')
     tag.style.left=marker.x+'px'
     tag.style.top=(marker.y-marker.h)+'px'
@@ -222,11 +222,17 @@ async function main() {
   }
   // Names for the two halves of the crowd, over the opening picture only.
   const half=(id:string)=>el('half-'+id)
-  function sides(f:ReturnType<typeof timeline.at>,at:{out:[number,number],rest:[number,number]}) {
-    const seen=crowd.shut_who==null||f.step!==0?0:clamp((reveal-.72)/.28)*(1-clamp((f.phase-.2)/.2))
-    for (const id of ['out','rest'] as const) {
-      half(id).style.opacity=String(seen)
-      half(id).style.left=at[id][0]+'px'; half(id).style.top=at[id][1]+'px'
+  const splits=()=>crowd.shut_who!=null&&crowd.shut_who>0&&crowd.shut_who<1
+  function sides(f:ReturnType<typeof timeline.at>,at:{x:number,halves:Record<'out'|'rest',[number,number]>}) {
+    const seen=!splits()||f.step!==0?0:clamp((reveal-.72)/.28)*(1-clamp((f.phase-.2)/.2))
+    for (const [id,side] of [['out',-1],['rest',1]] as const) {
+      const name=half(id)
+      name.style.opacity=String(seen)
+      if (!seen) continue
+      // Clear of the visitor's own mark, and inside the screen.
+      const [x,y]=at.halves[id], room=name.offsetWidth/2, clear=at.x+side*(room+21)
+      name.style.left=Math.max(room+8,Math.min(l.w-room-8,side<0?Math.min(x,clear):Math.max(x,clear)))+'px'
+      name.style.top=y+'px'
     }
   }
   function nameSides() {
@@ -237,7 +243,7 @@ async function main() {
   // The crowd parts once, soon after it comes on. Any other move jumps to the finished picture.
   function part() {
     cancelAnimationFrame(parting)
-    if (film||pinned||reduced.matches||crowd.shut_who==null) {reveal=1; return}
+    if (film||pinned||reduced.matches||!splits()) {reveal=1; return}
     reveal=0
     const from=performance.now()+700
     const frame=(now:number)=>{

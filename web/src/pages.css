@@ -305,7 +305,7 @@ dialog .safety { color:var(--ink-soft); padding-top:.9rem; border-top:1px solid 
   .busiest i { grid-column:1/-1; height:.6rem }
   .verdicts { grid-template-columns:repeat(2,minmax(0,1fr)) }
   .verdicts li:nth-child(3) a { padding-left:0 }
-  .wall-stage { top:0; padding-top:.7rem }
+  .wall-stage { padding-top:.7rem }
   .topics { flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none }
   .topics button { flex:none }
   .wall-top { grid-template-columns:1fr auto; gap:.2rem 1rem }
@@ -322,6 +322,8 @@ dialog .safety { color:var(--ink-soft); padding-top:.9rem; border-top:1px solid 
   .papers { overflow-x:auto }
   .papers svg { min-width:640px }
 }
+/* Where the header scrolls away, the wall takes its place at the top. */
+@media(max-aspect-ratio:11/10) { .wall-stage { top:0 } }
 @media(prefers-reduced-motion:reduce) {
   .hinge-page,.tested button,.off-switch i,.off-switch i:after { transition:none }
 }

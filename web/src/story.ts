@@ -113,8 +113,10 @@ export function walkers(c:Crowd,p:People,rules:Rule[]):Walker[] {
   // With too few people for a share, nobody is red: a picture would give away the share we don't state.
   const share=c.shut_who??0, who=rows.map(idx=>rules[c.first_shut[idx]]?.kind==='who')
   const out=who.map(stopped=>stopped&&c.shut_who!=null)
-  let missing=Math.round(share*n)-who.filter(Boolean).length
-  rows.forEach((idx,i)=>{ if (missing>0&&!who[i]&&c.first_shut[idx]>=0) {out[i]=true; missing--} })
+  // Taken at even steps from all of them, because the first rows stand far off, where nobody is drawn.
+  const others=rows.flatMap((idx,i)=>!who[i]&&c.first_shut[idx]>=0?[i]:[])
+  const missing=Math.min(others.length,Math.max(0,Math.round(share*n)-who.filter(Boolean).length))
+  for(let k=0;k<missing;k++) out[others[Math.floor((k+.5)*others.length/missing)]]=true
   const placed=[0,0]
   return rows.map((idx,i)=>{
     const across=(placed[+out[i]]++*.618033989+random(i+723)*.02)%1

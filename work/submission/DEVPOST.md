@@ -98,6 +98,6 @@ Each step was done by one model and then checked by something else, usually a di
 - GPT-6.3 Astra built the 3D wall, and we checked it with pictures from a browser.
 - Gemini 4 Neon built the first full site and wrote up the first results, with two tests marked as passed. Claude Opus 5.6 counted again against the bar we had set on the first day and found that they hadn't passed.
 - Claude Opus 5.6 made the comparison by race and by sex. A second program agreed with it, and then Gemini 4 Neon found a mistake that both programs shared.
-- Claude Opus 5.6 also made the corrections and the site as it is now. That work went through 114 Rust tests, the second program and three code reviews by Gemini 4 Neon, and we fixed every fault we could reproduce. DeepSeek V4.1 Flash checked the numbers in our text.
+- Claude Opus 5.6 also made the corrections and the site as it is now. That work went through 114 Rust tests, the second program and four code reviews by Gemini 4 Neon, and we fixed every fault we could reproduce. DeepSeek V4.1 Flash checked the numbers in our text.
 
 If we had to pick one moment from the week, it would be those two tests going from "passed" to "not passed" because a second model did the count again.
