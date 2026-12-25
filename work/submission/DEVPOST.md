@@ -5,7 +5,7 @@ Submitted on December 24, 2026: https://devpost.com/software/shut-out. Each part
 - **Project name:** Shut Out
 - **Elevator pitch (200 characters at most):** Drug trials often turn away people the label later says the drug is for. Shut Out checks US health survey records against the rules of 44 trials and shows who couldn't have joined, and why.
 - **Track:** AI for Social Good. Also entered for the Vixentio prize (several coding AIs working together).
-- **Links:** live site https://rnlwpql0928-ui.github.io/shutout/, repository https://github.com/rnlwpql0928-ui/shutout, video https://youtu.be/Vzoo_76OK40
+- **Links:** live site https://rnlwpql0928-ui.github.io/shutout/, repository https://github.com/rnlwpql0928-ui/shutout, video https://youtu.be/_ghvqRyMAlE
 - **Built with:** rust, webassembly, typescript, webgl2, vite, nhanes, clinicaltrials.gov, gemini, deepseek, claude, kimi, gpt-oss, glm
 
 - **How are you using AI in your project?**

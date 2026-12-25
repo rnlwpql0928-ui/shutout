@@ -4,7 +4,7 @@
 
 A drug label says who a medicine is for. The trial behind it had its own rules about who could join, and many of the people on the label would have been turned away.
 
-**[Open the site.](https://rnlwpql0928-ui.github.io/shutout/)** No account, nothing to install. There is also a [three-minute film](https://youtu.be/Vzoo_76OK40).
+**[Open the site.](https://rnlwpql0928-ui.github.io/shutout/)** No account, nothing to install. There is also a [three-minute film](https://youtu.be/_ghvqRyMAlE).
 
 Shut Out compares the two for 21 uses of approved drugs. It takes the records of 8,965 adults from the US government's health survey, checks each of them against every entry rule of the trials, and counts who would have been turned away.
 

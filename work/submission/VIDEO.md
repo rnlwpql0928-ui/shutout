@@ -2,7 +2,7 @@
 
 **Title:** Shut Out: approved for you, tested without you
 
-**Watch:** https://youtu.be/Vzoo_76OK40
+**Watch:** https://youtu.be/_ghvqRyMAlE
 
 **Description** (paste under the video)
 
