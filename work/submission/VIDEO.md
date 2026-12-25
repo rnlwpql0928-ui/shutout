@@ -27,8 +27,8 @@
 
 | Part | With |
 | --- | --- |
-| Rooms, crowds, light, camera | Blender 4.5 (Cycles), all from code. One figure is placed for each survey record. In the crowd of 8,965, 175 have no measured height and get one from the usual range. |
-| The two rows of 100 | Drawn from the 107 Black and 146 white adults the Kerendia label for heart failure covers, as many of each 100 as the count says: 42 and 20. Two records stand twice, because only 40 of those shut out have a measured body. |
+| Rooms, crowds, light, camera | Blender 4.5 (Cycles), all from code. One figure is placed for each survey record. In the crowd of 8,965, 175 have no measured height or weight and get a body from the usual range. |
+| The two rows of 100 | Drawn from the 107 Black and 146 white adults in the survey that we count for the Kerendia label for heart failure, as many of each 100 as the count says: 42 and 20. Two records stand twice, because only 40 of those shut out have a measured body. |
 | The website on the wall | The built site in a real browser, taken frame by frame |
 | Voice | Gemini 3.8 Flash TTS, voice "Vindemiatrix" |
 | Music | Lyria, on Vertex AI |

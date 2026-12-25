@@ -73,7 +73,7 @@ Every survey person has a weight. For one trial and one group of people:
 ## Web bundle (web/public/bundle.json)
 ```json
 {"made": "ISO time", "facts": [...facts.json...], "uses": [...drugs.json uses plus "counts"...],
- "trials": {"NCT04184622": {"name": "SURMOUNT-1", "title": "...", "people_in_trial": 2539, "source": "protocol", "source_url": "https://...", "rules": [...], "readers": ["gemini-4-neon", "gpt-oss-120b"]}}}
+ "trials": {"NCT04184622": {"name": "SURMOUNT-1", "title": "...", "people_in_trial": 2539, "source": "protocol", "source_url": "https://...", "rules": [...], "readers": ["gemini-4-neon", "deepseek-1214"]}}}
 ```
 `gaps.json` holds the comparison of groups (`shutout gaps`): for each use, the share of each group shut out of every main trial, the gap with its 95% range, and the rule that parts the two groups the most. It is read only when a visitor asks for it.
 

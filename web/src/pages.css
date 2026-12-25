@@ -381,7 +381,8 @@ dialog .safety { color:var(--ink-soft); padding-top:.9rem; border-top:1px solid 
 #story.stopped .next button { padding:.2em 1.1em; border-radius:99px; background:#f4f3ec; color:#0d141d; font-weight:600 }
 @media print {
   @page { margin:12mm 15mm }
-  :root,body,body.page { background:#fff!important; color:#000; font-size:10.6pt }
+  /* style.css comes later and says dark; with background graphics on, that would print the page margins black. */
+  :root,body,body.page { color-scheme:light!important; background:#fff!important; color:#000; font-size:10.6pt }
   body>:not(main),main>:not(#ask),.ask-bar { display:none!important }
   #ask { max-width:none; padding:0 }
   .letter { padding:0; background:none; box-shadow:none }

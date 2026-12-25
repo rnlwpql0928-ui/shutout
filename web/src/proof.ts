@@ -24,7 +24,7 @@ const steps=(n:ReturnType<typeof tally>)=>[
   ['A program checks the quotes','The sentence has to be on the page the AI named, with the same letters and digits. Every number in the formula has to be in the sentence.'],
   ['We run both versions',`We ran both on ${number(cohort.people)} adults in the survey. For ${number(n.settled.both)} rules nobody got a different answer, so we kept those.`],
   ['A third AI looks at the rest',`Where the answers differed, a third AI saw both versions and the page. That settled ${number(n.settled.third)} more. ${number(n.settled.open)} are still open, and those stop nobody in our count.`],
-  ['We go back to the page',`For ${number(n.settled.page)} rules we went back to the protocol ourselves. Each of them shows why, and what it said before if the formula changed.`],
+  ['We go back to the page',`For ${number(n.settled.page)} rules Claude Opus went back to the page of the protocol. Each of them shows why, and what it said before if the formula changed.`],
   ['A program does the counting','A small Rust program answers yes, no or unknown for each person and each rule. No AI runs on this site, and what you type stays in your browser.']
 ]
 const limits=[

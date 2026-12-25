@@ -68,7 +68,8 @@ const tests=[
       {n:`${quotes.agreement.median} in 100`,label:'the middle trial'},
       {n:`${quotes.agreement.lowest} in 100`,label:'the worst'},
       {n:`${quotes.agreement.highest} in 100`,label:'the best'}
-    ]}
+    ],
+    notes:['This counts answers, one for each person and each rule. Our plan said to count whole rules. That way 1,368 rules came out the same for everybody, and we corrected 12 of those later. The other 489 groups of rules went to a third AI.']}
 ]
 const hashes=[{name:'Our locked answers, SHA-256',sha256:sha('eval/frozen_predictions.json')},
   {name:'The published numbers, SHA-256',sha256:sha('eval/key.json')}]

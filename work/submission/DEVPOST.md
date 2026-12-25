@@ -14,10 +14,10 @@ Submitted on December 24, 2026: https://devpost.com/software/shut-out. Each part
 
   We run both versions on 8,965 survey records. If nobody gets a different answer we keep the rule, which covered 1,356 of the 1,883 rules. For most of the others a third model (Kimi K3.1 Pro or Gemini 3.8 Flash) looks at both versions and the page.
 
-  To test the result, gpt-oss-120b and GLM 5.3 Flash read the rules that matter most again without seeing our version. They matched us 83 and 77 times in 100. We had set the bar at 95, so we report that test as not passed. Claude Opus 5.6 then opened the page wherever they differed and wrote the corrections, each with its reason.
+  To test the result, GLM 5.3 Flash and gpt-oss-120b read the rules that matter most again without seeing our version. They matched us 83 and 77 times in 100. We had set the bar at 95, so we report that test as not passed. Claude Opus 5.6 then opened the page wherever they differed and wrote the corrections, each with its reason.
 
   The counting is done by a Rust engine with no AI in it. It also runs in the visitor's browser as WebAssembly, so what you type stays on your device.
-- **Did you build on an existing project?** No, we started from scratch for ForgeHacks. We downloaded the first public papers and survey files about ten minutes before building opened. The readings, the engine, the site and the film were all made after that, and the repository starts on December 21, 2026 (Korean time).
+- **Did you build on an existing project?** No, we started from scratch for ForgeHacks. We downloaded the first public papers and survey files about ten minutes before building opened, and a first try at reading 11 diabetes trials began just before it too. Nothing from that try is used here. The readings, the engine, the site and the film were all made after that, and the repository starts on December 21, 2026 (Korean time).
 
 ---
 
@@ -37,7 +37,7 @@ A few of the results:
 - For Auvelity, a depression drug, at least 50 in 100 were shut out of both of its trials.
 - For Ohtuvayre, a COPD drug, it was at least 40 in 100, again from both trials.
 
-Black adults were shut out more often than white adults in 17 of the 21 uses. In 11 of those the gap is larger than the survey's margin of error, and there is no use where it is that clear in the other direction. For Nexletol, when it's used to prevent a heart attack, we count at least 14 in 100 Black adults and 2.3 in 100 white adults. None of the rules ask about race. The gap comes from rules about blood pressure, blood sugar, blood tests, kidneys and age, and it's still there when we compare people of the same ages.
+Black adults were shut out more often than white adults in 17 of the 21 uses. In 11 of those the gap is larger than the survey's margin of error, and there is no use where it is that clear in the other direction. For Nexletol, when it's used to prevent a heart attack, we count at least 14 in 100 Black adults and 2.3 in 100 white adults. None of the rules ask about race. The gap comes from rules such as those on blood pressure, blood sugar, blood tests, kidneys and age, and it's still there when we compare people of the same ages.
 
 You can go through a trial one rule at a time and read each one in the trial's own words. If you enter your age and conditions, it stops you at the first rule that would have kept you out. What you type stays in your browser. You can also take rules away: without SELECT's four diabetes rules, 6.7 million Americans are let back in.
 
@@ -92,12 +92,12 @@ Each step was done by one model and then checked by something else, usually a di
 - Claude Opus 5.5 wrote the four tests and the rule language, before the readings behind these numbers were made.
 - GPT-6.2 Sol wrote the first Rust engine and DeepSeek V4.1 Flash carried on from there. Unit tests, a second program in Python and Claude checked it.
 - Gemini 4 Neon and DeepSeek V4.1 Flash read every protocol without seeing each other's answers. A program checked their quotes and numbers and ran both readings on 8,965 people.
-- Kimi K3.1 Pro and Gemini 3.8 Flash settled 489 groups of disputed rules. Those went through the same program, and then to the blind readers.
+- Kimi K3.1 Pro and Gemini 3.8 Flash were given 489 groups of disputed rules and settled most of them. Those went through the same program, and then to the blind readers.
 - gpt-oss-120b and GLM 5.3 Flash were the blind readers for the rules that matter most. Claude Opus 5.6 opened the page wherever they differed from us.
 - For features, two DeepSeek V4.1 Flash workers did the same task in separate folders. We kept the better version and had two more review it.
 - GPT-6.3 Astra built the 3D wall, and we checked it with pictures from a browser.
-- Gemini 4 Neon built the first full site and wrote up the first results, with two tests marked as passed. Claude Opus 5.6 counted again against the bar we had set on the first day and found that they hadn't passed.
+- Gemini 4 Neon built the first full site and wrote up the first results, with test 2 marked as passed and test 1 as partly passed. Claude Opus 5.6 counted again against the bar we had set on the first day and found that neither had passed.
 - Claude Opus 5.6 made the comparison by race and by sex. A second program agreed with it, and then Gemini 4 Neon found a mistake that both programs shared.
 - Claude Opus 5.6 also made the corrections and the site as it is now. That work went through 114 Rust tests, the second program and four code reviews by Gemini 4 Neon, and we fixed every fault we could reproduce. DeepSeek V4.1 Flash checked the numbers in our text.
 
-If we had to pick one moment from the week, it would be those two tests going from "passed" to "not passed" because a second model did the count again.
+If we had to pick one moment from the week, it would be those two tests turning into "not passed" because a second model did the count again.
